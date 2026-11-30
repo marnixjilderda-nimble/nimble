@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D+qps05Oz8tg3VwTQTY2dj/hEMtHca3MRqZdVc73LNQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Amn8zUTxQ6fePCAT9Su6Tw/SAvbyTzYIonprpNDR9p0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10217,6 +10217,14 @@ const H_LANE = { li: ['Not started', 'Request sent', 'Accepted', 'Message sent',
 const H_LANGS = [['en', 'English'], ['nl', 'Dutch'], ['es', 'Spanish']];
 let HUNT = null, HSEL = new Set(), HUPD = { hap: '', nx: '', due: null, lang: '' }, HADD = null, HW = null, HF = { ct: '', q: '' };
 const isHunt = d => d && d.hunt;
+/* dates on hunts are always YYYY-MM-DD strings: anything else (a number of days, an empty value) is repaired, never sorted as-is */
+const hISO = v => typeof v === 'string' && isISO(v) ? v : typeof v === 'number' && isFinite(v) ? dueOf(v) : '';
+function hRepair() { if (!S || !S.deals) return 0; let n = 0; for (const d of S.deals) { if (!d || !d.hunt) continue;
+    if (d.nextDate != null && !(typeof d.nextDate === 'string' && isISO(d.nextDate))) { d.nextDate = hISO(d.nextDate) || null; n++; }
+    if (!Array.isArray(d.ppl)) { if (d.ppl) n++; d.ppl = []; } if (!Array.isArray(d.angles)) { if (d.angles) n++; d.angles = []; }
+    d.ppl = d.ppl.filter(p => p && p.co);
+    for (const p of d.ppl) { if (p.due != null && !(typeof p.due === 'string' && isISO(p.due))) { p.due = hISO(p.due) || (p.next ? TODAY : null); n++; } if (p.since != null && typeof p.since !== 'string') { p.since = TODAY; n++; } if (typeof p.next !== 'string') { p.next = p.next ? String(p.next) : ''; } if (p.ch !== 'em') p.ch = 'li'; p.s = +p.s || 0; } }
+  return n; }
 const hPeople = d => (Array.isArray(d.ppl) ? d.ppl : []).filter(p => p && p.co).map(p => ({ ...p, ch: p.ch === 'em' ? 'em' : 'li', s: +p.s || 0, c: coById(d.accountId, p.co) })).filter(p => p.c);
 const hP = (d, co) => (d.ppl || []).find(p => p.co === co);
 const hActive = p => !p.stop && p.when !== 'later' && p.when !== 'skip' && !(p.parked && p.parked > TODAY);
@@ -10224,7 +10232,7 @@ function hStage(d) { if (d.outcome === 'won') return 5; const ps = (d.ppl || [])
   const v = Math.max(0, ...ps.map(p => p.s >= 5 ? 3 : p.s === 4 ? 2 : p.s >= 1 ? 1 : 0)); return Math.max(v, d.hstage || 0); }
 const hName = d => { const a = accById(d.accountId) || {}; return `${a.name || '?'} - ${ctryCanon(d.market || a.market || '') || 'Country?'}`; };
 /* keep the old opportunity fields in step, so reports, activity and campaigns keep working */
-function hSync(d) { const ps = (d.ppl || []).filter(p => hActive(p) && !p.paused && p.due && p.next).sort((x, y) => x.due.localeCompare(y.due))[0];
+function hSync(d) { const ps = (d.ppl || []).filter(p => hActive(p) && !p.paused && p.due && p.next).sort((x, y) => String(x.due).localeCompare(String(y.due)))[0];
   d.nextStep = ps ? ps.next : (d.ppl || []).length ? '' : 'Add the first people'; d.nextDate = ps ? ps.due : null;
   const st = hStage(d), ids = ['lead', 'contacted', 'contacted', 'meeting', 'proposal', 'negotiation'], have = bdStages().map(x => x.id); const want = ids[st]; if (have.includes(want) && d.outcome === 'open') d.stage = want;
   d.contactIds = (d.ppl || []).map(p => p.co); d.contactId = d.contactIds[0] || d.contactId || ''; }
@@ -10280,14 +10288,14 @@ function hDecisions() { const out = []; for (const d of S.deals.filter(x => isHu
     if (act.length && act.every(p => p.s >= 1 && p.s < 4) && last && daysBetween(last, TODAY) >= 14 && d.huntAsk !== TODAY) out.push({ d, hunt: 1, why: 'Nobody replied in 2 weeks' }); }
   return out; }
 function hTodo() { const out = []; for (const d of S.deals.filter(x => isHunt(x) && x.outcome === 'open')) for (const p of hPeople(d)) { if (!hActive(p) || p.paused || hQuiet(d, p)) continue;
-    if (p.s === 4 && p.next && (!p.due || p.due <= TODAY)) out.push({ d, p, rep: 1 }); else if (p.next && p.due && p.due <= TODAY) out.push({ d, p }); }
-  return out.sort((x, y) => (y.rep || 0) - (x.rep || 0) || (x.p.due || '').localeCompare(y.p.due || '')); }
+    if (p.s === 4 && p.next && (!p.due || p.due <= TODAY)) out.push({ d, p, rep: 1 }); else if (p.next && typeof p.due === 'string' && p.due <= TODAY) out.push({ d, p }); }
+  return out.sort((x, y) => (y.rep || 0) - (x.rep || 0) || String(x.p.due || '').localeCompare(String(y.p.due || ''))); }
 function hBadge() { try { return S.deals.some(isHunt) ? hDecisions().length + hTodo().length : 0; } catch (e) { return 0; } }
 /* ---------- BD Today ---------- */
-function huntTodayHTML() { if (hConvertAll()) save(); const D = hDecisions(), T = hTodo(), hs = S.deals.filter(isHunt), ws = weekStart(TODAY), inW = x => x && x >= ws;
+function huntTodayHTML() { if (hConvertAll() + hRepair()) save(); const D = hDecisions(), T = hTodo(), hs = S.deals.filter(isHunt), ws = weekStart(TODAY), inW = x => x && x >= ws;
   const logs = hs.flatMap(d => hPeople(d).flatMap(p => (p.c.log || []).filter(l => inW(l.date))));
   const n = re => logs.filter(l => re.test(l.text || '')).length, hl = d => `<button class="hn-link" data-act="hopen" data-id="${d.id}">${esc(hName(d))}</button>`;
-  const meets = hs.filter(d => d.meetOn && d.meetOn >= TODAY && d.outcome === 'open').sort((x, y) => x.meetOn.localeCompare(y.meetOn));
+  const meets = hs.filter(d => typeof d.meetOn === 'string' && d.meetOn >= TODAY && d.outcome === 'open').sort((x, y) => x.meetOn.localeCompare(y.meetOn));
   const close = hs.filter(d => d.outcome === 'open' && hStage(d) >= 2).sort((x, y) => hStage(y) - hStage(x)).slice(0, 8), ready = hs.filter(d => d.outcome === 'open' && !(d.ppl || []).length);
   const stat = (v, l) => `<div class="glass hn-stat"><b>${v}</b><span>${l}</span></div>`;
   const dec = D.map(x => x.hunt ? `<div class="hn-it hn-dec"><div><div class="hn-who">${hl(x.d)}</div><div class="hn-why">${esc(x.why)}${(x.d.ppl || []).some(p => p.when === 'later') ? '. There are people waiting as "later".' : ''}</div></div><div class="hn-acts">${(x.d.ppl || []).some(p => p.when === 'later') ? `<button class="btn sm primary" data-act="hdeci" data-d="${x.d.id}" data-v="later">Start later people</button>` : ''}<button class="btn sm" data-act="hdeci" data-d="${x.d.id}" data-v="park">Park 3 months</button><button class="btn sm quiet" data-act="hdeci" data-d="${x.d.id}" data-v="stop">Stop the hunt</button></div></div>`
@@ -10317,11 +10325,11 @@ document.addEventListener('drop', e => { if (!HCTDRAG) return; const el = e.targ
   const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cur = hCountries(all).map(x => x.n).filter(n => n !== from), i = cur.indexOf(to), r = el.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
   cur.splice(i + (after ? 1 : 0), 0, from); S.settings.hCtOrder = cur; S.settings.hCtSort = 'mine'; save(); render(); });
 /* ---------- Hunts board ---------- */
-function huntsHTML() { if (hConvertAll()) save(); const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cts = [...new Set(all.map(d => ctryCanon(d.market || (accById(d.accountId) || {}).market || '')).filter(Boolean))].sort();
+function huntsHTML() { if (hConvertAll() + hRepair()) save(); const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cts = [...new Set(all.map(d => ctryCanon(d.market || (accById(d.accountId) || {}).market || '')).filter(Boolean))].sort();
   const q = HF.q.toLowerCase(), L = all.filter(d => (!HF.ct || ctryCanon(d.market || (accById(d.accountId) || {}).market || '') === HF.ct) && (!q || hName(d).toLowerCase().includes(q) || (d.angles || []).some(a => a.t.toLowerCase().includes(q)) || hPeople(d).some(p => (p.c.name || '').toLowerCase().includes(q))));
   const open = L.filter(d => d.outcome !== 'parked'), parked = L.filter(d => d.outcome === 'parked');
   const dot = p => !hActive(p) ? (p.stop ? 'stop' : '') : hQuiet(null, p) ? 'quiet' : p.s >= 4 ? 'rep' : p.s >= 1 ? 'go' : '';
-  const card = d => { const ps = hPeople(d), nx = ps.filter(p => hActive(p) && p.next && p.due).sort((x, y) => x.due.localeCompare(y.due))[0];
+  const card = d => { const ps = hPeople(d), nx = ps.filter(p => hActive(p) && p.next && p.due).sort((x, y) => String(x.due).localeCompare(String(y.due)))[0];
     return `<button class="hn-hc" data-act="hopen" data-id="${d.id}"><b>${esc(hName(d))}</b><span class="hn-m">${(d.angles || []).length ? esc(d.angles.map(a => a.t).join(', ')) : 'No angle yet'}</span><span class="hn-dots">${ps.map(p => `<i class="hn-dot ${dot(p)}" title="${esc(p.c.name || '')}"></i>`).join('') || '<span class="hn-m">No people yet</span>'}</span>${nx ? `<span class="hn-nx">${esc(nx.next)} ${duePill(nx.due)}</span>` : ''}</button>`; };
   return `<div class="thead"><div class="thead-l"><h1>Hunts</h1><div class="sub">${open.length} running. Each card is one company in one country.</div></div><button class="btn primary" data-act="hnew">+ New hunt</button></div>
     <div class="tbar hn-tbar"><input class="inp" id="hn_q" placeholder="Search company, country, angle or person" value="${esc(HF.q)}"><div class="segc hn-ctseg"><button class="${!HF.ct ? 'on' : ''}" data-act="hfct" data-v="">All countries <span>${all.filter(d => d.outcome !== 'parked').length}</span></button>${hCountries(all).map(c => `<button class="hn-drag ${HF.ct === c.n ? 'on' : ''}" draggable="true" data-hct="${esc(c.n)}" data-act="hfct" data-v="${esc(c.n)}" title="Drag to change the order">${esc(c.n)} <span>${c.v}</span></button>`).join('')}${HF.add ? '' : '<button class="hn-plus" data-act="hctadd" title="Add a country">+ Country</button>'}</div>
@@ -10332,7 +10340,7 @@ function huntsHTML() { if (hConvertAll()) save(); const all = S.deals.filter(d =
     <div class="hn-legend"><span><i class="hn-dot go"></i>approached</span><span><i class="hn-dot rep"></i>replied</span><span><i class="hn-dot quiet"></i>gone quiet</span><span><i class="hn-dot"></i>later / not started</span><span><i class="hn-dot stop"></i>stopped</span></div>
     ${parked.length ? `<details class="glass hn-sec" style="margin-top:14px"><summary><b>Parked</b> <span class="hn-c">${parked.length}</span></summary>${parked.map(d => `<div class="hn-it"><div>${`<button class="hn-link" data-act="hopen" data-id="${d.id}">${esc(hName(d))}</button>`}<div class="hn-ctx">until ${esc(fmtDate(d.parkedUntil || TODAY))}</div></div><div class="hn-acts"><button class="btn sm" data-act="dealunpark" data-d="${d.id}">Back in play</button></div></div>`).join('')}</details>` : ''}`; }
 /* ---------- the hunt card ---------- */
-function huntCardHTML() { const d = dealById(HUNT); if (!d || !isHunt(d)) { HUNT = null; return ''; } const a = accById(d.accountId) || {}, st = hStage(d), ps = hPeople(d), sel = ps.filter(p => HSEL.has(p.co));
+function huntCardHTML() { const d = dealById(HUNT); if (!d || !isHunt(d)) { HUNT = null; return ''; } if (hRepair()) save(); const a = accById(d.accountId) || {}, st = hStage(d), ps = hPeople(d), sel = ps.filter(p => HSEL.has(p.co));
   const strip = [a.sector || (typeof sectorOf === 'function' ? sectorOf(a) : '') || a.industry, a.size, a.hiring, a.careers ? 'careers page known' : ''].filter(Boolean);
   const track = p => `<div class="hn-track">${[1, 2, 3, 4, 5].map(i => `<i class="${p.s >= i ? (i >= 4 ? 'rep' : 'on') : ''}"></i>`).join('')}</div><div class="hn-tl">${p.stop ? 'stopped' : p.when === 'later' ? 'later' : p.when === 'skip' ? 'skipped' : p.paused ? 'paused' : p.parked && p.parked > TODAY ? 'parked until ' + fmtDate(p.parked) : esc((H_LANE[p.ch] || H_LANE.li)[p.s] || '')}</div>`;
   const angName = id => ((d.angles || []).find(x => x.id === id) || {}).t || '';
@@ -10393,7 +10401,7 @@ function hApply(d, hap, nx, due) { const ps = (d.ppl || []).filter(p => HSEL.has
     if (['Meeting booked', 'Meeting held', 'No-show'].includes(hap)) p.s = 5;
     if (hap === 'Not interested' || hap === 'Recruitment: no intro') { p.stop = 1; }
     if (hap === 'Not now') p.parked = addDays(TODAY, 91);
-    p.paused = 0; p.next = nx && !/^No next step$|^Parked/.test(nx) ? nx : ''; p.due = p.next ? (due || TODAY) : null;
+    p.paused = 0; p.next = nx && !/^No next step$|^Parked/.test(nx) ? nx : ''; p.due = p.next ? (hISO(due) || TODAY) : null;
     if (c) bdLog(c, 'contact', hap === "Let's talk" ? 'Interested, wants to meet' : hap === 'Not interested' ? 'Not interested' : hap); }
   bdLog(d, 'contact', `${hap}: ${ps.map(p => (coById(d.accountId, p.co) || {}).name || '?').join(', ')}`);
   if (hap === "Let's talk") for (const p of d.ppl) if (!HSEL.has(p.co) && hActive(p) && p.s < 4) p.paused = 1;
@@ -10448,11 +10456,11 @@ const HUNT_ACT = {
   bddeal: el => { const d = dealById(el.dataset.id); if (d && isHunt(d)) return HUNT_ACT.hopen(el); BDD = { deal: el.dataset.id }; render(); },
   hcon: el => { BDD = { contact: el.dataset.k }; render(); },
   /* an update saved on a contact also moves that person on their hunt */
-  cpsave: el => { const [, cid] = el.dataset.k.split(':'), g = x => ((document.getElementById(`cp_${x}_${cid}`) || {}).value || '').trim(), up = g('u') || FLOWU['cp' + cid] || '', nx = g('n') || FLOWN['cp' + cid] || '', due = g('dt') || CODUE['cp_' + cid] || '';
+  cpsave: el => { const [, cid] = el.dataset.k.split(':'), g = x => ((document.getElementById(`cp_${x}_${cid}`) || {}).value || '').trim(), up = g('u') || FLOWU['cp' + cid] || '', nx = g('n') || FLOWN['cp' + cid] || '', cd = CODUE['cp_' + cid], due = g('dt') || (cd != null && cd !== '' ? dueOf(cd) : '');
     BD_ACT.cpsave(el); let n = 0;
     for (const d of S.deals.filter(x => isHunt(x) && x.outcome === 'open' && hP(x, cid))) { const p = hP(d, cid); n++;
       if (up) { const h = H_SIG.find(([re]) => re.test(up)); if (h) p.s = Math.max(p.s, h[1]); if (/not interested/i.test(up)) p.stop = 1; p.since = TODAY; p.fu = 0; }
-      if (nx) { p.next = nx; p.due = due || d.nextDate || TODAY; p.paused = 0; } hSync(d); }
+      if (nx) { p.next = nx; p.due = hISO(due) || hISO(d.nextDate) || TODAY; p.paused = 0; } hSync(d); }
     if (n) { save(); render(); } },
   hco: el => { bdOpenPanel({ acc: el.dataset.id }); render(); },
   bdadddeal: el => { const a = accById(el.dataset.acc || (BDD && BDD.acc) || ''); HUNT_ACT.hnew(); if (a) { HW.name = a.name; HW.ct = ctryCanon(a.market || '') || HW.ct; } BDD = null; render(); },
@@ -11615,7 +11623,8 @@ if (HOSTED) { let appTheme = document.documentElement.dataset.theme; new Mutatio
 document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) persistNow(); });
 (async () => {
   await load(); try { if (S && !S.settings.ctryFull1) { S = JSON.parse(JSON.stringify(S).replace(/"(UK|U\.K\.)"/g, '"United Kingdom"').replace(/"UAE"/g, '"United Arab Emirates"')); S.settings.ctryFull1 = TODAY; reindex(); persistNow(); } } catch (e) { console.error(e); }
-  try { if (S && !S.settings.huntsV1) { huntMigrate(); persistNow(); } } catch (e) { console.error(e); } LASTSIG = S ? dataSig(S) : null; if (WEB && S && S.settings.appUrl !== WEB_BASE) { S.settings.appUrl = WEB_BASE; save(); }
+  try { if (S && !S.settings.huntsV1) { huntMigrate(); persistNow(); } } catch (e) { console.error(e); }
+  try { if (S && hRepair()) persistNow(); } catch (e) { console.error(e); } LASTSIG = S ? dataSig(S) : null; if (WEB && S && S.settings.appUrl !== WEB_BASE) { S.settings.appUrl = WEB_BASE; save(); }
   if (window.PT_START && window.PT_START.kind === 'pipetree-invite') { const inv = window.PT_START;
     if (!S) { S = upgrade(blank()); if (inv.keepId) { S.settings.userId = inv.keepId; S.settings.freshStart = TODAY; AUTOMSG = ''; } applyStart(inv); if (inv.keepId) MODAL = { kind: 'start', inv, restoreHint: 1 }; persistNow(); }
     else if (S.settings.inviteId === inv.id) { if (TEAM.state !== 'on' && !(await kvGet('teamDir').catch(() => null))) MODAL = { kind: 'start', inv }; }
