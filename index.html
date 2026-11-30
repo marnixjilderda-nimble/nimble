@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SiCYIXLxy9R2lJvWqjWVrxmztIimf/KcqMRDvdvct2k=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WiSWmU/oUQkVJW77oEDXM/gPmQlIrg4vHv/8CO6b2C8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2923,13 +2923,20 @@ const LOCAL_PH = new Set(["1419242902214-272b3f66ee7a", "1429041966141-44d228a42
 let LOCAL_MISS = false;
 /* colour of each shipped photo, worked out in advance: a browser can't read the colours of a local file */
 const PHOTO_TINT = {"1419242902214-272b3f66ee7a": "#492648", "1429041966141-44d228a42775": "#90afc0", "1437435409766-a478cc6da81a": "#796284", "1439405326854-014607f694d7": "#526262", "1441974231531-c6227db76b6e": "#494833", "1442544213729-6a15f1611937": "#9f9b7b", "1447014421976-7fec21d26d86": "#b47e2f", "1448375240586-882707db888b": "#474447", "1451187580459-43490279c0fa": "#121922", "1453950357290-38ae7a99541f": "#727767", "1454496522488-7a8e488e8606": "#8fa0b8", "1454789548928-9efd52dc4031": "#3f4d57", "1462331940025-496dfbfc7564": "#30424e", "1462332420958-a05d1e002413": "#75572f", "1464822759023-fed622ff2c3b": "#4d646a", "1468581264429-2548ef9eb732": "#6188a0", "1470115636492-6d2b56f9146d": "#1a1b0f", "1480497490787-505ec076689f": "#5d787d", "1490735891913-40897cdaafd1": "#b28593", "1496450681664-3df85efbd29f": "#8d7985", "1500632907344-a073709b2448": "#3c433c", "1500964757637-c85e8a162699": "#bd9c7c", "1501630834273-4b5604d2ee31": "#cec7cc", "1505051508008-923feaf90180": "#555047", "1506905925346-21bda4d32df4": "#5d6274", "1507525428034-b723cf961d3e": "#b0b5ae", "1515674744565-0d7112cd179a": "#2e708d", "1519681393784-d120267933ba": "#2c405d", "1527489377706-5bf97e608852": "#668084"};
+let WALL_PICK = null;
 function pickPhoto() {
   const st = S.settings, slot = sceneForHour(nowHour()), day = Math.floor(new Date(TODAY + 'T12:00:00') / 864e5);
   let pool = (st.wallCol === 'time' || !st.wallCol ? PHOTOS.filter(p => p.t.includes(slot)) : PHOTOS.filter(p => p.c === st.wallCol)).filter(p => !FAILED.has(p.id));
-  if (!HOSTED && !LOCAL_MISS) { const loc = pool.filter(p => LOCAL_PH.has(p.id)); if (loc.length) pool = loc; }
   if (!pool.length) return null;
-  const n = (st.wallCol === 'time' || !st.wallCol ? day : day * 24 + nowHour()) + (st.wallShift || 0);
-  return mixedPick(pool, n);
+  /* always something new: a fresh picture each time Nimble opens, every 15 minutes, and on "Another wallpaper"; no repeats until you've seen them all, never the same theme twice in a row */
+  const key = Math.floor(Date.now() / ((st.wallEvery || 15) * 60000)) + '|' + (st.wallShift || 0) + '|' + (st.wallCol || 'time') + '|' + slot;
+  if (WALL_PICK && WALL_PICK.key === key && pool.some(p => p.id === WALL_PICK.id)) return pool.find(p => p.id === WALL_PICK.id);
+  let seen = []; try { seen = JSON.parse(localStorage.getItem('nimble.wallSeen') || '[]'); } catch (e) { }
+  const prev = WALL_PICK && PHOTOS.find(p => p.id === WALL_PICK.id); let fresh = pool.filter(p => !seen.includes(p.id));
+  if (!fresh.length) { seen = seen.filter(id => !pool.some(p => p.id === id)); fresh = pool.filter(p => !prev || p.id !== prev.id); if (!fresh.length) fresh = pool; }
+  const other = fresh.filter(p => !prev || p.c !== prev.c), from = other.length ? other : fresh, pick = from[Math.floor(Math.random() * from.length)];
+  seen.push(pick.id); try { localStorage.setItem('nimble.wallSeen', JSON.stringify(seen.slice(-400))); } catch (e) { }
+  WALL_PICK = { key, id: pick.id }; return pick;
 }
 /* spread themes so the next wallpaper is rarely from the same theme, and show light ones 55% of the time */
 const LIGHT_SHARE = 0.55;
@@ -2998,7 +3005,7 @@ function applyLook() {
   };
   img.src = t.src;
 }
-setInterval(() => { if (S && S.settings.theme === 'living') applyLook(); }, 5 * 60 * 1000);
+setInterval(() => { if (S && S.settings.theme === 'living') applyLook(); }, 60 * 1000);
 
 /* ================= LinkedIn import ================= */
 let PDFJS_READY = null;
