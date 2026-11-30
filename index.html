@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Amn8zUTxQ6fePCAT9Su6Tw/SAvbyTzYIonprpNDR9p0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fXN9aqb6PehQabK3GJ5yyX+JSDbCctXQy2ROihx6oS4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2082,7 +2082,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 @media(max-width:1100px){.hn-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.hn-grid>.hn-box:first-child{grid-column:1/-1}.hn-tgrid{grid-template-columns:1fr}.hn-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.hn-grid,.hn-two,.hn-cog{grid-template-columns:1fr}.hn-row{grid-template-columns:1fr}.hn-stats{grid-template-columns:1fr 1fr}}
 .hn-ctbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-4px 0 12px}.hn-ctbar .hn-f span{font-size:11.5px;opacity:.65;margin-left:2px}.hn-drag{cursor:grab}.hn-drag.dragging{opacity:.4}.hn-drag.over{box-shadow:0 0 0 2px var(--accent)}.hn-plus{border-style:dashed!important}.hn-ctadd{display:inline-flex;gap:6px;align-items:center;position:relative}.hn-sort{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600}.hn-sort select{width:auto}
-.hn-tbar{gap:8px}.hn-tbar #hn_q{order:1;flex:0 1 320px;min-width:200px;height:32px;font-size:13px}.hn-tbar .hn-sortseg{order:2;margin-left:auto}.hn-tbar .hn-ctadd{order:3}.hn-tbar .hn-ctseg{order:4;flex:1 1 100%}
+.hn-tbar{gap:8px}.hn-psort{width:auto;height:28px;font-size:12.5px;padding:2px 6px}.hn-tbar #hn_q{order:1;flex:0 1 320px;min-width:200px;height:32px;font-size:13px}.hn-tbar .hn-sortseg{order:2;margin-left:auto}.hn-tbar .hn-ctadd{order:3}.hn-tbar .hn-ctseg{order:4;flex:1 1 100%}
 .hn-ctseg{flex-wrap:wrap;row-gap:2px;max-width:100%}.hn-ctseg button span{font-size:11px;opacity:.6;margin-left:3px;font-weight:600}.hn-ctseg .hn-plus{color:var(--accent)}
 .hn-sortseg{align-items:center;gap:4px;padding:3px 4px 3px 10px}.hn-sortseg span{font-size:12px;font-weight:600;color:var(--muted)}.hn-sortseg select{border:0;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;border-radius:8px;padding:4px 6px;cursor:pointer}
 /* tasks page, compact (30 Nov): one line per task, two columns on wide screens, actions on hover */
@@ -2146,7 +2146,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:69ea08d7cc*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:ee8c45c343*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -10231,8 +10231,20 @@ const hActive = p => !p.stop && p.when !== 'later' && p.when !== 'skip' && !(p.p
 function hStage(d) { if (d.outcome === 'won') return 5; const ps = (d.ppl || []).filter(p => p.when !== 'skip');
   const v = Math.max(0, ...ps.map(p => p.s >= 5 ? 3 : p.s === 4 ? 2 : p.s >= 1 ? 1 : 0)); return Math.max(v, d.hstage || 0); }
 const hName = d => { const a = accById(d.accountId) || {}; return `${a.name || '?'} - ${ctryCanon(d.market || a.market || '') || 'Country?'}`; };
+/* a person's next step on a hunt IS their BD task: edit, move or tick it anywhere and it is the same everywhere */
+const hOpenTasks = (d, co) => (S.bdTasks || []).filter(t => t && !t.done && t.dealId === d.id && t.coId === co).sort((x, y) => String(x.due || '9').localeCompare(String(y.due || '9')));
+function hTaskSync(d) { let ch = 0; S.bdTasks = S.bdTasks || [];
+  for (const p of d.ppl || []) { if (!p || !p.co) continue; const open = hOpenTasks(d, p.co);
+    if (open.length) { const t = open[0], due = hISO(t.due) || TODAY; if (p.next !== t.text || p.due !== due || p.tk !== t.id) { p.next = t.text; p.due = due; p.tk = t.id; ch++; } }
+    else if (p.tk) { p.tk = ''; p.next = ''; p.due = null; ch++; }
+    else if (p.next && p.due && !p.stop && p.when === 'now' && d.outcome === 'open') { const t = { id: uid('bt'), dealId: d.id, coId: p.co, text: p.next, due: hISO(p.due) || TODAY, done: false, created: TODAY, hunt: 1 }; S.bdTasks.push(t); p.tk = t.id; ch++; } }
+  return ch; }
+function hSetNext(d, p, next, due) { S.bdTasks = S.bdTasks || []; const open = hOpenTasks(d, p.co);
+  if (next) { if (open.length) { open[0].text = next; open[0].due = hISO(due) || TODAY; p.tk = open[0].id; } else { const t = { id: uid('bt'), dealId: d.id, coId: p.co, text: next, due: hISO(due) || TODAY, done: false, created: TODAY, hunt: 1 }; S.bdTasks.push(t); p.tk = t.id; } p.next = next; p.due = hISO(due) || TODAY; }
+  else { if (open.length) { open[0].done = true; open[0].doneOn = TODAY; } p.tk = ''; p.next = ''; p.due = null; } }
+function hSyncAll() { let n = 0; for (const d of S.deals || []) if (d && d.hunt && d.outcome === 'open') { const c = hTaskSync(d); if (c) { n += c; hSync(d, true); } } return n; }
 /* keep the old opportunity fields in step, so reports, activity and campaigns keep working */
-function hSync(d) { const ps = (d.ppl || []).filter(p => hActive(p) && !p.paused && p.due && p.next).sort((x, y) => String(x.due).localeCompare(String(y.due)))[0];
+function hSync(d, noTasks) { if (!noTasks) hTaskSync(d); const ps = (d.ppl || []).filter(p => hActive(p) && !p.paused && p.due && p.next).sort((x, y) => String(x.due).localeCompare(String(y.due)))[0];
   d.nextStep = ps ? ps.next : (d.ppl || []).length ? '' : 'Add the first people'; d.nextDate = ps ? ps.due : null;
   const st = hStage(d), ids = ['lead', 'contacted', 'contacted', 'meeting', 'proposal', 'negotiation'], have = bdStages().map(x => x.id); const want = ids[st]; if (have.includes(want) && d.outcome === 'open') d.stage = want;
   d.contactIds = (d.ppl || []).map(p => p.co); d.contactId = d.contactIds[0] || d.contactId || ''; }
@@ -10292,7 +10304,7 @@ function hTodo() { const out = []; for (const d of S.deals.filter(x => isHunt(x)
   return out.sort((x, y) => (y.rep || 0) - (x.rep || 0) || String(x.p.due || '').localeCompare(String(y.p.due || ''))); }
 function hBadge() { try { return S.deals.some(isHunt) ? hDecisions().length + hTodo().length : 0; } catch (e) { return 0; } }
 /* ---------- BD Today ---------- */
-function huntTodayHTML() { if (hConvertAll() + hRepair()) save(); const D = hDecisions(), T = hTodo(), hs = S.deals.filter(isHunt), ws = weekStart(TODAY), inW = x => x && x >= ws;
+function huntTodayHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); const D = hDecisions(), T = hTodo(), hs = S.deals.filter(isHunt), ws = weekStart(TODAY), inW = x => x && x >= ws;
   const logs = hs.flatMap(d => hPeople(d).flatMap(p => (p.c.log || []).filter(l => inW(l.date))));
   const n = re => logs.filter(l => re.test(l.text || '')).length, hl = d => `<button class="hn-link" data-act="hopen" data-id="${d.id}">${esc(hName(d))}</button>`;
   const meets = hs.filter(d => typeof d.meetOn === 'string' && d.meetOn >= TODAY && d.outcome === 'open').sort((x, y) => x.meetOn.localeCompare(y.meetOn));
@@ -10325,7 +10337,7 @@ document.addEventListener('drop', e => { if (!HCTDRAG) return; const el = e.targ
   const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cur = hCountries(all).map(x => x.n).filter(n => n !== from), i = cur.indexOf(to), r = el.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
   cur.splice(i + (after ? 1 : 0), 0, from); S.settings.hCtOrder = cur; S.settings.hCtSort = 'mine'; save(); render(); });
 /* ---------- Hunts board ---------- */
-function huntsHTML() { if (hConvertAll() + hRepair()) save(); const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cts = [...new Set(all.map(d => ctryCanon(d.market || (accById(d.accountId) || {}).market || '')).filter(Boolean))].sort();
+function huntsHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cts = [...new Set(all.map(d => ctryCanon(d.market || (accById(d.accountId) || {}).market || '')).filter(Boolean))].sort();
   const q = HF.q.toLowerCase(), L = all.filter(d => (!HF.ct || ctryCanon(d.market || (accById(d.accountId) || {}).market || '') === HF.ct) && (!q || hName(d).toLowerCase().includes(q) || (d.angles || []).some(a => a.t.toLowerCase().includes(q)) || hPeople(d).some(p => (p.c.name || '').toLowerCase().includes(q))));
   const open = L.filter(d => d.outcome !== 'parked'), parked = L.filter(d => d.outcome === 'parked');
   const dot = p => !hActive(p) ? (p.stop ? 'stop' : '') : hQuiet(null, p) ? 'quiet' : p.s >= 4 ? 'rep' : p.s >= 1 ? 'go' : '';
@@ -10340,7 +10352,12 @@ function huntsHTML() { if (hConvertAll() + hRepair()) save(); const all = S.deal
     <div class="hn-legend"><span><i class="hn-dot go"></i>approached</span><span><i class="hn-dot rep"></i>replied</span><span><i class="hn-dot quiet"></i>gone quiet</span><span><i class="hn-dot"></i>later / not started</span><span><i class="hn-dot stop"></i>stopped</span></div>
     ${parked.length ? `<details class="glass hn-sec" style="margin-top:14px"><summary><b>Parked</b> <span class="hn-c">${parked.length}</span></summary>${parked.map(d => `<div class="hn-it"><div>${`<button class="hn-link" data-act="hopen" data-id="${d.id}">${esc(hName(d))}</button>`}<div class="hn-ctx">until ${esc(fmtDate(d.parkedUntil || TODAY))}</div></div><div class="hn-acts"><button class="btn sm" data-act="dealunpark" data-d="${d.id}">Back in play</button></div></div>`).join('')}</details>` : ''}`; }
 /* ---------- the hunt card ---------- */
-function huntCardHTML() { const d = dealById(HUNT); if (!d || !isHunt(d)) { HUNT = null; return ''; } if (hRepair()) save(); const a = accById(d.accountId) || {}, st = hStage(d), ps = hPeople(d), sel = ps.filter(p => HSEL.has(p.co));
+const H_PSORT = [['progress', 'Progress'], ['senior', 'Seniority'], ['recent', 'Most recent engagement']];
+const H_LVL = { Exec: 0, Business: 1, Sales: 2, Other: 3, Talent: 4, Skip: 5 };
+function hLastTouch(p) { return [p.since || '', ...((p.c && p.c.log) || []).map(l => l.date || '')].sort().pop() || ''; }
+function hSortPeople(ps) { const k = S.settings.hPplSort || 'progress', rank = p => p.stop ? 3 : p.when === 'skip' ? 4 : p.when === 'later' ? 2 : p.paused || (p.parked && p.parked > TODAY) ? 1 : 0;
+  return [...ps].sort((x, y) => rank(x) - rank(y) || (k === 'senior' ? H_LVL[hLevel(x.c.title)[0]] - H_LVL[hLevel(y.c.title)[0]] : k === 'recent' ? hLastTouch(y).localeCompare(hLastTouch(x)) : (y.s - x.s) || hLastTouch(y).localeCompare(hLastTouch(x)))); }
+function huntCardHTML() { const d = dealById(HUNT); if (!d || !isHunt(d)) { HUNT = null; return ''; } if (hRepair() + hTaskSync(d)) { hSync(d, true); save(); } const a = accById(d.accountId) || {}, st = hStage(d), ps = hSortPeople(hPeople(d)), sel = ps.filter(p => HSEL.has(p.co));
   const strip = [a.sector || (typeof sectorOf === 'function' ? sectorOf(a) : '') || a.industry, a.size, a.hiring, a.careers ? 'careers page known' : ''].filter(Boolean);
   const track = p => `<div class="hn-track">${[1, 2, 3, 4, 5].map(i => `<i class="${p.s >= i ? (i >= 4 ? 'rep' : 'on') : ''}"></i>`).join('')}</div><div class="hn-tl">${p.stop ? 'stopped' : p.when === 'later' ? 'later' : p.when === 'skip' ? 'skipped' : p.paused ? 'paused' : p.parked && p.parked > TODAY ? 'parked until ' + fmtDate(p.parked) : esc((H_LANE[p.ch] || H_LANE.li)[p.s] || '')}</div>`;
   const angName = id => ((d.angles || []).find(x => x.id === id) || {}).t || '';
@@ -10364,7 +10381,7 @@ function huntCardHTML() { const d = dealById(HUNT); if (!d || !isHunt(d)) { HUNT
       <div class="hn-strip">${strip.length ? strip.map((x, i) => `<span class="${i ? '' : 'hn-tagc'}">${esc(String(x).slice(0, 80))}</span>`).join('') : '<span>No company details yet</span>'}<button class="hn-link" data-act="hco" data-id="${a.id}">Company info ›</button></div></div>
       <div class="hn-dacts">${stepBtns}<button class="btn" data-act="hclose">Close</button></div></div>
     <div class="hn-stepper">${H_ST.map((s, i) => `<span class="${i < st ? 'done' : ''} ${i === st ? 'on' : ''}">${s}</span>`).join('')}</div>
-    <div class="hn-grid"><section class="hn-box"><div class="hn-bh"><b>People</b><span class="hn-ctx">tick to update</span><button class="btn sm" data-act="haddp" style="margin-left:auto">+ Add people</button></div>${add}${people}</section>
+    <div class="hn-grid"><section class="hn-box"><div class="hn-bh"><b>People</b><select class="inp sm hn-psort" data-act-change="hpsort" aria-label="Order of the people">${H_PSORT.map(([v, l]) => `<option value="${v}" ${(S.settings.hPplSort || 'progress') === v ? 'selected' : ''}>${l}</option>`).join('')}</select><button class="btn sm" data-act="haddp" style="margin-left:auto">+ Add people</button></div>${add}${people}</section>
       <section class="hn-box"><div class="hn-bh"><b>Angles</b><button class="btn sm" data-act="hangadd" style="margin-left:auto">+ Add</button></div>${HADD && HADD.ang ? hAngAddHTML() : ''}<div class="hn-angl">${angles}</div></section>
       <section class="hn-box hn-upd"><div class="hn-bh"><b>Update and what's next</b></div>${upd}</section></div>
     <details class="hn-box" style="margin-top:12px"><summary><b>History</b> <span class="hn-ctx">${(d.log || []).length} entries</span></summary><div class="hn-hist">${(d.log || []).slice(0, 40).map(l => `<div><span>${esc(fmtDate(l.date))}</span>${esc(l.text)}</div>`).join('') || '<div class="hn-empty">Nothing logged yet.</div>'}</div></details></aside>`; }
@@ -10401,10 +10418,10 @@ function hApply(d, hap, nx, due) { const ps = (d.ppl || []).filter(p => HSEL.has
     if (['Meeting booked', 'Meeting held', 'No-show'].includes(hap)) p.s = 5;
     if (hap === 'Not interested' || hap === 'Recruitment: no intro') { p.stop = 1; }
     if (hap === 'Not now') p.parked = addDays(TODAY, 91);
-    p.paused = 0; p.next = nx && !/^No next step$|^Parked/.test(nx) ? nx : ''; p.due = p.next ? (hISO(due) || TODAY) : null;
+    p.paused = 0; hSetNext(d, p, nx && !/^No next step$|^Parked/.test(nx) ? nx : '', due);
     if (c) bdLog(c, 'contact', hap === "Let's talk" ? 'Interested, wants to meet' : hap === 'Not interested' ? 'Not interested' : hap); }
   bdLog(d, 'contact', `${hap}: ${ps.map(p => (coById(d.accountId, p.co) || {}).name || '?').join(', ')}`);
-  if (hap === "Let's talk") for (const p of d.ppl) if (!HSEL.has(p.co) && hActive(p) && p.s < 4) p.paused = 1;
+  if (hap === "Let's talk") for (const p of d.ppl) if (!HSEL.has(p.co) && hActive(p) && p.s < 4) { p.paused = 1; for (const t of hOpenTasks(d, p.co)) { t.done = true; t.doneOn = TODAY; t.paused = 1; } p.tk = ''; }
   if (hap === 'Meeting booked') { const m = document.getElementById('hn_meet'); d.meetOn = (m && m.value) || addDays(TODAY, 2); }
   if (hap === 'T&Cs sent') d.hstage = 4;
   if (hap === 'Recruitment: no intro') { parkDeal(d, 'recruitment handles it'); }
@@ -10414,7 +10431,7 @@ function hApply(d, hap, nx, due) { const ps = (d.ppl || []).filter(p => HSEL.has
     if (nm.trim()) { const r = hRowFromLine(nm.trim() + (tt ? ',' + tt : ''), d); hAddPeople(d, [{ ...r, title: tt || r.title, when: 'now' }], { refBy: firstName(by), next: hap === 'Speak to someone else' ? 'Message the person they named' : 'Talk with recruitment' }); } }
   if (hap === 'Signed') { hSync(d); return 'signed'; }
   hSync(d); }
-function hNextPerson(d) { const p = (d.ppl || []).find(x => x.when === 'later' && !x.stop); if (!p) return false; p.when = 'now'; p.next = 'Send connection request'; p.due = TODAY; p.since = TODAY; bdLog(d, 'system', `Started ${(coById(d.accountId, p.co) || {}).name || 'the next person'}`); return true; }
+function hNextPerson(d) { const p = (d.ppl || []).find(x => x.when === 'later' && !x.stop); if (!p) return false; p.when = 'now'; p.since = TODAY; hSetNext(d, p, 'Send connection request', TODAY); bdLog(d, 'system', `Started ${(coById(d.accountId, p.co) || {}).name || 'the next person'}`); return true; }
 function hAddPeople(d, rows, o) { o = o || {}; const a = accById(d.accountId); a.contacts = a.contacts || []; let n = 0;
   for (const r of rows) { if (r.when === 'skip' || !String(r.name || '').trim()) continue; const k = liKey(r.linkedin), nm = coNorm(r.name);
     let c = a.contacts.find(x => (k && liKey(x.linkedin) === k) || coNorm(x.name) === nm);
@@ -10460,7 +10477,7 @@ const HUNT_ACT = {
     BD_ACT.cpsave(el); let n = 0;
     for (const d of S.deals.filter(x => isHunt(x) && x.outcome === 'open' && hP(x, cid))) { const p = hP(d, cid); n++;
       if (up) { const h = H_SIG.find(([re]) => re.test(up)); if (h) p.s = Math.max(p.s, h[1]); if (/not interested/i.test(up)) p.stop = 1; p.since = TODAY; p.fu = 0; }
-      if (nx) { p.next = nx; p.due = hISO(due) || hISO(d.nextDate) || TODAY; p.paused = 0; } hSync(d); }
+      if (nx) { p.paused = 0; hSetNext(d, p, nx, hISO(due) || hISO(d.nextDate) || TODAY); } hSync(d); }
     if (n) { save(); render(); } },
   hco: el => { bdOpenPanel({ acc: el.dataset.id }); render(); },
   bdadddeal: el => { const a = accById(el.dataset.acc || (BDD && BDD.acc) || ''); HUNT_ACT.hnew(); if (a) { HW.name = a.name; HW.ct = ctryCanon(a.market || '') || HW.ct; } BDD = null; render(); },
@@ -10478,8 +10495,8 @@ const HUNT_ACT = {
   hsave: () => { const d = dealById(HUNT); if (!d || !HUPD.hap) return; snapshot(); const r = hApply(d, HUPD.hap, HUPD.nx, HUPD.due), who = [...HSEL].map(id => firstName((coById(d.accountId, id) || {}).name || '')).join(' and ');
     HUPD = { hap: '', nx: '', due: null, lang: '' }; HSEL = new Set(); commit(); if (r === 'signed') { MODAL = { kind: 'hsigned', d: d.id }; render(); return; } toast(`Saved for ${who}`, true); },
   hdec: el => { const d = dealById(el.dataset.d), p = d && hP(d, el.dataset.c); if (!p) return; snapshot(); const c = coById(d.accountId, p.co) || {};
-    if (el.dataset.v === 'keep') { p.since = TODAY; p.fu = 0; p.decided = TODAY; p.next = p.ch === 'em' ? 'Send follow-up email' : p.s === 1 ? 'Email via Apollo' : 'Send a reminder'; p.due = TODAY; bdLog(d, 'system', `Kept going with ${c.name}`); }
-    else { p.stop = 1; p.next = ''; p.due = null; bdLog(d, 'system', `Stopped with ${c.name}`); if (el.dataset.v === 'next' && !hNextPerson(d)) { hSync(d); commit(); HUNT = d.id; HSEL = new Set(); HADD = { rows: [] }; render(); toast('Add the next person on this hunt'); return; } }
+    if (el.dataset.v === 'keep') { p.since = TODAY; p.fu = 0; p.decided = TODAY; hSetNext(d, p, p.ch === 'em' ? 'Send follow-up email' : p.s === 1 ? 'Email via Apollo' : 'Send a reminder', TODAY); bdLog(d, 'system', `Kept going with ${c.name}`); }
+    else { p.stop = 1; hSetNext(d, p, '', null); bdLog(d, 'system', `Stopped with ${c.name}`); if (el.dataset.v === 'next' && !hNextPerson(d)) { hSync(d); commit(); HUNT = d.id; HSEL = new Set(); HADD = { rows: [] }; render(); toast('Add the next person on this hunt'); return; } }
     hSync(d); commit(); toast(el.dataset.v === 'keep' ? `Keeping ${firstName(c.name || '')} going` : el.dataset.v === 'next' ? 'Next person starts today' : `Stopped with ${firstName(c.name || '')}`, true); },
   hdeci: el => { const d = dealById(el.dataset.d); if (!d) return; snapshot(); if (el.dataset.v === 'later') { let n = 0; while (hNextPerson(d)) n++; toast(`${n} ${n === 1 ? 'person starts' : 'people start'} today`, true); }
     else if (el.dataset.v === 'park') { parkDeal(d, 'nobody replied'); toast('Parked for 3 months', true); } else { d.outcome = 'lost'; d.closedOn = TODAY; d.lostReason = 'No reply on the whole hunt'; bdLog(d, 'system', 'Hunt stopped'); toast('Hunt stopped', true); }
@@ -10504,6 +10521,7 @@ const HUNT_ACT = {
   hctadd: () => { HF.add = !HF.add; render(); if (HF.add) setTimeout(() => { const i = document.getElementById('hn_ctnew'); i && i.focus(); }, 30); },
   hctaddgo: () => { const v = ctryCanon(((document.getElementById('hn_ctnew') || {}).value || '').trim()); if (!v) { toast('Pick a country from the list'); return; } snapshot(); if (!bdMarkets().includes(v)) S.settings.bdMarkets = [...(S.settings.bdMarkets || []), v]; const o = S.settings.hCtOrder || []; if (!o.includes(v)) S.settings.hCtOrder = [...o, v]; HF.add = false; commit(); toast(`${v} added. Drag it where you want it`, true); },
   hctsort: el => { S.settings.hCtSort = el.value; save(); render(); },
+  hpsort: el => { S.settings.hPplSort = el.value; save(); render(); },
   hwread: async () => { hwRead(); const u = HW.link; if (!u) { toast('Paste a link, or type the company and country'); return; } HW.busy = 1; render();
     try { if (/linkedin\.com\/company\//i.test(u) || !/job|vacan|career|vacature|werkenbij|empleo|position/i.test(u)) { const info = await readCompany(u); HW.info = { ...info, sector: typeof guessSector === 'function' ? guessSector(info.industry || '', info.about || '', info.specialties || '', info.services || '', info.name || '') : '' }; HW.name = HW.name || info.name || ''; HW.ct = HW.ct || ctryCanon(info.country || ''); if (info.careers) HW.car = info.careers; }
       else if (/\/(jobs?|vacan\w*|vacatures?|careers?)\/?$|search|\?/i.test(u)) { HW.jobs = await hCareers(u); HW.car = u; const host = (/^(?:https?:\/\/)?(?:www\.|careers\.|jobs\.|werkenbij\.)?([^/.]+)/i.exec(u) || [])[1] || ''; HW.name = HW.name || host.replace(/^./, x => x.toUpperCase()); toast(`${HW.jobs.length} jobs found`); }
@@ -11242,7 +11260,7 @@ document.addEventListener('change', e => {
   if (el.dataset && /^(bdwiz|bdca|xl)/.test(el.dataset.actChange || '') && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'cudate') { ACT.cudate(el); return; }
   if (el.dataset && el.dataset.actChange === 'aisel' && AIX) { const id = el.dataset.a; AIX.sel = el.checked ? [...new Set([...AIX.sel, id])] : AIX.sel.filter(x => x !== id); render(); return; }
-  if (el.dataset && ['htick', 'hduein', 'hlang', 'hctsort'].includes(el.dataset.actChange) && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
+  if (el.dataset && ['htick', 'hduein', 'hlang', 'hctsort', 'hpsort'].includes(el.dataset.actChange) && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && ['openteam', 'rcmgr', 'cmgrset', 'setcowner', 'rpdate', 'agnote', 'askwname', 'setbdgoal', 'settarget', 'settgtstart', 'revadj', 'quietdays', 'splitset', 'pcset', 'coacc', 'bulkset', 'bulkfile', 'bgf', 'rpsel', 'msgset', 'rfpudate', 'rsset', 'rtadate', 'rfptpset', 'rfpdate', 'carset', 'lockidle', 'rfpset', 'rftset', 'obedit', 'rvlog', 'rvtask', 'bulkmove', 'rnfrom', 'rcdate', 'pldate', 'setsector', 'campset', 'campseq', 'campbox', 'campname', 'campfsel', 'camptick', 'comultiall', 'apobox', 'aposeq', 'apolang', 'claudekey', 'askics', 'askws', 'introsel', 'introto', 'intrors', 'intronotes', 'crmset', 'edittaskdate', 'whomset', 'ftdate', 'fbst', 'fbf'].includes(el.dataset.actChange)) { ACT[el.dataset.actChange](el); return; }
   if (el.id && el.id.startsWith('cp_dt_') && isISO(el.value)) { el.parentNode.querySelectorAll('.qchip').forEach(b => b.classList.remove('on')); return; }
   if (el.dataset && el.dataset.actChange === 'cosel') { const d = dealById(el.dataset.d); if (!d) return; const keep = ['u', 'n'].map(k => (document.getElementById(`cu_${k}_${d.id}`) || {}).value || ''); const cur = coSel(d); COSEL[d.id] = el.checked ? [...new Set([...cur, el.dataset.c])] : cur.filter(x => x !== el.dataset.c); render(); ['u', 'n'].forEach((k, n) => { const i = document.getElementById(`cu_${k}_${d.id}`); if (i) i.value = keep[n]; }); return; }
