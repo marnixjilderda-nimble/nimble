@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qFcXVui7orIak45r2N+NOZ0Y9FinwO00FtejJAbQrGQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PG5tSPB15f+bgI+Pnrs4tEakYkxJEh/QaV/1xyNmbEs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -652,6 +652,7 @@ h2{font-size:15.5px;font-weight:650}
 .sname{font-size:16px}
 /* ===== soft palette that follows the wallpaper ===== */
 :root{--tint:#7FAED4}
+:root,[data-theme]{--accent:var(--cl)}
 [data-theme=glass-dark]{
  --me:color-mix(in oklch,#E6C08E 90%,var(--tint));--cl:color-mix(in oklch,#A3C4E8 88%,var(--tint));--ca:color-mix(in oklch,#C6B8EA 88%,var(--tint));
  --win:color-mix(in oklch,#A4D6B8 90%,var(--tint));--hot:color-mix(in oklch,#E9A797 92%,var(--tint));
@@ -1986,7 +1987,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 
 /* BD overview */
 .bo-scope{margin:2px 0 12px;flex-wrap:wrap}.bo-scope small{opacity:.6;margin-left:3px;font-variant-numeric:tabular-nums}
-.bo-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.bo-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
 .bo-tile{all:unset;cursor:pointer;display:grid;gap:2px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--colbg,var(--panel)) 85%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);transition:border-color .12s,background .12s}
 .bo-tile:hover{border-color:color-mix(in srgb,var(--ink) 30%,var(--line))}.bo-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .bo-tile.on{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,var(--colbg,var(--panel)))}
@@ -2047,6 +2048,25 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 .tq{display:flex;gap:6px;align-items:center}.tq .inp{flex:1;min-width:0}.tq-add{flex:0 0 auto;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}.tq-add:hover{background:color-mix(in srgb,var(--accent) 16%,transparent);border-color:transparent}
 .ctry-q{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.ctry-q .small{margin-right:2px}
 .sec-g{grid-template-columns:repeat(3,minmax(0,220px))!important;justify-content:start}@media (max-width:700px){.sec-g{grid-template-columns:1fr!important}}
+.wt-t td .wt-w{color:var(--muted);font-weight:500}.wt-t td b.wt-0{color:var(--muted);font-weight:500}
+.bo-co span,.bo-co b,.bo-last>span:not(.mo),.bo-next,.ov-co i,.cr-n .small,.corow .cr-t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.bo-co,.bo-last,.bo-next{min-width:0}
+.zh.zh-row{display:flex;align-items:flex-start;gap:12px}.zh.zh-row>div:first-child{flex:1;min-width:0}.zh-acts{display:flex;gap:6px;flex:none;padding-top:2px}
+/* pop-up cards (candidate, opportunity, contact, account, modals): same frost, a slightly different tint than the screen behind */
+.modal,.drawer,[data-theme] .modal,[data-theme] .drawer{background:color-mix(in oklab,var(--panel) 74%,color-mix(in oklab,var(--tint,#7FAED4) 42%,#fff) 26%)!important;border-color:color-mix(in srgb,var(--tint,#7FAED4) 30%,var(--line))!important}
+[data-theme=glass-dark] .modal,[data-theme=glass-dark] .drawer,[data-theme=night] .modal,[data-theme=night] .drawer{background:color-mix(in oklab,var(--panel) 80%,color-mix(in oklab,var(--tint,#7FAED4) 55%,#2a3550) 20%)!important}
+.tn.tadd{color:var(--muted);font-size:12.5px;padding-left:28px!important;opacity:.85}.tn.tadd:hover{color:var(--accent);opacity:1}
+.offbox{display:flex;align-items:center;gap:10px;margin:4px 0 12px;padding:8px 12px;border-radius:12px;border:1px solid color-mix(in srgb,var(--win) 35%,var(--line));background:color-mix(in srgb,var(--win) 8%,transparent);font-size:13px}.ob-k{font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--win)}.ob-v{flex:1;min-width:0}
+.tkp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--input)}.tkp .inp{flex:1;min-width:180px;border:0;background:none;box-shadow:none;height:28px;padding:0 4px}.tkchip{display:inline-flex;align-items:center;gap:5px;padding:3px 4px 3px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:12.5px;font-weight:600}.tkchip i,.tkr i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--muted)}.tkchip button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:14px;line-height:1;padding:0 4px}.tkres{display:grid;gap:2px;margin-top:4px}.tkres:empty{display:none}.tkr{display:grid;grid-template-columns:86px minmax(0,auto) minmax(0,1fr);gap:8px;align-items:baseline;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;cursor:pointer}.tkr span{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tkr:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.xl-drop{display:grid;gap:4px;place-items:center;text-align:center;padding:26px 16px;border:1.5px dashed color-mix(in srgb,var(--cl) 45%,var(--line));border-radius:14px;cursor:pointer;background:color-mix(in srgb,var(--cl) 5%,transparent)}.xl-drop:hover{background:color-mix(in srgb,var(--cl) 10%,transparent)}.xl-drop span{font-size:12.5px;color:var(--muted)}.xl-need{margin-top:10px;color:var(--muted)}
+.xl-shs{display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;padding:4px 10px;margin-bottom:10px}.xl-sh{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}.xl-sh:first-child{border-top:0}.xl-sh:not(.on){opacity:.6}.xl-sh .btn{margin-left:auto}.xl-sh .check{margin:0;min-width:160px}
+.xl-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px 12px;padding:4px 0 10px 24px}.xl-map label{display:grid;gap:3px;color:var(--muted);font-weight:600}.xl-map .inp{height:30px;font-weight:400}
+.xl-own{max-width:320px;margin-bottom:10px}.xl-ask{border:1px solid color-mix(in srgb,var(--me) 40%,var(--line));border-radius:12px;padding:10px 12px;margin-bottom:10px;background:color-mix(in srgb,var(--me) 6%,transparent)}.xl-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}.xl-all{margin-left:auto;display:flex;gap:4px}.xl-q{max-height:240px;overflow:auto}
+.xl-qr{display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:13px}.xl-qr:first-child{border-top:0}.xl-qr.done{opacity:.7}.xl-qr>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xl-eq{color:var(--muted);text-align:center}.xl-qr .segc button{font-size:12px;padding:3px 9px}
+.xl-cl{margin-bottom:10px}.xl-cl summary{cursor:pointer}.xl-cll{margin-top:6px;max-height:120px;overflow:auto;color:var(--muted)}.xl-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0}.xl-sum>div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid}.xl-sum b{font-size:20px}.xl-sum span{font-size:11.5px;color:var(--muted)}
+.mk-open{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.mk-open:hover b,.mk-open:hover{text-decoration:underline;text-underline-offset:3px}
+.mv-h{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin-bottom:10px}.mv-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.mv-sec{min-width:0}.mv-flow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.mv-st{display:grid;min-width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted)}.mv-st b{font-size:17px;color:var(--ink)}.mv-st.z{opacity:.5}.mv-list{max-height:260px;overflow:auto}.mv-kv{display:grid;gap:2px;margin:6px 0}.mv-kv>span{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.mv-jd{max-height:220px;overflow:auto;white-space:pre-wrap}
+.modal.wide-m{width:min(900px,94vw)}@media (max-width:800px){.mv-grid{grid-template-columns:1fr}}
+.rc-hist{margin-top:8px}.rc-hist summary{cursor:pointer;color:var(--muted)}.rc-tl{display:grid;gap:2px;margin-top:4px}.rc-tlr{display:flex;align-items:center;gap:8px;font-size:12.5px}.rc-tlr>span:first-child{flex:1}.rc-tlr.off>span:first-child{color:var(--muted)}.rc-tlr.gone>span:first-child{color:var(--urgent,#C4453A);font-weight:600}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2069,7 +2089,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:7521645cc5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:477a8cb831*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -2334,6 +2354,19 @@ function teamTouched() { return rosterAll().length > 1 || S.apps.some(a => a.cOw
 function noticeRecipients(a) { const r = MR.get(a.roleId), actor = ACTOR || myUid(), out = new Set(), own = candOwnerId(a);
   if (own && own !== actor && own !== myUid() || (own === myUid() && actor !== myUid())) out.add(own);
   const mg = r && roleMgrId(r); if (mg && mg !== actor && !out.has(mg)) out.add(mg); if (actor !== myUid()) out.add(myUid()); out.delete(actor); return [...out].filter(Boolean); }
+/* task pop-up: pick many candidates / contacts / companies / opportunities at once */
+function tkItem(x) { if (x.t === 'app') { const a = appById(x.id); return a ? { k: 'Candidate', l: personOf(a).name, sub: roleName(a) } : null; }
+  if (x.t === 'co') { const [aid, cid] = x.id.split(':'), ac = accById(aid), c = ac && coById(aid, cid); return c ? { k: 'Contact', l: c.name || '?', sub: ac.name } : null; }
+  if (x.t === 'acc') { const ac = accById(x.id); return ac ? { k: 'Company', l: ac.name, sub: ac.market || '' } : null; }
+  if (x.t === 'deal') { const d = dealById(x.id); return d ? { k: 'Opportunity', l: (accById(d.accountId) || {}).name + (d.title ? ' · ' + d.title : ''), sub: '' } : null; } return null; }
+function tkSearch(q) { q = String(q || '').trim().toLowerCase(); if (!q) return []; const hit = s => String(s || '').toLowerCase().includes(q), out = [];
+  for (const a of S.apps.filter(isLive)) if (hit(personOf(a).name)) out.push({ t: 'app', id: a.id });
+  for (const ac of S.accounts || []) { if (hit(ac.name)) { out.push({ t: 'acc', id: ac.id }); for (const d of S.deals.filter(d => d.accountId === ac.id && d.outcome === 'open')) out.push({ t: 'deal', id: d.id }); } for (const c of ac.contacts || []) if (!c.inactive && hit(c.name)) out.push({ t: 'co', id: ac.id + ':' + c.id }); }
+  return out.slice(0, 9); }
+function tkResHTML(m) { const have = new Set((m.pick || []).map(x => x.t + x.id)); const r = tkSearch(m.q).filter(x => !have.has(x.t + x.id));
+  return r.map(x => { const it = tkItem(x); return `<button class="tkr" data-act="tkpick" data-t="${x.t}" data-id="${esc(x.id)}"><i>${esc(it.k)}</i><b>${esc(it.l)}</b><span>${esc(it.sub || '')}</span></button>`; }).join('') || (m.q ? '<div class="small muted" style="padding:6px 8px">Nothing found</div>' : ''); }
+function tkReadForm() { if (!MODAL || MODAL.kind !== 'task') return; const g = id => document.getElementById(id); if (g('tk_text')) MODAL.text = g('tk_text').value; if (g('tk_due')) MODAL.due = g('tk_due').value || MODAL.due; if (g('tk_for')) MODAL.forId = g('tk_for').value; }
+function pushTaskNotice(to, text, due, about) { S.notices = S.notices || []; S.notices.push({ id: uid('nt'), to, at: new Date().toISOString(), by: S.settings.userName || '', byId: myUid(), kind: 'task', appId: '', roleId: '', home: myUid(), cand: about || '', role: '', client: '', text: `${S.settings.userName || 'A colleague'} gave you a task${about ? ' about ' + about : ''}`, task: { text: about ? `${text}: ${about}` : text, due: due || TODAY, auto: true } }); }
 function pushNotice(to, a, text, task, kind) { S.notices = S.notices || []; const r = MR.get(a.roleId) || {}, c = MC.get(r.clientId) || {}, p = personOf(a);
   const n = { id: uid('nt'), to, at: new Date().toISOString(), by: ACTOR ? nameOf(ACTOR) : (S.settings.userName || ''), byId: ACTOR || myUid(), kind: kind || 'update', appId: a.id, roleId: r.id, home: myUid(), cand: p.name, role: r.title || '', client: c.name || '', text, task: task || null };
   if (to === myUid()) { S.inNotes = S.inNotes || []; S.inNotes.unshift({ ...n, got: TODAY }); if (task && task.auto) addNoticeTask(n); } else S.notices.push(n); }
@@ -2365,7 +2398,7 @@ function teamDiff() {
   S.notices = (S.notices || []).filter(n => n.at.slice(0, 10) >= addDays(TODAY, -45)); APPSIG = now; RSIG = rs; LOGSIG = lnow; TSIG = tnow; }
 function addNoticeTask(n, text, due) { const t = { id: uid('t'), appId: null, text: text || n.task.text, due: due || n.task.due || TODAY, done: false, created: TODAY, ext: { home: n.home, appId: n.appId, roleId: n.roleId, cand: n.cand, role: n.role, client: n.client }, fromId: n.byId, fromName: n.by };
   const local = n.home === myUid() && S.apps.find(a => a.id === n.appId); if (local) { t.appId = local.id; delete t.ext; } S.tasks.push(t); return t; }
-function commit() { if (VIEWAS) { try { mgrTrack(); } catch (e) { console.error(e); } } try { teamDiff(); } catch (e) { console.error(e); } if (S && S.apps) sweepTasks(); if (S && S.people) syncTags(); if (S && S.deals) syncDealTasks(); if (S) syncRejectTask(); if (S) noWeekendTasks(); save(); if (AUTOMSG) setTimeout(() => { if (AUTOMSG) toast(''); }, 0); if (ASK && !MODAL) { MODAL = ASK.kind2 === 'cvask' ? { kind: 'cvask', a: ASK.a } : { ...ASK, kind: 'ask' }; } ASK = null; if (STAGEUPD && !MODAL) { const a = appById(STAGEUPD); if (a && a.outcome === 'active') { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; MODAL = { kind: 'donenext', a: a.id, t: stageOf(a).label, stage: true }; } STAGEUPD = null; } if (BDFIRST) { const d = dealById(BDFIRST), t = d && (S.bdTasks || []).filter(x => x.dealId === d.id && x.auto && !x.done && x.created === TODAY && String(x.auto).startsWith(d.stage)).pop(); if (t) FIRSTQ.push(t.id); BDFIRST = null; } if (FIRSTQ.length && !MODAL) { MODAL = { kind: 'firsttask', ids: FIRSTQ.slice(0, 8) }; FIRSTQ = []; } render(); }
+function commit() { if (VIEWAS) { try { mgrTrack(); } catch (e) { console.error(e); } } else if (S && S.roles) { try { for (const r of S.roles) teamReconcile(r); helperGoneCheck(); } catch (e) { console.error(e); } } try { teamDiff(); } catch (e) { console.error(e); } if (S && S.apps) sweepTasks(); if (S && S.people) syncTags(); if (S && S.deals) syncDealTasks(); if (S) syncRejectTask(); if (S) noWeekendTasks(); save(); if (AUTOMSG) setTimeout(() => { if (AUTOMSG) toast(''); }, 0); if (ASK && !MODAL) { MODAL = ASK.kind2 === 'cvask' ? { kind: 'cvask', a: ASK.a } : { ...ASK, kind: 'ask' }; } ASK = null; if (STAGEUPD && !MODAL) { const a = appById(STAGEUPD); if (a && a.outcome === 'active') { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; MODAL = { kind: 'donenext', a: a.id, t: stageOf(a).label, stage: true }; } STAGEUPD = null; } if (BDFIRST) { const d = dealById(BDFIRST), t = d && (S.bdTasks || []).filter(x => x.dealId === d.id && x.auto && !x.done && x.created === TODAY && String(x.auto).startsWith(d.stage)).pop(); if (t) FIRSTQ.push(t.id); BDFIRST = null; } if (FIRSTQ.length && !MODAL) { MODAL = { kind: 'firsttask', ids: FIRSTQ.slice(0, 8) }; FIRSTQ = []; } render(); }
 
 /* lookups */
 let MP, MR, MC, SC;
@@ -3670,6 +3703,7 @@ function treeHTML() {
         if (mixIn) { const ownC = new Set(inSub.map(r => (MC.get(r.clientId) || {}).name.trim().toLowerCase())), xo = xr.filter(x => (x.region || 'Other') === rg && !ownC.has(x.client.trim().toLowerCase())); for (const cn of [...new Set(xo.map(x => x.client))].sort()) h += xClient(rg, cn, xo.filter(x => x.client === cn)); }
         if (sub) h += `</div>`;
       }
+      if (!q) h += `<button class="tn add" style="padding-left:28px" data-act="addclient" data-rg="${esc(rg)}">+ Add client</button>`;
       h += `</div>`;
     }
     h += `</div>`;
@@ -4466,6 +4500,7 @@ function fitPop(d) { const pop = d.querySelector(':scope > .pop'); if (!pop) ret
   if (pop.style.maxHeight) pop.style.overflowY = 'auto'; }
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.tagName === 'DETAILS' && d.open && d.classList.contains('menu')) fitPop(d); }, true);
 document.addEventListener('toggle', e => { const d0 = e.target; if (d0 && d0.dataset && /^d[mdul]_/.test(d0.dataset.k || '')) { if (d0.open) EXPANDED.add(d0.dataset.k); else EXPANDED.delete(d0.dataset.k); } const d = e.target; if (d && d.classList && d.classList.contains('tday')) TOPEN.set(d.dataset.k, d.open); }, true);
+document.addEventListener('input', e => { if (e.target && e.target.id === 'tk_q' && MODAL && MODAL.kind === 'task') { MODAL.q = e.target.value; const r = document.getElementById('tk_res'); if (r) r.innerHTML = tkResHTML(MODAL); } });
 document.addEventListener('input', e => { if (e.target && e.target.id === 'tq') { TF.q = e.target.value; const pos = e.target.selectionStart; render(); const n = document.getElementById('tq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { } } } });
 
 
@@ -5514,6 +5549,24 @@ function teamShareCompute() { const sets = teamDataSets(), lead = myUid(), roste
 /* the role lead takes in candidates added by others */
 function addLogRole(r) { }
 /* role-level updates (someone joined a hot role): to the role manager and the client owner, not to whoever did it */
+/* who joined, left or was taken off a role, and anyone who vanished from it without doing so: the role manager hears about it */
+/* the other side: you joined a colleague's role, it arrived, and now you are no longer on it */
+function helperGoneCheck() { if (TEAM.state !== 'on' || !S.shareOut) return; const me = myUid(), joins = myJoins(); if (!joins.size) return; let all = null;
+  for (const k of joins) { const j = S.shareOut.filter(it => it.type === 'op' && it.op === 'join' && it.owner + '|' + it.roleId === k).pop(); if (!j || !j.arrived || j.arrived > addDays(TODAY, -1) && j.arrived === TODAY) continue;
+    all = all || ((TEAM.shared || {}).roles || []); const c = all.find(x => x.owner + '|' + x.roleId === k); if (!c) continue;
+    if ((c.helpers || []).some(h => h.id === me) || (c.openTo || []).includes(me)) continue; S.goneSeen = S.goneSeen || []; const key = k + '@' + j.arrived; if (S.goneSeen.includes(key)) continue; S.goneSeen.push(key);
+    S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: c.mgrName || c.ownerName || '', byId: c.mgrId || c.owner, kind: 'left', appId: '', roleId: c.roleId, home: c.owner, cand: '', role: c.title, client: c.client, text: `You're no longer on ${c.title} at ${c.client}. If that's a mistake, join it again in the Marketplace or ask ${firstName(c.mgrName || c.ownerName || 'the role manager')}`, got: TODAY, task: null }); } }
+function teamReconcile(r, how) { if (!r || VIEWAS) return; const cur = [...(r.openTo || [])], seen = r.openSeen; if (!seen) { r.openSeen = cur; return; }
+  const add = cur.filter(x => !seen.includes(x)), gone = seen.filter(x => !cur.includes(x)); if (!add.length && !gone.length) return;
+  const L = r.teamLog = r.teamLog || [], cl = (MC.get(r.clientId) || {}).name || '', at = ` ${r.title}${cl ? ' at ' + cl : ''}`;
+  for (const id of add) L.push({ id, op: how && how.kind === 'mgr' ? 'added' : 'joined', by: how ? how.by || '' : '', on: TODAY });
+  for (const id of gone) { const op = !how ? 'gone' : how.kind === 'mgr' ? 'removed' : 'left'; L.push({ id, op, by: how ? how.by || '' : '', on: TODAY });
+    if (op === 'gone') roleNotify(r, null, `${nameOf(id)} is no longer on${at}, without leaving it in Nimble. Check Team access on the role card, and add them back if that was a mistake`, 'left');
+    if (op === 'removed' && id !== myUid()) pushNotice(id, { id: '', roleId: r.id, personId: '' }, `${how.by || 'The role manager'} took you off${at}`, null, 'left'); }
+  if (L.length > 60) r.teamLog = L.slice(-60); r.openSeen = cur; }
+function teamLogHTML(r) { const L = (r.teamLog || []).slice().reverse().slice(0, 8); if (!L.length) return '';
+  const w = { joined: 'joined', added: 'added', left: 'left', removed: 'taken off', gone: 'dropped off, not by leaving' };
+  return `<div class="rc-tl">${L.map(x => `<div class="rc-tlr ${['left', 'removed', 'gone'].includes(x.op) ? 'off' : ''} ${x.op === 'gone' ? 'gone' : ''}"><span>${esc(x.id === myUid() ? 'You' : (n0 => /^a (colleague|team member)$/i.test(n0) ? 'A colleague' : firstName(n0))(nameOf(x.id)))} ${w[x.op] || x.op}${x.by && x.op !== 'joined' && x.op !== 'left' ? ' by ' + esc(firstName(x.by)) : ''}</span><span class="small muted">${fmtDate(x.on)}</span>${x.op === 'gone' && !(r.openTo || []).includes(x.id) && canHot(r) ? `<button class="btn sm quiet" data-act="rcpeople" data-r="${r.id}" data-v="${esc(x.id)}">Add back</button>` : ''}</div>`).join('')}</div>`; }
 function roleNotify(r, actor, text, kind) { const c = MC.get(r.clientId) || {}, to = new Set([roleMgrId(r), clientOwnerId(c)]); to.delete(actor);
   for (const t of to) { const n = { id: uid('nt'), to: t, at: new Date().toISOString(), by: nameOf(actor), byId: actor, kind: kind || 'update', appId: '', roleId: r.id, home: myUid(), cand: '', role: r.title || '', client: c.name || '', text, task: null };
     if (t === myUid()) { S.inNotes = S.inNotes || []; S.inNotes.unshift({ ...n, got: TODAY }); } else { S.notices = S.notices || []; S.notices.push(n); } } }
@@ -5540,8 +5593,8 @@ function applyOp(it) { if (it.op === 'done') { S.inNotes = S.inNotes || []; S.in
   ACTOR = by; try {
     if (it.op === 'join' || it.op === 'leave') { r.openTo = r.openTo || []; const on = r.openTo.includes(by);
       if (it.op === 'join' && !on && !rOpenEff(r) && !mgr) { pushNotice(by, { id: '', roleId: r.id, personId: '' }, `${r.title} is no longer open to the team, so you weren't added. Ask ${firstName(nameOf(roleMgrId(r)))} to add you`, null, 'denied'); }
-      else if (it.op === 'join' && !on) { r.openTo.push(by); (r.openSince = r.openSince || {})[by] = TODAY; roleNotify(r, by, `${it.by} joined ${r.title} at ${(MC.get(r.clientId) || {}).name || ''} as sourcer`, 'joined'); }
-      if (it.op === 'leave' && on) { r.openTo = r.openTo.filter(x => x !== by); roleNotify(r, by, `${it.by} stopped sourcing for ${r.title} at ${(MC.get(r.clientId) || {}).name || ''}`, 'left'); } }
+      else if (it.op === 'join' && !on) { r.openTo.push(by); (r.openSince = r.openSince || {})[by] = TODAY; teamReconcile(r, { kind: 'self', by: it.by }); roleNotify(r, by, `${it.by} joined ${r.title} at ${(MC.get(r.clientId) || {}).name || ''} as sourcer`, 'joined'); }
+      if (it.op === 'leave' && on) { r.openTo = r.openTo.filter(x => x !== by); teamReconcile(r, { kind: 'self', by: it.by }); roleNotify(r, by, `${it.by} stopped sourcing for ${r.title} at ${(MC.get(r.clientId) || {}).name || ''}`, 'left'); } }
     else if (it.op === 'hot' && mgr) { if (it.why) r.hot = { why: it.why, on: r.hot ? r.hot.on : TODAY, byId: by, by: it.by }; else delete r.hot; }
     else if (it.op === 'remove' && a) { const own = candOwnerId(a) === by || a.addedById === by;
       if (mgr || own) { const p = personOf(a); S.apps = S.apps.filter(x => x !== a); S.tasks = S.tasks.filter(t => t.appId !== a.id); if (DRAWER && DRAWER.a === a.id) DRAWER = null;
@@ -5628,7 +5681,10 @@ function goalLine(gp, short) { if (!gp) return ''; const cls = gp.done ? 'gl-ok'
   return `<span class="gl ${cls}" title="Goal: ${gp.n} profiles introduced by ${fmtDate(gp.byDate)}. ${gp.each} per person (${gp.ppl.length} on the role)."><span><b>${gp.got}/${gp.n}</b> ${short ? '' : 'profiles '}by ${esc(fmtDate(gp.byDate))} · ${gp.done ? 'done' : gp.days < 0 ? Math.abs(gp.days) + 'd late' : gp.days + 'd left'}</span><i style="--p:${Math.min(100, Math.round(gp.got / gp.n * 100))}%"></i></span>`; }
 function liteCard(c) { const live = (c.apps || []).filter(a => a.o === 'active'), n = ks => live.filter(a => ks.includes(a.k)).length;
   return { owner: c.owner, ownerName: c.ownerName, roleId: c.roleId, title: c.title, client: c.client, cpri: c.cpri || 'B', region: c.region, priority: c.priority, hot: c.hot || null, teamOpen: c.teamOpen || (c.hot ? { on: c.hot.on } : null), helpers: c.helpers || [], openTo: c.openTo || [], mgrId: c.mgrId, mgrName: c.mgrName, salesId: c.salesId, salesName: c.salesName, fee: c.fee, openings: c.openings,
-    cnt: { pre: n(['source', 'screen', 'cvwait', 'cv']), client: n(['review']), iv: n(['interview']), offer: n(['offer']) }, goal: c.goal || null, gp: c.goal ? goalProgress(c) : (c.gp || null) }; }
+    cnt: { pre: n(['source', 'screen', 'cvwait', 'cv']), client: n(['review']), iv: n(['interview']), offer: n(['offer']) }, goal: c.goal || null, gp: c.goal ? goalProgress(c) : (c.gp || null),
+    /* enough to judge the role from the marketplace: details, stages and who is in the pipeline */
+    openAll: !!c.openAll, info: c.info ? { ...c.info, jd: String(c.info.jd || '').slice(0, 1800) } : null, stages: c.stages || null,
+    apps: c.apps ? c.apps.filter(a => a.o !== 'toreject').map(a => ({ n: a.n, t: a.t, e: a.e, stId: a.stId, st: a.st, k: a.k, o: a.o, ownerId: a.ownerId, ownerName: a.ownerName, la: a.la })) : null }; }
 function teamRolesAll() { const me = myUid();
   if (isLead()) { const out = []; for (const m of teamDataSets()) { const run = () => { for (const r of S.roles.filter(rOn)) out.push(liteCard(shareRoleCard(r, m.userId))); }; if (m.ds === S) run(); else withData(m.ds, run); } return out; }
   const mine = S.roles.filter(rOn).map(r => liteCard(shareRoleCard(r, me))), sh = TEAM.shared || {};
@@ -5644,7 +5700,7 @@ function mkTable(L0, act, hot, card, none) { const me = myUid(), g = TRF.g || 'r
   const groups = new Map(); for (const c of L) { const k = keyOf(c); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(c); }
   const G = [...groups.entries()].sort((x, y) => y[1].filter(c => c.hot).length - x[1].filter(c => c.hot).length || y[1].length - x[1].length || x[0].localeCompare(y[0]));
   const tg = (k, l) => `<button class="${(k === 'need' ? TRF.need : TRF.mine) ? 'on' : ''}" data-act="trtog" data-k="${k}">${l}</button>`;
-  const row = c => `<tr class="${c.hot ? 'mk-rhot' : ''}"><td><div class="mk-rt">${c.hot ? `<span class="hotm" title="Urgent">${HOTI}</span>` : ''}${g === 'client' ? '' : `<b>${esc(c.client)}</b> `}${g === 'client' ? `<b>${esc(c.title)}</b>` : esc(c.title)} ${gradeTag(c.priority || 'B')}</div><div class="small muted">${[g !== 'region' ? esc(c.region || '') : '', g !== 'mgr' ? 'role manager ' + esc(c.mgrId === me ? 'you' : firstName(c.mgrName || c.ownerName || '')) : '', c.fee ? money(c.fee) + ' per hire' : '', (c.openings || 1) > 1 ? c.openings + ' openings' : ''].filter(Boolean).join(' · ')}</div></td>
+  const row = c => `<tr class="${c.hot ? 'mk-rhot' : ''}"><td><div class="mk-rt"><button class="mk-open" data-act="mkview" data-k="${esc(c.owner + '|' + c.roleId)}" title="See the role card and its pipeline">${c.hot ? `<span class="hotm" title="Urgent">${HOTI}</span>` : ''}${g === 'client' ? '' : `<b>${esc(c.client)}</b> `}${g === 'client' ? `<b>${esc(c.title)}</b>` : esc(c.title)}</button> ${gradeTag(c.priority || 'B')}</div><div class="small muted">${[g !== 'region' ? esc(c.region || '') : '', g !== 'mgr' ? 'role manager ' + esc(c.mgrId === me ? 'you' : firstName(c.mgrName || c.ownerName || '')) : '', c.fee ? money(c.fee) + ' per hire' : '', (c.openings || 1) > 1 ? c.openings + ' openings' : ''].filter(Boolean).join(' · ')}</div></td>
     <td class="mk-cnts"><span title="In sourcing" class="${mkNeed(c) ? 'mk-need' : ''}"><b>${c.cnt.pre}</b> sourcing</span><span title="With the client"><b>${c.cnt.client}</b> client</span><span title="Interviews"><b>${c.cnt.iv}</b> interview</span>${c.cnt.offer ? `<span><b>${c.cnt.offer}</b> offer</span>` : ''}</td>
     <td class="mk-on">${(c.helpers || []).length ? c.helpers.map(h => `<span class="mk-av" title="${esc(h.id === me ? 'You' : h.name || '')}">${esc(h.id === me ? 'You' : initials(h.name || '?'))}</span>`).join('') : '<span class="small muted">nobody yet</span>'}</td>
     <td class="mk-act"><div class="acts">${act(c)}</div></td></tr>`;
@@ -5653,6 +5709,23 @@ function mkTable(L0, act, hot, card, none) { const me = myUid(), g = TRF.g || 'r
     ${G.length ? G.map(([k, xs]) => { const shut = (TRF.closed || []).includes(g + ':' + k), nh = xs.filter(c => c.hot).length, nn = xs.filter(mkNeed).length;
       return `<section class="glass mk-grp"><button class="mk-gh" data-act="trgrp" data-k="${esc(g + ':' + k)}"><span class="car">${shut ? '▸' : '▾'}</span><b>${esc(k)}</b><span class="muted">${xs.length} role${xs.length === 1 ? '' : 's'}</span>${nh ? `<span class="mk-gt hot">${nh} urgent</span>` : ''}${nn ? `<span class="mk-gt">${nn} need sourcing</span>` : ''}</button>
         ${shut ? '' : `<table class="tbl mk-t"><tbody>${xs.sort(teamSort).map(row).join('')}</tbody></table>`}</section>`; }).join('') : `<div class="glass empty">${TRF.need || TRF.mine ? 'No roles match these filters.' : none}</div>`}`; }
+let MKACT = null;
+/* marketplace: look at a role before you decide to work on it */
+function mkViewHTML(m) { const c0 = teamRolesAll().find(x => x.owner + '|' + x.roleId === m.k); if (!c0) { MODAL = null; return ''; } const sh = TEAM.shared || {};
+  const full = c0.owner === myUid() && MR.get(c0.roleId) ? shareRoleCard(MR.get(c0.roleId), myUid()) : [...(sh.roles || []), ...(sh.hot || [])].find(x => x.owner + '|' + x.roleId === m.k), c = full ? { ...c0, ...full, cnt: c0.cnt } : c0; const me = myUid(), info = c.info || {}, days = info.created ? daysBetween(info.created, TODAY) : null;
+  const live = (c.apps || []).filter(a => a.o === 'active'), st = (c.stages || []), by = id => live.filter(a => a.stId === id);
+  if (!c.stages) return `<h3>${esc(c.client)} ${esc(c.title)}</h3><p class="small muted">${esc(firstName(c.mgrName || c.ownerName || 'The role manager'))}'s Nimble hasn't shared the details of this role yet. They come with their next sync, once they are on this version.</p><div class="mk-k"><span><b>${c.cnt.pre}</b> in sourcing</span><span><b>${c.cnt.client}</b> with client</span><span><b>${c.cnt.iv}</b> interviews</span><span><b>${c.cnt.offer}</b> offer</span></div><div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Close</button>${MKACT ? MKACT(c) : ''}</div>`;
+  const flow = st.map(x => { const n = by(x.id).length; return `<div class="mv-st ${n ? '' : 'z'}"><b>${n}</b><span>${esc(x.label)}</span></div>`; }).join('');
+  const rows = st.slice().reverse().flatMap(x => by(x.id).map(a => `<tr><td><b>${esc(a.n)}</b><div class="small muted">${esc([a.t, a.e].filter(Boolean).join(' at '))}</div></td><td><span class="chip">${esc(a.st)}</span></td><td class="small">${esc(a.ownerId === me ? 'you' : firstName(a.ownerName || ''))}</td><td class="small muted num">${a.la ? rel(a.la) : ''}</td></tr>`)).join('');
+  const on = (c.helpers || []).map(h => h.id === me ? 'you' : firstName(h.name || '')).filter(Boolean);
+  return `<div class="mv-h"><div><h3 style="margin:0">${esc(c.client)} ${esc(c.title)} ${gradeTag(c.priority || 'B')}</h3><div class="small muted">${esc([c.region, info.location, 'role manager ' + (c.mgrId === me ? 'you' : firstName(c.mgrName || c.ownerName || '')), c.fee ? money(c.fee) + ' per hire' : '', c.openAll ? 'open positions: no limit' : (c.openings || 1) > 1 ? c.openings + ' openings' : '', days != null ? 'open ' + days + ' days' : ''].filter(Boolean).join(' · '))}</div></div>${c.hot ? `<span class="tag hot" style="margin:0">${HOTI} Urgent</span>` : ''}</div>
+    ${c.hot && c.hot.why ? `<p class="mk-why">${esc(c.hot.why)}</p>` : ''}
+    <div class="mv-grid"><div class="mv-sec"><div class="rv-k">Pipeline now</div><div class="mv-flow">${flow}</div>
+      ${rows ? `<div class="mv-list"><table class="rp-t"><thead><tr><th>Candidate</th><th>Stage</th><th>Owner</th><th class="num">Last move</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<div class="small muted" style="margin-top:8px">Nobody in the pipeline yet: a fresh role.</div>'}
+      <div class="small muted" style="margin-top:8px">On it: ${on.length ? esc(on.join(', ')) : 'only the role manager'}${(c.apps || []).some(a => a.o === 'placed') ? ` · ${(c.apps || []).filter(a => a.o === 'placed').length} placed` : ''}</div></div>
+    <div class="mv-sec"><div class="rv-k">About the role</div>${info.salary ? `<div class="mv-kv"><span>Salary</span>${esc(info.salary)}</div>` : ''}${info.notes ? `<div class="mv-kv"><span>Notes</span><div class="small">${esc(info.notes)}</div></div>` : ''}
+      ${info.jd ? `<div class="mv-kv"><span>Job description</span><div class="small mv-jd">${esc(info.jd)}${info.jd.length >= 1800 ? '…' : ''}</div></div>` : `<div class="small muted">No job description shared yet.</div>`}</div></div>
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Close</button>${MKACT ? MKACT(c) : ''}</div>`; }
 function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new Set((S.shareOut || []).filter(it => it.type === 'op' && (it.op === 'join' || it.op === 'leave') && !it.arrived).map(it => it.op + '|' + it.owner + '|' + it.roleId));
   const q = TRF.q.trim().toLowerCase(), isMine = c => c.owner === me, pj = myJoins(), helps = c => c.helpers.some(h => h.id === me) || (c.openTo || []).includes(me) || pj.has(c.owner + '|' + c.roleId);
   const open = all.filter(c => c.hot || c.teamOpen || (teamAllOn() && c.priv === false)), urgent = open.filter(c => c.hot);
@@ -5662,8 +5735,9 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
   const act = c => { const k = c.owner + '|' + c.roleId, joining = pend.has('join|' + k), leaving = pend.has('leave|' + k);
     if (isMine(c)) return `<button class="btn sm" data-act="rsopen" data-r="${esc(c.roleId)}">Team access</button><button class="btn sm quiet" data-act="selrole" data-r="${esc(c.roleId)}" data-go="1">Open</button>`;
     if (helps(c)) return `<span class="tag ok" style="margin:0">✓ You're on it</span>${leaving ? '<span class="small muted">Leaving…</span>' : `<button class="btn sm quiet" data-act="trleave" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}">Leave</button>`}<button class="btn sm" data-act="view" data-v="shared">Working together</button>`;
-    return joining ? '<span class="small muted">Joining… the role manager is told with the next sync</span>' : `<button class="btn sm ${c.hot ? 'primary' : ''}" data-act="trjoin" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}">Join this role</button>`; };
-  const card = c => `<section class="glass mk-card ${c.hot ? 'mk-hot' : ''}"><div class="mk-h"><div><div class="mk-t"><b>${esc(c.client)}</b> ${esc(c.title)} ${gradeTag(c.priority || 'B')}</div><div class="small muted">${esc(c.region || '')} · role manager ${esc(isMine(c) ? 'you' : firstName(c.mgrName || c.ownerName))}${c.fee ? ' · ' + money(c.fee) + ' per hire' : ''}${(c.openings || 1) > 1 ? ' · ' + c.openings + ' openings' : ''}</div></div>${c.hot ? '<span class="tag hot" style="margin:0">' + HOTI + ' Urgent</span>' : ''}</div>
+    return (MODAL && MODAL.kind === 'mkview' ? '' : `<button class="btn sm quiet" data-act="mkview" data-k="${esc(k)}">View</button>`) + (joining ? '<span class="small muted">Joining… the role manager is told with the next sync</span>' : `<button class="btn sm ${c.hot ? 'primary' : ''}" data-act="trjoin" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}">Join this role</button>`); };
+  MKACT = act;
+  const card = c => `<section class="glass mk-card ${c.hot ? 'mk-hot' : ''}"><div class="mk-h"><div><div class="mk-t"><button class="mk-open" data-act="mkview" data-k="${esc(c.owner + '|' + c.roleId)}" title="See the role card and its pipeline"><b>${esc(c.client)}</b> ${esc(c.title)}</button> ${gradeTag(c.priority || 'B')}</div><div class="small muted">${esc(c.region || '')} · role manager ${esc(isMine(c) ? 'you' : firstName(c.mgrName || c.ownerName))}${c.fee ? ' · ' + money(c.fee) + ' per hire' : ''}${(c.openings || 1) > 1 ? ' · ' + c.openings + ' openings' : ''}</div></div>${c.hot ? '<span class="tag hot" style="margin:0">' + HOTI + ' Urgent</span>' : ''}</div>
     ${c.hot && c.hot.why ? `<p class="mk-why">${esc(c.hot.why)}</p>` : ''}${c.gp ? `<div>${goalLine(c.gp)} <span class="small muted">· ${c.gp.each} per person</span></div>` : ''}
     <div class="mk-k"><span><b>${c.cnt.pre}</b> in sourcing</span><span><b>${c.cnt.client}</b> with client</span><span><b>${c.cnt.iv}</b> interviews</span><span><b>${c.cnt.offer}</b> offer</span></div>
     <div class="small muted">On it: ${c.helpers.length ? esc(c.helpers.map(h => h.id === me ? 'you' : /^a (colleague|team member)$/.test(h.name || '') ? 'a colleague' : firstName(h.name)).join(', ')) : 'nobody yet'}</div>
@@ -5704,14 +5778,14 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
     const short = l => ({ 'Sourced': 'Sourced', 'Planning call': 'Call planned', 'Phone screen': 'Screened', 'Waiting for CV': 'Wait CV', 'CV received': 'CV in' })[l] || l;
     const ws0 = weekStart(TODAY), inWk = d => !!d && d >= ws0, live = (c.apps || []).filter(a => a.o === 'active');
     const sinceOf = id => { const h = (c.helpers || []).find(x => x.id === id); if (h && h.since) return h.since; const cs = (c.apps || []).filter(a => ownerOf(a) === id && a.c).map(a => a.c).sort(); return cs[0] || (id === c.mgrId ? info.created : '') || ''; };
-    /* per stage: how many of their candidates got there in total, and (in brackets) how many this week */
+    /* per stage: this week as the main number, total in brackets */
     const reached = (list, x, i) => list.filter(a => i === 0 || far(a) >= idx[x.id]), wkIn = (a, x, i) => inWk(i === 0 ? a.c : ((a.dd || {})[x.id] || (i === 0 ? a.c : '')));
-    const line = (who, list, cls, extra) => `<tr class="${cls}"><td class="wt-who">${who}${extra || ''}</td>${early.map((x, i) => { const r = reached(list, x, i), w = r.filter(a => wkIn(a, x, i)).length; return `<td class="num ${r.length ? '' : 'z'}">${r.length ? `<b>${r.length}</b>${w ? `<span class="wt-w"> (${w})</span>` : ''}` : '·'}</td>`; }).join('')}</tr>`;
+    const line = (who, list, cls, extra) => `<tr class="${cls}"><td class="wt-who">${who}${extra || ''}</td>${early.map((x, i) => { const r = reached(list, x, i), w = r.filter(a => wkIn(a, x, i)).length; return `<td class="num ${r.length ? '' : 'z'}">${r.length ? `<b class="${w ? '' : 'wt-0'}">${w}</b><span class="wt-w"> (${r.length})</span>` : '·'}</td>`; }).join('')}</tr>`;
     const rowsP = line('Team', c.apps || [], 'wt-team') + ids.map(id => { const mine2 = (c.apps || []).filter(a => ownerOf(a) === id), asg = mine2.filter(a => a.asg).length, sn = sinceOf(id);
       return line(esc(nameFor(id)), mine2, mine2.length ? '' : 'wt-none', `${asg ? ` <span class="wt-asg" title="${asg} candidate${asg === 1 ? '' : 's'} handed to ${esc(nameFor(id))} by the role manager">${asg} assigned</span>` : ''}${sn ? `<div class="wt-since">since ${esc(fmtDate(sn))}</div>` : ''}`); }).join('');
     const goalHTML = gp ? `<div class="wt-goal2 ${gp.done ? 'g-ok' : gp.behind || gp.days < 0 ? 'g-bad' : 'g-on'}"><span><b>${gp.got}/${gp.n}</b> introduced · ${gp.days >= 0 ? `<b>${gp.days}</b> days left` : 'deadline passed'} · ${gp.done ? 'goal reached' : gp.behind || gp.days < 0 ? `behind, should be at ${gp.due}` : 'on track'}</span><div class="tl2-bar"><i class="tl2-fill" style="width:${Math.min(100, Math.round(gp.got / gp.n * 100))}%"></i><i class="tl2-now" style="left:${Math.round(gp.pace * 100)}%"></i></div></div>` : `<div class="wt-goal2 wt-nogoal"><span>No goal set${c.mine ? ' · set one under Team' : ''}</span><div class="tl2-bar"></div></div>`;
     const row = `<div class="wt-h2"><span class="wt-grip" aria-hidden="true" title="Drag to reorder">⋮⋮</span><div class="wt-name"><div class="mk-t" title="${esc(c.client + ' ' + c.title)}">${c.hot ? '<span class="hotm" title="Urgent">' + HOTI + '</span> ' : ''}<b>${esc(c.client)}</b> ${esc(c.title)}</div><div class="small muted">${esc(c.mine ? 'your role' : firstName(c.mgrName || c.ownerName))}${c.region ? ' · ' + esc(c.region) : ''}</div></div><div class="wt-acts">${acts}<button class="btn sm quiet" data-act="wttoggle" data-k="${esc(k)}" title="Details about the role">${open ? 'Less' : 'More'}</button></div></div>
-      ${goalHTML}<div class="wt-scroll"><table class="wt-t"><thead><tr><th></th>${early.map(x => `<th class="num" title="${esc(x.label)}: how many got here in total, and (this week)">${esc(short(x.label))}</th>`).join('')}</tr></thead><tbody>${rowsP}</tbody></table></div>`;
+      ${goalHTML}<div class="wt-scroll"><table class="wt-t"><thead><tr><th></th>${early.map(x => `<th class="num" title="${esc(x.label)}: how many got here this week, and (in total)">${esc(short(x.label))}</th>`).join('')}</tr></thead><tbody>${rowsP}</tbody></table></div>`;
     if (!open) return `<section class="glass wt-card wt-c ${c.hot ? 'mk-hot' : ''}" draggable="true" data-wtdrag="${esc(k)}" data-wtsec="${c.mine ? 'mine' : 'theirs'}">${row}</section>`;
     return `<section class="glass wt-card wt-c wt-open ${c.hot ? 'mk-hot' : ''}" draggable="true" data-wtdrag="${esc(k)}" data-wtsec="${c.mine ? 'mine' : 'theirs'}">${row}
       <div class="wt-det"><div class="wt-grid"><div><div class="rv-k">Traction</div><div class="wt-f">${st.f.map(([l, v]) => `<span><b>${v}</b>${esc(l)}</span>`).join('')}</div>
@@ -5863,7 +5937,7 @@ function roleCardHTML(m) { const r = MR.get(m.r); if (!r) return ''; const c = M
       ${kv('Goal', gp ? `${gp.got}/${gp.n} introduced · ${gp.days >= 0 ? gp.days + ' days left' : 'deadline passed'}` : `<span class="muted">No goal</span>`)}</section>
     <section class="rc-sec"><div class="rc-h">Working on it <span class="rc-ha"><button class="btn sm quiet" data-act="rsopen" data-r="${r.id}">${can ? 'Goal…' : 'Details…'}</button></span></div>
       ${[...ppl.values()].map(p => `<div class="rc-p"><span class="av xs">${esc(initials(nameOf(p.id)))}</span><span><b>${esc(p.id === myUid() ? 'You' : nameOf(p.id))}</b>${p.what.size ? ` <span class="small muted">${[...p.what].join(', ')}</span>` : ''}</span><span class="small muted">${p.n ? p.n + ' in process' : ''}</span>${can && (r.openTo || []).includes(p.id) ? `<button class="rc-x" data-act="rcpeople" data-r="${r.id}" data-v="${esc(p.id)}" title="Take ${esc(firstName(nameOf(p.id)))} off this role">×</button>` : '<span></span>'}</div>`).join('')}
-      ${can && team ? (opts => opts.length ? `<div class="rc-add"><select class="inp sm" id="rc_add_${r.id}"><option value="">Add someone to this role…</option>${opts.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-act="rcpeople" data-r="${r.id}">Add</button></div>` : '')(rosterAll().filter(x => x.id !== roleMgrId(r) && !(r.openTo || []).includes(x.id))) : ''}</section>
+      ${can && team ? (opts => opts.length ? `<div class="rc-add"><select class="inp sm" id="rc_add_${r.id}"><option value="">Add someone to this role…</option>${opts.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select><button class="btn sm" data-act="rcpeople" data-r="${r.id}">Add</button></div>` : '')(rosterAll().filter(x => x.id !== roleMgrId(r) && !(r.openTo || []).includes(x.id))) : ''}${(h => h ? `<details class="rc-hist" ${(r.teamLog || []).some(x => ['left', 'removed', 'gone'].includes(x.op) && x.on >= addDays(TODAY, -14)) ? 'open' : ''}><summary class="small"><b>Comings and goings</b></summary>${h}</details>` : '')(teamLogHTML(r))}</section>
 
   </div></div>
   <div class="acts" style="margin-top:12px"><button class="btn primary" data-act="modalclose">Done</button></div>`; }
@@ -6909,6 +6983,7 @@ function drawerHTML() {
       <div class="dp-h"><div style="min-width:0">${linkTrail(a)}<div class="dp-sub">${a.outcome === 'closed' ? '<span class="chip">Closed</span>' : a.outcome === 'toreject' ? '<span class="chip">To be rejected</span>' : a.outcome === 'placed' ? '<span class="chip s-win">Placed</span>' : stageChip(a)}${idleHTML(a)}${a.onHold ? '<span class="tag">on hold</span>' : ''}${a.competingOffer ? '<span class="tag">other offer</span>' : ''}</div></div>
         <div class="dp-acts"><button class="btn ai-btn" data-act="aiopen" data-k="app" data-id="${a.id}" title="Draft messages with AI, using everything Nimble knows about this process">${ICO_AI}Ask AI</button><button class="btn" data-act="msg" data-a="${a.id}">Message</button></div></div>
       ${mgrForRef('app', a.id).map(x => `<div class="mgr-inline"><span class="mgr-tag">From ${esc(firstName(x.by || 'manager'))}</span>${x.kind === 'task' ? 'Task: ' : ''}${esc(x.text)}${x.due ? ' · ' + duePill(x.due) : ''}<button class="btn sm quiet" data-act="mgrdone" data-id="${x.id}">${x.kind === 'task' ? 'Done' : 'Seen'}</button></div>`).join('')}
+      ${a.offer || (a.outcome === 'active' && stageOf(a).kind === 'offer') ? `<div class="offbox"><span class="ob-k">Offer</span><span class="ob-v">${a.offer ? esc(offerLine(a.offer)) || '<span class="muted">No details yet</span>' : '<span class="muted">No details yet</span>'}</span><button class="btn sm quiet" data-act="offopen" data-a="${a.id}">${a.offer ? 'Edit' : 'Add details'}</button></div>` : ''}
       ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec"><div class="dbh">Update <span class="small muted" style="font-weight:500;text-transform:none;letter-spacing:0">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}
       <section class="dpart2 dtodo"><div class="dbh">To do <span class="tdn">${tasks.length}</span>${live ? `<button class="ux-link" style="margin-left:auto" data-act="addtask" data-a="${a.id}">+ Task</button>` : ''}</div>
         ${tasks.map(taskRow).join('') || `<div class="dt-empty">${live ? 'Nothing planned. Log what happened above and pick the next step.' : 'Nothing open for this process.'}</div>`}
@@ -7088,7 +7163,7 @@ function modalHTML() {
     inner = `<h3>Give these companies a sector</h3><p class="small muted" style="margin-top:-6px">${list.length ? `${list.length} compan${list.length === 1 ? 'y' : 'ies'}${m.m ? ' in ' + esc(m.m) : ''} without a sector. Nimble could not tell from the name or company info. Pick one per company; leave it empty to keep it under No sector.` : 'Every company has a sector.'}</p>
       <div class="secfix">${list.map(a => `<div class="sf-row"><div class="sf-n"><b>${esc(a.name)}</b><span class="small muted">${esc([a.market, a.status === 'client' ? 'client' : '', (a.contacts || []).length ? (a.contacts || []).length + ' contact' + ((a.contacts || []).length === 1 ? '' : 's') : ''].filter(Boolean).join(' · '))}</span></div><select class="inp" data-sf="${a.id}"><option value="">No sector</option>${sectorList().map(x => `<option ${(m.pick || {})[a.id] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`).join('')}</div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button>${list.length ? '<button class="btn primary" data-act="secfixsave">Save sectors</button>' : ''}</div>`; }
-  else if (m.kind === 'bdacc' || m.kind === 'bdclash' || m.kind === 'bddeal' || m.kind === 'bdcoadd' || m.kind === 'bdbulk' || m.kind === 'copause' || m.kind === 'bdplan' || m.kind === 'editlog' || m.kind === 'edittask' || m.kind === 'bdcountry' || m.kind === 'bdtask' || m.kind === 'bdmeet') { inner = bdModalHTML(m); }
+  else if (m.kind === 'bdacc' || m.kind === 'xlimp' || m.kind === 'bdclash' || m.kind === 'bddeal' || m.kind === 'bdcoadd' || m.kind === 'bdbulk' || m.kind === 'copause' || m.kind === 'bdplan' || m.kind === 'editlog' || m.kind === 'edittask' || m.kind === 'bdcountry' || m.kind === 'bdtask' || m.kind === 'bdmeet') { inner = bdModalHTML(m); }
   else if (m.kind === 'bdmsg') { const d = dealById(m.d), keys = Object.keys(TPL).filter(k => TPL[k].bd);
     inner = `<h3>Message about ${esc((accById(d.accountId) || {}).name || '')}</h3><label class="field" style="margin-bottom:10px">Template<select id="bdtplsel">${keys.map(k => `<option value="${k}" ${k === m.tpl ? 'selected' : ''}>${TPL[k].label}</option>`).join('')}</select></label>
       <textarea class="msg" id="msgtext">${esc(tplText(m.tpl, bdCtx(d)))}</textarea><div class="acts" style="margin-top:12px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn" data-act="copy">Copy</button><button class="btn primary" data-act="bdcopylog" data-d="${d.id}">Copy and log</button></div>`; }
@@ -7143,9 +7218,10 @@ function modalHTML() {
       <div class="small muted" style="margin-bottom:6px">Quick tasks</div><div class="chips presets" style="margin-bottom:12px">${S.settings.taskPresets.map(t => `<span class="preset"><button data-act="tasktext" data-v="${esc(t)}">${esc(t)}</button><button class="px" data-act="presetdel" data-v="${esc(t)}" title="Remove this quick task" aria-label="Remove ${esc(t)}">×</button></span>`).join('')}<button class="padd" data-act="presetadd" title="Type a task below, then click to keep it here">+ Save typed task as quick task</button></div>
       <label class="field">What<input id="tk_text" value="${esc(m.text || '')}" placeholder="e.g. Call about the offer" autofocus></label>
       <div class="field" style="margin-top:10px">When<div class="chips">${quick.map(([l, d]) => `<button class="${m.due === d ? 'on' : ''}" data-act="taskdue" data-v="${d}">${l}</button>`).join('')}<input type="date" class="inp" style="width:auto" id="tk_due" value="${m.due || ''}"></div></div>
-      ${a && rosterAll().length > 1 ? `<label class="field" style="margin-top:10px">For${ownerSelect('tk_for', myUid())}</label>` : ''}
-      ${a ? '' : `<label class="field" style="margin-top:10px">Candidate (optional)<select id="tk_app"><option value="">No candidate, general task</option>${S.apps.filter(isLive).sort((x, y) => personOf(x).name.localeCompare(personOf(y).name)).map(x => `<option value="${x.id}">${esc(personOf(x).name)}, ${esc(roleName(x))}</option>`).join('')}</select></label>`}
-      <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="savetask">Add task</button></div>`;
+      ${a ? '' : `<div class="field" style="margin-top:10px">About <span class="muted">(optional: pick as many candidates, contacts, companies or opportunities as you like, each gets the task)</span>
+        <div class="tkp">${(m.pick || []).map((x, i) => { const it = tkItem(x); return it ? `<span class="tkchip"><i>${esc(it.k)}</i>${esc(it.l)}<button data-act="tkunpick" data-i="${i}" aria-label="Remove">×</button></span>` : ''; }).join('')}<input id="tk_q" class="inp" autocomplete="off" placeholder="${(m.pick || []).length ? 'Add more…' : 'Type a name: candidate, contact, company…'}" value="${esc(m.q || '')}"></div><div id="tk_res" class="tkres">${tkResHTML(m)}</div></div>`}
+      ${rosterAll().length > 1 ? `<label class="field" style="margin-top:10px">For${ownerSelect('tk_for', m.forId || myUid())}</label>` : ''}
+      <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="savetask">${(m.pick || []).length > 1 ? `Add ${m.pick.length} tasks` : 'Add task'}</button></div>`;
   } else if (m.kind === 'hok') { const ok = (HOK || {})[m.r] || {}, u = m.until || ok.until || dueIn(7);
     inner = `<h3>Mark ${esc(m.t || 'this role')} healthy</h3><p class="small muted" style="margin-top:-6px">For when there's a good reason it looks red or amber. It shows green until the check-in date, then Nimble looks at it again.</p>
       <label class="field">Why it's fine<input class="inp" id="hok_note" value="${esc(m.note ?? ok.note ?? '')}" placeholder="e.g. Client has enough candidates for now"></label>
@@ -7154,6 +7230,8 @@ function modalHTML() {
   } else if (m.kind === 'donenext') { const a = appById(m.a); if (!a) { MODAL = null; return ''; } wide = 'wide';
     inner = `<h3>${m.stage ? esc(personOf(a).name) + ': ' + esc(m.t) : 'Done: ' + esc(m.t)}</h3><p class="small muted" style="margin-top:-6px">${m.stage ? esc(roleName(a)) + '. What happened, and what\'s next?' : esc(personOf(a).name) + ' · ' + esc(roleName(a)) + ' · ' + esc(stageOf(a).label) + '. Anything to add, and what\'s next?'}</p>${recUpdHTML(a, 'rm')}<div class="acts" style="margin-top:10px"><button class="btn quiet" data-act="donenone" data-a="${a.id}">Skip</button></div>`;
   } else if (m.kind === 'apollo') { wide = 'wide'; inner = apolloHTML(m);
+  } else if (m.kind === 'mkview') { wide = 'wide'; inner = mkViewHTML(m);
+  } else if (m.kind === 'offerdet') { inner = offerDetHTML(m);
   } else if (m.kind === 'offerseat') { const a = appById(m.a), si = a && seatInfo(a); if (!si) { MODAL = null; return ''; } const fn = esc(firstName(personOf(a).name)), others = si.offers.filter(x => x.id !== a.id), more = m.more ?? (si.more ? null : false);
     inner = `<h3>${fn} goes to offer</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))} · ${si.left === 1 ? 'one open position' : si.left + ' open positions'}${si.placed ? `, ${si.placed} already filled` : ''}.</p>
       ${si.more ? `<div class="iv-step"><div class="ib-sh"><span class="u3-n">1</span>${others.map(x => esc(firstName(personOf(x).name))).join(' and ')} ${others.length > 1 ? 'are' : 'is'} already on offer. Did the client open another position?</div>
@@ -7185,7 +7263,7 @@ function modalHTML() {
     inner = !iv && isIvPlan(a, m) ? (m.ivPlan = true, wide = 'wide', ivPlanHTML(m, a)) : iv ? (() => { const cts = clientContacts(cl0), icur = m.ic ?? ((cts.find(c => c.name === inv.contact || c.email === inv.contact) || {}).id || (inv.contact ? '_new' : (cts[0] || {}).id || '_new')), ros = rosterAll(), me = realUid();
       return `<h3>Congrats, ${esc(firstName(p.name))} ${stageOf(a).kind === 'placed' ? 'is placed' : 'accepted the offer'} 🎉</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. Two things: the placement itself, then the invoice. Nimble puts “send the invoice” on the right person's tasks on that date.</p>
       <div class="iv-step"><div class="ib-sh"><span class="u3-n">1</span>The placement</div>
-        <div class="fgrid"><label class="field">Start date<input type="date" id="ask_d" value="${a.startDate || ''}"></label><label class="field">Salary in the offer (yearly)<input type="number" id="ask_sal" min="0" step="1000" value="${inv.salary ?? ''}" placeholder="e.g. 85000"></label></div>
+        <div class="fgrid"><label class="field">Start date<input type="date" id="ask_d" value="${a.startDate || ''}"></label><label class="field">Salary in the offer (yearly)<input type="number" id="ask_sal" min="0" step="1000" value="${inv.salary ?? (a.offer && a.offer.base ? (+String(a.offer.base).replace(/[^0-9.]/g, '').replace(/\.(?=\d{3})/g, '') || '') : '')}" placeholder="e.g. 85000"></label></div>
         <div class="fgrid" style="margin-top:8px;align-items:start"><label class="field">Fee %<input type="number" id="ask_pct" min="0" max="100" step="0.5" value="${inv.pct ?? cl0.feePct ?? ''}" placeholder="e.g. 20"></label><label class="field">Fee (€)<input type="number" id="ask_f" min="0" step="500" value="${a.fee ?? (roleOf(a) || {}).fee ?? ''}"><span class="small muted">Salary × fee %, or type the fixed fee</span></label></div></div>
       <div class="iv-step"><div class="ib-sh"><span class="u3-n">2</span>The invoice</div>
         <div class="fgrid"><label class="field">When does it go out?<input type="date" id="ask_inv" value="${inv.date || TODAY}"></label><label class="field">Who sends it?<select class="inp" id="ask_iw">${ros.map(x => `<option value="${esc(x.id)}" ${(inv.by || me) === x.id ? 'selected' : ''}>${esc(x.id === me ? realName() + ' (me)' : x.name)}</option>`).join('')}</select></label></div>
@@ -7774,10 +7852,20 @@ const REC_FLOW = {
   ivsched: [['Asked the candidate for availability', 'Asked the candidate for availability', () => [['Follow up on availability', 1]]], ['Asked the client for availability', 'Asked the client for availability', () => [['Follow up on availability', 1]]],
     ['Got the candidate\'s availability', 'Got the candidate\'s availability', () => [['Pass the availability to the client', 0]]], ['Got the client\'s slots', 'Got the client\'s slots', fn => [['Propose the slots to ' + fn, 0]]], ['Date agreed', 'Interview date agreed', () => [], { askdate: true, hint: 'Save, then set the date. Then you choose when to chase for feedback.' }]],
   interview: [['Needs to be rescheduled', 'Interview needs to be rescheduled', fn => [['Get availability from the client', 0], ['Get availability from ' + fn, 0]], { cancel: /^chase (the )?client for feedback/i, hint: 'The “Chase client for feedback” task goes away. Once you have a new slot, choose “New date agreed” and set when to chase again.' }], ['New date agreed', 'Interview rescheduled', () => [], { askdate: true, hint: 'Save, then set the new date.' }], ['Done, waiting for feedback', 'Interview done, waiting for feedback', fn => [['Chase client for feedback', 1], ['Debrief with ' + fn, 0]]]],
-  offer: [['Spoke to the candidate', 'Spoke to the candidate about the offer', () => [['Pass the comp details to the client', 0], ['Follow up on the offer', 2]]], ['Spoke to the client', 'Spoke to the client about the offer', () => [['Pre-close the candidate', 0], ['Get the written offer across', 1]]], ['Comp details in from the candidate', 'Comp details received from the candidate', () => [['Pass the comp details to the client', 0]]], ['Offer details in from the client', 'Offer details received from the client', () => [['Pre-close the candidate', 0]]], ['Candidate pre-closed', 'Candidate pre-closed', () => [['Get the written offer across', 1]]], ['Written offer sent', 'Written offer sent to the candidate', () => [['Follow up on the offer', 2], ['Get back to the client on the answer', 2]]]]
+  offer: [['Offer made', 'Offer made', () => [['Follow up on the offer', 2], ['Check for a counter-offer', 1]]], ['Spoke to the candidate', 'Spoke to the candidate about the offer', () => [['Pass the comp details to the client', 0], ['Follow up on the offer', 2]]], ['Spoke to the client', 'Spoke to the client about the offer', () => [['Pre-close the candidate', 0], ['Get the written offer across', 1]]], ['Comp details in from the candidate', 'Comp details received from the candidate', () => [['Pass the comp details to the client', 0]]], ['Offer details in from the client', 'Offer details received from the client', () => [['Pre-close the candidate', 0]]], ['Candidate pre-closed', 'Candidate pre-closed', () => [['Get the written offer across', 1]]], ['Written offer sent', 'Written offer sent to the candidate', () => [['Follow up on the offer', 2], ['Get back to the client on the answer', 2]]]]
 };
 const recFlowHit = v => { for (const k in REC_FLOW) { const h = REC_FLOW[k].find(x => x[1] === v); if (h) return h; } return null; };
 /* an offer goes back and forth between candidate, client and your own side: every next step stays open, nothing is picked for you */
+const OFFER_RE = /offer made|written offer sent|offer (sent|extended)/i;
+const OFFER_F = [['base', 'Base salary', 'e.g. €85,000 a year'], ['bonus', 'Bonus', 'e.g. 15% target'], ['other', 'Equity, benefits, car, other', 'e.g. share plan, lease car, 28 days off'], ['notice', 'Their notice period', 'e.g. 1 month']];
+const offerLine = o => o ? [o.base, o.bonus && 'bonus ' + o.bonus, o.other, o.start && 'start ' + fmtDate(o.start), o.by && 'answer by ' + fmtDate(o.by)].filter(Boolean).join(' · ') : '';
+function offerDetHTML(m) { const a = appById(m.a); if (!a) { MODAL = null; return ''; } const o = a.offer || {}, fn = esc(firstName(personOf(a).name));
+  return `<h3>${fn}'s offer</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. Fill in what is on the table${m.fresh ? ' now the offer is out' : ''}; it shows on ${fn}'s card and fills in the placement later.</p>
+    <div class="fgrid">${OFFER_F.map(([k, l, ph]) => `<label class="field ${k === 'other' ? 'wide' : ''}">${l}<input id="of_${k}" value="${esc(o[k] || (k === 'notice' ? a.notice || '' : ''))}" placeholder="${esc(ph)}"></label>`).join('')}
+      <label class="field">Start date<input type="date" id="of_start" value="${esc(o.start || a.startDate || '')}"></label>
+      <label class="field">Answer expected by<input type="date" id="of_by" value="${esc(o.by || '')}" min="${TODAY}"></label>
+      <label class="field wide">Notes<textarea id="of_notes" rows="2" placeholder="Conditions, what the candidate thinks of it, counter-offer risk">${esc(o.notes || '')}</textarea></label></div>
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.fresh ? 'Later' : 'Cancel'}</button><button class="btn primary" data-act="offsave">Save offer</button></div>`; }
 const OFFER_NEXT = [['Get comp details clear with the candidate', 0], ['Get offer details clear with the client', 0], ['Pass the comp details to the client', 0], ['Pre-close the candidate', 0], ['Get the written offer across', 1], ['Check for a counter-offer', 1], ['Follow up on the offer', 2], ['Get back to the client on the answer', 1]];
 function recFlowNext(v, a) { if (a && recKey(a) === 'offer') return { o: OFFER_NEXT, hint: '', nonone: true, noauto: true };
   const h = a && recFlowHit(String(v || '').trim()); if (h) { const fn = firstName(personOf(a).name || ''), o = h[2](fn), x = h[3] || {}; return { o, hint: x.hint || '', cancel: x.cancel || null, askdate: !!x.askdate, nonone: true }; }
@@ -8053,11 +8141,23 @@ const ACT = {
   addtask: el => { CTX = null; MODAL = { kind: 'task', a: el.dataset.a || null, text: '', due: addDays(TODAY, 1) }; render(); setTimeout(() => { const i = document.getElementById('tk_text'); i && i.focus(); }); },
   tasktext: el => { MODAL.text = el.dataset.v; MODAL.due = document.getElementById('tk_due').value || MODAL.due; render(); },
   taskdue: el => { MODAL.text = document.getElementById('tk_text').value; MODAL.due = el.dataset.v; render(); },
+  tkpick: el => { tkReadForm(); MODAL.pick = [...(MODAL.pick || []), { t: el.dataset.t, id: el.dataset.id }]; MODAL.q = ''; render(); const i = document.getElementById('tk_q'); i && i.focus(); },
+  tkunpick: el => { tkReadForm(); MODAL.pick.splice(+el.dataset.i, 1); render(); },
   savetask: () => {
     const text = document.getElementById('tk_text').value.trim() || 'Follow up', due = document.getElementById('tk_due').value || null;
+    if (!MODAL.a && (MODAL.pick || []).length) { const fr0 = document.getElementById('tk_for'), to = fr0 && fr0.value && fr0.value !== myUid() ? fr0.value : null; snapshot(); let n = 0;
+      for (const x of MODAL.pick) { const it = tkItem(x); if (!it) continue; n++;
+        if (x.t === 'app') { const a = appById(x.id); if (to) { pushNotice(to, a, `${S.settings.userName || 'Your colleague'} gave you a task for ${personOf(a).name}`, { text, due: due || TODAY, auto: true }, 'task'); addLog(a, 'system', `Task for ${nameOf(to)}: ${text}`); } else S.tasks.push({ id: uid('t'), appId: a.id, text, due, done: false, created: TODAY }); continue; }
+        if (to) { pushTaskNotice(to, text, due, it.l + (it.sub ? ' (' + it.sub + ')' : '')); continue; }
+        const [aid, cid] = x.t === 'co' ? x.id.split(':') : [x.t === 'acc' ? x.id : (dealById(x.id) || {}).accountId, ''];
+        const d = x.t === 'deal' ? dealById(x.id) : S.deals.find(d => d.accountId === aid && d.outcome === 'open' && (!cid || dealCos(d).some(c => c.id === cid))) || S.deals.find(d => d.accountId === aid && d.outcome === 'open');
+        if (d) S.bdTasks.push({ id: uid('bt'), dealId: d.id, ...(cid ? { coId: cid } : {}), text, due: due || TODAY, done: false, created: TODAY });
+        else S.tasks.push({ id: uid('t'), appId: null, text: `${text}: ${it.l}${it.sub ? ' (' + it.sub + ')' : ''}`, due, done: false, created: TODAY }); }
+      MODAL = null; commit(); toast(`${n} task${n === 1 ? '' : 's'} ${to ? 'sent to ' + firstName(nameOf(to)) : 'added'}`, true); if (to && TEAM.state === 'on') syncTeam(false); return; }
     const appId = MODAL.a || (document.getElementById('tk_app') || {}).value || null;
     const fr = document.getElementById('tk_for'), forId = fr && fr.value && fr.value !== myUid() ? fr.value : null; snapshot();
     if (forId && appId) { const a = appById(appId); pushNotice(forId, a, `${S.settings.userName || 'Your colleague'} gave you a task for ${personOf(a).name}`, { text, due: due || TODAY, auto: true }, 'task'); addLog(a, 'system', `Task for ${nameOf(forId)}: ${text}${due ? ' (' + fmtDate(due) + ')' : ''}`); MODAL = null; commit(); toast(`Task sent to ${firstName(nameOf(forId))}`, true); if (TEAM.state === 'on') syncTeam(false); return; }
+    if (forId && !appId) { pushTaskNotice(forId, text, due, ''); MODAL = null; commit(); toast(`Task sent to ${firstName(nameOf(forId))}`, true); if (TEAM.state === 'on') syncTeam(false); return; }
     if (MODAL.fromNotice) { const x = (S.inNotes || []).find(n => n.id === MODAL.fromNotice); if (x) { const t = addNoticeTask(x, text, due); x.gone = TODAY; MODAL = null; commit(); toast('Task added', true); return; } }
     S.tasks.push({ id: uid('t'), appId, text, due, done: false, created: TODAY });
     if (appId) addLog(appById(appId), 'system', `Task set: ${text}${due ? ' (' + fmtDate(due) + ')' : ''}`);
@@ -8080,6 +8180,7 @@ const ACT = {
     if (P === 'rm') MODAL = null;
     if (fl.askdate) { const st = stageOf(a); ASK = { a: a.id, kind: st.kind, label: st.label }; }
     if (xo && xo.k === 'close') { MODAL = { kind: 'close', a: a.id }; }
+    else if (up && OFFER_RE.test(up)) MODAL = { kind: 'offerdet', a: a.id, fresh: 1 };
     commit(); toast(`Saved for ${n}${nx ? `. ${nx} ${due === TODAY ? 'today' : 'on ' + dueLabel(due)}` : none ? '. No next step' : ''}${xmsg}`, true); },
   cvpick: el => { if (MODAL && MODAL.kind === 'intro') introRead(); CV_TARGET = el.dataset.p; document.getElementById('cvpick').click(); },
   cvopen: el => cvOpen(el.dataset.p),
@@ -8207,7 +8308,7 @@ const ACT = {
   rpfrom: el => { RPT[el.dataset.k || 'from'] = el.dataset.v; render(); },
   opento: el => ACT.rsopen(el),
   rcpeople: el => { const r = MR.get(el.dataset.r); if (!r || !canHot(r)) return; const sel = document.getElementById('rc_add_' + r.id), v = el.dataset.v || (sel && sel.value); if (!v) { toast('Pick someone first'); return; } snapshot();
-    const on = (r.openTo || []).includes(v); r.openTo = on ? r.openTo.filter(x => x !== v) : [...(r.openTo || []), v]; if (!on) { r.openSince = r.openSince || {}; r.openSince[v] = r.openSince[v] || TODAY; } if (!r.openTo.length) delete r.openTo;
+    const on = (r.openTo || []).includes(v); r.openTo = on ? r.openTo.filter(x => x !== v) : [...(r.openTo || []), v]; if (!on) { r.openSince = r.openSince || {}; r.openSince[v] = r.openSince[v] || TODAY; } if (!r.openTo.length) delete r.openTo; teamReconcile(r, { kind: 'mgr', by: S.settings.userName || '' });
     addLogRole(r); commit(); scheduleTeam(); toast(on ? `${firstName(nameOf(v))} is off ${r.title}` : `${firstName(nameOf(v))} works on ${r.title} now`, true); },
   srcset: el => { const r = MR.get(el.dataset.r); if (!r) return; const v = el.dataset.v; snapshot(); if (v) r.srcSet = v; else delete r.srcSet; delete r.covered; commit(); toast(v === 'need' ? `${r.title}: needs sourcing` : v === 'enough' ? `${r.title}: enough in process` : `${r.title}: Nimble decides`, true); },
   rcset: el => { const r = MR.get(el.dataset.r); if (!r) return; const k = el.dataset.k, v = el.dataset.v; if (r[k] === v) return; snapshot(); r[k] = v; if (k === 'status') r.pausedSince = v === 'paused' ? TODAY : null; commit(); },
@@ -8230,11 +8331,11 @@ const ACT = {
     const gn = +((document.getElementById('rs_gn') || {}).value || 0), gby = (document.getElementById('rs_gby') || {}).value || '';
     if (gn > 0 && !isISO(gby)) { toast('Pick the date for the goal'); return; }
     if (gn > 0) { if (!r.goal || r.goal.n !== gn || r.goal.by !== gby) r.goal = { n: gn, by: gby, from: (r.goal && r.goal.from) || TODAY }; } else delete r.goal;
-    r.openTo = (MODAL.sel || []).slice(); r.openTo.forEach(id => { r.openSince = r.openSince || {}; if (!r.openSince[id]) r.openSince[id] = TODAY; }); if (!r.openTo.length) delete r.openTo;
+    r.openTo = (MODAL.sel || []).slice(); r.openTo.forEach(id => { r.openSince = r.openSince || {}; if (!r.openSince[id]) r.openSince[id] = TODAY; }); if (!r.openTo.length) delete r.openTo; teamReconcile(r, { kind: 'mgr', by: S.settings.userName || '' });
     if (canHot(r)) { if (mode === 'private') { delete r.teamOpen; delete r.hot; r.priv = true; } else { r.teamOpen = r.teamOpen || { on: TODAY, byId: myUid() }; delete r.priv; if (mode === 'urgent') r.hot = { why, on: (r.hot && r.hot.on) || TODAY, byId: myUid(), by: S.settings.userName || '' }; else delete r.hot; } }
     MODAL = MODAL.back ? { kind: 'rolecard', r: MODAL.back } : null; commit(); scheduleTeam(); toast(mode === 'urgent' ? `${r.title} is urgent: on top of the marketplace` : mode === 'open' ? `${r.title} is open to the team, in the marketplace` : `${r.title} is private${r.openTo ? ', with ' + r.openTo.map(id => firstName(nameOf(id))).join(', ') : ''}`, true); },
   otpick: el => { if (!MODAL || (MODAL.kind !== 'opento' && MODAL.kind !== 'roleshare')) return; const v = el.dataset.v; MODAL.sel = el.checked ? [...new Set([...(MODAL.sel || []), v])] : (MODAL.sel || []).filter(x => x !== v); },
-  otsave: el => { const r = MR.get(el.dataset.r); if (!r || !MODAL) return; snapshot(); r.openTo = (MODAL.sel || []).slice(); r.openTo.forEach(id => { r.openSince = r.openSince || {}; if (!r.openSince[id]) r.openSince[id] = TODAY; }); if (!r.openTo.length) delete r.openTo; addLogRole(r); MODAL = null; commit(); scheduleTeam(); toast(r.openTo ? `${r.title} is open to ${r.openTo.map(rosterName).map(firstName).join(', ')}` : `${r.title} is only yours again`, true); },
+  otsave: el => { const r = MR.get(el.dataset.r); if (!r || !MODAL) return; snapshot(); r.openTo = (MODAL.sel || []).slice(); r.openTo.forEach(id => { r.openSince = r.openSince || {}; if (!r.openSince[id]) r.openSince[id] = TODAY; }); if (!r.openTo.length) delete r.openTo; teamReconcile(r, { kind: 'mgr', by: S.settings.userName || '' }); addLogRole(r); MODAL = null; commit(); scheduleTeam(); toast(r.openTo ? `${r.title} is open to ${r.openTo.map(rosterName).map(firstName).join(', ')}` : `${r.title} is only yours again`, true); },
   selxrole: el => { const [o, r] = String(el.dataset.k).split('|'); if (roleWorkIn(o, r)) return; if (VIEWAS && VIEWAS.scope) scopeExit(); SEL = { xrole: el.dataset.k }; VIEW = 'pipeline'; DRAWER = null; save(); render(); },
   scopeback: () => { scopeExit(); VIEW = 'pipeline'; render(); },
   hotopen: el => ACT.rsopen({ dataset: { r: el.dataset.r, mode: 'urgent' } }),
@@ -8257,6 +8358,14 @@ const ACT = {
       for (const id of ids) { const x = appById(id); if (!x) continue; x.onHold = true; holdClear(x); addLog(x, 'system', `Put on hold: ${personOf(a).name} is on offer`); S.tasks.push({ id: uid('t'), appId: x.id, text: `Send ${firstName(personOf(x).name)} a keep-warm message`, due, done: false, created: TODAY, keepWarm: true }); }
       if (ids.length) msg.push(`${ids.length} on hold, keep-warm message${ids.length > 1 ? 's' : ''} on ${fmtDate(due)}`); }
     MODAL = null; commit(); if (msg.length) toast(msg.join('. '), true); },
+  mkview: el => { CTX = null; MODAL = { kind: 'mkview', k: el.dataset.k }; render(); },
+  offopen: el => { CTX = null; MODAL = { kind: 'offerdet', a: el.dataset.a }; render(); },
+  offsave: () => { const a = appById(MODAL && MODAL.a); if (!a) return; const v = k => ((document.getElementById('of_' + k) || {}).value || '').trim(), o = {};
+    for (const k of ['base', 'bonus', 'other', 'notice', 'start', 'by', 'notes']) if (v(k)) o[k] = v(k);
+    snapshot(); const had = !!a.offer; a.offer = { ...o, on: (a.offer && a.offer.on) || TODAY }; if (o.start) a.startDate = o.start; if (o.notice) a.notice = o.notice;
+    if (o.by && !S.tasks.some(t => t.appId === a.id && !t.done && /answer on the offer/i.test(t.text))) S.tasks.push({ id: uid('t'), appId: a.id, text: 'Get the answer on the offer', due: o.by, done: false, created: TODAY });
+    addLog(a, 'system', `${had ? 'Offer details updated' : 'Offer details'}: ${offerLine(a.offer) || 'none filled in'}`);
+    MODAL = null; commit(); toast(`Offer saved for ${personOf(a).name}${o.by ? '. Task to get the answer on ' + fmtDate(o.by) : ''}`, true); },
   oddsopen: el => { const a = appById(el.dataset.a); if (!a || !moneyStage(a)) return; CTX = null; MODAL = { kind: 'odds', a: a.id }; render(); },
   oddsback: () => { const a = appById(MODAL && MODAL.a); if (!a || !a.prevStage) return; snapshot(); MODAL = null; setStage(a, a.prevStage); ASK = null; commit(); toast(`${personOf(a).name} is back at ${stageOf(a).label}`); },
   oddssave: () => { const a = appById(MODAL && MODAL.a); if (!a) return; const why = ((document.getElementById('odds_why') || {}).value || '').trim(), ms = moneyStage(a), def = oddsDefault(a);
@@ -8972,6 +9081,13 @@ const qStart = () => { const d = new Date(TODAY + 'T12:00:00'); return `${d.getF
 /* every recruitment client has an account; keep names and grades in step */
 function ensureAccounts() {
   S.accounts = S.accounts || []; S.deals = S.deals || [];
+  /* once: every opportunity named Company - Country - Role (or Wide scope) */
+  if (!S.settings.oppNames3) { S.settings.oppNames3 = TODAY;
+    for (const d of S.deals) { if (/ - /.test(d.title || '')) continue; const a = (S.accounts || []).find(x => x.id === d.accountId); if (!a) continue;
+      const t = String(d.title || '').trim(), svc = new Set([...services(), d.service].filter(Boolean).map(x => x.toLowerCase()));
+      let role = d.role || (t && t.toLowerCase() !== a.name.toLowerCase() && !svc.has(t.toLowerCase()) ? t.replace(new RegExp('^' + a.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[·-]?\\s*', 'i'), '').trim() : '');
+      const ct = ctryCanon(d.market || a.market || ''); if (role && ct && role.toLowerCase() === ct.toLowerCase()) role = '';
+      d.title = [a.name, ct || 'Country?', role || 'Wide scope'].join(' - '); if (ct && !d.market) d.market = ct; } }
   for (const c of S.clients) {
     let a = S.accounts.find(x => x.clientId === c.id);
     if (!a) {
@@ -9273,13 +9389,14 @@ function dealsHTML() {
     const recent = x => x.e.date && x.e.date >= addDays(TODAY, -21);
     const G = { _today: { l: 'Action today', sub: 'overdue or due today', f: x => urg(x.d) <= 1, sort: (p, q) => urg(p.d) - urg(q.d) || (q.e.score - p.e.score) },
       _react: { l: 'They reacted', sub: 'replied, accepted or spoke, last 3 weeks', f: x => early(x) && x.e.n > 0 && recent(x), sort: (p, q) => (q.e.date || '').localeCompare(p.e.date || '') || q.e.score - p.e.score },
+      _new: { l: 'Recently added', sub: 'new in the last 14 days', f: x => (x.d.created || '') >= addDays(TODAY, -14), sort: (p, q) => (q.d.created || '').localeCompare(p.d.created || '') },
       _meet: { l: 'Meetings coming up', sub: 'booked, from today', f: x => isISO(x.d.meetOn) && x.d.meetOn >= TODAY, sort: (p, q) => p.d.meetOn.localeCompare(q.d.meetOn) },
       _none: { l: 'No next step', sub: 'open, nothing planned', f: x => !x.t && !(isISO(x.d.meetOn) && x.d.meetOn >= TODAY), sort: (p, q) => q.e.score - p.e.score },
       _quiet: { l: 'Gone quiet', sub: 'no reaction for 3+ weeks', f: x => x.m.level === 'quiet', sort: (p, q) => (p.e.date || '').localeCompare(q.e.date || '') } };
     const cnt = k => all.filter(G[k].f).length, cur = sel.s || (cnt('_today') ? '_today' : cnt('_react') ? '_react' : '_meet');
     const tile = k => `<button class="bo-tile ${cur === k ? 'on' : ''} bk-${k.slice(1)}" data-act="bdov" data-m="${esc(scope)}" data-s="${k}"><span class="bo-n">${cnt(k)}</span><span class="bo-l">${G[k].l}</span><span class="bo-s">${G[k].sub}</span></button>`;
     const row = x => { const c = x.e.c || dealCo(x.d), last = x.e.last; return `<div class="bo-row clickrow dk-${x.t ? dueK(x.t.due) : 'none'}" data-act="bddeal" data-id="${x.d.id}" data-ctx="bdopp">
-      <div class="bo-co"><b>${esc(x.a.name || '?')}</b><span>${esc([c && c.name, c && c.title].filter(Boolean).join(' · ') || '')}</span></div>
+      <div class="bo-co"><b>${esc(x.a.name || '?')}</b>${(t1 => `<span title="${esc(t1)}">${esc(t1)}</span>`)([c && c.name, c && c.title].filter(Boolean).join(' · ') || '')}</div>
       <div class="bo-st"><span class="chip">${esc(dealStage(x.d).label)}</span>${scope ? '' : `<span class="bo-mk">${esc(mkOf(x))}</span>`}</div>
       <div class="bo-last">${moBadge(x.m, true)}${last ? `<span>${esc(ltx(last))} · ${fmtDate(last.date)}</span>` : '<span class="muted">No reaction yet</span>'}</div>
       <div class="bo-next">${x.t ? `${esc(ttx(x.t))} ${duePill(x.t.due)}` : isISO(x.d.meetOn) && x.d.meetOn >= TODAY ? `Meeting ${meetChip(x.d)}` : '<span class="dcn-none">No next step</span>'}</div></div>`; };
@@ -9289,7 +9406,7 @@ function dealsHTML() {
     const funnel = st.map(sg => { const n = all.filter(x => x.d.stage === sg.id).length; return `<button class="bo-bar ${cur === sg.id ? 'on' : ''} ${late(sg.id) ? 'late' : ''}" data-act="bdov" data-m="${esc(scope)}" data-s="${esc(sg.id)}"><span class="bo-bl">${esc(sg.label)}</span><span class="bo-bt"><span style="width:${n ? Math.max(6, n / maxSt * 100) : 0}%"></span></span><span class="bo-bn">${n}</span></button>`; }).join('');
     const meets = all0.filter(x => (!scope || mkOf(x) === scope) && isISO(x.d.meetOn) && x.d.meetOn >= TODAY).sort((p, q) => p.d.meetOn.localeCompare(q.d.meetOn)).slice(0, 5);
     const scopeBar = mks.length > 1 ? `<div class="bo-scope segc"><button class="${!scope ? 'on' : ''}" data-act="bdovm" data-m="">All countries <small>${all0.length}</small></button>${mks.map(mk => `<button class="${scope === mk ? 'on' : ''}" data-act="bdovm" data-m="${esc(mk)}">${esc(mk)} <small>${all0.filter(x => mkOf(x) === mk).length}</small></button>`).join('')}</div>` : '';
-    return `${scopeBar}<div class="bo-tiles">${['_today', '_react', '_meet', '_none', '_quiet'].map(tile).join('')}</div>
+    return `${scopeBar}<div class="bo-tiles">${['_today', '_react', '_new', '_meet', '_none', '_quiet'].map(tile).join('')}</div>
       <div class="bo-grid"><section class="bo-main glass"><div class="bo-h"><h2>${esc(title)} <span class="count">${xs.length}</span></h2>${scope ? `<span class="small muted">${esc(scope)}</span>` : ''}${scope ? `<button class="btn sm quiet" data-act="bdsel" data-m="${esc(scope)}" data-a="" style="margin-left:auto">Open the ${esc(scope)} board</button>` : ''}</div>
         ${xs.length ? xs.slice(0, BDOVN).map(row).join('') + (xs.length > BDOVN ? `<button class="btn sm quiet" data-act="bdovmore" style="margin:8px 12px 12px">Show ${Math.min(50, xs.length - BDOVN)} more of ${xs.length - BDOVN}</button>` : '') : `<div class="bo-empty">${cur === '_today' ? 'Nothing due today. ' : ''}Nothing here right now.</div>`}</section>
         <aside class="bo-side"><section class="glass bo-card"><div class="bo-h"><h3>Pipeline</h3><span class="small muted">${all.length} open</span></div><div class="bo-bars">${funnel}</div></section>
@@ -9572,7 +9689,7 @@ function bdTasksHTML() {
   const groups = new Map(); for (const t of list) { const a = accById((dealById(t.dealId) || {}).accountId); if (!a) continue; if (!groups.has(a.id)) groups.set(a.id, { a, ts: [] }); groups.get(a.id).ts.push(t); }
   const gs = [...groups.values()].map(g => (g.ts.sort((x, y) => (x.due || '9').localeCompare(y.due || '9')), g)).sort((x, y) => (x.ts[0].due || '9').localeCompare(y.ts[0].due || '9') || x.a.name.localeCompare(y.a.name));
   const seg = (v, l, n) => `<button class="${BTF === v ? 'on' : ''}" data-act="btf" data-v="${v}">${l} <span class="muted">${n}</span></button>`;
-  return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">On top: everything due today, across all companies. Below: per company, every contact you are working. Click a name for the contact card.</div></div></div>
+  return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">On top: everything due today, across all companies. Below: per company, every contact you are working. Click a name for the contact card.</div></div><button class="btn primary big" data-act="addtask">Add task</button></div>
     ${(td => `<section class="glass btgroup bttoday"><div class="btg-h"><h2 style="margin:0;font-size:17px">To do today</h2><span class="muted small">${td.length ? `${td.length} task${td.length === 1 ? '' : 's'} across ${new Set(td.map(t => (dealById(t.dealId) || {}).accountId)).size} compan${new Set(td.map(t => (dealById(t.dealId) || {}).accountId)).size === 1 ? 'y' : 'ies'}, late first` : 'Nothing due today. Nice.'}</span></div>
       ${td.map(t => { const d = dealById(t.dealId) || {}, a = accById(d.accountId) || {}, c = t.coId ? coById(a.id, t.coId) : null, l = c ? coLast(c, d.id) : null;
         return `<div class="tdrow"><button class="tcheck" data-act="bdtaskdone" data-t="${t.id}" title="Done"></button><button class="td-acc" data-act="bdacc" data-id="${a.id}">${esc(a.name || '?')}</button><div class="td-m"><div class="td-t">${c ? `<button class="tname" data-act="bdco" data-k="${a.id}:${c.id}">${esc(c.name)}</button><span class="muted">: </span>` : ''}${esc(ttx(t))}</div><div class="td-s"><button class="tname" style="font-weight:500" data-act="bddeal" data-id="${d.id}">${esc(d.title || 'Opportunity')}</button> · ${esc(dealStage(d).label)}${l ? ` · last: ${esc(ltx(l))}, ${fmtDate(l.date)}` : ''}</div></div>${duePill(t.due)}<details class="menu"><summary class="ib" title="Move">⋯</summary><div class="pop"><button data-act="edittask" data-t="${t.id}">Edit task or date</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="1">Tomorrow</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="3">In 3 days</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="7">Next week</button><button data-act="bdtaskdel" data-t="${t.id}">Delete</button></div></details></div>`; }).join('')}</section>`)(all.filter(t => t.due && t.due <= TODAY).sort((x, y) => x.due.localeCompare(y.due) || ((accById((dealById(x.dealId) || {}).accountId) || {}).name || '').localeCompare((accById((dealById(y.dealId) || {}).accountId) || {}).name || '')))}
@@ -9611,7 +9728,7 @@ function bulkHTML(m) { const what = m.w, cols = BULK_COLS[what], rows = bulkPars
   return `<h3>Add ${what === 'acc' ? 'companies' : 'contacts'} in bulk</h3><p class="small muted" style="margin-top:-6px">Copy rows from Excel, Sales Navigator or a list and paste them here, one per line. Columns: <b>${cols.map(c => c[1]).join(', ')}</b>. A header row is recognised, so the order doesn't matter then. Or load a CSV file.</p>
     <div class="fgrid" style="margin-bottom:8px">${what === 'co' ? `<label class="field">Company for rows without one<select class="inp" data-act-change="bulkset" data-k="acc"><option value="">None: create from the Company column</option>${S.accounts.filter(x => isBD(x) || x.status === 'client').sort((x, y) => x.name.localeCompare(y.name)).map(x => `<option value="${x.id}" ${m.acc === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label>` : ''}
       <label class="field">Country for new companies<input class="inp" data-ctry autocomplete="off" data-act-change="bulkset" data-k="market" value="${esc(m.market || '')}" placeholder="e.g. Netherlands"><datalist id="bkmk">${mk.map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>
-      <label class="field">Or load a file<input type="file" class="inp" accept=".csv,.txt,.tsv" data-act-change="bulkfile"></label></div>
+      <label class="field">Or load a file<input type="file" class="inp" accept=".csv,.txt,.tsv" data-act-change="bulkfile"></label></div><div class="small" style="margin:-2px 0 8px">Have a full Excel file? <button class="tname" data-act="xlopen">Import it as a whole</button>: sheets, columns and matching are done for you.</div>
     <textarea class="inp" id="bulk_txt" rows="7" style="width:100%;font-family:ui-monospace,monospace;font-size:12.5px" placeholder="${what === 'acc' ? 'Company, Country, Sector, Website&#10;Brainvest, Netherlands, Finance, brainvest.nl&#10;EDSN, Netherlands, Energy' : 'Name, Title, Company, Email, Phone, LinkedIn&#10;Lisa de Vries, HR Director, Brainvest, lisa@brainvest.nl&#10;Tom Bakker, Head of Talent, EDSN'}">${esc(m.text || '')}</textarea>
     <div class="acts" style="justify-content:flex-start;margin:6px 0 4px"><button class="btn sm" data-act="bulkcheck">Check the list</button><span class="small muted">${rows.length ? `${rows.length} row${rows.length > 1 ? 's' : ''}: <b>${nNew}</b> to add${rows.length - nNew ? `, ${rows.length - nNew} skipped` : ''}` : ''}</span></div>
     ${rows.length ? `<div style="max-height:240px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table class="rp-t" style="margin:0"><thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join('')}<th></th></tr></thead><tbody>${rows.map((o, i) => `<tr style="${st[i][0] !== 'new' ? 'opacity:.5' : ''}">${cols.map(([k]) => `<td>${esc(o[k] || '')}</td>`).join('')}<td class="small ${st[i][0] === 'bad' ? 'warn' : 'muted'}" style="white-space:nowrap">${st[i][1]}</td></tr>`).join('')}</tbody></table></div>` : ''}
@@ -9654,7 +9771,7 @@ function contactsHTML() {
   const list = base.filter(({ c }) => !COF.st.length || COF.st.includes((stOf.get(c) || { s: NOTYET }).s))
     .sort((x, y) => COF.st.length ? ((stOf.get(x.c) || {}).date || '').localeCompare((stOf.get(y.c) || {}).date || '') || (x.c.name || '').localeCompare(y.c.name || '') : (coOpps(y.a, y.c).filter(d => d.outcome === 'open').length - coOpps(x.a, x.c).filter(d => d.outcome === 'open').length) || (x.c.name || '').localeCompare(y.c.name || ''));
   const seg = (v, l) => `<button class="${COF.who === v ? 'on' : ''}" data-act="cof" data-v="${v}">${l}</button>`;
-  return `<div class="thead"><div class="thead-l"><h1>Contacts</h1><div class="sub">Everyone you talk to at prospects and clients. Click a name for their card.</div></div><span style="display:flex;gap:8px"><button class="btn big ${COF.sel ? 'on' : ''}" data-act="comulti" title="Select contacts to send them an email sequence through Apollo">${COF.sel ? '✓ Selecting' : 'Select'}</button><button class="btn big" data-act="bdbulk" data-w="co">Add in bulk</button><button class="btn primary big" data-act="bdcaopen">Add contact</button></span></div>
+  return `<div class="thead"><div class="thead-l"><h1>Contacts</h1><div class="sub">Everyone you talk to at prospects and clients. Click a name for their card.</div></div><span style="display:flex;gap:8px"><button class="btn big ${COF.sel ? 'on' : ''}" data-act="comulti" title="Select contacts to send them an email sequence through Apollo">${COF.sel ? '✓ Selecting' : 'Select'}</button><button class="btn big" data-act="bdbulk" data-w="co">Add in bulk</button><button class="btn big" data-act="xlopen" title="Upload an Excel or CSV file with companies and contacts">Import Excel</button><button class="btn primary big" data-act="bdcaopen">Add contact</button></span></div>
     <div class="tbar"><div class="segc">${seg('', 'All')}${seg('bd', 'Prospects')}${seg('client', 'Clients')}${seg('inactive', 'Inactive' + (allContacts().filter(x => x.c.inactive).length ? ' ' + allContacts().filter(x => x.c.inactive).length : ''))}</div>
       <select class="inp" style="width:auto" data-act-change="bdwizcofm"><option value="">All countries</option>${bdMarkets().map(m => `<option ${COF.market === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>
       <span class="cosw"><input id="coq" class="inp" placeholder="Search name, title, company or email" value="${esc(COF.q)}" autocomplete="off" spellcheck="false">${q && list.length ? `<div class="cosugg" role="listbox">${list.slice(0, 6).map(({ a, c }, i) => `<button class="${i === 0 ? 'on' : ''}" data-act="bdco" data-k="${coKey(a, c)}" role="option"><b>${esc(c.name || '?')}</b><span>${esc([c.title || (c.profile || {}).role, a.name].filter(Boolean).join(' · '))}</span></button>`).join('')}${list.length > 6 ? `<div class="small muted" style="padding:4px 10px">${list.length - 6} more below</div>` : ''}</div>` : ''}</span></div>
@@ -9863,6 +9980,159 @@ const CAMP_ACT = {
 };
 Object.assign(ACT, CAMP_ACT);
 
+/* ===== Import companies and contacts from Excel (.xlsx) or CSV =====
+   Finds the right sheets and columns itself, matches companies to existing accounts,
+   asks when a name only looks like an existing account, and never adds what a colleague already has. */
+let XL = null;
+async function zipFiles(buf, want) { const u8 = new Uint8Array(buf), dv = new DataView(buf), out = {}; let e = u8.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('not a zip');
+  const n = dv.getUint16(e + 10, true); let q = dv.getUint32(e + 16, true);
+  for (let i = 0; i < n; i++) { const method = dv.getUint16(q + 10, true), csize = dv.getUint32(q + 20, true), nl = dv.getUint16(q + 28, true), xl = dv.getUint16(q + 30, true), cl = dv.getUint16(q + 32, true), lho = dv.getUint32(q + 42, true), name = new TextDecoder().decode(u8.subarray(q + 46, q + 46 + nl));
+    q += 46 + nl + xl + cl; if (!want(name)) continue;
+    const start = lho + 30 + dv.getUint16(lho + 26, true) + dv.getUint16(lho + 28, true), data = u8.subarray(start, start + csize);
+    out[name] = method === 0 ? new TextDecoder().decode(data) : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+  return out; }
+const xmlTxt = s => String(s || '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (m, d) => String.fromCharCode(+d)).replace(/&amp;/g, '&');
+const colIdx = ref => { const m = /^([A-Z]+)/.exec(ref || ''); if (!m) return -1; let n = 0; for (const ch of m[1]) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+async function readXlsx(buf) { const f = await zipFiles(buf, n => /^xl\/(workbook\.xml|sharedStrings\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^/]+\.xml)$/.test(n));
+  const ss = []; for (const m of (f['xl/sharedStrings.xml'] || '').matchAll(/<si>([\s\S]*?)<\/si>/g)) ss.push(xmlTxt([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x => x[1]).join('')));
+  const rels = {}; for (const m of (f['xl/_rels/workbook.xml.rels'] || '').matchAll(/<Relationship\b[^>]*>/g)) { const id = /Id="([^"]+)"/.exec(m[0]), t = /Target="([^"]+)"/.exec(m[0]); if (id && t) rels[id[1]] = t[1].replace(/^\/?xl\//, ''); }
+  const sheets = [];
+  for (const m of (f['xl/workbook.xml'] || '').matchAll(/<sheet\b[^>]*>/g)) { const nm = /name="([^"]*)"/.exec(m[0]), rid = /r:id="([^"]+)"/.exec(m[0]) || /\bid="([^"]+)"/.exec(m[0]); if (!nm || !rid) continue;
+    const xml = f['xl/' + rels[rid[1]]]; if (!xml) continue; const rows = [];
+    for (const r of xml.matchAll(/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g)) { const row = []; let k = 0;
+      for (const c of (r[1] || '').matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) { const at = c[1], ref = /r="([A-Z]+\d+)"/.exec(at), t = (/t="(\w+)"/.exec(at) || [])[1] || '', body = c[2] || '';
+        const ix = ref ? colIdx(ref[1]) : k; k = ix + 1; let v = '';
+        if (t === 'inlineStr') v = xmlTxt([...body.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x => x[1]).join(''));
+        else { const vv = /<v>([\s\S]*?)<\/v>/.exec(body); v = vv ? (t === 's' ? ss[+vv[1]] || '' : xmlTxt(vv[1])) : ''; }
+        row[ix] = String(v).trim(); }
+      rows.push(Array.from(row, x => x || '')); }
+    sheets.push({ name: xmlTxt(nm[1]), rows }); }
+  return sheets; }
+function csvRows(text) { const t = String(text || '').replace(/^﻿/, ''), first = t.split(/\r?\n/)[0] || '', sep = (first.match(/\t/g) || []).length > (first.match(/;/g) || []).length ? '\t' : (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < t.length; i++) { const ch = t[i];
+    if (q) { if (ch === '"' && t[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; continue; }
+    if (ch === '"') q = true; else if (ch === sep) { row.push(cur.trim()); cur = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cur.trim()); rows.push(row); row = []; cur = ''; } else cur += ch; }
+  if (cur || row.length) { row.push(cur.trim()); rows.push(row); } return rows; }
+
+/* what Nimble can take, and the column names that usually hold it */
+const XL_F = [
+  ['company', 'Company', 'a', ['company', 'company name', 'account', 'account name', 'organisation', 'organization', 'target account', 'current employer', 'employer', 'target accounts', 'client']],
+  ['country', 'Country', 'a', ['country', 'market', 'countries covered', 'countries', 'region', 'location country']],
+  ['sector', 'Sector', 'a', ['sector', 'industry', 'vertical']],
+  ['website', 'Website', 'a', ['website', 'domain', 'company website', 'url', 'web']],
+  ['grade', 'Priority (A/B/C)', 'a', ['priority', 'grade', 'tier', 'account priority']],
+  ['rel', 'Relationship', 'a', ['relationship', 'account status', 'client status']],
+  ['owner', 'Owner', 'a', ['account owner', 'owner', 'contact owner', 'assigned to']],
+  ['about', 'About the company', 'a', ['hiring pain', 'h&co opportunity', 'suggested entry wedge', 'about', 'company notes', 'description']],
+  ['name', 'Contact name', 'c', ['contact name', 'full name', 'name', 'contact', 'person']],
+  ['first', 'First name', 'c', ['first name', 'firstname', 'given name']],
+  ['last', 'Last name', 'c', ['last name', 'lastname', 'surname', 'family name']],
+  ['title', 'Job title', 'c', ['current title', 'job title', 'title', 'position', 'role title', 'headline']],
+  ['email', 'Email', 'c', ['email', 'e-mail', 'email address', 'work email', 'inferred email']],
+  ['phone', 'Phone', 'c', ['phone', 'mobile', 'telephone', 'phone number', 'direct dial']],
+  ['linkedin', 'LinkedIn', 'c', ['direct linkedin', 'linkedin', 'linkedin url', 'linkedin profile', 'profile url']],
+  ['status', 'Prospecting status', 'c', ['prospecting status', 'crm status', 'lead status', 'status']],
+  ['notes', 'Notes', 'c', ['notes', 'response / outcome', 'comments', 'remarks']]];
+const xlNorm = h => String(h || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[_:]/g, ' ').replace(/\s+/g, ' ').trim();
+function xlGuess(headers) { const map = {}, used = new Set(), H = headers.map(xlNorm);
+  for (const pass of [0, 1]) for (const [k, , , syn] of XL_F) { if (map[k] != null && k !== 'about') continue;
+    for (const s of syn) { const i = H.findIndex((h, j) => !used.has(j) && h && (pass ? h.startsWith(s + ' ') || h.endsWith(' ' + s) : h === s)); if (i < 0) continue;
+      if (k === 'about') { (map.about = map.about || []).push(i); used.add(i); continue; } map[k] = i; used.add(i); break; } }
+  if (map.about && !map.about.length) delete map.about; return map; }
+function xlSheet(name, rows) { let best = -1, bs = 0;
+  for (let i = 0; i < Math.min(rows.length, 20); i++) { const filled = rows[i].filter(Boolean).length; if (filled < 2) continue; const g = xlGuess(rows[i]), s = Object.keys(g).length + (g.company != null ? 1 : 0) + (g.name != null || g.first != null ? 1 : 0); if (s > bs) { bs = s; best = i; } }
+  if (best < 0 || bs < 3) return { name, kind: 'skip', why: 'no table found', rows: 0, on: false };
+  const headers = rows[best].map(x => x || ''), map = xlGuess(headers), H = headers.map(xlNorm), data = rows.slice(best + 1).filter(r => r.some(Boolean) && !r.every(v => !v || /^=/.test(v)));
+  const log = H.some(h => /^(date|activity)$/.test(h)) && H.includes('activity'), dash = /dashboard|summary|instructions|read ?me/i.test(name);
+  const hasC = map.name != null || map.first != null, hasA = map.company != null;
+  const kind = log ? 'log' : dash ? 'skip' : hasC ? 'co' : hasA ? 'acc' : 'skip';
+  return { name, kind, headers, map, data, rows: data.length, on: kind === 'co' || kind === 'acc', why: log ? 'an activity log: not imported' : dash ? 'a dashboard: not imported' : kind === 'skip' ? 'no company or contact column' : '' }; }
+async function xlLoad(file) { const buf = await file.arrayBuffer(); let sheets;
+  if (/\.xlsx$|\.xlsm$/i.test(file.name)) sheets = await readXlsx(buf);
+  else if (/\.xls$/i.test(file.name)) throw new Error('old .xls: save it as .xlsx in Excel first');
+  else sheets = [{ name: file.name, rows: csvRows(new TextDecoder().decode(buf)) }];
+  const ss = sheets.map(s => xlSheet(s.name, s.rows)), owners = new Set();
+  for (const s of ss) if (s.on && s.map.owner != null) for (const r of s.data) if (r[s.map.owner]) owners.add(r[s.map.owner]);
+  const me = firstName(S.settings.userName || '').toLowerCase(), mine = [...owners].find(o => o.toLowerCase() === me || o.toLowerCase().startsWith(me + ' '));
+  XL = { file: file.name, sheets: ss, owners: [...owners].sort(), owner: owners.size > 1 && mine ? mine : '', ans: {}, open: '' }; }
+
+/* similar company names: spelled a bit differently, a suffix more or less */
+const lev = (a, b) => { if (a === b) return 0; const m = a.length, n = b.length; if (!m || !n) return m || n; let p = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; };
+const xlSqz = k => k.replace(/[^a-z0-9]/g, '');
+function xlLike(k, list) { const s = xlSqz(k); if (s.length < 3) return null; let best = null, bv = 0;
+  for (const x of list) { const t = xlSqz(x.key); if (!t || t === s) continue; let v = 1 - lev(s, t) / Math.max(s.length, t.length);
+    const short = s.length < t.length ? s : t, long = s.length < t.length ? t : s; const wa = k.split(/[^a-z0-9]+/).filter(Boolean), wb = x.key.split(/[^a-z0-9]+/).filter(Boolean), ws = wa.length <= wb.length ? wa : wb, wl = wa.length <= wb.length ? wb : wa, tail = ws.length && ws.join(' ') === wl.slice(-ws.length).join(' ') && ws.join('').length >= 4;
+    if (short.length >= 4 && long.startsWith(short) || tail) v = Math.max(v, .86); else if (v >= .8 && short.length < 6 && !long.startsWith(short.slice(0, 2))) v = 0;
+    if (v > bv) { bv = v; best = x; } }
+  return bv >= .8 ? best : null; }
+
+/* turn the sheets into a plan: which companies and people, new or existing, and what to ask */
+function xlPlan() { if (!XL) return null; const P = new Map(), skip = { noCo: 0, owner: 0 }, firstC = v => ctryCanon(String(v || '').split(/[;,|/]/)[0].trim()) || String(v || '').split(/[;,|/]/)[0].trim();
+  const grade = v => { const x = String(v || '').trim().toUpperCase(); return /^[ABC]$/.test(x) ? x : /^(HIGH|1|TOP)/.test(x) ? 'A' : /^(LOW|3)/.test(x) ? 'C' : /^(MED|2)/.test(x) ? 'B' : ''; };
+  for (const s of XL.sheets) { if (!s.on) continue; const g = (r, k) => s.map[k] == null ? '' : String(r[s.map[k]] || '').trim();
+    for (const r of s.data) { if (XL.owner && s.map.owner != null && g(r, 'owner') && g(r, 'owner') !== XL.owner) { skip.owner++; continue; }
+      const co = g(r, 'company').split(/\s*[;|]\s*/)[0]; if (!co) { skip.noCo++; continue; } const key = accKey(co); if (!key) { skip.noCo++; continue; }
+      let A = P.get(key); if (!A) P.set(key, A = { key, name: co, countries: [], sector: '', website: '', grade: '', rel: '', about: [], cos: new Map() });
+      const ct = firstC(g(r, 'country')); if (ct && !A.countries.includes(ct)) A.countries.push(ct);
+      for (const k of ['sector', 'website']) if (!A[k] && g(r, k)) A[k] = g(r, k); if (!A.grade) A.grade = grade(g(r, 'grade')); if (!A.rel) A.rel = g(r, 'rel');
+      for (const i of s.map.about || []) { const v = String(r[i] || '').trim(); if (v && !A.about.some(x => x[1] === v)) A.about.push([s.headers[i], v]); }
+      const nm = g(r, 'name') || [g(r, 'first'), g(r, 'last')].filter(Boolean).join(' '); if (!nm || s.kind === 'acc') continue;
+      const li = liKey(g(r, 'linkedin')), em = g(r, 'email').toLowerCase(), ck = li && li.length > 12 ? 'li:' + li : em ? 'em:' + em : 'nm:' + coNorm(nm).trim();
+      let C = A.cos.get(ck); if (!C) A.cos.set(ck, C = { name: nm, title: '', email: '', phone: '', linkedin: '', market: ct, notes: [] });
+      for (const k of ['title', 'email', 'phone', 'linkedin']) if (!C[k] && g(r, k)) C[k] = g(r, k); if (!C.market && ct) C.market = ct;
+      if (g(r, 'status') && !/^(not contacted|target|new|-|n\/a)$/i.test(g(r, 'status')) && !C.notes.some(x => /^Status/.test(x))) C.notes.push('Status in ' + XL.file.replace(/\.\w+$/, '') + ': ' + g(r, 'status')); if (g(r, 'notes') && !C.notes.includes(g(r, 'notes'))) C.notes.push(g(r, 'notes')); } }
+  /* match against what is already in Nimble, and what colleagues have */
+  const tb = teamBD(), mineK = new Map(S.accounts.map(a => [accKey(a.name), a])), theirs = new Map(); for (const x of tb) if (!x.mine && !theirs.has(x.key)) theirs.set(x.key, x);
+  const mineL = S.accounts.map(a => ({ key: accKey(a.name), a })), theirL = [...theirs.values()];
+  const coTheirs = new Set(); for (const x of tb) if (!x.mine) for (const c of x.contacts) { if (c.email) coTheirs.add('em:' + c.email); if (c.li && c.li.length > 12) coTheirs.add('li:' + c.li); coTheirs.add('nm:' + coNorm(c.name).trim() + '@' + x.key); }
+  const out = { accs: [], ask: [], clash: [], skip, nNew: 0, nUpd: 0, cNew: 0, cUpd: 0, cClash: 0 };
+  for (const A of P.values()) { A.exist = mineK.get(A.key) || null; A.clash = !A.exist && theirs.get(A.key) || null;
+    if (!A.exist && !A.clash) { const lm = xlLike(A.key, mineL), lt = !lm && xlLike(A.key, theirL); if (lm || lt) { const q = { key: A.key, name: A.name, to: lm ? lm.a.name : lt.acc.name, toId: lm ? lm.a.id : '', theirs: lt ? lt.ownerName : '' }; out.ask.push(q); const an = XL.ans[A.key];
+      if (an === 'same') { if (lm) A.exist = lm.a; else A.clash = lt; } else if (an !== 'new') A.wait = true; } }
+    if (A.clash) { out.clash.push(A); continue; } out.accs.push(A);
+    if (A.exist) out.nUpd++; else if (!A.wait) out.nNew++;
+    for (const C of A.cos.values()) { const li = liKey(C.linkedin), em = C.email.toLowerCase(); if ((em && coTheirs.has('em:' + em)) || (li && li.length > 12 && coTheirs.has('li:' + li)) || coTheirs.has('nm:' + coNorm(C.name).trim() + '@' + A.key)) { C.clash = true; out.cClash++; continue; }
+      C.ex = A.exist ? (A.exist.contacts || []).find(x => (em && String(x.email || '').toLowerCase() === em) || (li && li.length > 12 && liKey(x.linkedin) === li) || coNorm(x.name).trim() === coNorm(C.name).trim()) : null;
+      if (C.ex) out.cUpd++; else if (!A.wait) out.cNew++; } }
+  out.wait = out.ask.filter(q => !XL.ans[q.key]).length; return out; }
+
+function xlHTML(m) {
+  if (!XL) return `<h3>Import from Excel</h3><p class="small muted" style="margin-top:-6px">Upload a spreadsheet with companies, contacts or both. Nimble finds the right sheets and columns itself, matches companies you already have, and asks when a name only looks like one of yours.</p>
+    <label class="xl-drop"><input type="file" accept=".xlsx,.xlsm,.csv,.tsv,.txt" data-act-change="xlfile" hidden><b>Choose a file</b><span>Excel (.xlsx) or CSV. One row per company, per contact, or per contact with their company.</span></label>
+    <div class="xl-need small"><b>The least Nimble needs:</b> a company name column. For contacts also a name column (or first and last name). Country, sector, website, priority, title, email, phone and LinkedIn are picked up when they are there.</div>
+    ${m.err ? `<div class="warn small" style="margin-top:8px">${esc(m.err)}</div>` : ''}${m.busy ? '<div class="small muted" style="margin-top:8px">Reading the file…</div>' : ''}
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button></div>`;
+  const pl = xlPlan(), on = XL.sheets.filter(s => s.on), noCo = on.length && on.every(s => s.map.company == null);
+  const sel = (s, k, multi) => `<select class="inp sm" data-act-change="xlmap" data-s="${XL.sheets.indexOf(s)}" data-k="${k}"><option value="">Not in the file</option>${s.headers.map((h, i) => h ? `<option value="${i}" ${(multi ? (s.map[k] || []).includes(i) : s.map[k] === i) ? 'selected' : ''}>${esc(h)}</option>` : '').join('')}</select>`;
+  const kindL = { acc: 'Companies', co: 'Contacts and their companies', log: 'Activity log', skip: 'Not used' };
+  const sheetRows = XL.sheets.map((s, i) => `<div class="xl-sh ${s.on ? 'on' : ''}"><label class="check"><input type="checkbox" data-act-change="xlsheet" data-s="${i}" ${s.on ? 'checked' : ''} ${s.kind === 'skip' && !s.headers ? 'disabled' : ''}> <b>${esc(s.name)}</b></label><span class="small muted">${s.headers ? `${s.rows} row${s.rows === 1 ? '' : 's'} · ${kindL[s.kind]}` : ''}${s.why ? ' · ' + esc(s.why) : ''}</span>${s.on ? `<button class="btn sm quiet" data-act="xlcols" data-s="${i}">${XL.open === String(i) ? 'Hide columns' : 'Check columns'}</button>` : ''}</div>
+    ${s.on && XL.open === String(i) ? `<div class="xl-map">${XL_F.filter(f => s.kind === 'co' || f[2] === 'a').map(([k, l]) => k === 'about' ? '' : `<label class="small">${l}${sel(s, k)}</label>`).join('')}</div>` : ''}`).join('');
+  const ownerSel = XL.owners.length > 1 ? `<label class="field xl-own">Only rows where the owner is<select class="inp" data-act-change="xlowner"><option value="">Everyone (${XL.owners.length} owners)</option>${XL.owners.map(o => `<option ${XL.owner === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></label>` : '';
+  const asks = pl.ask.length ? `<div class="xl-ask"><div class="xl-h"><b>Same company or a new one?</b><span class="small muted">${pl.ask.length} name${pl.ask.length === 1 ? '' : 's'} in the file look${pl.ask.length === 1 ? 's' : ''} like a company already in Nimble</span><span class="xl-all"><button class="btn sm quiet" data-act="xlall" data-v="same">All the same</button><button class="btn sm quiet" data-act="xlall" data-v="new">All new</button></span></div>
+    <div class="xl-q">${pl.ask.map(q => { const an = XL.ans[q.key]; return `<div class="xl-qr ${an ? 'done' : ''}"><span><b>${esc(q.name)}</b> <span class="muted">in the file</span></span><span class="xl-eq">≈</span><span><b>${esc(q.to)}</b> <span class="muted">${q.theirs ? esc(firstName(q.theirs)) + "'s account" : 'in Nimble'}</span></span><span class="segc"><button class="${an === 'same' ? 'on' : ''}" data-act="xlans" data-k="${esc(q.key)}" data-v="same">Same company</button><button class="${an === 'new' ? 'on' : ''}" data-act="xlans" data-k="${esc(q.key)}" data-v="new">New company</button></span></div>`; }).join('')}</div></div>` : '';
+  const clash = pl.clash.length || pl.cClash ? `<details class="xl-cl small"><summary><b>${pl.clash.length ? `${pl.clash.length} compan${pl.clash.length === 1 ? 'y' : 'ies'}` : ''}${pl.clash.length && pl.cClash ? ' and ' : ''}${pl.cClash ? `${pl.cClash} contact${pl.cClash === 1 ? '' : 's'}` : ''} left out:</b> a colleague already has ${pl.clash.length + pl.cClash === 1 ? 'it' : 'them'}. Work on ${pl.clash.length + pl.cClash === 1 ? 'it' : 'them'} together instead.</summary><div class="xl-cll">${pl.clash.map(A => `${esc(A.name)} <span class="muted">(${esc(firstName(A.clash.ownerName))})</span>`).join(', ')}</div></details>` : '';
+  const sum = `<div class="xl-sum"><div><b>${pl.nNew}</b><span>new compan${pl.nNew === 1 ? 'y' : 'ies'}</span></div><div><b>${pl.nUpd}</b><span>already in Nimble, details added</span></div><div><b>${pl.cNew}</b><span>new contact${pl.cNew === 1 ? '' : 's'}</span></div><div><b>${pl.cUpd}</b><span>contact${pl.cUpd === 1 ? '' : 's'} you already have</span></div></div>
+    ${pl.skip.noCo || pl.skip.owner ? `<div class="small muted">${[pl.skip.noCo ? `${pl.skip.noCo} row${pl.skip.noCo === 1 ? '' : 's'} without a company skipped` : '', pl.skip.owner ? `${pl.skip.owner} row${pl.skip.owner === 1 ? '' : 's'} of other owners skipped` : ''].filter(Boolean).join(' · ')}</div>` : ''}`;
+  const n = pl.nNew + pl.nUpd + pl.cNew, ready = n && !pl.wait && !noCo;
+  return `<h3>Import ${esc(XL.file)}</h3><p class="small muted" style="margin-top:-6px">Nimble found these sheets. Tick what to import; open a sheet's columns to change what goes where.</p>
+    <div class="xl-shs">${sheetRows}</div>${noCo ? `<div class="warn small" style="margin:8px 0">Nimble needs a company name column to import. Open <b>Check columns</b> and pick which column has the company.</div>` : ''}
+    ${ownerSel}${asks}${clash}${sum}
+    <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="xlreset" style="margin-right:auto">Other file</button><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="xlgo" ${ready ? '' : 'disabled'}>${pl.wait ? `Answer the ${pl.wait} question${pl.wait === 1 ? '' : 's'} first` : `Import ${pl.nNew + pl.nUpd} compan${pl.nNew + pl.nUpd === 1 ? 'y' : 'ies'} and ${pl.cNew} contact${pl.cNew === 1 ? '' : 's'}`}</button></div>`; }
+
+function xlApply() { const pl = xlPlan(); if (!pl || pl.wait) return null; let a0 = 0, a1 = 0, c0 = 0, c1 = 0; const mk = new Set(bdMarkets());
+  for (const A of pl.accs) { if (A.wait) continue; let a = A.exist, isNew = !a; const about = A.about.map(([h, v]) => `${h}: ${v}`).join('\n');
+    if (!a) { a = { id: uid('ac'), name: A.name, market: A.countries[0] || '', sector: '', industry: '', website: A.website || '', status: /client/i.test(A.rel) && !/former|ex-?client/i.test(A.rel) ? 'client' : 'prospect', grade: A.grade || 'B', notes: about, contacts: [], log: [], created: TODAY, src: 'import' };
+      a.sector = A.sector && sectorList().includes(A.sector) ? A.sector : ''; if (!a.sector) a.industry = A.sector || ''; if (!a.sector) a.sector = guessSector(a.name, A.sector || '', a.website) || ''; S.accounts.push(a); a0++; }
+    else { if (!a.market && A.countries[0]) a.market = A.countries[0]; if (!a.website && A.website) a.website = A.website; if (!a.notes && about) a.notes = about; if (!a.industry && A.sector && !a.sector) a.industry = A.sector; a1++; }
+    for (const ct of A.countries) if (ct && !mk.has(ct)) { mk.add(ct); S.settings.bdMarkets = [...(S.settings.bdMarkets || []), ct]; }
+    a.contacts = a.contacts || [];
+    for (const C of A.cos.values()) { if (C.clash) continue; const ex = !isNew && C.ex;
+      if (ex) { for (const k of ['title', 'email', 'phone', 'linkedin']) if (!ex[k] && C[k]) ex[k] = C[k]; if (!ex.market && C.market && C.market !== a.market) ex.market = C.market; c1++; continue; }
+      a.contacts.push({ id: uid('co'), created: TODAY, name: C.name, title: C.title, email: C.email, phone: C.phone, linkedin: C.linkedin, ...(C.market ? { market: C.market } : {}), ...(C.notes.length ? { notes: C.notes.join('\n') } : {}), src: 'import' }); c0++; } }
+  return { a0, a1, c0, c1 }; }
+
 function contactPanelHTML(k) {
   const [aid, cid] = String(k).split(':'), a = accById(aid), c = a && (a.contacts || []).find(x => x.id === cid); if (!c) { BDD = null; return ''; }
   const opps = coOpps(a, c), log = [...(c.log || []).map(l => ({ ...l, src: '' })), ...opps.flatMap(d => (d.log || []).filter(l => l.type === 'note').map(l => ({ ...l, src: d.title || '' })))].sort((x, y) => y.date.localeCompare(x.date)).slice(0, 25);
@@ -9893,7 +10163,7 @@ function accountsHTML() {
     .sort((x, y) => (PRI[x.a.grade] ?? 1) - (PRI[y.a.grade] ?? 1) || y.od.length - x.od.length || x.a.name.localeCompare(y.a.name));
   const cnt = s => S.accounts.filter(a => !s || a.status === s).length;
   const tab = (s, l) => `<button class="${ACCF.status === s ? 'on' : ''}" data-act="accf" data-k="status" data-v="${s}">${l} <span class="muted">${cnt(s)}</span></button>`;
-  return `<div class="thead"><div class="thead-l"><h1>Accounts</h1><div class="sub">Prospects you are working on. Existing clients live in Recruitment.</div></div><span style="display:flex;gap:8px"><button class="btn big" data-act="bdbulk" data-w="acc">Add in bulk</button><button class="btn primary big" data-act="bdaddacc">Add company</button></span></div>
+  return `<div class="thead"><div class="thead-l"><h1>Accounts</h1><div class="sub">Prospects you are working on. Existing clients live in Recruitment.</div></div><span style="display:flex;gap:8px"><button class="btn big" data-act="bdbulk" data-w="acc">Add in bulk</button><button class="btn big" data-act="xlopen" title="Upload an Excel or CSV file with companies and contacts">Import Excel</button><button class="btn primary big" data-act="bdaddacc">Add company</button></span></div>
     <div class="tbar">
       <select class="inp" style="width:auto" data-act-change="accmarket"><option value="">All markets</option>${bdMarkets().map(m => `<option ${ACCF.market === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>
       <input id="accq" class="inp" placeholder="Search company, market or contact" value="${esc(ACCF.q)}"></div>
@@ -9983,9 +10253,8 @@ function dealPanelHTML(d) {
       <nav class="bp-jump"><button data-act="bdjump" data-t="bdz_co">Contacts${nCo ? ` <i>${nCo}</i>` : ''}</button><button data-act="bdjump" data-t="bdz_opp">Stage and details</button>${live ? `<button data-act="bdjump" data-t="bdz_tasks">Tasks${nT ? ` <i>${nT}</i>` : ''}</button>` : ''}<button data-act="bdjump" data-t="bdz_notes">Notes${nN ? ` <i>${nN}</i>` : ''}</button></nav>
     </div>
     ${mgrForRef('deal', d.id).map(x => `<div class="mgr-inline" style="margin:0 0 10px"><span class="mgr-tag">From ${esc(firstName(x.by || 'manager'))}</span>${x.kind === 'task' ? 'Task: ' : ''}${esc(x.text)}${x.due ? ' · ' + duePill(x.due) : ''}<button class="btn sm quiet" data-act="mgrdone" data-id="${x.id}">${x.kind === 'task' ? 'Done' : 'Seen'}</button></div>`).join('')}
-    <section class="zone zone-co" id="bdz_co"><div class="zh"><h3>Contacts</h3><p>Where you work from. What you did with each person and what is next.</p></div>
-      ${coRowsHTML(d, a)}
-      <div class="coaddrow"><button class="coaddbtn" data-act="bdcaopen" data-d="${d.id}">+ Add contact<span>details or LinkedIn PDF, what you did, what is next</span></button>${live && dealCosAct(d).length > 1 ? `<button class="coaddbtn" data-act="planopen" data-d="${d.id}">+ Backup plan<span>if these contacts don't respond, go to the next one</span></button>` : ''}</div></section>
+    <section class="zone zone-co" id="bdz_co"><div class="zh zh-row"><div><h3>Contacts</h3><p>Where you work from. What you did with each person and what is next.</p></div><div class="zh-acts"><button class="btn sm" data-act="bdcaopen" data-d="${d.id}" title="Details or LinkedIn PDF, what you did, what is next">+ Add contact</button>${live && dealCosAct(d).length > 1 ? `<button class="btn sm quiet" data-act="planopen" data-d="${d.id}" title="If these contacts don't respond, go to the next one">+ Backup plan</button>` : ''}</div></div>
+      ${coRowsHTML(d, a)}</section>
     <section class="zone zone-opp"><div class="zh"><h3>Opportunity</h3><p>Stage, meeting, tasks and notes for ${esc(a.name || 'this company')} as a whole.</p></div>
     <div class="dproc" id="bdz_opp">
       ${live ? `<div class="dtrack">${st.map(s => `<button class="${s.prob < cur.prob ? 'past' : s.id === cur.id ? 'cur s-me' : ''}" data-act="dealstage" data-d="${d.id}" data-s="${s.id}" title="${esc(s.label)}"><i></i><span>${esc(s.label)}</span></button>`).join('')}</div>`
@@ -10045,6 +10314,7 @@ function bdModalHTML(m) {
   if (m.kind === 'bdcoadd') return bdCoAddHTML(m);
   if (m.kind === 'bdclash') return clashHTML(m);
   if (m.kind === 'bdbulk') return bulkHTML(m);
+  if (m.kind === 'xlimp') return xlHTML(m);
   if (m.kind === 'editlog') { const [aid, cid] = m.k.split(':'), c = coById(aid, cid) || {}, l = (c.log || []).find(x => x.id === m.l) || {};
     return `<h3>Edit update</h3><p class="small muted" style="margin-top:-6px">${esc(c.name || '')}</p><div class="fgrid"><label class="field wide">What happened<input class="inp" id="el_text" value="${esc(l.text || '')}"></label><label class="field">Date<input class="inp" type="date" id="el_date" value="${l.date || TODAY}"></label></div>
       <div class="acts" style="margin-top:14px"><button class="btn quiet danger" data-act="editlogdel" style="margin-right:auto">Delete update</button><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="editlogsave">Save</button></div>`; }
@@ -10080,8 +10350,9 @@ function bdWizInit(m) {
 function bdWizRead() { bdWizRead0(); const f = MODAL && MODAL.f; if (f && f.coName && /linkedin\.com\/in\//i.test(f.coName)) { if (!f.coLinkedin) f.coLinkedin = f.coName.trim(); f.coName = liSlugName(f.coName) || ''; if (!f.coProfile) setTimeout(() => ACT.bdliread(), 0); } }
 function bdWizRead0() { const f = MODAL && MODAL.f; if (!f) return; document.querySelectorAll('[data-wz]').forEach(el => { if ((el.dataset.wz === 'update' || el.dataset.wz === 'nx') && el.classList.contains('inp-other') && !el.value.trim()) return; if (el.dataset.wz === 'detail' && !(MODAL.f.update && CO_UPD.includes(MODAL.f.update))) return; if (el.dataset.wz === 'ndet' && !MODAL.f.nx) return; f[el.dataset.wz] = el.value; }); }
 const oppAccName = f => f.acc === '_new' ? (f.newAcc || '').trim() : ((accById(f.acc) || {}).name || '');
-const oppName = f => [oppAccName(f), (f.role || '').trim()].filter(Boolean).join(' ');
-document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !['role', 'newAcc'].includes(el.dataset.wz) || !MODAL || !MODAL.f) return; MODAL.f[el.dataset.wz] = el.value; const n = document.getElementById('bdw_name'); if (n) n.textContent = oppName(MODAL.f) || 'Pick a company'; });
+const oppCtry = f => ctryCanon((f.oppMarket || '').trim() || (f.acc === '_new' ? (f.market || '').trim() : (accById(f.acc) || {}).market || ''));
+const oppName = f => oppAccName(f) ? [oppAccName(f), oppCtry(f) || 'Country?', (f.role || '').trim() || 'Wide scope'].join(' - ') : '';
+document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !['role', 'newAcc', 'oppMarket', 'market'].includes(el.dataset.wz) || !MODAL || !MODAL.f) return; MODAL.f[el.dataset.wz] = el.value; const n = document.getElementById('bdw_name'); if (n) n.textContent = oppName(MODAL.f) || 'Pick a company'; });
 async function readVacancy(link) { let u = String(link || '').trim(); if (!/^https?:/i.test(u)) u = 'https://' + u.replace(/^\/+/, ''); const txt = await coFetch(u), t = ((/^Title:\s*(.+)$/m.exec(txt) || [])[1] || '').trim();
   const parts = t.replace(/\s*\|\s*LinkedIn.*$/i, '').split(/\s+(?:[|–—]|-|at|bij|chez)\s+/i).map(x => x.trim()).filter(Boolean); const body = (txt.split(/Markdown Content:/)[1] || txt).replace(/\s+/g, ' ').trim();
   return { title: (parts[0] || '').replace(/^(vacature|vacancy|job|hiring)[:\s-]+/i, '').slice(0, 80), company: parts[1] || '', text: body.slice(0, 3000), link: u }; }
@@ -10094,9 +10365,10 @@ function bdWizardHTML(m) {
       ${(ca => ca ? `<div class="small" style="grid-column:1/-1;margin:-2px 0 2px;color:#5B33D6"><b>${esc(ca.name)}</b> is already a client${ca.market ? ' in ' + esc(ca.market) : ''}. Pick the country and team you want to grow into.</div>
         <label class="field">Country for this opportunity<input class="inp" data-wz="oppMarket" data-ctry autocomplete="off" value="${esc(f.oppMarket ?? ca.market ?? '')}"></label>
         <label class="field">Department or team (optional)<input class="inp" data-wz="dept" value="${esc(f.dept || '')}" placeholder="e.g. Finance, IT, Sales"></label>` : '')(f.acc && f.acc !== '_new' && (accById(f.acc) || {}).status === 'client' ? accById(f.acc) : null)}
-      <label class="field wide" style="grid-column:1/-1">Role or scope (optional)<span style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" data-wz="role" id="bdw_role" value="${esc(f.role || '')}" placeholder="e.g. Modern Workplace, or Wide scope" style="flex:1;min-width:200px"><button class="btn sm quiet" data-act="bdwizrole" data-v="Wide scope">Wide scope</button></span></label>
+      ${(ca => ca ? `<label class="field">Country for this opportunity<input class="inp" data-wz="oppMarket" data-ctry autocomplete="off" value="${esc(f.oppMarket ?? ca.market ?? '')}"></label><div></div>` : '')(f.acc && f.acc !== '_new' && (accById(f.acc) || {}).status !== 'client' ? accById(f.acc) : null)}
+      <label class="field wide" style="grid-column:1/-1">Role or scope <span class="muted">(optional)</span><span style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp" data-wz="role" id="bdw_role" value="${esc(f.role || '')}" placeholder="e.g. Modern Workplace, or Wide scope" style="flex:1;min-width:200px"><button class="btn sm quiet" data-act="bdwizrole" data-v="Wide scope">Wide scope</button></span></label>
       <div class="cam-pdf wide" style="grid-column:1/-1"><input class="inp" data-wz="vacLink" value="${esc(f.vacLink || '')}" placeholder="Or paste a vacancy link to fill in the role (optional)" style="flex:1;min-width:200px"><button class="btn sm" data-act="bdwizvac" ${m.vreading ? 'disabled' : ''}>${m.vreading ? 'Reading…' : 'Read'}</button></div>
-      <div class="field wide bdw-name">Opportunity name<b id="bdw_name">${esc(oppName(f) || 'Pick a company')}</b><span class="small muted">Company plus role. Leave the role empty for just the company.</span></div>
+      <div class="field wide bdw-name">Opportunity name<b id="bdw_name">${esc(oppName(f) || 'Pick a company')}</b><span class="small muted">Company - Country - Role. No role means Wide scope.</span></div>
       <label class="field">Stage<select class="inp" data-wz="stage" data-act-change="bdwizstage">${bdStages().map(s => `<option value="${s.id}" ${f.stage === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>
       ${f.stage === 'meeting' ? `<label class="field">Meeting date<input class="inp" type="date" data-wz="meetOn" value="${f.meetOn}"></label><label class="field">Meeting time<input class="inp" type="time" data-wz="meetTime" value="${f.meetTime}"></label>` : ''}
 </div>
@@ -10204,22 +10476,23 @@ const BD_ACT = {
   bdwiztask: el => { bdWizRead(); MODAL.f.task = el.dataset.v; render(); },
   bdwizdue: el => { bdWizRead(); MODAL.f.due = el.dataset.v; render(); },
   bdwizsave: () => { bdWizRead(); const f = MODAL.f; if (!f.acc) { toast('Pick a company first'); return; } if (f.acc === '_new' && !f.newAcc.trim()) { toast('Type the company name'); return; }
+    if (!((f.oppMarket || '').trim() || (f.acc === '_new' ? (f.market || '').trim() : (accById(f.acc) || {}).market))) { toast('Fill in the country for this opportunity'); const q = document.querySelector('[data-wz=oppMarket],[data-wz=market]'); if (q) q.focus(); return; }
     if (f.acc === '_new') { const ex = S.accounts.find(x => accKey(x.name) === accKey(f.newAcc)); if (ex) f.acc = ex.id; else { const h = accClash(f.newAcc); if (h.length) { MODAL = { kind: 'bdclash', hits: h, market: (f.oppMarket || f.market || '').trim() }; render(); return; } } }
     if (f.coName && (!f.co || f.co === '_new')) { const h = coClash({ name: f.coName, email: f.coEmail, linkedin: f.coLinkedin, company: f.acc === '_new' ? f.newAcc : (accById(f.acc) || {}).name }); if (h.length) { MODAL = { kind: 'bdclash', hits: h, market: (f.oppMarket || f.market || '').trim() }; render(); return; } }
     snapshot(); let a = f.acc !== '_new' ? accById(f.acc) : S.accounts.find(x => x.name.toLowerCase() === f.newAcc.trim().toLowerCase() && (x.market || '').toLowerCase() === (f.market || '').trim().toLowerCase());
     if (!a) { a = { id: uid('ac'), name: f.newAcc.trim(), market: f.market.trim(), sector: (f.sector || '').trim(), industry: '', website: '', status: 'prospect', grade: 'B', notes: '', contacts: [], log: [], created: TODAY }; S.accounts.push(a); if (a.market && !bdMarkets().includes(a.market)) S.settings.bdMarkets = [...(S.settings.bdMarkets || []), a.market]; }
     if (f.accInfo && f.acc === '_new') { coApplyInfo(a, f.accInfo, false); if (f.accInfo.website && !a.website) a.website = f.accInfo.website; }
     const co = f.co && f.co !== '_new' ? (a.contacts || []).find(c => c.id === f.co) : null;
-    const om = (f.oppMarket || '').trim(), isCl = a.status === 'client';
+    const om = ctryCanon((f.oppMarket || '').trim() || (f.acc === '_new' || f.newAcc ? (f.market || '').trim() : '') || a.market || ''), isCl = a.status === 'client';
     const d = { id: uid('dl'), accountId: a.id, title: f.title.trim() || [f.dept && f.dept.trim(), om && om !== a.market ? om : ''].filter(Boolean).join(' · ') || services()[0], service: services()[0], stage: f.stage, value: +f.value || 0, prob: null, nextStep: '', nextDate: null, contactId: co ? co.id : null, contactIds: co ? [co.id] : [], outcome: 'open', created: TODAY, since: TODAY, log: [] };
     if (isCl) { d.expansion = true; if (om && om !== a.market) d.market = om; if ((f.dept || '').trim()) d.dept = f.dept.trim(); if (d.market && !bdMarkets().includes(d.market)) S.settings.bdMarkets = [...(S.settings.bdMarkets || []), d.market]; }
     if (f.stage === 'meeting' && f.meetOn) { d.meetOn = f.meetOn; d.meetTime = f.meetTime || ''; }
-    const role = (f.role || '').trim(), oname = [a.name, role].filter(Boolean).join(' '), ex = openDeals(a).find(x => (x.title || a.name).trim().toLowerCase() === oname.toLowerCase()) || (!role ? openDeals(a).find(x => !x.role) : null);
+    const role = (f.role || '').trim(), oname = [a.name, om, role || 'Wide scope'].join(' - '), ex = openDeals(a).find(x => (x.title || a.name).trim().toLowerCase() === oname.toLowerCase()) || (!role ? openDeals(a).find(x => !x.role) : null);
     if (ex) { if (co && !(ex.contactIds || []).includes(co.id)) { ex.contactIds = [...(ex.contactIds || []), co.id]; ex.contactId = ex.contactId || co.id; }
       if (bdStages().findIndex(x => x.id === f.stage) > dealIdx(ex)) { const from = dealStage(ex).label; ex.stage = f.stage; ex.since = TODAY; bdLog(ex, 'system', `Moved from ${from} to ${dealStage(ex).label}`); }
       if (f.stage === 'meeting' && f.meetOn) { ex.meetOn = f.meetOn; ex.meetTime = f.meetTime || ''; }
       MODAL = null; BDD = null; bdOpenPanel({ deal: ex.id }); commit(); toast(`${oname} already exists. Added it there`, true); return; }
-    d.title = oname; if (role) d.role = role; if (f.vac) { d.vacLink = f.vac.link; if (f.vac.text) bdLog(d, 'note', `Vacancy: ${f.vac.link}`); }
+    d.title = oname; d.market = om; if (om && !bdMarkets().includes(om)) S.settings.bdMarkets = [...(S.settings.bdMarkets || []), om]; if (role) d.role = role; if (f.vac) { d.vacLink = f.vac.link; if (f.vac.text) bdLog(d, 'note', `Vacancy: ${f.vac.link}`); }
     bdLog(d, 'system', `Created in ${dealStage(d).label}`); S.deals.push(d); d.autoSkip = [];
     MODAL = null; BDD = null; bdOpenPanel({ deal: d.id }); commit(); toast(`Opportunity added for ${a.name}. Now add the contacts you are working`, true); },
   bdwizrole: el => { bdWizRead(); MODAL.f.role = el.dataset.v; render(); },
@@ -10310,6 +10583,16 @@ const BD_ACT = {
   coacc: el => { const [aid, cid] = el.dataset.k.split(':'), a = accById(aid), to = accById(el.value), c = coById(aid, cid); if (!c || !to || to.id === a.id) return;
     const n = coOpps(a, c).length; snapshot(); coRemove(a, cid); c.past = [...(c.past || []), { acc: a.name, accId: a.id, title: c.title || '', until: TODAY }]; (to.contacts = to.contacts || []).push(c); (c.log = c.log || []).unshift({ id: uid('l'), date: TODAY, type: 'system', text: `Moved from ${a.name} to ${to.name}` });
     BDD = { contact: to.id + ':' + c.id }; commit(); toast(`${c.name} now at ${to.name}${n ? `. Taken off ${n} opportunit${n > 1 ? 'ies' : 'y'} at ${a.name}` : ''}`, true); },
+  xlopen: () => { CTX = null; XL = null; MODAL = { kind: 'xlimp' }; render(); },
+  xlfile: el => { const f = el.files && el.files[0]; if (!f || !MODAL) return; MODAL.busy = 1; MODAL.err = ''; render(); xlLoad(f).then(() => { if (MODAL) MODAL.busy = 0; render(); }).catch(e => { if (MODAL) { MODAL.busy = 0; MODAL.err = 'Could not read this file: ' + (e.message || e) + '.'; } render(); }); },
+  xlsheet: el => { const s = XL && XL.sheets[+el.dataset.s]; if (!s) return; s.on = el.checked; if (s.on && !s.headers) s.on = false; render(); },
+  xlmap: el => { const s = XL && XL.sheets[+el.dataset.s]; if (!s) return; if (el.value === '') delete s.map[el.dataset.k]; else s.map[el.dataset.k] = +el.value; if (s.kind === 'skip' || s.kind === 'acc') s.kind = s.map.name != null || s.map.first != null ? 'co' : s.map.company != null ? 'acc' : s.kind; render(); },
+  xlowner: el => { if (XL) XL.owner = el.value; render(); },
+  xlcols: el => { if (!XL) return; XL.open = XL.open === el.dataset.s ? '' : el.dataset.s; render(); },
+  xlans: el => { if (!XL) return; XL.ans[el.dataset.k] = el.dataset.v; render(); },
+  xlall: el => { if (!XL) return; for (const q of xlPlan().ask) XL.ans[q.key] = el.dataset.v; render(); },
+  xlreset: () => { XL = null; render(); },
+  xlgo: () => { if (!XL) return; snapshot(); const r = xlApply(); if (!r) { toast('Answer the questions first'); return; } XL = null; MODAL = null; commit(); toast(`Imported: ${r.a0} new compan${r.a0 === 1 ? 'y' : 'ies'}${r.a1 ? `, ${r.a1} existing updated` : ''}, ${r.c0} new contact${r.c0 === 1 ? '' : 's'}${r.c1 ? `, ${r.c1} existing contact${r.c1 === 1 ? '' : 's'} filled in` : ''}`, true); },
   bdbulk: el => { CTX = null; MODAL = { kind: 'bdbulk', w: el.dataset.w, text: '', market: BDSEL.market || '', acc: '' }; render(); setTimeout(() => { const t = document.getElementById('bulk_txt'); t && t.focus(); }); },
   bulkcheck: () => { const t = document.getElementById('bulk_txt'); if (t) MODAL.text = t.value; render(); },
   bulkset: el => { const t = document.getElementById('bulk_txt'); if (t) MODAL.text = t.value; MODAL[el.dataset.k] = el.value; render(); },
@@ -10534,7 +10817,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'nd_acc') { const w = document.getElementById('nd_newwrap'); if (w) w.style.display = el.value === '_new' ? '' : 'none'; }
   if (el.dataset && el.dataset.actChange === 'accmarket') { ACCF.market = el.value; render(); }
-  if (el.dataset && /^(bdwiz|bdca)/.test(el.dataset.actChange || '') && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
+  if (el.dataset && /^(bdwiz|bdca|xl)/.test(el.dataset.actChange || '') && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'cudate') { ACT.cudate(el); return; }
   if (el.dataset && el.dataset.actChange === 'aisel' && AIX) { const id = el.dataset.a; AIX.sel = el.checked ? [...new Set([...AIX.sel, id])] : AIX.sel.filter(x => x !== id); render(); return; }
   if (el.dataset && ['openteam', 'rcmgr', 'cmgrset', 'setcowner', 'rpdate', 'agnote', 'askwname', 'setbdgoal', 'settarget', 'settgtstart', 'revadj', 'quietdays', 'splitset', 'pcset', 'coacc', 'bulkset', 'bulkfile', 'bgf', 'rpsel', 'msgset', 'rfpudate', 'rsset', 'rtadate', 'rfptpset', 'rfpdate', 'carset', 'lockidle', 'rfpset', 'rftset', 'obedit', 'rvlog', 'rvtask', 'bulkmove', 'rnfrom', 'rcdate', 'pldate', 'setsector', 'campset', 'campseq', 'campbox', 'campname', 'campfsel', 'camptick', 'comultiall', 'apobox', 'aposeq', 'apolang', 'claudekey', 'askics', 'askws', 'introsel', 'introto', 'intrors', 'intronotes', 'crmset', 'edittaskdate', 'whomset', 'ftdate', 'fbst', 'fbf'].includes(el.dataset.actChange)) { ACT[el.dataset.actChange](el); return; }
