@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WWynADtcBMyzcEiWvfg9NuPCuafgDIYFHpEHBNROCf8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bIsza8W4kwbVk+BUWecGa7qEHkCM6qEtgT982S5yPBg=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10438,6 +10438,13 @@ const HUNT_ACT = {
   hopen: el => { CTX = null; BDD = null; HUNT = el.dataset.id; HSEL = new Set(el.dataset.c ? [el.dataset.c] : []); HUPD = { hap: '', nx: '', due: null, lang: '' }; HADD = null; render(); },
   bddeal: el => { const d = dealById(el.dataset.id); if (d && isHunt(d)) return HUNT_ACT.hopen(el); BDD = { deal: el.dataset.id }; render(); },
   hcon: el => { BDD = { contact: el.dataset.k }; render(); },
+  /* an update saved on a contact also moves that person on their hunt */
+  cpsave: el => { const [, cid] = el.dataset.k.split(':'), g = x => ((document.getElementById(`cp_${x}_${cid}`) || {}).value || '').trim(), up = g('u') || FLOWU['cp' + cid] || '', nx = g('n') || FLOWN['cp' + cid] || '', due = g('dt') || CODUE['cp_' + cid] || '';
+    BD_ACT.cpsave(el); let n = 0;
+    for (const d of S.deals.filter(x => isHunt(x) && x.outcome === 'open' && hP(x, cid))) { const p = hP(d, cid); n++;
+      if (up) { const h = H_SIG.find(([re]) => re.test(up)); if (h) p.s = Math.max(p.s, h[1]); if (/not interested/i.test(up)) p.stop = 1; p.since = TODAY; p.fu = 0; }
+      if (nx) { p.next = nx; p.due = due || d.nextDate || TODAY; p.paused = 0; } hSync(d); }
+    if (n) { save(); render(); } },
   hco: el => { bdOpenPanel({ acc: el.dataset.id }); render(); },
   bdadddeal: el => { const a = accById(el.dataset.acc || (BDD && BDD.acc) || ''); HUNT_ACT.hnew(); if (a) { HW.name = a.name; HW.ct = ctryCanon(a.market || '') || HW.ct; } BDD = null; render(); },
   hsignedgo: () => { const d = dealById(MODAL && MODAL.d); if (!d) return; const a = accById(d.accountId); snapshot(); d.outcome = 'won'; d.closedOn = TODAY; d.hstage = 5; bdLog(d, 'system', 'T&Cs signed: won'); const c = makeClient(a); let n = 0;
@@ -10507,6 +10514,25 @@ const HUNT_ACT = {
     bdLog(d, 'system', 'Hunt started'); S.deals.push(d); for (const r of HW.rows || []) if (!r.ang && angs.length) r.ang = angs[0].id; hAddPeople(d, HW.rows || []); S.settings.bdLastCt = HW.ct; HW = null; VIEW = 'deals'; HUNT = d.id; HSEL = new Set(); commit(); toast(`${hName(d)} started`, true); } };
 document.addEventListener('input', e => { if (e.target && e.target.id === 'hn_q') { HF.q = e.target.value; clearTimeout(HF.t); HF.t = setTimeout(() => { render(); const i = document.getElementById('hn_q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && HUNT && !MODAL) { HUNT = null; HADD = null; render(); } });
+/* a click outside the top panel closes it: the contact over a hunt closes when you click the hunt behind it */
+document.addEventListener('click', e => { if (!BDD || !HUNT || MODAL) return; const t = e.target; if (!t.closest || t.closest('.bdpanel') || t.closest('.modal') || !t.closest('.hn-card')) return; e.preventDefault(); e.stopPropagation(); BDD = null; BDSTACK = []; render(); }, true);
+/* "follow up in 3 months" typed as your own next step sets the date by itself */
+const WHEN_N = { een: 1, one: 1, a: 1, an: 1, un: 1, una: 1, uno: 1, two: 2, twee: 2, dos: 2, three: 3, drie: 3, tres: 3, four: 4, vier: 4, cuatro: 4, five: 5, vijf: 5, cinco: 5, six: 6, zes: 6, seis: 6 };
+function whenFromText(t) { t = String(t || '').toLowerCase(); let m;
+  const iso = d => { const w = d.getDay(); if (w === 6) d.setDate(d.getDate() + 2); if (w === 0) d.setDate(d.getDate() + 1); return localISO(d); }, base = () => new Date(TODAY + 'T12:00:00');
+  if (/\b(tomorrow|morgen|mañana|manana)\b/.test(t)) { const d = base(); d.setDate(d.getDate() + 1); return iso(d); }
+  if (/\b(next week|volgende week|la semana que viene|próxima semana|proxima semana)\b/.test(t)) { const d = base(); d.setDate(d.getDate() + 7); return iso(d); }
+  if (/\b(next month|volgende maand|el mes que viene|próximo mes|proximo mes)\b/.test(t)) { const d = base(); d.setMonth(d.getMonth() + 1); return iso(d); }
+  if (/\b(half a year|half jaar|medio año|6 months)\b/.test(t)) { const d = base(); d.setMonth(d.getMonth() + 6); return iso(d); }
+  if ((m = /\b(\d{1,3}|een|one|an?|un[oa]?|two|twee|dos|three|drie|tres|four|vier|cuatro|five|vijf|cinco|six|zes|seis)\s*(days?|dagen|dag|d[ií]as?|weeks?|weken|week|wk|semanas?|months?|maanden|maand|mes(?:es)?|mnd)\b/.exec(t))) {
+    const n = /^\d+$/.test(m[1]) ? +m[1] : WHEN_N[m[1]] || 1, u = m[2], d = base();
+    if (/^(day|days|dag|dagen|d[ií]a|d[ií]as)$/.test(u)) d.setDate(d.getDate() + n); else if (/^(week|weeks|weken|wk|semana|semanas)$/.test(u)) d.setDate(d.getDate() + 7 * n); else d.setMonth(d.getMonth() + n);
+    return iso(d); }
+  return ''; }
+document.addEventListener('input', e => { const el = e.target, m = el && el.id && /^(cu|cp|ru|rm)_n_(.+)$/.exec(el.id); if (!m) return; const iso = whenFromText(el.value); if (!iso) return; const [, p, key] = m;
+  if (p === 'ru' || p === 'rm') RUDUE[key] = iso; else CODUE[p === 'cu' ? key : 'cp_' + key] = iso;
+  const da = { cu: 'cudue', cp: 'cpdue', ru: 'rcdue', rm: 'rcdue' }[p], dk = { cu: 'd', cp: 'c', ru: 'a', rm: 'a' }[p];
+  document.querySelectorAll(`[data-act=${da}][data-${dk}="${key}"]`).forEach(x => x.classList.remove('on')); const dt = document.getElementById(`${p}_dt_${key}`); if (dt) dt.value = iso; const l = document.getElementById(`${p}_dl_${key}`); if (l) l.textContent = dueLabel(iso); });
 function hSignedHTML(m) { const d = dealById(m.d); if (!d) { MODAL = null; return ''; } const a = accById(d.accountId) || {}, angs = (d.angles || []).filter(x => x.k !== 'scope');
   return `<h3>${esc(a.name)} signed</h3><p class="small muted" style="margin-top:-6px">Check before Nimble creates it: ${esc(a.name)} becomes a client in Recruitment${angs.length ? ', with these roles' : ''}.</p>
     ${angs.length ? `<div class="hn-jobs">${angs.map(x => `<label><input type="checkbox" data-hsr="${x.id}" ${x.k === 'vac' ? 'checked' : ''}> ${esc(x.t)}</label>`).join('')}</div>` : '<p class="small">No vacancies on this hunt. Add roles later in Recruitment.</p>'}
