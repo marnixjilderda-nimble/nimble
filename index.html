@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WiSWmU/oUQkVJW77oEDXM/gPmQlIrg4vHv/8CO6b2C8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WYgbcp5W8J9fruUdAycQIhhF/mB8fmZQG5nKF67njZ8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2132,6 +2132,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 .mv-h{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin-bottom:10px}.mv-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}.mv-sec{min-width:0}.mv-flow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.mv-st{display:grid;min-width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;font-size:11px;color:var(--muted)}.mv-st b{font-size:17px;color:var(--ink)}.mv-st.z{opacity:.5}.mv-list{max-height:260px;overflow:auto}.mv-kv{display:grid;gap:2px;margin:6px 0}.mv-kv>span{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.mv-jd{max-height:220px;overflow:auto;white-space:pre-wrap}
 .modal.wide-m{width:min(900px,94vw)}@media (max-width:800px){.mv-grid{grid-template-columns:1fr}}
 .rc-hist{margin-top:8px}.rc-hist summary{cursor:pointer;color:var(--muted)}.rc-tl{display:grid;gap:2px;margin-top:4px}.rc-tlr{display:flex;align-items:center;gap:8px;font-size:12.5px}.rc-tlr>span:first-child{flex:1}.rc-tlr.off>span:first-child{color:var(--muted)}.rc-tlr.gone>span:first-child{color:var(--urgent,#C4453A);font-weight:600}
+.odds-prev{margin:10px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(127,127,127,.12)}.odds-refl{padding:10px;border-radius:10px;margin-top:10px}.odds-refl.up{background:rgba(40,160,90,.12)}.odds-refl.dn{background:rgba(220,120,40,.14)}.odds-refl textarea{margin-top:6px}.odds-d{margin-left:6px;font-weight:600}.odds-d.up{color:#2a9d5c}.odds-d.dn{color:#d0702a}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2154,7 +2155,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:a09582cdf1*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:7e72ddd590*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -2509,18 +2510,27 @@ function isFinalIv(a) { const l = stagesFor(a.roleId).filter(x => x.kind === 'in
 function moneyStage(a) { const k = stageOf(a).kind; return k === 'offer' ? 'offer' : k === 'interview' && isFinalIv(a) ? 'final' : ''; }
 function finalDone(a) { return isISO(a.nextInterview) && a.nextInterview < TODAY; }
 function oddsDefault(a) { return moneyStage(a) === 'final' ? (finalDone(a) ? 50 : 25) : null; }
-function oddsSet(a) { return !!(a.odds && a.odds.stage === a.stage); }
+function oddsSet(a) { return !!(a.odds && a.odds.stage === a.stage && !(a.since && a.odds.on && a.odds.on < a.since)); }
+function oddsPrev(a) { const h = (a.oddsHist || []).filter(o => o && o.p != null); if (a.odds && !oddsSet(a) && a.odds.p != null) h.push(a.odds); return h.length ? h[h.length - 1] : null; }
+const ODDS_DO = ['Call to find what is missing', 'Align comp with the client', 'Check counter-offer risk', 'Pre-close: would you sign at X?', 'Get the hiring manager to call'];
 function oddsOf(a) { const ms = moneyStage(a), o = oddsSet(a) ? a.odds : null; if (!ms) return null; if (o && o.p != null) return o.p; return ms === 'final' ? oddsDefault(a) : null; }
 function appProb(a) { if (moneyStage(a)) { const p = oddsOf(a); return (p == null ? 50 : p) / 100; } return stageOf(a).prob || 0; }
 function oddsDue() { if (!S || !S.apps || VIEWAS) return []; return S.apps.filter(a => isLive(a) && roleOf(a) && moneyStage(a) && !oddsSet(a)); }
+function oddsKeep() { const t = document.getElementById('odds_plan'), k = document.getElementById('odds_task'); if (t) MODAL.plan = t.value; if (k) MODAL.task = k.checked; }
 function oddsModalHTML(m) { const a = appById(m.a); if (!a) return ''; const ms = moneyStage(a), p = personOf(a), o = oddsSet(a) ? a.odds : {}, def = oddsDefault(a);
   if (m.p === undefined) { m.p = o.p != null ? o.p : def; m.st = o.status || 'pending'; }
   const prev = m.need && a.prevStage && a.prevStage !== a.stage ? stagesFor(a.roleId).find(x => x.id === a.prevStage) : null;
+  const pv = oddsPrev(a), pvs = pv && stagesFor(a.roleId).find(x => x.id === pv.stage), pvl = pv ? (pv.stage === a.stage ? 'Last time at this stage' : pvs && pvs.kind === 'offer' ? 'At the offer' : 'At the final interview') : '', up = pv && m.p != null && m.p > pv.p;
   return `<h3>${ms === 'offer' ? 'Offer' : 'Final interview'}: how likely is it that ${esc(firstName(p.name))} lands?</h3>
     <p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${m.left > 1 ? ` · ${m.left - 1} more to go after this one` : ''}. ${ms === 'offer' ? 'Your honest read. It ranks Closest to money, feeds the weighted pipeline, and your manager sees it.' : `Starts at ${def}% (${finalDone(a) ? 'final done, waiting for feedback' : 'final still to happen'}). Change it if you know more.`}</p>
+    ${pv ? `<div class="odds-prev small"><b>${esc(pvl)}: you gave ${pv.p}%</b>${pv.on ? ` <span class="muted">(${fmtDate(pv.on)})</span>` : ''}${pv.why ? `<div class="muted">“${esc(pv.why)}”</div>` : ''}${pv.plan ? `<div class="muted">Plan then: ${esc(pv.plan)}</div>` : ''}</div>` : ''}
     ${ms === 'offer' ? `<div class="field odds-f">Where is it<div class="odds-row">${[['pending', 'Pending candidate decision'], ['verbal', 'Verbally accepted'], ['accepted', 'Offer accepted 🎉']].map(([k, l]) => `<button class="btn sm ob ${m.st === k ? 'on' : ''}" data-act="oddsst" data-v="${k}">${l}</button>`).join('')}</div></div>` : ''}
     <div class="field odds-f">Chance it lands<div class="odds-row">${ODDS_STEPS.map(v => `<button class="btn sm ob ${m.p === v ? 'on' : ''}" data-act="oddsp" data-v="${v}">${v}%</button>`).join('')}</div></div>
     <label class="field odds-f">Why${ms === 'final' ? ' <span class="muted small">(needed when you change the default)</span>' : ''}<textarea id="odds_why" class="inp" rows="3" placeholder="${ms === 'offer' ? 'e.g. Offer above what he asked, super excited, no other offers' : 'e.g. Hiring manager already said he is the one'}">${esc(m.why ?? o.why ?? '')}</textarea></label>
+    ${pv && m.p != null ? `<div class="field odds-f odds-refl ${up ? 'up' : 'dn'}"><b>${up ? `Up from ${pv.p}% to ${m.p}%. How do you position it to close?` : m.p === pv.p ? `Still ${m.p}%, no better than before. What will you do about it?` : `Down from ${pv.p}% to ${m.p}%. What will you do about it?`}</b>
+      ${up ? '' : `<div class="odds-row">${ODDS_DO.map(t => `<button class="btn sm ob" data-act="oddschip" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>`}
+      <textarea id="odds_plan" class="inp" rows="2" placeholder="${up ? 'e.g. Lead with the growth path, he cares more about that than the base' : 'e.g. Call him tomorrow to hear what holds him back, then align with Sarah on the base'}">${esc(m.plan ?? '')}</textarea>
+      ${up ? '' : `<label class="small"><input type="checkbox" id="odds_task" ${m.task === false ? '' : 'checked'}> Make it a task for tomorrow</label>`}</div>` : ''}
     <div class="acts" style="margin-top:14px">${prev ? `<button class="btn quiet" data-act="oddsback" style="margin-right:auto">Move back to ${esc(prev.label)}</button>` : ''}${m.need ? '' : '<button class="btn" data-act="modalclose">Cancel</button>'}<button class="btn primary" data-act="oddssave">Save</button></div>`; }
 /* every candidate is its own line with its own odds: two candidates for one seat don't add up. Totals count one fee per open seat (the best odds first). */
 function moneyGroups(pipe) { const by = new Map(); for (const x of pipe) { if (!by.has(x.roleKey)) by.set(x.roleKey, []); by.get(x.roleKey).push(x); }
@@ -2530,7 +2540,7 @@ function moneyTotals(pipe) { const by = new Map(); for (const x of pipe) { if (!
   return { pot, wtd }; }
 function moneyListHTML(pipe) { const G = moneyGroups(pipe || []); if (!G.length) return '<div class="small muted">No offers or final interviews right now.</div>';
   return `<div class="mny">${G.map(g => `<div class="mny-g"><div class="mny-h"><b class="mny-p ${g.p <= .5 ? 'lo' : ''}">${Math.round(g.p * 100)}%</b><div class="mny-t"><b>${esc(g.c[0].cand)}</b> <span class="muted small">${esc(g.role)} · ${esc(g.client)}</span>${g.share ? ` <span class="small mny-n">${g.share.n} candidates for ${g.share.seats} seat${g.share.seats > 1 ? 's' : ''}</span>` : ''}</div><b class="num">${money(g.amt)}</b></div>
-    ${g.c.map(x => `<div class="mny-c"><div class="mny-r"><span class="small muted">${x.ms === 'offer' ? 'Offer, ' + (x.status === 'verbal' ? 'verbally accepted' : 'pending decision') : 'Final, ' + (x.fdone ? 'done' : 'planned')}</span>${appById(x.appId) ? `<button class="btn sm quiet" data-act="oddsopen" data-a="${x.appId}" title="Change the odds">${x.odds ?? '?'}%</button>` : `<b class="small">${x.odds ?? '?'}%</b>`}${x.low ? '<span class="hyg">⚑ Low odds</span>' : ''}${x.quiet ? '<span class="hyg">Chase: quiet 7+ days</span>' : ''}${x.missing ? '<span class="hyg">Odds missing</span>' : ''}</div>${x.why ? `<div class="small muted mny-w">“${esc(x.why)}”</div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; }
+    ${g.c.map(x => `<div class="mny-c"><div class="mny-r"><span class="small muted">${x.ms === 'offer' ? 'Offer, ' + (x.status === 'verbal' ? 'verbally accepted' : 'pending decision') : 'Final, ' + (x.fdone ? 'done' : 'planned')}</span>${appById(x.appId) ? `<button class="btn sm quiet" data-act="oddsopen" data-a="${x.appId}" title="Change the odds">${x.odds ?? '?'}%</button>` : `<b class="small">${x.odds ?? '?'}%</b>`}${x.low ? '<span class="hyg">⚑ Low odds</span>' : ''}${x.quiet ? '<span class="hyg">Chase: quiet 7+ days</span>' : ''}${x.missing ? '<span class="hyg">Odds missing</span>' : ''}</div>${x.from != null && x.odds != null ? `<span class="small odds-d ${x.odds > x.from ? 'up' : 'dn'}">${x.odds > x.from ? '↑' : x.odds < x.from ? '↓' : '='} from ${x.from}%</span>` : ''}${x.why ? `<div class="small muted mny-w">“${esc(x.why)}”</div>` : ''}${x.plan ? `<div class="small mny-w"><b>${x.odds > x.from ? 'Positioning' : 'Plan'}:</b> ${esc(x.plan)}</div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; }
 function pipeLine(pf) { return `<div class="pf-row mny-v"><div><b>${money(pf.pot || 0)}</b><span class="small muted">potential: if every role with an offer or final closes</span></div><div><b>${money(pf.wtd || 0)}</b><span class="small muted">weighted by the odds: the minimum to expect</span></div></div>`; }
 const money = n => (S.settings.currency || '€') + Math.round(n).toLocaleString('en-GB');
 const roleLabel = r => `${r.title} at ${(MC.get(r.clientId) || {}).name || '?'}`;
@@ -2739,6 +2749,7 @@ function setStage(a, sid) {
   /* moving forward: the tasks of the step you left are done (planning the call, chasing the CV...). Tasks from colleagues stay */
   if (forward) { const old = S.tasks.filter(t => t.appId === a.id && !t.done && !t.fromId && t.auto !== sid && !t.keep && !taskAfterStage(t, to, list) && !laterByText(t, to));
     if (old.length) { for (const t of old) { t.done = true; t.doneOn = TODAY; t.closedWhy = 'moved to ' + to.label; } addLog(a, 'system', `Closed, done with the earlier step: ${old.map(t => t.text).join(', ')}`); AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `Closed: ${old.map(t => shortTask(t.text)).join(', ')}`; } }
+  if (a.odds && a.stage !== sid) { (a.oddsHist = a.oddsHist || []).push(a.odds); delete a.odds; }
   a.prevStage = a.stage; a.stage = sid; a.since = TODAY; a.onHold = false; a.autoSkip = [];
   if (forward || !a.dates[sid]) a.dates[sid] = TODAY;
   a.nextInterview = null; a.nextTime = ''; a.nextLabel = '';
@@ -3670,7 +3681,7 @@ function dayPlan(tm) {
   const who = a => `<button class="name" data-act="open" data-p="${a.personId}" data-a="${a.id}">${esc(personOf(a).name)}</button>`, ctx = a => `${esc(roleOf(a).title)} · ${esc((clientOf(a) || {}).name || '')}`;
   const planned = a => isISO(a.nextInterview) && a.nextInterview >= TODAY, debrief = new Set((tm.debrief || []).map(a => a.id));
   for (const a of live) { const k = stageOf(a).kind;
-    if (k === 'offer') out.push({ cl: (clientOf(a) || {}).name || '', rank: (100 - (oddsOf(a) ?? 50)) / 1000, tag: 'Offer', cls: 'of', html: `Get the offer for ${who(a)} over the line`, sub: ctx(a) + (oddsSet(a) && a.odds.why ? ` · “${esc(a.odds.why)}”` : ''), acts: `<button class="btn sm quiet" data-act="oddsopen" data-a="${a.id}" title="Odds it lands">${oddsOf(a) ?? '?'}%</button><button class="btn sm" data-act="msg" data-a="${a.id}" data-t="offer">Check in</button><button class="btn sm quiet" data-act="open" data-p="${a.personId}" data-a="${a.id}">Open</button>` });
+    if (k === 'offer') out.push({ cl: (clientOf(a) || {}).name || '', rank: (100 - (oddsOf(a) ?? 50)) / 1000, tag: 'Offer', cls: 'of', html: `Get the offer for ${who(a)} over the line`, sub: ctx(a) + (oddsSet(a) && a.odds.from != null ? ` · ${a.odds.p > a.odds.from ? '↑' : a.odds.p < a.odds.from ? '↓' : '='} from ${a.odds.from}%` : '') + (oddsSet(a) && a.odds.plan ? ` · Plan: ${esc(a.odds.plan)}` : oddsSet(a) && a.odds.why ? ` · “${esc(a.odds.why)}”` : ''), acts: `<button class="btn sm quiet" data-act="oddsopen" data-a="${a.id}" title="Odds it lands">${oddsOf(a) ?? '?'}%</button><button class="btn sm" data-act="msg" data-a="${a.id}" data-t="offer">Check in</button><button class="btn sm quiet" data-act="open" data-p="${a.personId}" data-a="${a.id}">Open</button>` });
     else if (k === 'interview') { const v = ivs(a), fin = v.n === v.last && v.last > 0, rank = 1 + (v.last - v.n) * .1;
       if (debrief.has(a.id)) out.push({ cl: (clientOf(a) || {}).name || '', rank: rank + .05, tag: fin ? 'Final interview' : v.label, cls: 'iv', html: `Get the feedback on ${who(a)}'s ${esc(v.label.toLowerCase())}`, sub: `${ctx(a)} · was ${esc(rel(a.nextInterview))}`, acts: `<button class="btn sm" data-act="msg" data-a="${a.id}" data-t="clientChase">Ask client</button><button class="btn sm quiet" data-act="msg" data-a="${a.id}" data-t="debrief">Debrief</button>` });
       else if (!planned(a)) out.push({ cl: (clientOf(a) || {}).name || '', rank, tag: fin ? 'Final interview' : v.label, cls: 'iv', html: `Plan the ${esc(v.label.toLowerCase())} for ${who(a)}`, sub: `${ctx(a)} · not scheduled yet`, acts: `<button class="btn sm" data-act="msg" data-a="${a.id}" data-t="ivPlan">Ask for slots</button><button class="btn sm primary" data-act="askdate" data-a="${a.id}">It's planned</button>` }); } }
@@ -5728,7 +5739,7 @@ function revenueRows(sets) { const out = [];
   for (const m of sets) withData(m.ds, () => { for (const a of S.apps) { const r = roleOf(a); if (!r) continue; const c = MC.get(r.clientId) || {}, k = stageOf(a).kind, placed = a.outcome === 'placed' || k === 'placed';
     if (!placed && !(isLive(a) && ['review', 'interview', 'offer'].includes(k))) continue; const fee = feeOf(a); const l = stagesFor(r.id).filter(x => x.kind === 'interview'), fin = k === 'interview' && l.length && l[l.length - 1].id === a.stage;
     const ms = placed ? '' : moneyStage(a), od = ms ? oddsOf(a) : null;
-    out.push({ placed, date: placed ? placedOn(a) : '', fee, k, fin, prob: placed ? 1 : appProb(a), ms, odds: od, why: ms && oddsSet(a) ? a.odds.why || '' : '', status: ms === 'offer' && oddsSet(a) ? a.odds.status : '', missing: !!ms && !oddsSet(a), low: ms === 'offer' && od != null && od <= 50, fdone: ms === 'final' && finalDone(a), quiet: ms === 'final' && finalDone(a) && a.nextInterview <= addDays(TODAY, -7), appId: a.id, roleKey: (m.userId || 'me') + ':' + r.id, openings: openAll(r) ? 99 : Math.max(1, openLeftOf(r)), openAll: openAll(r), stage: stageOf(a).label, cand: personOf(a).name, client: c.name || '', role: r.title, sales: clientOwnerId(c), am: roleMgrId(r), owner: candOwnerId(a), ni: a.nextInterview || '' }); } });
+    out.push({ placed, date: placed ? placedOn(a) : '', fee, k, fin, prob: placed ? 1 : appProb(a), ms, odds: od, why: ms && oddsSet(a) ? a.odds.why || '' : '', from: ms && oddsSet(a) ? a.odds.from : null, plan: ms && oddsSet(a) ? a.odds.plan || '' : '', status: ms === 'offer' && oddsSet(a) ? a.odds.status : '', missing: !!ms && !oddsSet(a), low: ms === 'offer' && od != null && od <= 50, fdone: ms === 'final' && finalDone(a), quiet: ms === 'final' && finalDone(a) && a.nextInterview <= addDays(TODAY, -7), appId: a.id, roleKey: (m.userId || 'me') + ':' + r.id, openings: openAll(r) ? 99 : Math.max(1, openLeftOf(r)), openAll: openAll(r), stage: stageOf(a).label, cand: personOf(a).name, client: c.name || '', role: r.title, sales: clientOwnerId(c), am: roleMgrId(r), owner: candOwnerId(a), ni: a.nextInterview || '' }); } });
   return out; }
 function perfFor(uid, sets, rows) { rows = rows || revenueRows(sets); const sp = splitPct(), yr = TODAY.slice(0, 4), part = x => (x.sales === uid ? sp.sales : 0) + (x.am === uid ? sp.am : 0) + (x.owner === uid ? sp.cand : 0);
   const byMonth = Array(12).fill(0), credits = [];
@@ -7296,7 +7307,7 @@ function modalHTML() {
       <div class="fgrid"><label class="field">Reason<select id="cr">${closeReasonOptions('Rejected')}</select></label><label class="field">Reconnect on (optional)<input type="date" id="crd"></label>
       <label class="field wide">Detail<input id="crn" placeholder="e.g. Wants more AI work than this role offers"></label></div>
       <div class="small muted" style="margin-top:8px">"Rejected" puts them in To be rejected first, so you can send all rejections in one go. Other reasons close the process now.</div>
-      <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="doclose" data-a="${a.id}">Close process</button></div>`;
+      <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="delnr" data-a="${a.id}" style="margin-right:auto" title="No reason, no talent pool record. You can undo it">Delete without a reason</button><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="doclose" data-a="${a.id}">Close process</button></div>`;
   } else if (m.kind === 'addcand') {
     const d = m.d, roles = S.roles.filter(r => rOn(r)), stl = d.roleId ? stagesFor(d.roleId) : [];
     const existing = d.name && S.people.find(p => p.name.toLowerCase() === d.name.trim().toLowerCase());
@@ -7967,12 +7978,13 @@ const REC_FLOW = {
 const recFlowHit = v => { for (const k in REC_FLOW) { const h = REC_FLOW[k].find(x => x[1] === v); if (h) return h; } return null; };
 /* an offer goes back and forth between candidate, client and your own side: every next step stays open, nothing is picked for you */
 const OFFER_RE = /offer made|written offer sent|offer (sent|extended)/i;
-const OFFER_F = [['base', 'Base salary', 'e.g. €85,000 a year'], ['bonus', 'Bonus', 'e.g. 15% target'], ['other', 'Equity, benefits, car, other', 'e.g. share plan, lease car, 28 days off'], ['notice', 'Their notice period', 'e.g. 1 month']];
+const OFFER_F = [['base', 'Base salary incl. holiday allowance', 'Total gross per year, e.g. €92,000'], ['bonus', 'Bonus', 'e.g. 15% target'], ['other', 'Equity, benefits, car, other', 'e.g. share plan, lease car, 28 days off'], ['notice', 'Their notice period', 'e.g. 1 month']];
 const offerLine = o => o ? [o.base, o.bonus && 'bonus ' + o.bonus, o.other, o.start && 'start ' + fmtDate(o.start), o.by && 'answer by ' + fmtDate(o.by)].filter(Boolean).join(' · ') : '';
 function offerDetHTML(m) { const a = appById(m.a); if (!a) { MODAL = null; return ''; } const o = a.offer || {}, fn = esc(firstName(personOf(a).name));
   return `<h3>${fn}'s offer</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. Fill in what is on the table${m.fresh ? ' now the offer is out' : ''}; it shows on ${fn}'s card and fills in the placement later.</p>
-    <div class="fgrid">${OFFER_F.map(([k, l, ph]) => `<label class="field ${k === 'other' ? 'wide' : ''}">${l}<input id="of_${k}" value="${esc(o[k] || (k === 'notice' ? a.notice || '' : ''))}" placeholder="${esc(ph)}"></label>`).join('')}
+    <div class="fgrid">${OFFER_F.slice(0, 1).map(([k, l, ph]) => `<label class="field">${l}<input id="of_${k}" value="${esc(o[k] || '')}" placeholder="${esc(ph)}"><span class="small muted">Total gross compensation per year. The fee is calculated on this${(clientOf(a) || {}).feePct ? ` (${clientOf(a).feePct}%)` : ''}.</span></label>`).join('')}
       <label class="field">Start date<input type="date" id="of_start" value="${esc(o.start || a.startDate || '')}"></label>
+      ${OFFER_F.slice(1).map(([k, l, ph]) => `<label class="field ${k === 'other' ? 'wide' : ''}">${l}<input id="of_${k}" value="${esc(o[k] || (k === 'notice' ? a.notice || '' : ''))}" placeholder="${esc(ph)}"></label>`).join('')}
       <label class="field">Answer expected by<input type="date" id="of_by" value="${esc(o.by || '')}" min="${TODAY}"></label>
       <label class="field wide">Notes<textarea id="of_notes" rows="2" placeholder="Conditions, what the candidate thinks of it, counter-offer risk">${esc(o.notes || '')}</textarea></label></div>
     <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.fresh ? 'Later' : 'Cancel'}</button><button class="btn primary" data-act="offsave">Save offer</button></div>`; }
@@ -8459,8 +8471,9 @@ const ACT = {
   moveinstart: () => { S = upgrade(blank()); persistNow(); render(); },
   webreload: () => { persistNow(); try { if (!LOCKED) sessionStorage.setItem('ptUpd', String(Date.now() + 60000)); } catch (e) { } setTimeout(freshReload, 300); },
   moveinskip: () => { S.settings.movedIn = TODAY; save(); MODAL = null; render(); },
-  oddsp: el => { MODAL.why = (document.getElementById('odds_why') || {}).value; MODAL.p = +el.dataset.v; render(); },
-  oddsst: el => { MODAL.why = (document.getElementById('odds_why') || {}).value; MODAL.st = el.dataset.v; render(); },
+  oddschip: el => { oddsKeep(); MODAL.plan = ((MODAL.plan || '').trim() ? MODAL.plan.trim() + '. ' : '') + el.dataset.v; MODAL.why = (document.getElementById('odds_why') || {}).value; render(); },
+  oddsp: el => { MODAL.why = (document.getElementById('odds_why') || {}).value; oddsKeep(); MODAL.p = +el.dataset.v; render(); },
+  oddsst: el => { MODAL.why = (document.getElementById('odds_why') || {}).value; oddsKeep(); MODAL.st = el.dataset.v; render(); },
   seatmore: el => { MODAL.more = el.dataset.v === '1'; const ck = [...document.querySelectorAll('.seat-h')].map(i => [i.value, i.checked]), d = (document.getElementById('seat_d') || {}).value; render(); for (const [v, c] of ck) { const i = document.querySelector(`.seat-h[value="${v}"]`); if (i) i.checked = c; } if (d && document.getElementById('seat_d')) document.getElementById('seat_d').value = d; },
   seatsave: el => { const m = MODAL, a = appById(m.a), si = a && seatInfo(a); if (!si) { MODAL = null; render(); return; } snapshot(); const msg = [];
     if (si.more && m.more) { const n = si.placed + si.offers.length; si.r.openings = n; addLog(a, 'system', `Open positions raised to ${n} (client hires more)`); msg.push(`${si.r.title} now has ${n} open positions`); }
@@ -8481,8 +8494,12 @@ const ACT = {
   oddssave: () => { const a = appById(MODAL && MODAL.a); if (!a) return; const why = ((document.getElementById('odds_why') || {}).value || '').trim(), ms = moneyStage(a), def = oddsDefault(a);
     const acc = ms === 'offer' && MODAL.st === 'accepted'; if (acc) MODAL.p = 100;
     if (MODAL.p == null) { toast('Pick the chance it lands'); return; } if (!acc && !why && (ms === 'offer' || MODAL.p !== def)) { MODAL.why = ''; toast('Add one line on why'); return; }
-    snapshot(); a.odds = { stage: a.stage, p: ms === 'final' && MODAL.p === def && !why ? null : MODAL.p, why, status: ms === 'offer' ? MODAL.st || 'pending' : '', on: TODAY, by: S.settings.userName || '' };
-    addLog(a, 'system', acc ? 'Offer accepted' : `Odds ${MODAL.p}%${ms === 'offer' ? ' · ' + (a.odds.status === 'verbal' ? 'verbally accepted' : 'pending candidate decision') : ''}${why ? ': ' + why : ''}`);
+    oddsKeep(); const pv = oddsPrev(a), plan = (MODAL.plan || '').trim(), dn = pv && !acc && MODAL.p <= pv.p;
+    if (pv && !acc && !plan) { toast(dn ? 'Add what you will do about it' : 'Add how you will position it'); return; }
+    snapshot(); if (a.odds && !oddsSet(a)) { (a.oddsHist = a.oddsHist || []).push(a.odds); }
+    a.odds = { stage: a.stage, p: ms === 'final' && MODAL.p === def && !why && !pv ? null : MODAL.p, why, status: ms === 'offer' ? MODAL.st || 'pending' : '', on: TODAY, by: S.settings.userName || '', from: pv ? pv.p : null, plan };
+    if (plan && dn && MODAL.task !== false) S.tasks.push({ id: uid('t'), appId: a.id, text: plan, due: addDays(TODAY, 1), done: false, created: TODAY });
+    addLog(a, 'system', acc ? 'Offer accepted' : `Odds ${pv ? pv.p + '% → ' : ''}${MODAL.p}%${ms === 'offer' ? ' · ' + (a.odds.status === 'verbal' ? 'verbally accepted' : 'pending candidate decision') : ''}${why ? ': ' + why : ''}${plan ? '. Plan: ' + plan : ''}`);
     if (acc) { a.offerAccepted = a.offerAccepted || TODAY; MODAL = { kind: 'ask', a: a.id, kind2: 'placed' }; commit(); return; }
     MODAL = null; commit(); toast(`${personOf(a).name}: ${oddsOf(a)}% saved`, true); },
   hotsave: () => { const r = MR.get(MODAL && MODAL.r); if (!r) return; const why = ((document.getElementById('hot_why') || {}).value || '').trim(); if (!why) { toast('Add one line: why should people work on this?'); return; }
@@ -8847,6 +8864,7 @@ const ACT = {
     S.settings.regionOrder = S.settings.regionOrder.map(x => x === from ? to : x).filter((x, i, arr) => arr.indexOf(x) === i);
     if (SEL.region === from) SEL.region = to; MODAL = null; commit(); toast(`Renamed to ${to}`, true);
   },
+  delnr: el => { const a = appById(el.dataset.a); if (!a) return; const n = personOf(a).name; snapshot(); S.apps = S.apps.filter(x => x.id !== a.id); S.tasks = S.tasks.filter(t => t.appId !== a.id); if (DRAWER && DRAWER.a === a.id) DRAWER = null; MODAL = null; commit(); toast(`${n} deleted from ${roleOf(a) ? roleOf(a).title : 'the role'}`, true); },
   delapp: el => {
     const a = appById(el.dataset.a), p = personOf(a);
     confirmBox(`Remove ${p.name} from ${roleOf(a) ? roleOf(a).title : 'this role'}?`, 'This deletes the process, its notes and tasks. To keep a record, use Close process instead.', 'Remove', () => {
