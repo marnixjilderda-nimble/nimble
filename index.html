@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eR2nGGWs3CylE7QbMXtLKum4axGvwjupFruZpdxmSRI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xrZJcRzqtr3m0CrjM0c7Zn640Pu+sQT71fsnFVRs9WA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2081,6 +2081,29 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 .hn-warn{margin-top:10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#D99A2B 14%,transparent);font-size:13.5px}.hn-jobs{display:grid;gap:4px;max-height:280px;overflow:auto;font-size:14px;margin:6px 0}.hn-jobs label{display:flex;gap:8px;align-items:center}
 @media(max-width:1100px){.hn-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.hn-grid>.hn-box:first-child{grid-column:1/-1}.hn-tgrid{grid-template-columns:1fr}.hn-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.hn-grid,.hn-two,.hn-cog{grid-template-columns:1fr}.hn-row{grid-template-columns:1fr}.hn-stats{grid-template-columns:1fr 1fr}}
+/* tasks page, compact (30 Nov): one line per task, two columns on wide screens, actions on hover */
+.tkc .tcl{padding:10px 14px!important;margin-bottom:10px!important}
+.tkc .tcl-h{margin-bottom:2px!important}
+.tkc .tro{margin:4px 0 0!important;padding:0!important}
+.tkc .tro-h{margin:2px 0 2px!important;padding:2px 0!important;font-size:12.5px}
+.tkc .ttgrid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr))!important;gap:0 22px!important}
+.tkc .tt{display:grid!important;grid-template-columns:20px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;padding:3px 6px 3px 10px!important;min-height:32px!important;height:auto!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;border-radius:6px!important;background:transparent!important;box-shadow:none!important;transform:none!important}
+.tkc .tt:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)!important}
+.tkc .tt::before{top:6px!important;bottom:6px!important}
+.tkc .tt .tcheck{margin:0!important}
+.tkc .ttm{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex-wrap:nowrap!important}
+.tkc .ttt{display:flex!important;align-items:center;gap:6px;flex:0 0 170px;min-width:0;margin:0!important}
+.tkc .tt .tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.tkc .tttask{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0!important;font-size:13.5px;padding:0!important}
+.tkc .tttask .tt-go{display:none}
+.tkc .ttmeta{flex:0 0 auto;margin:0!important;display:flex;gap:6px}
+.tkc .ttmeta .ttnote{display:none}
+.tkc .tt-sched{flex:0 0 auto;margin:0!important}
+.tkc .tt-sched .btn{padding:2px 8px!important;font-size:12px!important}
+.tkc .ttacts{opacity:0;display:flex;gap:2px}
+.tkc .tt:hover .ttacts,.tkc .tt:focus-within .ttacts{opacity:1}
+.tkc .tday>summary{padding:6px 2px!important}
+@media(max-width:700px){.tkc .ttmeta{display:none}.tkc .ttacts{opacity:1}}
 /* pop-up cards (candidate, opportunity, contact, account, modals): same frost, a slightly different tint than the screen behind */
 .modal,.drawer,[data-theme] .modal,[data-theme] .drawer{background:color-mix(in oklab,var(--panel) 74%,color-mix(in oklab,var(--tint,#7FAED4) 42%,#fff) 26%)!important;border-color:color-mix(in srgb,var(--tint,#7FAED4) 30%,var(--line))!important}
 [data-theme=glass-dark] .modal,[data-theme=glass-dark] .drawer,[data-theme=night] .modal,[data-theme=night] .drawer{background:color-mix(in oklab,var(--panel) 80%,color-mix(in oklab,var(--tint,#7FAED4) 55%,#2a3550) 20%)!important}
@@ -2119,7 +2142,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:dc1c786ddf*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:fc6cf8c42e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4504,7 +4527,7 @@ function tasksHTML() {
     <div class="tbar">${seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']])}${seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']])}
       <span class="tbar-g">${gchip('', 'All')}${gchip('A', 'Gold')}${gchip('B', 'Silver')}${gchip('C', 'Bronze')}</span>
       <input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div>
-    ${body}${kwBoxHTML()}${rejBoxHTML()}`;
+    <div class="tkc">${body}</div>${kwBoxHTML()}${rejBoxHTML()}`;
 }
 /* keep-warm messages (waiting on the client, keep-in-touch dates): ready to send, one click each */
 function kwBoxHTML() { const xs = obItems().filter(x => (x.kind === 'keepwarm' || x.kind === 'pool') && x.a); if (!xs.length) return '';
