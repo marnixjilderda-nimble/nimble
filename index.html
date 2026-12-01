@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ynSD2JLg66y14o4O95lxWy0FcQSucRyDGnAZ2N6HRuY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iGvYWeGXFGRJGh4pTFQC8Ne7Ur4uh24cWbULUPLZpiU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2223,6 +2223,22 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .ib-thin{margin:8px 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#E08A2B 14%,transparent);color:#8a4c0c}
 .dw-list{display:grid;gap:8px;margin-top:10px}.dw-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid var(--line)}
 .hn-addp{display:grid;gap:10px}.hn-way{display:grid;gap:6px;padding-top:8px;border-top:1px solid var(--line)}.hn-wn{font-size:12.5px;font-weight:650}.hn-drop{display:block;padding:14px;border:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:12px;text-align:center;font-size:12.5px;color:var(--muted);cursor:pointer}.hn-drop.over{background:color-mix(in srgb,var(--accent) 10%,transparent)}.hn-man{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.hn-man #hn_mt{grid-column:1}.hn-man .btn{justify-self:start}.hn-addp,.hn-addp *{box-sizing:border-box;max-width:100%;min-width:0}.hn-addp textarea,.hn-addp .hn-drop{width:100%}
+.modal.cvw{width:min(980px,95vw)!important;max-width:none!important;max-height:94vh;display:flex;flex-direction:column}
+.cvv-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}.cvv-h .acts{flex-wrap:wrap}
+.cvv-doc{flex:1;min-height:300px;max-height:76vh;overflow:auto;background:#5b6270;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.cvv-page{background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);border-radius:4px;max-width:100%}.cvv-load{color:#e9edf3!important;padding:40px}
+.cvv-text{background:#fff;color:#1d2430;width:min(820px,100%);padding:36px 44px;border-radius:4px;font-size:13.5px;line-height:1.55;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.cvv-note{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#E08A2B 14%,transparent);margin-bottom:8px}
+
+/* candidate card: Update, What's next, When and To do a size smaller, still easy to read */
+.u3-s{grid-template-columns:22px minmax(0,1fr)!important;gap:10px!important;padding-bottom:10px!important}.u3-s:has(+ .u3-s)::before{left:10.5px!important;top:24px!important}
+.u3-n{width:22px!important;height:22px!important;font-size:11.5px!important}.u3-h{font-size:13.5px!important;line-height:22px!important}
+.u3-b{gap:6px!important}.u3-c,.u3-main{gap:6px!important}.u3-pair{gap:16px!important}
+.u3-pair .flow>.chips .qchip,.u3 .u3-pair .nxopts .qchip{padding:5px 10px!important;font-size:12.5px!important}.u3-pair .flow>.chips,.u3 .u3-pair .nxopts{gap:4px!important}
+.dupd .qchip{font-size:12.5px;padding:4px 10px}.dupd .inp{font-size:13px;padding-top:6px;padding-bottom:6px}.u3-due .cu-date{padding:4px 8px!important}.u3-dl,.u3-sh,.u3-wl{font-size:12.5px!important}
+.u3-more{margin:-4px 0 10px 32px!important}.u3-foot .btn.primary,.dupd .u3-foot .btn{padding:5px 14px;font-size:13px}
+.dtodo .dtask2{padding:6px 8px!important;font-size:13px}.dtodo .dtask2 .small{font-size:12px}
+.dupd .btn.primary{padding:6px 18px!important;font-size:13px!important;min-height:0!important;height:auto!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2245,7 +2261,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:7450f33b23*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:4f7b660ea4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3398,6 +3414,21 @@ async function cvFile(f, pid) {
   p._ts = ''; commit(); if (found.length) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `Heads-up: from the CV: ${found.join(', ')}`; const q = MP.get(pid) || p;
   toast(text ? `CV added to ${firstName(p.name)}. Found: ${[...(q.specs || []), ...(q.skillsFound || []).slice(0, 5)].join(', ') || 'no known skills yet'}` : `CV saved for ${firstName(p.name)}. No text could be read (scanned PDF or old .doc), so no tags.`, true);
 }
+/* the CV inside Nimble: a large window with the pages, download, replace and remove */
+async function cvView(pid) { const p = MP.get(pid); if (!p) return; let f = null; try { f = await kvGet('cv:' + pid); } catch (e) { }
+  MODAL = { kind: 'cvview', p: pid, has: !!f, name: (f && f.name) || (p.cv || {}).name || 'CV', type: (f && f.type) || (p.cv || {}).type || '', busy: !!f }; render();
+  if (!f) return; const box = () => document.getElementById('cvv-doc');
+  try { if (/pdf/.test(f.type) || /\.pdf$/i.test(f.name || '')) { const pdfjs = await loadPdfJs(), doc = await pdfjs.getDocument({ data: f.data.slice(0), isEvalSupported: false }).promise; MODAL.busy = false; render();
+      for (let i = 1; i <= Math.min(doc.numPages, 20); i++) { if (!MODAL || MODAL.kind !== 'cvview' || MODAL.p !== pid) return; const pg = await doc.getPage(i), w = Math.min(860, (box() || {}).clientWidth || 800) - 24, vp0 = pg.getViewport({ scale: 1 }), sc = w / vp0.width, vp = pg.getViewport({ scale: sc * (window.devicePixelRatio || 1) });
+        const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; cv.style.width = Math.round(vp.width / (window.devicePixelRatio || 1)) + 'px'; cv.className = 'cvv-page'; await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise; const b = box(); if (b) b.appendChild(cv); } }
+    else { const t = /\.docx$/i.test(f.name || '') ? await docxText(f.data.slice(0)) : new TextDecoder().decode(new Uint8Array(f.data)); MODAL.text = t; MODAL.busy = false; render(); } }
+  catch (e) { MODAL.busy = false; MODAL.text = (p.cv || {}).text || ''; render(); toast('Showing the CV as text: the file could not be drawn'); } }
+async function cvDownload(pid) { const p = MP.get(pid); try { const f = await kvGet('cv:' + pid); if (!f) { toast('The CV file is not in this browser, only its text'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type })), l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.pdf'); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { toast('Could not download the CV'); } }
+function cvViewHTML(m) { const p = MP.get(m.p) || {}, txt = m.text != null ? m.text : (!m.has ? (p.cv || {}).text || '' : null);
+  return `<div class="cvv-h"><div><h3 style="margin:0">${esc(p.name || 'CV')}</h3><div class="small muted">${esc(m.name)}${p.cv && p.cv.addedOn ? ' · added ' + esc(fmtDate(p.cv.addedOn)) : ''}</div></div>
+    <div class="acts">${m.has ? `<button class="btn sm" data-act="cvdl" data-p="${m.p}">Download</button><button class="btn sm quiet" data-act="cvtab" data-p="${m.p}">Open in new tab</button>` : ''}<button class="btn sm quiet" data-act="cvpick" data-p="${m.p}">Replace with a new CV</button><button class="btn sm quiet danger" data-act="cvdelv" data-p="${m.p}">Remove</button><button class="btn sm primary" data-act="modalclose">Close</button></div></div>
+    ${m.has ? '' : '<div class="cvv-note small">The CV file itself isn\'t in this browser (it was added on another computer, or before Nimble kept files). Here is the text Nimble read from it. Replace it to have the file here too.</div>'}
+    <div class="cvv-doc" id="cvv-doc">${m.busy ? '<div class="cvv-load small muted">Opening the CV…</div>' : txt != null ? `<div class="cvv-text">${esc(txt || 'No text found in this CV.').replace(/\n/g, '<br>')}</div>` : ''}</div>`; }
 async function cvOpen(pid) { const p = MP.get(pid); try { const f = await kvGet('cv:' + pid); if (!f) { toast('The CV file is not in this browser (only its text). Upload it again to attach it.'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type }));
   if (/pdf/.test(f.type)) window.open(url, '_blank'); else { const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); } setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { toast('Could not open the CV'); } }
 /* key points: max 6 one-line bullets from profile, CV, transcript and notes */
@@ -3537,7 +3568,7 @@ function introHTML(m) {
   const rows = pool.map(a => { const p = personOf(a), on = m.sel.includes(a.id), fn = esc(firstName(p.name));
     return `<div class="ir ${on ? 'on' : ''}"><label class="ir-h"><input type="checkbox" data-act-change="introsel" data-a="${a.id}" ${on ? 'checked' : ''}><b>${esc(p.name)}</b><span class="muted small">${esc(roleOf(a).title)}</span><span class="ir-tags">${p.cv ? '<span class="tag ok" style="margin:0">CV</span>' : '<span class="tag" style="margin:0">no CV</span>'}${p.trName ? '<span class="tag ok" style="margin:0">transcript</span>' : ''}${(p.notes || '').trim() ? '<span class="tag ok" style="margin:0">notes</span>' : ''}</span></label>
       ${on ? `<div class="ir-b"><div class="ir-files">
-          <div class="ir-f"><span class="ir-fk">CV</span>${p.cv ? `<span class="ir-fv">${esc(p.cv.name || 'CV')}</span><button class="ux-link" data-act="cvpick" data-p="${p.id}">Replace</button>` : `<button class="btn sm" data-act="cvpick" data-p="${p.id}">Add the CV</button><span class="small muted">goes with the email</span>`}</div>
+          <div class="ir-f"><span class="ir-fk">CV</span>${p.cv ? `<button class="ux-link ir-fv" data-act="cvopen" data-p="${p.id}" title="Open the CV">${esc(p.cv.name || 'CV')}</button><button class="ux-link" data-act="cvpick" data-p="${p.id}">Replace</button>` : `<button class="btn sm" data-act="cvpick" data-p="${p.id}">Add the CV</button><span class="small muted">goes with the email</span>`}</div>
           <div class="ir-f"><span class="ir-fk">Transcript</span>${p.trName ? `<span class="ir-fv">${esc(p.trName)}</span><button class="ux-link" data-act="introtr" data-a="${a.id}">Replace</button><button class="ux-link" data-act="introtrdel" data-a="${a.id}">Remove</button>` : `<button class="btn sm" data-act="introtr" data-a="${a.id}">Add a file</button><span class="small muted">Teams or call transcript (PDF, Word, text). Only used to write the email, not attached.</span>`}</div></div>
         <label class="ir-nt"><span class="ir-fk">Your notes on ${fn}</span><textarea class="inp" rows="3" data-act-change="intronotes" data-a="${a.id}" placeholder="Paste or type your call notes, e.g. wants more architecture work, notice 1 month, 75k, hybrid 2 days">${esc(p.notes || '')}</textarea></label></div>` : ''}</div>`; }).join('');
   const rls = [...new Map(sel.map(a => [a.roleId, roleOf(a)])).values()].filter(Boolean), noJd = rls.filter(r => !hasJD(r) && !(m.jdSkip || []).includes(r.id));
@@ -7546,6 +7577,7 @@ function modalHTML() {
       <div class="fgrid"><label class="field wide">Title<input id="lr_t" value="${esc(d.title)}"></label><label class="field">Grade<select id="lr_p">${['A', 'B', 'C'].map(g => `<option ${d.priority === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label><label class="field">Openings<input id="lr_o" type="number" min="1" value="${esc(String(d.openings))}" placeholder="no limit"></label>
       <label class="field wide">Salary<input id="lr_s" value="${esc(d.salary)}" placeholder="e.g. €70,000 to €85,000"></label><label class="field wide">Notes<textarea id="lr_n" rows="3">${esc(d.notes)}</textarea></label></div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="lrolesave">Save</button></div>`;
+  } else if (m.kind === 'cvview') { wide = 'wide cvw'; inner = cvViewHTML(m);
   } else if (m.kind === 'mkview') { wide = 'wide'; inner = mkViewHTML(m);
   } else if (m.kind === 'offerdet') { inner = offerDetHTML(m);
   } else if (m.kind === 'offerseat') { const a = appById(m.a), si = a && seatInfo(a); if (!si) { MODAL = null; return ''; } const fn = esc(firstName(personOf(a).name)), others = si.offers.filter(x => x.id !== a.id), more = m.more ?? (si.more ? null : false);
@@ -8512,7 +8544,10 @@ const ACT = {
     else if (up && OFFER_RE.test(up)) MODAL = { kind: 'offerdet', a: a.id, fresh: 1 };
     commit(); toast(`Saved for ${n}${nx ? `. ${nx} ${due === TODAY ? 'today' : 'on ' + dueLabel(due)}` : none ? '. No next step' : ''}${xmsg}`, true); },
   cvpick: el => { if (MODAL && MODAL.kind === 'intro') introRead(); CV_TARGET = el.dataset.p; document.getElementById('cvpick').click(); },
-  cvopen: el => cvOpen(el.dataset.p),
+  cvopen: el => cvView(el.dataset.p),
+  cvdl: el => cvDownload(el.dataset.p),
+  cvtab: el => cvOpen(el.dataset.p),
+  cvdelv: el => { const p = MP.get(el.dataset.p); if (!p) return; confirmBox(`Remove ${firstName(p.name)}'s CV?`, 'The file and the text Nimble read from it go. You can undo straight after.', 'Remove', () => { snapshot(); delete p.cv; p._ts = ''; kvSet('cv:' + p.id, null).catch(() => { }); MODAL = null; commit(); setTimeout(() => toast('CV removed', true)); }, true); },
   cvdel: el => { const p = MP.get(el.dataset.p); if (!p) return; snapshot(); delete p.cv; p._ts = ''; kvSet('cv:' + p.id, null).catch(() => { }); commit(); toast('CV removed', true); },
   setsector: el => { const p = MP.get(el.dataset.p); if (!p) return; p.sector = el.value; p.sectorSet = !!el.value; commit(); },
   kpgen: el => { const p = MP.get(el.dataset.p); if (!p) return; snapshot(); const ka = appById(el.dataset.a); p.kp = kpMake(p, ka).join('\n'); p.kpRole = ka ? ka.roleId : ''; commit(); toast(p.kp ? 'Key points made. Edit them if needed.' : 'Not enough to go on yet. Add a CV, LinkedIn PDF or notes first.', true); },
@@ -11924,7 +11959,7 @@ document.getElementById('trpick').addEventListener('change', async e => { const 
   let text = ''; try { const buf = await f.arrayBuffer(); text = /\.(vtt|srt|md)$/i.test(f.name) ? new TextDecoder().decode(buf) : await cvTextOf(f, buf); } catch (x) { console.error(x); }
   if (!(text || '').trim()) { toast("Couldn't read text from that file. Try PDF, Word or a text file"); return; }
   const p = personOf(a); p.transcript = text.slice(0, 40000); p.trName = f.name; p.kp = ''; if (MODAL && MODAL.kind === 'intro') { delete MODAL.kp[a.id]; (MODAL.edited || (MODAL.body = null)); } save(); render(); toast(`Transcript for ${firstName(p.name)} added. The email uses it`, true); });
-document.getElementById('cvpick').addEventListener('change', e => { const f = e.target.files[0]; if (f && CV_TARGET) { if (MODAL && MODAL.kind === 'cvask') MODAL = null; cvFile(f, CV_TARGET); } CV_TARGET = null; e.target.value = ''; });
+document.getElementById('cvpick').addEventListener('change', e => { const f = e.target.files[0]; if (f && CV_TARGET) { if (MODAL && MODAL.kind === 'cvask') MODAL = null; const pid = CV_TARGET, inView = MODAL && MODAL.kind === 'cvview'; Promise.resolve(cvFile(f, pid)).then(() => { if (inView) cvView(pid); }); } CV_TARGET = null; e.target.value = ''; });
 document.getElementById('cvnewpick').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) cvNewCandidate(f); });
 document.getElementById('pdfpick').addEventListener('change', e => { const f = e.target.files[0]; if (f) (PDF_TARGET && PDF_TARGET.bd ? bdPdfFile(f, PDF_TARGET) : handlePdfFile(f, PDF_TARGET)); PDF_TARGET = null; e.target.value = ''; });
 document.getElementById('wallpick').addEventListener('change', e => {
