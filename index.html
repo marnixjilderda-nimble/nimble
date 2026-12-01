@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7+/+UF4luFwQb7jNkWamfQK2sMr/QI9YUhy/HNnF/Pc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s2lTQnhnkGuOcI44rojU1ioLaBZDABJuN/MnCe5DCwg=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2164,6 +2164,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 .modal .inp,.modal input:not([type=checkbox]):not([type=radio]),.modal select,.modal textarea,.drawer .inp{border-radius:11px}
 @media (prefers-reduced-transparency:reduce){.modal,.drawer,.pop,.ctrydd{background:var(--panel)!important}}
 
+.tu2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}.tu2>.tu-col{margin:0}@media(max-width:980px){.tu2{grid-template-columns:1fr}}.tu-empty{padding:6px 0}.tu-ok{min-width:30px}.tu-day{padding:8px 0;border-top:1px solid var(--line)}.tu-day:first-of-type{border-top:0}.tu-dh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.tu-dh .btn{margin-left:auto}.tu-role{margin:6px 0 2px}.tu-rh{font-size:12.5px;color:var(--muted)}.tu-rh b{color:var(--ink)}.tu-tr{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;font-size:13px;padding:2px 0}.tu-tr .tu-w{font-size:11.5px;color:var(--muted)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2186,7 +2187,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0b867b0e54*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:e875fd7928*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5815,16 +5816,30 @@ function perfCardHTML() { const pf = myPerf(); if (!pf || !pf.target) return '';
     <div class="pf-deals"><div class="rv-k">Deals closed this quarter <span class="hcount">(${dq.length})</span></div>${dq.length ? `<table class="rp-t pf-dt">${dq.map(d => `<tr><td class="small muted" style="white-space:nowrap">${esc(fmtDate(d.date))}</td><td><b>${esc(d.cand)}</b> <span class="small muted">${esc(d.client)} · ${esc(d.role)}</span></td><td class="num">${money(d.amt)}</td><td class="pf-da">${appById(d.appId) ? `<button class="ib" data-act="dealedit" data-a="${esc(d.appId)}" title="Edit the date, salary and fee">✎</button><button class="ib" data-act="dealout" data-a="${esc(d.appId)}" title="Not a placement: take it out">×</button>` : ''}</td></tr>`).join('')}</table>` : '<div class="small muted">No placements yet this quarter.</div>'}</div>
     </div><div class="pf-r"><div class="td-h"><h2>Closest to money <span class="hcount">(${moneyGroups(pf.pipe).length})</span></h2><span class="small muted">${pf.pipe.length ? `${money(pf.pot || 0)} if all close: ${x.gap > 0 ? ((pf.pot || 0) >= x.gap ? 'enough to close the gap' : `${money(Math.max(0, x.gap - (pf.pot || 0)))} short of the gap`) : 'keeps you ahead'}` : ''}</span></div>${pf.pipe.length ? `<div class="pf-list">${moneyListHTML(pf.pipe)}</div>` : '<div class="small muted">No offers or final rounds yet.</div>'}</div></section>`; }
 const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-function teamUpdatesHTML() { const L = (S.inNotes || []).filter(x => !x.gone); if (!L.length) return '';
-  const ico = { mgr: '✎', hygiene: '⚠', intro: '→', interview: '◷', planned: '◷', offer: '★', placed: '✓', rejected: '×', structure: '⇄', added: '+', task: '☐', done: '✓', denied: '!', stage: '›', joined: '+', left: '−' };
-  /* one block per role, newest first, so a busy day stays readable */
-  const groups = new Map(); for (const x of L) { const k = x.roleId ? (x.home || '') + '|' + x.roleId : 'g|' + [x.role, x.client].join('|'); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); }
-  const G = [...groups.entries()].sort((a, b) => (b[1][0].at || '').localeCompare(a[1][0].at || ''));
-  const when = x => { const d = (x.at || '').slice(0, 10); return d === TODAY ? (x.at || '').slice(11, 16) && new Date(x.at).toTimeString().slice(0, 5) : rel(d); };
-  const row = x => `<div class="tu-r"><span class="tu-i">${ico[x.kind] || '•'}</span><div class="tu-t">${esc(x.text)}<span class="tu-w">${esc(when(x))}${x.task && x.task.auto ? ' · task added' : ''}</span></div><div class="acts">${x.task && !x.task.auto ? `<button class="btn sm" data-act="nttask" data-i="${esc(x.id)}">Task: ${esc(shortTask(x.task.text))}</button>` : `<button class="btn sm quiet" data-act="nttaskown" data-i="${esc(x.id)}">Task</button>`}<button class="ib" data-act="ntgone" data-i="${esc(x.id)}" title="Dismiss">×</button></div></div>`;
-  const blk = ([k, xs]) => { const f = xs[0], who = [...new Set(xs.map(x => firstName(x.by || '')).filter(Boolean))];
-    return `<div class="tu-g"><div class="tu-gh"><b>${esc(f.client || '')}</b> ${esc(f.role || 'Team')}<span class="small muted">${xs.length} update${xs.length === 1 ? '' : 's'}${who.length ? ' · ' + esc(who.join(', ')) : ''}</span><button class="btn sm quiet" data-act="ntgrp" data-k="${esc(k)}" title="Dismiss these updates">Done</button></div>${xs.slice(0, 3).map(row).join('')}${xs.length > 3 ? `<details class="tu-more"><summary class="small muted">${xs.length - 3} more</summary>${xs.slice(3, 20).map(row).join('')}</details>` : ''}</div>`; };
-  return `<section class="glass plan tupd"><div class="td-h"><h2>Team updates</h2><span class="small muted">${L.length} on ${G.length} role${G.length === 1 ? '' : 's'} you share</span>${L.length > 1 ? '<button class="btn sm quiet" style="margin-left:auto" data-act="ntall">Dismiss all</button>' : ''}</div>${G.slice(0, 8).map(blk).join('')}</section>`; }
+/* updates in two boxes: on the left what is for you (asks, tasks, edits on your work), on the right what happened on the team's roles, day by day.
+   Team news clears itself after 3 days; you tick a day off as seen. Your own updates stay until you tick them off. */
+const NT_MINE = ['mgr', 'hygiene', 'denied', 'prep', 'screen', 'task', 'avail', 'update'];
+const ntMine = x => !!(x.task && !x.task.auto) || NT_MINE.includes(x.kind);
+function teamUpdatesHTML() { const old = addDays(TODAY, -3); let aged = false;
+  for (const x of S.inNotes || []) if (!x.gone && !ntMine(x) && (x.at || '').slice(0, 10) < old) { x.gone = TODAY; aged = true; } if (aged) setTimeout(save, 0);
+  const L = (S.inNotes || []).filter(x => !x.gone); if (!L.length) return '';
+  const ico = { mgr: '✎', hygiene: '⚠', intro: '→', interview: '◷', planned: '◷', offer: '★', placed: '✓', rejected: '×', structure: '⇄', added: '+', task: '☐', done: '✓', denied: '!', stage: '›', joined: '+', left: '−', prep: '☐', screen: '☎', avail: '☐', update: '✎' };
+  const mine = L.filter(ntMine), team = L.filter(x => !ntMine(x));
+  const tm = x => { try { return new Date(x.at).toTimeString().slice(0, 5); } catch (e) { return ''; } };
+  const dayName = d => d === TODAY ? 'Today' : d === addDays(TODAY, -1) ? 'Yesterday' : `${DOW[new Date(d + 'T12:00:00').getDay()]} ${fmtDate(d)}`;
+  const mineRow = x => `<div class="tu-r"><span class="tu-i">${ico[x.kind] || '•'}</span><div class="tu-t">${esc(x.text)}<span class="tu-w">${esc((x.at || '').slice(0, 10) === TODAY ? tm(x) : rel((x.at || '').slice(0, 10)))}${x.by && x.byId !== myUid() ? ' · ' + esc(firstName(x.by)) : ''}${x.task && x.task.auto ? ' · task added' : ''}</span></div><div class="acts">${x.task && !x.task.auto ? `<button class="btn sm primary" data-act="nttask" data-i="${esc(x.id)}">Task: ${esc(shortTask(x.task.text))}</button>` : `<button class="btn sm quiet" data-act="nttaskown" data-i="${esc(x.id)}">Task</button>`}<button class="btn sm quiet tu-ok" data-act="ntgone" data-i="${esc(x.id)}" title="Seen: tick it off">✓</button></div></div>`;
+  const teamRow = x => `<div class="tu-tr"><span class="tu-i">${ico[x.kind] || '•'}</span><span>${esc(x.text)}</span><span class="tu-w">${esc(tm(x))}</span></div>`;
+  /* team: per day, per role */
+  const days = new Map(); for (const x of team) { const d = (x.at || TODAY).slice(0, 10); if (!days.has(d)) days.set(d, []); days.get(d).push(x); }
+  const D = [...days.entries()].sort((p, q) => q[0].localeCompare(p[0]));
+  const dayBlk = ([d, xs]) => { const roles = new Map(); for (const x of xs) { const k = ntKey(x); if (!roles.has(k)) roles.set(k, []); roles.get(k).push(x); }
+    const R = [...roles.values()].sort((p, q) => q.length - p.length), who = [...new Set(xs.map(x => firstName(x.by || '')).filter(Boolean))];
+    return `<div class="tu-day"><div class="tu-dh"><b>${esc(dayName(d))}</b><span class="small muted">${xs.length} update${xs.length === 1 ? '' : 's'} on ${R.length} role${R.length === 1 ? '' : 's'}${who.length ? ' · ' + esc(who.slice(0, 4).join(', ')) + (who.length > 4 ? ' +' + (who.length - 4) : '') : ''}</span><button class="btn sm quiet" data-act="ntday" data-d="${esc(d)}" title="Tick off everything from ${esc(dayName(d).toLowerCase())}">Seen ✓</button></div>
+      ${R.map(rs => { const f = rs[0]; return `<div class="tu-role"><div class="tu-rh">${esc(f.client || '')} <b>${esc(f.role || 'Team')}</b></div>${rs.slice(0, 3).map(teamRow).join('')}${rs.length > 3 ? `<details class="tu-more"><summary class="small muted">${rs.length - 3} more</summary>${rs.slice(3, 25).map(teamRow).join('')}</details>` : ''}</div>`; }).join('')}</div>`; };
+  return `<section class="tu2"><div class="glass plan tu-col"><div class="td-h"><h2>For you <span class="hcount">(${mine.length})</span></h2><span class="small muted">Asks, tasks and changes to your work. Stay until you tick them off.</span>${mine.length > 1 ? '<button class="btn sm quiet" style="margin-left:auto" data-act="ntmine">All seen ✓</button>' : ''}</div>
+      ${mine.length ? mine.slice(0, 12).map(mineRow).join('') + (mine.length > 12 ? `<div class="small muted">${mine.length - 12} more</div>` : '') : '<div class="small muted tu-empty">Nothing waiting for you.</div>'}</div>
+    <div class="glass plan tu-col"><div class="td-h"><h2>On the team <span class="hcount">(${team.length})</span></h2><span class="small muted">What happened on the roles, day by day. Clears itself after 3 days.</span></div>
+      ${team.length ? D.map(dayBlk).join('') : '<div class="small muted tu-empty">Quiet on the team.</div>'}</div></section>`; }
 const ntKey = x => x.roleId ? (x.home || '') + '|' + x.roleId : 'g|' + [x.role, x.client].join('|');
 /* ===== team roles: every live role in the team, for everyone. Urgent roles are the old marketplace. ===== */
 /* a goal on a role: N profiles introduced to the client by a date, shared by everyone on the role */
@@ -8713,6 +8728,8 @@ const ACT = {
   ntgone: el => { const x = (S.inNotes || []).find(n => n.id === el.dataset.i); if (x) { x.gone = TODAY; commit(); } },
   ntgrp: el => { (S.inNotes || []).forEach(x => { if (!x.gone && ntKey(x) === el.dataset.k) x.gone = TODAY; }); commit(); },
   zoom: el => setZoom(+el.dataset.v),
+  ntday: el => { (S.inNotes || []).forEach(x => { if (!x.gone && !ntMine(x) && (x.at || TODAY).slice(0, 10) === el.dataset.d) x.gone = TODAY; }); commit(); },
+  ntmine: () => { (S.inNotes || []).forEach(x => { if (!x.gone && ntMine(x)) x.gone = TODAY; }); commit(); },
   ntall: () => { (S.inNotes || []).forEach(x => { if (!x.gone) x.gone = TODAY; }); commit(); },
   nttask: el => { const x = (S.inNotes || []).find(n => n.id === el.dataset.i); if (!x || !x.task) return; snapshot(); addNoticeTask(x); x.gone = TODAY; commit(); toast(`Task added: ${x.task.text}`); },
   nttaskown: el => { const x = (S.inNotes || []).find(n => n.id === el.dataset.i); if (!x) return; MODAL = { kind: 'task', fromNotice: x.id, text: x.task ? x.task.text : `Follow up on ${x.cand}`, due: addWorkdays(TODAY, 1) }; render(); },
