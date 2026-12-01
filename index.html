@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iGvYWeGXFGRJGh4pTFQC8Ne7Ur4uh24cWbULUPLZpiU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+8rDT9wHGNpQZFVsGHFYSlY35UePdrEl7frnfBCjYew=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2239,6 +2239,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .u3-more{margin:-4px 0 10px 32px!important}.u3-foot .btn.primary,.dupd .u3-foot .btn{padding:5px 14px;font-size:13px}
 .dtodo .dtask2{padding:6px 8px!important;font-size:13px}.dtodo .dtask2 .small{font-size:12px}
 .dupd .btn.primary{padding:6px 18px!important;font-size:13px!important;min-height:0!important;height:auto!important}
+.cal-skip{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:12.5px;color:var(--muted)}.cal-off .calf-b,.cal-off .calhow-g{opacity:.4;pointer-events:none}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2261,7 +2262,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:4f7b660ea4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:7affa47cb3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5163,9 +5164,9 @@ function calField(a) { const p = personOf(a), em = candEmail(p), def = calTitle(
     <div class="calhow-g"><button type="button" class="calhow-o ${em ? 'on' : ''}" data-act="calhow" data-v="teams"><b>Send a calendar invite</b><span>Teams meeting with ${fn}. Outlook opens with everything filled in; you press Send and it's in both calendars.</span></button>
       <button type="button" class="calhow-o ${em ? '' : 'on'}" data-act="calhow" data-v="phone"><b>By phone</b><span>You call ${fn}${ph ? ' on ' + esc(ph) : ''}. It goes in your own calendar only.</span></button></div>
     <input type="checkbox" id="ask_cal" checked hidden><input type="checkbox" id="ask_cteams" ${em ? 'checked' : ''} hidden>
+    <label class="check small cal-skip"><input type="checkbox" id="ask_nocal" data-act-change="calskip"> No invite: it's already in my calendar</label>
     <div class="calf-b"><label class="field calhow-em" ${em ? '' : 'hidden'}>${fn}'s email<input id="ask_ce" type="email" value="${esc(em)}" placeholder="Not known yet: type it, it's saved on the candidate"></label>
-      <label class="field">Title in the calendar<input id="ask_ct" value="${esc(def)}" data-def="${esc(def)}"></label>
-      <label class="check small"><input type="checkbox" id="ask_nocal"> Don't put it in a calendar</label></div></div>`; }
+      <label class="field">Title in the calendar<input id="ask_ct" value="${esc(def)}" data-def="${esc(def)}"></label></div></div>`; }
 
 /* ---------- planning an interview: who interviews, when (or who gets availability), and the invite ---------- */
 /* inside an interview stage: still being scheduled, planned, or done and waiting for feedback */
@@ -5206,10 +5207,11 @@ function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
   const to = [em ? `${firstName(p.name)} (${em})` : '', ...ws.map(w => w.name + (w.email ? ` (${w.email})` : ' (no email)'))].filter(Boolean);
   const s3 = when === 'date' ? step(3, 'How does the invite go?', `<div class="calhow-g">${opt('ivinv', '', !m.cinv, 'We send a calendar invite', `Teams meeting with ${fn} and the interviewers. Outlook opens with everything filled in; you press Send.`)}${opt('ivinv', '1', !!m.cinv, 'The client sends it', `The client invites ${fn} and the interviewers. It goes in your own calendar only.`)}</div>
     <input type="checkbox" id="ask_cal" checked hidden>
+    <label class="check small cal-skip"><input type="checkbox" id="ask_nocal" data-act-change="calskip"> No invite: it's already in my calendar</label>
     <div class="calf-b">${m.cinv ? '' : `<div class="fgrid"><label class="field">${fn}'s email<input id="ask_ce" type="email" value="${esc(em)}" placeholder="Not known yet: type it, it's saved on the candidate"></label><label class="check" style="align-self:end"><input type="checkbox" id="ask_cteams" checked> Teams meeting</label></div>`}
       <label class="field">Title in the calendar<input id="ask_ct" value="${esc(def)}" data-def="${esc(def)}"></label>
       ${m.cinv ? '' : `<div class="small muted">Goes to: ${to.length ? esc(to.join(', ')) : 'nobody yet, add emails above'}.</div>`}
-      <label class="check small"><input type="checkbox" id="ask_nocal"> Don't put it in a calendar</label></div>${chaseSel()}`) : '';
+</div>${chaseSel()}`) : '';
   const tk = m.task ? (S.tasks.find(x => x.id === m.task) || {}).text || '' : '';
   return `<h3>${m.change ? 'New date for' : 'When is'} ${fn}'s ${esc(lbl.toLowerCase())}${m.change ? '' : '?'}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${tk ? `. Saving ticks off “${esc(tk)}”` : ''}.</p>
     ${s1}${s2}${s3}
@@ -11620,6 +11622,7 @@ document.addEventListener('change', e => {
   if (el.dataset && /^(bdwiz|bdca|xl)/.test(el.dataset.actChange || '') && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'cudate') { ACT.cudate(el); return; }
   if (el.dataset && el.dataset.actChange === 'aisel' && AIX) { const id = el.dataset.a; AIX.sel = el.checked ? [...new Set([...AIX.sel, id])] : AIX.sel.filter(x => x !== id); render(); return; }
+  if (el.dataset && el.dataset.actChange === 'calskip') { const w = el.closest('.calhow, .iv-step'); if (w) w.classList.toggle('cal-off', el.checked); return; }
   if (el.dataset && ['htick', 'hduein', 'hlang', 'hctsort', 'hpsort', 'hpdf'].includes(el.dataset.actChange) && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && ['openteam', 'rcmgr', 'cmgrset', 'setcowner', 'rpdate', 'agnote', 'askwname', 'setbdgoal', 'settarget', 'settgtstart', 'revadj', 'quietdays', 'splitset', 'pcset', 'coacc', 'bulkset', 'bulkfile', 'bgf', 'rpsel', 'msgset', 'rfpudate', 'rsset', 'rtadate', 'rfptpset', 'rfpdate', 'carset', 'lockidle', 'rfpset', 'rftset', 'obedit', 'rvlog', 'rvtask', 'bulkmove', 'rnfrom', 'rcdate', 'pldate', 'setsector', 'campset', 'campseq', 'campbox', 'campname', 'campfsel', 'camptick', 'comultiall', 'apobox', 'aposeq', 'apolang', 'claudekey', 'askics', 'askws', 'introsel', 'introto', 'intrors', 'intronotes', 'crmset', 'edittaskdate', 'whomset', 'ftdate', 'fbst', 'fbf'].includes(el.dataset.actChange)) { ACT[el.dataset.actChange](el); return; }
   if (el.id && el.id.startsWith('cp_dt_') && isISO(el.value)) { el.parentNode.querySelectorAll('.qchip').forEach(b => b.classList.remove('on')); return; }
