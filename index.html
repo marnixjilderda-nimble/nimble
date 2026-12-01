@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WTIa7ajVxClOnZqkHSlmwzfM9IjuU3cX1mRh4vowaiI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dH7mwqi7YYLt15uHRmfCJ/NrLgAJ+hbe0Uz3akPfuYk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2185,6 +2185,26 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 .td-ag .ag-row{grid-template-columns:46px minmax(0,1fr)!important}.td-ag .ag-row .ag-k{display:none}.td-ag .ag-row .acts{grid-column:2;justify-content:flex-start}
 .mny-sort{display:inline-flex;margin-left:8px;padding:2px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.mny-sort button{border:0;background:none;padding:3px 11px;border-radius:99px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}.mny-sort button.on{background:var(--input,#fff);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pf2{margin-bottom:14px!important}.td-ag .wk-h{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:650}
+
+/* one screen: tighter boxes, the updates kept short (they scroll inside) */
+.tdc{padding:14px 16px!important}.tu2,.td-main{margin-bottom:12px;gap:12px}.cardh{margin-bottom:6px}
+.tu-body{max-height:212px}.tu-r{padding:3px 0}.tu-day{padding:5px 0}.tu-role{margin:3px 0 1px}
+.ln{padding:7px 0 4px}.ln-r{padding:5px 10px}.pf2{padding-top:14px!important;padding-bottom:14px!important}
+
+/* one screen: compact target and money list */
+.pf2 .pf-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,auto));gap:10px 24px;margin-top:8px}.pf2 .pf-row b{font-size:18px}
+.pf-deals{margin-top:8px}.pf-deals summary{cursor:pointer;list-style:none}.pf-deals summary::before{content:'▸ ';color:var(--muted)}.pf-deals[open] summary::before{content:'▾ '}
+.pf2 .pf-list{max-height:212px;overflow:auto;padding-right:4px}.pf2 .mny{gap:6px}.pf2 .mny-g{padding:7px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.pf2 .mny-c{margin:2px 0 0 62px}.pf2 .mny-p{font-size:16px}
+.td-main .tdc{max-height:min(420px,calc(100vh - 140px))}.td-main .tdc>.ln,.td-main .td-ag .ag-sec{flex-shrink:0}.td-main .tdc{overflow:auto}
+
+.pf2 .mny-g{display:flex!important;align-items:center;gap:10px;padding:6px 10px}.pf2 .mny-h{flex:1;min-width:0}.pf2 .mny-h .mny-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf2 .mny-h>b.num{order:3;margin-left:8px}.pf2 .mny-c{margin:0;flex:0 1 auto;min-width:0}.pf2 .mny-c .mny-w,.pf2 .mny-c .odds-d{display:none}.pf2 .mny-r{flex-wrap:nowrap;white-space:nowrap}.pf2 .mny-r>span.small{max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.pf2 .mny-g{position:relative}.pf2 .mny-g:has(.mny-w):hover .mny-w{display:block}
+.tu-body{max-height:184px}
+
+.mny1{display:grid;gap:6px}.mny1 .mny-g{display:grid!important;grid-template-columns:48px minmax(0,1fr) auto 28px auto;align-items:center;gap:10px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:12px}
+.mny1 .mny-p{font-size:16px;min-width:0}.mny1 .mny-t{min-width:0}.mny-l1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mny-l2{display:flex;gap:8px;flex-wrap:wrap;margin-top:1px}.mny-st{white-space:nowrap}.mny-a{min-width:64px;text-align:right}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2207,7 +2227,7 @@ select.inp:hover,.field select:hover{border-color:color-mix(in srgb,var(--ink) 2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0c20210bc7*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:010fa042c3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -2596,8 +2616,13 @@ function moneyTotals(pipe) { const by = new Map(); for (const x of pipe) { if (!
   for (const L of by.values()) { const seats = L[0].openAll ? L.length : Math.max(1, L[0].openings || 1), top = L.slice().sort((a, b) => b.prob - a.prob).slice(0, seats); pot += top.reduce((s, x) => s + x.amt, 0); wtd += top.reduce((s, x) => s + x.amt * x.prob, 0); }
   return { pot, wtd }; }
 function moneyListHTML(pipe) { const G = moneyGroups(pipe || []); if (!G.length) return '<div class="small muted">No offers or final interviews right now.</div>';
-  return `<div class="mny">${G.map(g => `<div class="mny-g"><div class="mny-h"><b class="mny-p ${g.p <= .5 ? 'lo' : ''}">${Math.round(g.p * 100)}%</b><div class="mny-t"><b>${esc(g.c[0].cand)}</b> <span class="muted small">${esc(g.role)} · ${esc(g.client)}</span>${g.share ? ` <span class="small mny-n">${g.share.n} candidates for ${g.share.seats} seat${g.share.seats > 1 ? 's' : ''}</span>` : ''}</div><b class="num">${money(g.amt)}</b></div>
-    ${g.c.map(x => `<div class="mny-c${appById(x.appId) ? ' mny-ed" data-act="oddsopen" data-a="' + x.appId + '" title="Update the odds, the why and the plan' : ''}"><div class="mny-r"><span class="small muted">${x.ms === 'offer' ? 'Offer, ' + (x.status === 'verbal' ? 'verbally accepted' : 'pending decision') : 'Final, ' + (x.fdone ? 'done' : 'planned')}${x.soonL ? ' · ' + esc(x.soonL) : ''}</span>${appById(x.appId) ? `<button class="btn sm mny-pb" data-act="oddsopen" data-a="${x.appId}" title="Update the odds">${x.odds ?? '?'}% <span class="mny-pen">✎ Update</span></button>` : `<b class="small">${x.odds ?? '?'}%</b>`}${x.low ? '<span class="hyg">⚑ Low odds</span>' : ''}${x.quiet ? '<span class="hyg">Chase: quiet 7+ days</span>' : ''}${x.missing ? '<span class="hyg">Odds missing</span>' : ''}</div>${x.from != null && x.odds != null ? `<span class="small odds-d ${x.odds > x.from ? 'up' : 'dn'}">${x.odds > x.from ? '↑' : x.odds < x.from ? '↓' : '='} from ${x.from}%</span>` : ''}${x.why ? `<div class="small muted mny-w">“${esc(x.why)}”</div>` : ''}${x.plan ? `<div class="small mny-w"><b>${x.odds > x.from ? 'Positioning' : 'Plan'}:</b> ${esc(x.plan)}</div>` : ''}</div>`).join('')}</div>`).join('')}</div>`; }
+  /* one line per deal: odds, who, where it stands, update, fee; the why and the plan underneath only when there is one */
+  return `<div class="mny mny1">${G.map(g => { const x = g.c[0], ed = !!appById(x.appId), st = x.ms === 'offer' ? 'Offer' + (x.status === 'verbal' ? ', verbal yes' : '') : 'Final' + (x.fdone ? ', done' : '');
+    const flags = `${x.from != null && x.odds != null ? `<span class="odds-d ${x.odds > x.from ? 'up' : 'dn'}">${x.odds > x.from ? '↑' : x.odds < x.from ? '↓' : '='} from ${x.from}%</span>` : ''}${x.low ? '<span class="hyg">⚑ Low odds</span>' : ''}${x.quiet ? '<span class="hyg">Chase: quiet 7+ days</span>' : ''}${x.missing ? '<span class="hyg">Odds missing</span>' : ''}`;
+    const l2 = [flags, x.plan ? `<span><b>${x.odds > x.from ? 'Positioning' : 'Plan'}:</b> ${esc(x.plan)}</span>` : x.why ? `<span class="muted">“${esc(x.why)}”</span>` : ''].filter(Boolean).join(' ');
+    return `<div class="mny-g${ed ? ' mny-ed" data-act="oddsopen" data-a="' + x.appId + '" title="Update the odds, the why and the plan' : ''}"><b class="mny-p ${g.p <= .5 ? 'lo' : ''}">${Math.round(g.p * 100)}%</b>
+      <div class="mny-t"><div class="mny-l1"><b>${esc(x.cand)}</b> <span class="muted small">${esc(g.role)} · ${esc(g.client)}</span>${g.share ? ` <span class="small mny-n">${g.share.n} for ${g.share.seats} seat${g.share.seats > 1 ? 's' : ''}</span>` : ''}</div>${l2 ? `<div class="small mny-l2">${l2}</div>` : ''}</div>
+      <span class="small muted mny-st">${esc(st)}${x.soonL ? ` · ${esc(x.soonL)}` : ''}</span>${ed ? `<button class="ib mny-pb" data-act="oddsopen" data-a="${x.appId}" title="Update the odds, the why and the plan">✎</button>` : ''}<b class="num mny-a">${money(g.amt)}</b></div>`; }).join('')}</div>`; }
 function pipeLine(pf) { return `<div class="pf-row mny-v"><div><b>${money(pf.pot || 0)}</b><span class="small muted">potential: if every role with an offer or final closes</span></div><div><b>${money(pf.wtd || 0)}</b><span class="small muted">weighted by the odds: the minimum to expect</span></div></div>`; }
 const money = n => (S.settings.currency || '€') + Math.round(n).toLocaleString('en-GB');
 const roleLabel = r => `${r.title} at ${(MC.get(r.clientId) || {}).name || '?'}`;
@@ -3771,7 +3796,7 @@ function planHTML(tm) { const items = dayPlan(tm), open = items.filter(x => !x.d
   const row = x => `<div class="ln-r ${x.done ? 'done' : ''}"><div class="ln-t"><div><span class="ln-tag">${x.done ? '✓ ' : ''}${esc(x.tag)}</span>${x.html}</div><div class="small muted">${x.sub}</div></div><div class="acts">${x.done ? '' : x.acts}</div></div>`;
   const lanes = LANES.map(([k, l, f]) => { const xs = items.filter(f); if (!xs.length) return ''; const op = xs.filter(x => !x.done).length, more = PLANOPEN.has(k);
     return `<div class="ln ln-${k}"><div class="ln-h"><i class="ln-dot"></i>${l}<span class="ln-n">${op || '✓'}</span></div>${xs.slice(0, more ? 40 : 4).map(row).join('')}${xs.length > 4 ? `<button class="ux-link ln-more" data-act="planmore" data-k="${k}">${more ? 'Show less' : `${xs.length - 4} more`}</button>` : ''}</div>`; }).join('');
-  return `<section class="glass plan tdc"><div class="cardh"><h2>Today you're going to <span class="hcount">(${open})</span></h2></div><div class="small muted cardsub">${open ? 'Closest to money first.' : 'Nothing urgent. Source, or call a client.'}</div>${lanes}</section>`; }
+  return `<section class="glass plan tdc"><div class="cardh"><h2 title="${open ? 'Closest to money first.' : 'Nothing urgent. Source, or call a client.'}">Today you're going to <span class="hcount">(${open})</span></h2></div>${lanes}</section>`; }
 document.addEventListener('toggle', e => { const d = e.target; if (!d.classList || !d.classList.contains('pl-g')) return; if (d.open) PLANOPEN.add(d.dataset.k); else PLANOPEN.delete(d.dataset.k); }, true);
 function todayHTML(tm) {
   const live = tm.live, h = nowHour(), hello = `Good ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}, ${esc(firstName(S.settings.userName || ''))}.`;
@@ -3803,10 +3828,10 @@ function todayHTML(tm) {
   return `<div class="head"><div><h1>${longDate(TODAY)}</h1><div class="sub">${hello} ${summary.charAt(0).toUpperCase() + summary.slice(1)}.</div></div>
     <div class="acts"><button class="btn" data-act="addtask">Add task</button><button class="btn primary big" data-act="addcand">Add candidate</button></div></div>
     <div class="stats"><span><b class="num">${live.length}</b> live processes</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'interview').length}</b> in interviews</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'offer').length}</b> at offer</span>${dueT ? `<button class="tlink" data-act="view" data-v="tasks"><b class="num">${dueT}</b> tasks due → Tasks</button>` : ''}${rem ? `<span><b class="num">${rem}</b> reconnects and check-ins</span>` : ''}</div>
-    ${perfCardHTML()}<div class="td-main">${planHTML(tm)}<section class="glass plan tdc td-ag"><div class="cardh"><h2>Agenda <span class="hcount">(${today.length + todayBd.length})</span></h2></div><div class="small muted cardsub">Calls, phone screens and interviews</div>
+    ${perfCardHTML()}${teamUpdatesHTML()}<div class="td-main">${planHTML(tm)}<section class="glass plan tdc td-ag"><div class="cardh"><h2 title="Calls, phone screens and interviews">Agenda <span class="hcount">(${today.length + todayBd.length})</span></h2></div>
       <div class="ag-sec"><div class="ag-sh">Today</div>${(today.map(agendaRow).join('') + todayBd.map(bdRow).join('')) || '<div class="td-empty">Nothing planned today.</div>'}</div>
       <div class="ag-sec"><div class="ag-sh">Next 7 days <span class="muted">${later.length + bdMeet.filter(d => d.meetOn > TODAY).length}</span></div>${week || '<div class="td-empty">Nothing planned yet.</div>'}</div></section></div>
-    ${teamUpdatesHTML()}${rejBoxHTML()}`;
+    ${rejBoxHTML()}`;
 }
 
 /* ---------- Pipeline: tree, path, board ---------- */
@@ -5837,7 +5862,7 @@ function perfCardHTML() { const pf = myPerf(); if (!pf || !pf.target) return '';
   const qs = qStart(), dq = (pf.credits || []).filter(d => d.date >= qs);
   return `<section class="glass plan pf pf2"><div class="pf-l"><div class="td-h"><h2>Your target</h2><span class="small muted">${money(pf.ytd)} of ${money(pf.target)} this year${pf.start ? ` (from ${esc(fmtDate(pf.start))})` : ''} · ${money(x.left)} to go</span></div>${perfBar(pf)}
     <div class="pf-row"><div><b class="${x.gap > 0 ? 'pf-neg' : 'pf-pos'}">${x.gap > 0 ? money(x.gap) + ' behind' : money(Math.abs(x.gap) || 0) + ' ahead'}</b><span class="small muted">${x.gap > 0 ? `to be on track by the end of ${MONTHS_L[x.m - 1]}` : `of where you need to be by the end of ${MONTHS_L[x.m - 1]}`}</span></div><div><b>${money(x.month)}</b><span class="small muted">earned in ${MONTHS_L[x.m - 1]}</span></div><div><b>${money(pf.pot ?? 0)}</b><span class="small muted">potential in offers and finals</span></div><div><b>${money(need)}</b><span class="small muted">needed a month to hit the year${avg != null ? ` (so far ${money(avg)} a month)` : ''}</span></div></div>
-    <div class="pf-deals"><div class="rv-k">Deals closed this quarter <span class="hcount">(${dq.length})</span></div>${dq.length ? `<table class="rp-t pf-dt">${dq.map(d => `<tr><td class="small muted" style="white-space:nowrap">${esc(fmtDate(d.date))}</td><td><b>${esc(d.cand)}</b> <span class="small muted">${esc(d.client)} · ${esc(d.role)}</span></td><td class="num">${money(d.amt)}</td><td class="pf-da">${appById(d.appId) ? `<button class="ib" data-act="dealedit" data-a="${esc(d.appId)}" title="Edit the date, salary and fee">✎</button><button class="ib" data-act="dealout" data-a="${esc(d.appId)}" title="Not a placement: take it out">×</button>` : ''}</td></tr>`).join('')}</table>` : '<div class="small muted">No placements yet this quarter.</div>'}</div>
+    <details class="pf-deals"><summary class="rv-k">Deals closed this quarter <span class="hcount">(${dq.length})</span></summary>${dq.length ? `<table class="rp-t pf-dt">${dq.map(d => `<tr><td class="small muted" style="white-space:nowrap">${esc(fmtDate(d.date))}</td><td><b>${esc(d.cand)}</b> <span class="small muted">${esc(d.client)} · ${esc(d.role)}</span></td><td class="num">${money(d.amt)}</td><td class="pf-da">${appById(d.appId) ? `<button class="ib" data-act="dealedit" data-a="${esc(d.appId)}" title="Edit the date, salary and fee">✎</button><button class="ib" data-act="dealout" data-a="${esc(d.appId)}" title="Not a placement: take it out">×</button>` : ''}</td></tr>`).join('')}</table>` : '<div class="small muted">No placements yet this quarter.</div>'}</details>
     </div><div class="pf-r"><div class="td-h"><h2>Closest to money <span class="hcount">(${moneyGroups(pf.pipe).length})</span></h2><div class="mny-sort" title="Order the deals">${[['odds', 'Best odds'], ['soon', 'Soonest']].map(([v, l]) => `<button class="${(S.settings.moneySort || 'odds') === v ? 'on' : ''}" data-act="moneysort" data-v="${v}">${l}</button>`).join('')}</div><span class="small muted">${pf.pipe.length ? `${money(pf.pot || 0)} if all close: ${x.gap > 0 ? ((pf.pot || 0) >= x.gap ? 'enough to close the gap' : `${money(Math.max(0, x.gap - (pf.pot || 0)))} short of the gap`) : 'keeps you ahead'}` : ''}</span></div>${pf.pipe.length ? `<div class="pf-list">${moneyListHTML(pf.pipe)}</div>` : '<div class="small muted">No offers or final rounds yet.</div>'}</div></section>`; }
 const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /* updates in two boxes: on the left what is for you (asks, tasks, edits on your work), on the right what happened on the team's roles, day by day.
@@ -5860,9 +5885,9 @@ function teamUpdatesHTML() { const old = addDays(TODAY, -3); let aged = false;
     const R = [...roles.values()].sort((p, q) => q.length - p.length), who = [...new Set(xs.map(x => firstName(x.by || '')).filter(Boolean))];
     return `<div class="tu-day"><div class="tu-dh"><b>${esc(dayName(d))}</b><span class="small muted">${xs.length} update${xs.length === 1 ? '' : 's'} on ${R.length} role${R.length === 1 ? '' : 's'}${who.length ? ' · ' + esc(who.slice(0, 4).join(', ')) + (who.length > 4 ? ' +' + (who.length - 4) : '') : ''}</span><button class="btn sm quiet" data-act="ntday" data-d="${esc(d)}" title="Tick off everything from ${esc(dayName(d).toLowerCase())}">Seen ✓</button></div>
       ${R.map(rs => { const f = rs[0]; return `<div class="tu-role"><div class="tu-rh">${esc(f.client || '')} <b>${esc(f.role || 'Team')}</b></div>${rs.slice(0, 3).map(teamRow).join('')}${rs.length > 3 ? `<details class="tu-more"><summary class="small muted">${rs.length - 3} more</summary>${rs.slice(3, 25).map(teamRow).join('')}</details>` : ''}</div>`; }).join('')}</div>`; };
-  return `<section class="tu2"><div class="glass plan tdc tu-col"><div class="cardh"><h2>For you <span class="hcount">(${mine.length})</span></h2>${mine.length > 1 ? '<button class="btn sm quiet" data-act="ntmine">All seen ✓</button>' : ''}</div><div class="small muted cardsub">Asks, tasks and changes to your work. They stay until you tick them off.</div><div class="tu-body">
+  return `<section class="tu2"><div class="glass plan tdc tu-col"><div class="cardh"><h2 title="Asks, tasks and changes to your work. They stay until you tick them off.">For you <span class="hcount">(${mine.length})</span></h2>${mine.length > 1 ? '<button class="btn sm quiet" data-act="ntmine">All seen ✓</button>' : ''}</div><div class="tu-body">
       ${mine.length ? mine.slice(0, 12).map(mineRow).join('') + (mine.length > 12 ? `<div class="small muted">${mine.length - 12} more</div>` : '') : '<div class="small muted tu-empty">Nothing waiting for you.</div>'}</div></div>
-    <div class="glass plan tdc tu-col"><div class="cardh"><h2>On the team <span class="hcount">(${team.length})</span></h2></div><div class="small muted cardsub">What happened on the roles, day by day. Clears itself after 3 days.</div><div class="tu-body">
+    <div class="glass plan tdc tu-col"><div class="cardh"><h2 title="What happened on the roles, day by day. Clears itself after 3 days.">On the team <span class="hcount">(${team.length})</span></h2></div><div class="tu-body">
       ${team.length ? D.map(dayBlk).join('') : '<div class="small muted tu-empty">Quiet on the team.</div>'}</div></div></section>`; }
 const ntKey = x => x.roleId ? (x.home || '') + '|' + x.roleId : 'g|' + [x.role, x.client].join('|');
 /* ===== team roles: every live role in the team, for everyone. Urgent roles are the old marketplace. ===== */
