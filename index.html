@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WMk+dB8yoE7parxCrLbxDUyQ6H6iHmV7EF7lWg7OeZI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S9T+T9j5YMVL/UJzBReaxVgOKvGeNZZjgkFvIDW/YRw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2221,6 +2221,7 @@ html[data-font="manrope"]{--body:"Manrope",system-ui,sans-serif!important;--disp
 html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;--display:"Hanken Grotesk",system-ui,sans-serif!important}html[data-font="hanken"] body{font-family:"Hanken Grotesk",system-ui,sans-serif}
 .fonts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.fonts button{text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);cursor:pointer}.fonts button.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}.fonts b{display:block;font-size:20px;line-height:1.2}.fonts span{font-size:12px;color:var(--muted)}
 .ib-thin{margin:8px 0;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,#E08A2B 14%,transparent);color:#8a4c0c}
+.dw-list{display:grid;gap:8px;margin-top:10px}.dw-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);border:1px solid var(--line)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2243,7 +2244,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:97ebb3a85f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:aa5117c916*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5747,6 +5748,16 @@ const realName = () => (VIEWAS && VIEWAS.scope && VIEWAS.scope.meName) || S.sett
 const rosterAll = () => { let r = teamRoster(); if (!r.some(x => x.id === myUid())) r = [{ id: myUid(), name: S.settings.userName || 'Me' }, ...r]; if (realUid() !== myUid() && !r.some(x => x.id === realUid())) r = [{ id: realUid(), name: realName() }, ...r]; const seen = new Set(); return r.filter(x => x.id && !seen.has(x.id) && seen.add(x.id)); };
 const isPre = st => PRE.has(st.kind);
 function ownerSelect(id, cur, extra) { const ros = rosterAll(), me = realUid(); return `<select id="${id}" ${extra || ''}>${ros.map(x => `<option value="${esc(x.id)}" ${x.id === (cur || me) ? 'selected' : ''}>${esc(x.id === me ? realName() : x.name)}${x.id === me ? ' (me)' : ''}</option>`).join('')}</select>`; }
+/* one client, one role across the whole team: find the same client or role in a colleague's Nimble before making a second one */
+const teamCoNorm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(b\.?v\.?|n\.?v\.?|inc|ltd|llc|gmbh|s\.?a\.?|s\.?l\.?|plc|group|holding|nederland|netherlands|benelux|spain|espana|uk|the)\b/g, '').replace(/[^a-z0-9]/g, '');
+const teamCoSame = (a, b) => { const x = teamCoNorm(a), y = teamCoNorm(b); return !!x && !!y && (x === y || (Math.min(x.length, y.length) >= 4 && (x.startsWith(y) || y.startsWith(x)))); };
+const ttlToks = t => new Set(String(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 1 && !['of', 'and', 'the', 'for', 'en', 'de', 'van', 'senior', 'medior', 'junior', 'sr', 'jr', 'nl', 'm', 'f', 'v'].includes(w)));
+const ttlSame = (a, b) => { const x = ttlToks(a), y = ttlToks(b); if (!x.size || !y.size) return false; let n = 0; for (const w of x) if (y.has(w)) n++; return n / Math.min(x.size, y.size) >= 0.67; };
+function teamDups(client, title) { const me = myUid(), all = ((teamShared().roles) || []).slice(); for (const m of TEAM.members || []) if (m.userId !== me && m.ds && !all.some(c => c.owner === m.userId)) withData(m.ds, () => { for (const r of S.roles.filter(rOn)) all.push(shareRoleCard(r, m.userId)); });
+  const cards = all.filter(c => c.owner !== me && teamCoSame(c.client, client)), roles = title ? cards.filter(c => ttlSame(c.title, title)) : [];
+  const owners = new Map(); for (const c of cards) owners.set(c.owner, c.ownerName);
+  for (const m of TEAM.members || []) if (m.userId !== me && m.ds && (m.ds.clients || []).some(c => teamCoSame(c.name, client)) && !owners.has(m.userId)) owners.set(m.userId, m.member);
+  return { cards, roles, owners: [...owners.entries()].map(([id, name]) => ({ id, name })), sales: (cards.find(c => c.salesId) || {}).salesId || '' }; }
 function shareRoleCard(r, owner, ds) { const c = MC.get(r.clientId) || {}, l = stagesFor(r.id);
   return { owner, ownerName: owner === myUid() ? (S.settings.userName || 'Me') : rosterName(owner), roleId: r.id, title: r.title, client: c.name || '', cpri: c.priority || 'B', region: r.region || '', priority: r.priority || 'B', openTo: r.openTo || [],
     stages: l.filter(x => x.kind !== 'placed').map(x => ({ id: x.id, label: x.label, kind: x.kind })),
@@ -5810,7 +5821,9 @@ function hotHTML() { const L = hotList().sort((x, y) => (y.hot.on || '').localeC
         : joining ? '<span class="small muted">Joining… reaches the role manager with the next team sync</span>' : `<button class="btn primary" data-act="hotjoin" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}">I'll source for this</button>`}</div></section>`; };
   return `<div class="head"><div><h1>Marketplace</h1><div class="sub">Urgent roles from the whole team. Pick one and you become a sourcer on it: it shows up in your pipeline, and the role manager is told.</div></div></div>
     ${L.length ? `<div class="hot-grid">${L.map(card).join('')}</div>` : `<div class="glass empty">Nothing in the marketplace right now. Role managers put an urgent role here with right-click on the role → Put in the marketplace.</div>`}`; }
-function applyOp(it) { if (it.op === 'done') { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'done', appId: it.appId, home: myUid(), cand: it.cand || '', role: it.role || '', client: it.client || '', text: `${it.by} did: ${it.text}`, got: TODAY }); return; }
+function applyOp(it) { if (it.op === 'dupinfo') { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', home: it.byId, cand: '', role: it.title || '', client: it.client || '', text: `${it.by} added ${it.title} at ${it.client}, a client you also have. Check it's not the same role`, got: TODAY }); return; }
+  if (it.op === 'mgrask') { const r = MR.get(it.roleId); if (!r) return; S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', roleId: r.id, home: myUid(), cand: '', role: r.title, client: (MC.get(r.clientId) || {}).name || '', text: `${it.by} asks to be role manager of ${r.title}`, mgrAsk: { r: r.id, id: it.byId, name: it.by }, got: TODAY }); return; }
+  if (it.op === 'done') { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'done', appId: it.appId, home: myUid(), cand: it.cand || '', role: it.role || '', client: it.client || '', text: `${it.by} did: ${it.text}`, got: TODAY }); return; }
   const r = MR.get(it.roleId), a = r && S.apps.find(x => (x.id === it.appId || (x.shareId && x.shareId === it.appId)) && x.roleId === r.id); if (!r) return; const by = it.byId, leadId = (((TEAM.shared || {}).roster || []).find(x => x.lead) || {}).id, mgr = roleMgrId(r) === by || clientOwnerId(MC.get(r.clientId)) === by || (!!leadId && by === leadId);
   ACTOR = by; try {
     if (it.op === 'join' || it.op === 'leave') { r.openTo = r.openTo || []; const on = r.openTo.includes(by);
@@ -5897,7 +5910,7 @@ function teamUpdatesHTML() { const old = addDays(TODAY, -3); let aged = false;
   const mine = L.filter(ntMine), team = L.filter(x => !ntMine(x));
   const tm = x => { try { return new Date(x.at).toTimeString().slice(0, 5); } catch (e) { return ''; } };
   const dayName = d => d === TODAY ? 'Today' : d === addDays(TODAY, -1) ? 'Yesterday' : `${DOW[new Date(d + 'T12:00:00').getDay()]} ${fmtDate(d)}`;
-  const mineRow = x => `<div class="tu-r"><span class="tu-i">${ico[x.kind] || '•'}</span><div class="tu-t">${esc(x.text)}<span class="tu-w">${esc((x.at || '').slice(0, 10) === TODAY ? tm(x) : rel((x.at || '').slice(0, 10)))}${x.by && x.byId !== myUid() ? ' · ' + esc(firstName(x.by)) : ''}${x.task && x.task.auto ? ' · task added' : ''}</span></div><div class="acts">${x.task && !x.task.auto ? `<button class="btn sm primary" data-act="nttask" data-i="${esc(x.id)}">Task: ${esc(shortTask(x.task.text))}</button>` : `<button class="btn sm quiet" data-act="nttaskown" data-i="${esc(x.id)}">Task</button>`}<button class="btn sm quiet tu-ok" data-act="ntgone" data-i="${esc(x.id)}" title="Seen: tick it off">✓</button></div></div>`;
+  const mineRow = x => `<div class="tu-r"><span class="tu-i">${ico[x.kind] || '•'}</span><div class="tu-t">${esc(x.text)}<span class="tu-w">${esc((x.at || '').slice(0, 10) === TODAY ? tm(x) : rel((x.at || '').slice(0, 10)))}${x.by && x.byId !== myUid() ? ' · ' + esc(firstName(x.by)) : ''}${x.task && x.task.auto ? ' · task added' : ''}</span></div><div class="acts">${x.mgrAsk && MR.get(x.mgrAsk.r) ? `<button class="btn sm primary" data-act="mgrapprove" data-i="${esc(x.id)}">Make ${esc(firstName(x.mgrAsk.name))} role manager</button>` : ''}${x.mgrAsk ? '' : x.task && !x.task.auto ? `<button class="btn sm primary" data-act="nttask" data-i="${esc(x.id)}">Task: ${esc(shortTask(x.task.text))}</button>` : `<button class="btn sm quiet" data-act="nttaskown" data-i="${esc(x.id)}">Task</button>`}<button class="btn sm quiet tu-ok" data-act="ntgone" data-i="${esc(x.id)}" title="Seen: tick it off">✓</button></div></div>`;
   const teamRow = x => `<div class="tu-tr"><span class="tu-i">${ico[x.kind] || '•'}</span><span>${esc(x.text)}</span><span class="tu-w">${esc(tm(x))}</span></div>`;
   /* team: per day, per role */
   const days = new Map(); for (const x of team) { const d = (x.at || TODAY).slice(0, 10); if (!days.has(d)) days.set(d, []); days.get(d).push(x); }
@@ -7721,6 +7734,13 @@ function modalHTML() {
       <label class="field">Priority<select id="nr_pri"><option>A</option><option selected>B</option><option>C</option></select></label>
       ${siblings.length ? `<label class="field wide">Stages<select id="nr_copy"><option value="">Default stages</option>${siblings.map(r => `<option value="${r.id}" selected>Same as ${esc(r.title)}</option>`).join('')}</select></label>` : ''}</div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saverole" data-c="${m.c || ''}">${m.kind === 'addclient' ? 'Add client and role' : 'Add role'}</button></div>`;
+  } else if (m.kind === 'dupwarn') { const dp = m.dp, f = m.f, rc = dp.roles, who = dp.owners.map(o => firstName(o.name)).join(' and ');
+    const roleLine = c => `<div class="dw-r"><div><b>${esc(c.title)}</b> <span class="small muted">at ${esc(c.client)}</span><div class="small muted">${esc(c.ownerName)}'s Nimble · role manager ${esc(c.mgrName || c.ownerName)}${c.salesName ? ' · client manager ' + esc(c.salesName) : ''} · ${c.apps.filter(a => a.o === 'active').length} candidate${c.apps.filter(a => a.o === 'active').length === 1 ? '' : 's'}</div></div>
+      <div class="acts"><button class="btn sm quiet" data-act="dupview" data-k="${esc(c.owner + '|' + c.roleId)}">View</button><button class="btn sm" data-act="trjoin" data-k="${esc(c.owner + '|' + c.roleId)}">Join as sourcer</button><button class="btn sm" data-act="dupmgr" data-k="${esc(c.owner + '|' + c.roleId)}">Ask to be role manager</button></div></div>`;
+    inner = `<h3>${rc.length ? `${esc(f.title)} at ${esc(f.cn)} already exists` : `${esc(f.cn)} is already a client in the team`}</h3>
+      <p class="small muted" style="margin-top:-6px">${rc.length ? `So the team works on one role, not two. Join it, or ask to run it.` : `${esc(who)} already ${dp.owners.length > 1 ? 'have' : 'has'} ${esc(f.cn)}${dp.sales ? `, with ${esc(firstName(nameOf(dp.sales)))} as client manager` : ''}. Your new role is added under the same client manager, and ${esc(who)} ${dp.owners.length > 1 ? 'are' : 'is'} told.`}</p>
+      ${rc.length ? `<div class="dw-list">${rc.map(roleLine).join('')}</div>` : dp.cards.length ? `<div class="dw-list">${dp.cards.slice(0, 6).map(roleLine).join('')}</div>` : ''}
+      <div class="acts" style="margin-top:16px"><button class="btn quiet" data-act="dupback">Back</button><span style="flex:1"></span>${rc.length ? `<button class="btn quiet" data-act="dupgo" title="Only when it really is a different role">It's a different role: add mine</button>` : `<button class="btn primary" data-act="dupgo">Add my role at ${esc(f.cn)}</button>`}</div>`;
   } else if (m.kind === 'stquick') {
     const role = MR.get(m.r), st = role.stages, cl = MC.get(role.clientId), others = S.roles.filter(r => r.clientId === role.clientId && r.id !== role.id && rOn(r)).length;
     inner = `<h3>Add a stage</h3><p class="small muted" style="margin-top:-6px">For ${esc(cl.name)} ${esc(role.title)}. Candidates stay where they are.</p>
@@ -8821,6 +8841,13 @@ const ACT = {
   zoom: el => setZoom(+el.dataset.v),
   moneysort: el => { S.settings.moneySort = el.dataset.v; commit(); },
   setfont: el => { S.settings.font = el.dataset.k; applyZoom(); commit(); },
+  mgrapprove: el => { const x = (S.inNotes || []).find(n => n.id === el.dataset.i); if (!x || !x.mgrAsk) return; const r = MR.get(x.mgrAsk.r); if (!r) return; snapshot(); r.mgrId = x.mgrAsk.id; x.gone = TODAY;
+    pushNotice(x.mgrAsk.id, { id: '', roleId: r.id, personId: '' }, `${S.settings.userName || 'Your colleague'} made you role manager of ${r.title}. It's under My roles now`, null, 'mgr'); commit(); scheduleTeam(true); toast(`${firstName(x.mgrAsk.name)} is role manager of ${r.title} now`, true); },
+  dupback: () => { const m = MODAL; MODAL = { ...m.back }; render(); const f = m.f, put = (id, v) => { const e = document.getElementById(id); if (e && v != null) e.value = v; }; put('nr_client', f.cn); put('nr_title', f.title); put('nr_region', f.region); put('nr_sub', f.sub); put('nr_fee', f.fee); put('nr_pri', f.pri); },
+  dupgo: () => { const m = MODAL, f = m.f; ACT.dupback(); MODAL.dupOk = { sales: m.dp.sales, owners: m.dp.owners.map(o => o.id) }; ACT.saverole({ dataset: { c: f.cid } }); },
+  dupview: el => { MODAL = { kind: 'mkview', k: el.dataset.k }; render(); },
+  dupmgr: el => { const [o, rid] = el.dataset.k.split('|'), c = (teamShared().roles || []).find(x => x.owner === o && x.roleId === rid) || {}; snapshot(); S.shareOut = S.shareOut || [];
+    S.shareOut.push({ id: uid('sh'), type: 'op', op: 'mgrask', owner: o, roleId: rid, appId: '', by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title: c.title || '', client: c.client || '' }); MODAL = null; commit(); scheduleTeam(); scheduleTeam(true); toast(`Asked ${firstName(c.ownerName || '')} to make you role manager of ${c.title}. They get it with the next sync`, true); },
   rolestab: el => { S.settings.rolesTab = el.dataset.v; commit(); },
   planmore: el => { const k = el.dataset.k; if (PLANOPEN.has(k)) PLANOPEN.delete(k); else PLANOPEN.add(k); render(); },
   ntday: el => { (S.inNotes || []).forEach(x => { if (!x.gone && !ntMine(x) && (x.at || TODAY).slice(0, 10) === el.dataset.d) x.gone = TODAY; }); commit(); },
@@ -9127,11 +9154,15 @@ const ACT = {
     if (MODAL && MODAL.kind === 'addcountry' && !document.getElementById('nr_region').value.trim()) { toast('Add the country name'); return; }
     if (!title) { toast('Add a role title'); return; }
     let cid = el.dataset.c;
+    { const cnm = cid ? (MC.get(cid) || {}).name : (document.getElementById('nr_client') || {}).value || '', g = id => ((document.getElementById(id) || {}).value || '').trim();
+      if (cnm && !(MODAL && MODAL.dupOk)) { const dp = teamDups(cnm, title); if (dp.roles.length || dp.owners.length) { MODAL = { kind: 'dupwarn', back: { kind: MODAL.kind, c: MODAL.c, region: MODAL.region }, f: { cid: cid || '', cn: cnm, title, region: g('nr_region'), sub: g('nr_sub'), fee: g('nr_fee'), pri: g('nr_pri') || 'B', copy: g('nr_copy') }, dp }; render(); return; } } }
     if (!cid) { const cn = document.getElementById('nr_client').value.trim(); if (!cn) { toast('Add a client name'); return; } let c = S.clients.find(x => x.name.toLowerCase() === cn.toLowerCase()); if (!c) { c = { id: uid('c'), name: cn, contact: '', notes: '', created: TODAY }; S.clients.push(c); } cid = c.id; }
     const copy = document.getElementById('nr_copy'), src = copy && copy.value && MR.get(copy.value);
     const r = { id: uid('r'), clientId: cid, region: document.getElementById('nr_region').value.trim() || 'Other', subregion: document.getElementById('nr_sub').value.trim(), title, openings: 1, status: 'active', pausedSince: null,
       priority: document.getElementById('nr_pri').value, fee: +document.getElementById('nr_fee').value || null, sourcingTarget: null, notes: '', stages: cloneStages(src ? src.stages : S.settings.defaultStages), owner: S.settings.userId, created: TODAY };
-    S.roles.push(r); MODAL = null; save(); reindex(); goRole(r.id); MODAL = { kind: 'jd', r: r.id, fresh: true }; render(); toast('Role added', true);
+    const dl = MODAL && MODAL.dupOk; if (dl && dl.sales && dl.sales !== myUid()) { const cc = S.clients.find(x => x.id === cid); if (cc && !cc.salesId) cc.salesId = dl.sales; }
+    if (dl) { S.shareOut = S.shareOut || []; for (const o of dl.owners || []) S.shareOut.push({ id: uid('sh'), type: 'op', op: 'dupinfo', owner: o, roleId: '', appId: '', by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title, client: (S.clients.find(x => x.id === cid) || {}).name || '' }); }
+    S.roles.push(r); MODAL = null; save(); reindex(); goRole(r.id); MODAL = { kind: 'jd', r: r.id, fresh: true }; render(); toast('Role added', true); if (dl) { scheduleTeam(); scheduleTeam(true); }
   },
   /* stages editor */
   stages: el => { CTX = null; const r = el.dataset.r; MODAL = { kind: 'stages', r, draft: cloneStages(r === '_default' ? S.settings.defaultStages : MR.get(r).stages) }; render(); },
