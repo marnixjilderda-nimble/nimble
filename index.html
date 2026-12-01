@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+8rDT9wHGNpQZFVsGHFYSlY35UePdrEl7frnfBCjYew=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OldztFulX6N5+u49OdMNW65oWbkdMJFEfnviZLqKhg8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2240,6 +2240,48 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .dtodo .dtask2{padding:6px 8px!important;font-size:13px}.dtodo .dtask2 .small{font-size:12px}
 .dupd .btn.primary{padding:6px 18px!important;font-size:13px!important;min-height:0!important;height:auto!important}
 .cal-skip{display:flex;align-items:center;gap:6px;margin:8px 0 2px;font-size:12.5px;color:var(--muted)}.cal-off .calf-b,.cal-off .calhow-g{opacity:.4;pointer-events:none}
+.u3 .u3-more>summary{display:none}.u3 .u3-more{margin:-6px 0 16px 38px}.u3 .u3-more:not([open]){display:none}
+.u3 .u3-pair .flow>.chips .u3-mbtn{border-style:dashed;font-weight:550;color:var(--muted)}.u3 .u3-pair .flow>.chips .u3-mbtn.on{background:transparent;color:var(--cl);border-color:color-mix(in srgb,var(--cl) 55%,transparent)}
+.u3 .u3-s:has(.u3-due) .u3-main{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px}.u3 .u3-s:has(.u3-due) .u3-dl{font-weight:600;color:var(--ink)}
+.u3 .u3-foot{padding:14px 0 0 0;margin-left:38px;gap:14px}.u3 .u3-foot .ux-move{margin-left:auto;display:flex;align-items:center;gap:8px}
+.u3 .u3-noterow{margin:10px 0 0 38px}.u3 .u3-noterow .dnote{display:flex;gap:8px}.u3 .u3-noterow .inp{flex:1}
+.u3 .ux-link.on{color:var(--ink)}
+@media (max-width:760px){.u3 .u3-foot,.u3 .u3-noterow,.u3 .u3-more{margin-left:0}}
+.u3 .u3-due{flex:0 1 auto}.u3 .u3-foot{flex-wrap:nowrap}.u3 .u3-foot .ux-move .btn{white-space:nowrap}.u3 .u3-foot>.ux-link{white-space:nowrap}
+/* more see-through: the photo shows more behind panels, columns and big pop-ups */
+:root[data-theme=glass-dark]{--panel:color-mix(in srgb,color-mix(in oklch,var(--tint) 24%,#0d1118) 56%,transparent);--colbg:color-mix(in srgb,color-mix(in oklch,var(--tint) 40%,#ffffff) 4%,transparent);--fr-bg:color-mix(in oklab,var(--tint,#7FAED4) 16%,rgba(20,28,48,.50))}
+:root[data-theme=glass-light]{--panel:color-mix(in srgb,rgba(255,255,255,.56) 90%,var(--tint) 10%);--colbg:color-mix(in srgb,rgba(255,255,255,.28) 85%,var(--tint) 15%);--fr-bg:color-mix(in oklab,var(--tint,#7FAED4) 14%,rgba(250,252,255,.50))}
+/* candidate card: everything in one look */
+.u3:not(.u3-all) .u3-pair .flow>.chips .qchip:nth-child(n+4):not(.u3-mbtn):not(.on){display:none}
+.drawer .dproc .dpart2{padding-top:10px;margin-top:10px}
+.drawer .dproc .dpart2>.dbh{margin-bottom:6px}
+.drawer .dproc .dmove{margin-top:6px;padding:6px 10px;gap:6px 14px}
+.drawer .dproc .dmove .dm-st{max-width:160px}
+.drawer .dproc .dtrack{margin-bottom:0}
+.drawer .u3{padding:10px 12px 8px!important}
+.drawer .u3 .u3-s{padding-bottom:12px}
+.drawer .dproc .cvsec{margin:10px 0 0;padding:10px 0 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.drawer .dproc .cvsec h4{margin:0 0 6px}
+.drawer .dproc .cvsec .cvdz{padding:10px 12px}
+/* candidate card: wide, two columns, one look */
+.drawer{width:min(1040px,calc(100vw - 20px))}
+.drawer .dp-cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 22px;align-items:start}
+.drawer .dp-side>.dpart2:first-child,.drawer .dp-main>.dpart2:first-child{margin-top:10px}
+.drawer .dp-side .dtodo{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important}
+.drawer .dstage{border-top:0!important}
+.drawer .dmove .dm-f:first-child{display:none}
+.u3:not(.u3-all) .u3-pair .nxopts .qchip:nth-child(n+4):not(.nxnone):not(.on){display:none}
+@media (max-width:980px){.drawer .dp-cols{grid-template-columns:1fr}}
+.drawer .dstage{padding-top:2px!important;margin-top:4px!important}
+.drawer .dp-side .cvsec{background:none;border:0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:0;padding:10px 0 0;margin-top:10px}
+.drawer .cvsec .dbh{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}.drawer .cvsec .cv-nm{font-weight:500;text-transform:none;letter-spacing:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.drawer .dp-side .cvsec .cvdz{padding:10px 12px;font-size:13px}
+.drawer .dp-side .cvmeta{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.drawer .dp-side .dtask2{grid-template-columns:18px minmax(0,1fr) auto}
+.drawer .dp-side .dtask2 .dt-when{grid-column:2;justify-self:start}
+.drawer .dp-side .dtask2 .dt2-acts{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px}
+.drawer .dp-side .dtask2>.menu:last-child{grid-column:3;grid-row:1}
+.drawer .dp-side .dtask2>.tcheck{grid-row:1;grid-column:1}.drawer .dp-side .dtask2>.dt2-m{grid-row:1;grid-column:2}.drawer .dp-side .dtask2>.dt-when{grid-row:2;grid-column:2;position:relative}.drawer .dp-side .dtask2>.dt2-acts{grid-row:3;grid-column:2/4}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2262,7 +2304,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:7affa47cb3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:dc7eba4b85*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3405,7 +3447,8 @@ async function cvFile(f, pid) {
   const p = MP.get(pid); if (!p || !f) return; toast('Reading the CV…');
   const buf = await f.arrayBuffer(); let text = ''; try { text = await cvTextOf(f, buf); } catch (e) { console.error(e); }
   try { await kvSet('cv:' + p.id, { name: f.name, type: f.type || cvMime(f.name), data: buf }); } catch (e) { toast('Could not store the CV file in this browser'); return; }
-  snapshot(); p.cv = { name: f.name, type: f.type || cvMime(f.name), size: f.size, addedOn: TODAY, text: (text || '').slice(0, 15000) };
+  snapshot(); if (p.cv) { p.tags = []; p.autoTags = []; p.tagNo = []; p.cvExp = []; p.specs = []; p.skillsFound = []; p.certs = []; delete p.dob; p.sectorSet = false; p.sector = ''; }
+  p.cv = { name: f.name, type: f.type || cvMime(f.name), size: f.size, addedOn: TODAY, text: (text || '').slice(0, 15000) };
   const em = text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/), ph = text.match(/(\+\d{1,3}[\s-]?)?\(?\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}/), li = text.match(/linkedin\.com\/in\/[\w-]+/i);
   if (em && !p.email) p.email = em[0]; if (ph && !p.phone && ph[0].replace(/\D/g, '').length >= 9) p.phone = ph[0].trim(); if (li && !p.linkedin) p.linkedin = 'https://www.' + li[0];
   const cc = cvCurrent(text), found = []; if (cc.title) { p.title = cc.title; found.push('job title'); } if (cc.company) { p.employer = cc.company; found.push('employer'); }
@@ -7300,7 +7343,10 @@ function drawerHTML() {
   const p = MP.get(DRAWER.p); if (!p) { DRAWER = null; return ''; }
   const apps = S.apps.filter(a => a.personId === p.id).sort((x, y) => (x.id === DRAWER.a ? -1 : y.id === DRAWER.a ? 1 : 0) || (x.outcome === 'closed') - (y.outcome === 'closed'));
   const pr = p.profile;
-  const appBlock = a => {
+  const cvSec = `<section class="dsec cvsec" data-cvdrop="${p.id}"><div class="dbh">CV ${p.cv ? `<span class="small muted cv-nm">${esc(p.cv.name)} · added ${fmtDate(p.cv.addedOn)}</span>` : ''}</div>
+      ${p.cv ? `<div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="cvopen" data-p="${p.id}">Open CV</button><button class="btn sm quiet" data-act="cvpick" data-p="${p.id}">Replace</button><button class="btn sm quiet danger" data-act="cvdel" data-p="${p.id}">Remove</button></div>` : `<button class="cvdz" data-act="cvpick" data-p="${p.id}"><b>Upload CV</b> or drop it here<span>PDF or Word (.docx). Nimble reads it and tags skills, specialism and sector, so you find ${esc(firstName(p.name))} when you search.</span></button>`}
+      <div class="cvmeta"><label class="small">Sector <select class="inp sm" data-act-change="setsector" data-p="${p.id}"><option value="">Not set</option>${SECTORS.map(([n]) => `<option ${p.sector === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>${(p.specs || []).length ? `<span class="small">Specialism: ${(p.specs || []).map(x => `<span class="chip s-client">${esc(x)}</span>`).join(' ')}</span>` : ''}</div></section>`;
+  const appBlock = (a, ai) => {
     const list = stagesFor(a.roleId), cur = stageOf(a), tasks = S.tasks.filter(t => t.appId === a.id && !t.done).sort((x, y) => (x.due || '9').localeCompare(y.due || '9'));
     const stageDates = list.filter(s => a.dates[s.id] || s.i <= cur.i).map(s => `<label class="field">${esc(s.label)}<input type="date" value="${a.dates[s.id] || ''}" data-bind="date|${a.id}|${s.id}|date"></label>`).join('');
     const live = a.outcome === 'active';
@@ -7326,16 +7372,16 @@ function drawerHTML() {
         <div class="dp-acts"><button class="btn ai-btn" data-act="aiopen" data-k="app" data-id="${a.id}" title="Draft messages with AI, using everything Nimble knows about this process">${ICO_AI}Ask AI</button><button class="btn" data-act="msg" data-a="${a.id}">Message</button></div></div>
       ${mgrForRef('app', a.id).map(x => `<div class="mgr-inline"><span class="mgr-tag">From ${esc(firstName(x.by || 'manager'))}</span>${x.kind === 'task' ? 'Task: ' : ''}${esc(x.text)}${x.due ? ' · ' + duePill(x.due) : ''}<button class="btn sm quiet" data-act="mgrdone" data-id="${x.id}">${x.kind === 'task' ? 'Done' : 'Seen'}</button></div>`).join('')}
       ${a.offer || (a.outcome === 'active' && stageOf(a).kind === 'offer') ? `<div class="offbox"><span class="ob-k">Offer</span><span class="ob-v">${a.offer ? esc(offerLine(a.offer)) || '<span class="muted">No details yet</span>' : '<span class="muted">No details yet</span>'}</span><button class="btn sm quiet" data-act="offopen" data-a="${a.id}">${a.offer ? 'Edit' : 'Add details'}</button></div>` : ''}
-      ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec"><div class="dbh">Update <span class="small muted" style="font-weight:500;text-transform:none;letter-spacing:0">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}
+      <section class="dpart2 dstage">${track}
+      ${ev}</section>
+      <div class="dp-cols"><div class="dp-main">      ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec"><div class="dbh">Update <span class="small muted" style="font-weight:500;text-transform:none;letter-spacing:0">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}</div><div class="dp-side">
       <section class="dpart2 dtodo"><div class="dbh">To do <span class="tdn">${tasks.length}</span>${live ? `<button class="ux-link" style="margin-left:auto" data-act="addtask" data-a="${a.id}">+ Task</button>` : ''}</div>
         ${tasks.map(taskRow).join('') || `<div class="dt-empty">${live ? 'Nothing planned. Log what happened above and pick the next step.' : 'Nothing open for this process.'}</div>`}
         </section>
-
+      ${ai === 0 ? cvSec : ''}
       <section class="dpart2"><div class="dbh">Activity</div>${a.outcome === 'active' ? '' : `<div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note" data-enter="addnote" data-a="${a.id}"><button class="btn" data-act="addnote" data-a="${a.id}">Save note</button></div>`}
         <div class="dlog">${a.log.slice(0, 6).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div>
-        ${a.log.length > 6 ? `<details class="dmorelog" data-k="dl_${a.id}" ${EXPANDED.has('dl_' + a.id) ? 'open' : ''}><summary class="small">Show ${a.log.length - 6} earlier</summary><div class="dlog">${a.log.slice(6, 60).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div></details>` : ''}</section>
-      <section class="dpart2"><div class="dbh">Stage${live ? ' and planned' : ''}</div>${track}
-      ${ev}</section>
+        ${a.log.length > 6 ? `<details class="dmorelog" data-k="dl_${a.id}" ${EXPANDED.has('dl_' + a.id) ? 'open' : ''}><summary class="small">Show ${a.log.length - 6} earlier</summary><div class="dlog">${a.log.slice(6, 60).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div></details>` : ''}</section></div></div>
       <details class="dpart2 dmore" data-k="dm_${a.id}" ${EXPANDED.has('dm_' + a.id) ? 'open' : ''}><summary><span class="dbh">Process details</span><span class="small muted">Fee, notice, salary, park, reject or close</span><span class="du-go">Open ▾</span></summary>
         <div class="fgrid" style="margin-top:8px">${rosterAll().length > 1 ? (roleMgrId(roleOf(a) || {}) === myUid() || clientOwnerId(clientOf(a)) === myUid() ? `<label class="field">Candidate owner <span class="muted">(moves them up to CV received)</span>${ownerSelect('cow_' + a.id, candOwnerId(a), `data-act-change="setcowner" data-a="${a.id}"`)}</label>` : `<div class="field small">Candidate owner<div><b>${esc(candOwnerName(a))}</b></div></div>`) : ''}${a.outcome !== 'closed' ? `<label class="field">Stage<select data-bind="app|${a.id}|stage|text">${list.map(s => `<option value="${s.id}" ${a.stage === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>
           <label class="field">Fee<input type="number" min="0" step="500" value="${a.fee ?? ''}" placeholder="${roleOf(a) && roleOf(a).fee ? 'role: ' + roleOf(a).fee : '0'}" data-bind="app|${a.id}|fee|num"></label>
@@ -7365,9 +7411,7 @@ function drawerHTML() {
       <div class="dcon">${(loc => loc ? `<span class="dc-i" title="Lives in">⌖ ${esc(loc)}</span>` : '')(p.location || (pr && pr.location) || '')}${p.email ? `<a class="dc-i" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}${p.phone ? `<a class="dc-i" href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : ''}${p.linkedin ? `<a class="dc-i" href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}${!p.email || !p.phone || !p.linkedin ? `<button class="dc-add" data-act="ddopen" data-p="${p.id}">+ ${!p.email && !p.phone ? 'Add contact details' : 'Add ' + [!p.email && 'email', !p.phone && 'phone', !p.linkedin && 'LinkedIn'].filter(Boolean).join(', ')}</button>` : ''}</div></div><button class="btn quiet" data-act="closedrawer">Close</button></div>
     ${apps.map(appBlock).join('')}
     ${(p.cvExp || []).length ? `<div class="dsec"><h4><span>Experience</span><span class="small muted">from the CV</span></h4>${p.cvExp.map(x => `<div class="cvx"><span class="small muted">${esc(x.from)}–${esc(x.to)}</span><span><b>${esc(x.title)}</b>${x.company ? ` · ${esc(x.company)}` : ''}</span></div>`).join('')}${p.dob ? `<div class="small muted" style="margin-top:4px">Date of birth: ${esc(p.dob)}</div>` : ''}</div>` : (p.dob ? `<div class="small muted" style="margin:4px 0">Date of birth: ${esc(p.dob)}</div>` : '')}
-    <div class="dsec cvsec" data-cvdrop="${p.id}"><h4><span>CV</span>${p.cv ? `<span class="small muted">${esc(p.cv.name)} · added ${fmtDate(p.cv.addedOn)}</span>` : ''}</h4>
-      ${p.cv ? `<div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="cvopen" data-p="${p.id}">Open CV</button><button class="btn sm quiet" data-act="cvpick" data-p="${p.id}">Replace</button><button class="btn sm quiet danger" data-act="cvdel" data-p="${p.id}">Remove</button></div>` : `<button class="cvdz" data-act="cvpick" data-p="${p.id}"><b>Upload CV</b> or drop it here<span>PDF or Word (.docx). Nimble reads it and tags skills, specialism and sector, so you find ${esc(firstName(p.name))} when you search.</span></button>`}
-      <div class="cvmeta"><label class="small">Sector <select class="inp sm" data-act-change="setsector" data-p="${p.id}"><option value="">Not set</option>${SECTORS.map(([n]) => `<option ${p.sector === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>${(p.specs || []).length ? `<span class="small">Specialism: ${(p.specs || []).map(x => `<span class="chip s-client">${esc(x)}</span>`).join(' ')}</span>` : ''}</div></div>
+    ${apps.length ? '' : cvSec}
     <div class="dsec"><h4><span>Key points for the client</span><button class="btn sm quiet" data-act="kpgen" data-p="${p.id}" data-a="${(apps[0] || {}).id || ''}">${(p.kp || '').trim() ? 'Make again' : 'Make key points'}</button></h4>
       <textarea class="inp kpbox" data-bind="person|${p.id}|kp|text" rows="${Math.min(7, Math.max(2, (p.kp || '').split('\n').length + 1))}" placeholder="Max 6 short lines. Made from the CV, LinkedIn profile, transcript and notes. Used when you introduce ${esc(firstName(p.name))} to a client.">${esc(p.kp || '')}</textarea>
       <details class="ddet" data-k="tr_${p.id}" ${EXPANDED.has('tr_' + p.id) ? 'open' : ''}><summary class="small">${(p.transcript || '').trim() ? 'Meeting transcript or notes (' + (p.transcript || '').trim().split(/\s+/).length + ' words)' : '+ Add a meeting transcript or notes'}</summary><textarea class="inp" style="margin-top:6px" rows="6" data-bind="person|${p.id}|transcript|text" placeholder="Paste the Teams transcript or your notes from the call. Motivation, notice period, salary and location are picked up for the key points.">${esc(p.transcript || '')}</textarea></details></div>
@@ -8260,13 +8304,13 @@ const u3Other = (id, ph) => `<div class="u3-tail"><input class="inp" id="${id}" 
 const u3More = (groups, ch, open) => `<details class="u3-more fmore" ${open ? 'open' : ''}><summary>More options…</summary><div class="u3-mg">${groups.map(([g, xs]) => `<div class="fg"><span class="fg-h">${g}</span><div class="chips">${xs.map(ch).join('')}</div></div>`).join('')}</div></details>`;
 function recUpdHTML(a, p) { p = p || 'ru'; const dn = RUDUE[a.id] ?? 2, cur = FLOWU[p + a.id] || '', fl = recFlowNext(cur, a), nx = nextStageId(a), nxs = nx && stagesFor(a.roleId).find(x => x.id === nx);
   const when = `<div class="chips u3-due">${CO_DUE_S.map(([n, l]) => `<button class="qchip ${dn === n ? 'on' : ''}" data-act="rcdue" data-p="${p}" data-a="${a.id}" data-n="${n}">${l}${chipDay(n)}</button>`).join('')}<input type="date" class="inp cu-date" id="${p}_dt_${a.id}" data-act-change="rcdate" data-p="${p}" data-a="${a.id}" min="${TODAY}" value="${isISO(dn) ? dn : ''}" title="Pick a date"></div><span class="u3-dl" id="${p}_dl_${a.id}">${dueLabel(dueOf(dn))}</span>`;
-  return `<div class="coupd rcupd ux u3">
+  return `<div class="coupd rcupd ux u3 ${(() => { const L = REC_FLOW[recKey(a)] || []; return (cur && !L.some(x => x[1] === cur)) || !L.length ? 'u3-all' : ''; })()}">
     <div class="u3-pair">${u3Step(1, 'What happened', recChipsHTML(p, a.id, cur, `${p}_u_${a.id}`))}
     ${u3Step(2, "What's next", `<div class="chips nxopts" id="${p}_nxo_${a.id}">${flowNxHTML(p, a.id, fl, FLOWN[p + a.id] || '')}</div><div class="small cu-hint" id="${p}_hint_${a.id}">${esc(fl.hint || '')}</div>${flowNdetHTML(p, a.id, FLOWN[p + a.id] || '')}${u3Other(`${p}_n_${a.id}`, 'Type your own next step')}<label class="cu-alt" id="${p}_xw_${a.id}" ${fl.x ? '' : 'hidden'}><input type="checkbox" id="${p}_x_${a.id}" ${fl.x && fl.x.on ? 'checked' : ''} data-x="${esc(JSON.stringify(fl.x || null))}"> <span>${esc((fl.x || {}).label || '')}</span></label>`)}</div>
     ${recChipsHTML(p, a.id, cur, 'more')}
     ${u3Step(3, 'When', when)}
-    <div class="u3-foot"><button class="btn primary" data-act="recsave" data-p="${p}" data-a="${a.id}">Save</button>${p === 'ru' ? `<span class="ux-move"><span class="u3-ml">Move on</span>${nxs ? `<button class="btn sm" data-act="advance" data-a="${a.id}">To ${esc(nxs.label)}</button>` : ''}<button class="btn sm quiet ux-rej" data-act="close" data-a="${a.id}">Reject</button></span>` : ''}</div>
-    ${p === 'ru' ? `<div class="ux-extra"><button class="ux-link" data-act="addtask" data-a="${a.id}">+ Task</button><details class="ux-note"><summary class="ux-link">+ Note</summary><div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note, e.g. Wants hybrid, 80k base" data-enter="addnote" data-a="${a.id}"><button class="btn sm" data-act="addnote" data-a="${a.id}">Save note</button></div></details></div>` : ''}</div>`; }
+    <div class="u3-foot"><button class="btn primary" data-act="recsave" data-p="${p}" data-a="${a.id}">Save</button>${p === 'ru' ? `<button class="ux-link" data-act="addtask" data-a="${a.id}">+ Task</button><button class="ux-link" data-act="u3note">+ Note</button>` : ''}${p === 'ru' ? `<span class="ux-move">${nxs ? `<button class="btn sm" data-act="advance" data-a="${a.id}">To ${esc(nxs.label)}</button>` : ''}<button class="btn sm quiet ux-rej" data-act="close" data-a="${a.id}">Reject</button></span>` : ''}</div>
+    ${p === 'ru' ? `<div class="u3-noterow" hidden><div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note, e.g. Wants hybrid, 80k base" data-enter="addnote" data-a="${a.id}"><button class="btn sm" data-act="addnote" data-a="${a.id}">Save note</button></div></div>` : ''}</div>`; }
 function recUpdHTML_old(a) { const dn = RUDUE[a.id] ?? 2;
   return `<div class="coupd rcupd"><div class="cu-h">Update</div>
     <div class="cu-l"><span class="cr-k">Done</span><div class="cu-f"><input class="inp" id="ru_u_${a.id}" placeholder="What did you do? e.g. Followed up"><div class="chips">${REC_UPD.map(v => `<button class="qchip" data-act="rcchip" data-f="ru_u_${a.id}" data-a="${a.id}" data-v="${esc(v)}">${esc(v)}</button>`).join('')}</div></div></div>
@@ -8528,6 +8572,8 @@ const ACT = {
   },
   rcchip: el => { const i = document.getElementById(el.dataset.f); if (i) { i.value = el.dataset.v; i.focus(); } el.parentNode.querySelectorAll('.qchip').forEach(b => b.classList.toggle('on', b === el));
     if (/^ru_u_/.test(el.dataset.f)) { const id = el.dataset.a, a = appById(id), sg = a && recCadence(el.dataset.v, a); const h = document.getElementById('ru_hint_' + id); if (h) h.textContent = sg ? sg.hint || '' : ''; if (sg) { const n = document.getElementById('ru_n_' + id); if (n && (!n.value.trim() || n.dataset.sug === n.value)) { n.value = sg.nx; n.dataset.sug = sg.nx; } const b = document.querySelector(`[data-act=rcdue][data-a="${id}"][data-n="${sg.dn}"]`); if (b) ACT.rcdue(b); } } },
+  u3more: el => { const d = el.closest('.u3') && el.closest('.u3').querySelector('.u3-more'); if (!d) return; d.open = !d.open; el.closest('.u3').classList.toggle('u3-all', d.open); el.classList.toggle('on', d.open); el.textContent = d.open ? 'Fewer options' : 'More options…'; },
+  u3note: el => { const r = el.closest('.u3') && el.closest('.u3').querySelector('.u3-noterow'); if (!r) return; r.hidden = !r.hidden; el.classList.toggle('on', !r.hidden); if (!r.hidden) { const i = r.querySelector('input'); if (i) i.focus(); } },
   rcdue: el => { const pf = el.dataset.p || 'ru'; RUDUE[el.dataset.a] = +el.dataset.n; el.parentNode.querySelectorAll('.qchip').forEach(b => b.classList.toggle('on', b === el)); const dt = document.getElementById(pf + '_dt_' + el.dataset.a); if (dt) dt.value = ''; const l = document.getElementById(pf + '_dl_' + el.dataset.a); if (l) l.textContent = dueLabel(dueOf(+el.dataset.n)); },
   rcdate: el => { if (!isISO(el.value)) return; RUDUE[el.dataset.a] = el.value; el.parentNode.querySelectorAll('.qchip').forEach(b => b.classList.remove('on')); const l = document.getElementById((el.dataset.p || 'ru') + '_dl_' + el.dataset.a); if (l) l.textContent = dueLabel(el.value); },
   recsave: el => { const a = appById(el.dataset.a); if (!a) return; const P = el.dataset.p || 'ru', g = k => ((document.getElementById(`${P}_${k}_${a.id}`) || {}).value || '').trim(), up = g('u') || FLOWU[P + a.id] || '', det = g('det'), none = FLOWN[P + a.id] === '__none' && !g('n'), nx = none ? '' : (g('n') || FLOWN[P + a.id] || '');
@@ -9993,7 +10039,7 @@ function bdChipsHTML(p, key, cur, otherId, extra) { let d = null, c = null; if (
   return `<div class="flow">${p === 'cu' ? '' : `<div class="ph-tag">${BD_PH_LBL[ph]} phase</div>`}<div class="chips">${L.map(ch).join('')}</div><details class="fmore" ${more ? 'open' : ''}><summary class="small">More…</summary>${CO_GROUPS.map(([g, xs]) => `<div class="fg"><span class="fg-h">${g}</span><div class="chips">${xs.map(ch).join('')}</div></div>`).join('')}</details></div>${flowDetHTML(p, key, cur)}`; }
 function recChipsHTML(p, key, cur, otherId) { const a = appById(key), L = (a && REC_FLOW[recKey(a)]) || [], ch = ([l, v]) => `<button class="qchip ${cur === v ? 'on' : ''}" data-act="flowu" data-p="${p}" data-key="${key}" data-v="${esc(v)}">${esc(l)}</button>`, more = !L.some(x => x[1] === cur) && !!cur;
   if (otherId === 'more') return u3More(REC_GROUPS, ch, more || !L.length);
-  if (otherId) return `<div class="flow"><div class="chips">${L.map(ch).join('')}</div></div>${flowDetHTML(p, key, cur)}${u3Other(otherId, 'Or type what happened')}`;
+  if (otherId) return `<div class="flow"><div class="chips">${L.map(ch).join('')}${p === 'ru' || p === 'rm' ? `<button class="qchip u3-mbtn ${more || !L.length ? 'on' : ''}" data-act="u3more">${more || !L.length ? 'Fewer options' : 'More options…'}</button>` : ''}</div></div>${flowDetHTML(p, key, cur)}${u3Other(otherId, 'Or type what happened')}`;
   return `<div class="flow"><div class="chips">${L.map(ch).join('')}</div><details class="fmore" ${more || !L.length ? 'open' : ''}><summary class="small">${L.length ? 'More…' : 'Pick what happened'}</summary>${REC_GROUPS.map(([g, xs]) => `<div class="fg"><span class="fg-h">${g}</span><div class="chips">${xs.map(ch).join('')}</div></div>`).join('')}</details></div>${flowDetHTML(p, key, cur)}`; }
 function flowNxHTML(p, key, fl, cur) { return fl.o.map(([v, n]) => `<button class="qchip nxo ${cur === v ? 'on' : ''}" data-act="flown" data-p="${p}" data-key="${key}" data-v="${esc(v)}" data-n="${n}">${esc(v)}${n === 0 ? ' <small class="cd">today</small>' : chipDay(n)}</button>`).join('') + (fl.none && !fl.nonone ? '<span class="small muted nx-tip">Pick what happened above to get the matching next steps.</span>' : '') + ((p === 'ru' || p === 'rm') ? `<button class="qchip nxnone ${cur === '__none' ? 'on' : ''}" data-act="flownone" data-p="${p}" data-key="${key}">No next step</button>` : ''); }
 function flowCtx(p, key) { if (p === 'cu') { const d = dealById(key); return { d, c: d && coById(d.accountId, coSel(d)[0]) }; }
