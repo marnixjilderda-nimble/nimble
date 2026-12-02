@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n+lxSHCtU0Hhaa/eylLGXQamhhQR+kB3UupvUuSbHgc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZJQlzKG8oN1FnUG51QYJfxJJFDYx21HIjea+BbN+jAk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2283,6 +2283,57 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .drawer .dp-side .dtask2 .dt2-acts{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px}
 .drawer .dp-side .dtask2>.menu:last-child{grid-column:3;grid-row:1}
 .drawer .dp-side .dtask2>.tcheck{grid-row:1;grid-column:1}.drawer .dp-side .dtask2>.dt2-m{grid-row:1;grid-column:2}.drawer .dp-side .dtask2>.dt-when{grid-row:2;grid-column:2;position:relative}.drawer .dp-side .dtask2>.dt2-acts{grid-row:3;grid-column:2/4}
+
+/* candidate card: three clear tiles (Update | To do, CV) with the same header, then Activity as a quiet list */
+.drawer .dp-cols{gap:14px;margin-top:12px;align-items:stretch}
+.drawer .dp-main,.drawer .dp-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.drawer .dp-main>.dpart2,.drawer .dp-side>.dpart2,.drawer .dp-side>.cvsec{margin:0!important;padding:14px 16px!important;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;border-radius:16px!important;background:color-mix(in srgb,var(--paper,#fff) 55%,transparent)!important}
+:root[data-theme=glass-dark] .drawer .dp-main>.dpart2,:root[data-theme=glass-dark] .drawer .dp-side>.dpart2,:root[data-theme=glass-dark] .drawer .dp-side>.cvsec{background:color-mix(in srgb,#ffffff 5%,transparent)!important}
+.drawer .dp-main>.dpart2{flex:1}
+.drawer .dp-cols .dbh{font-size:14px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ink);margin:0 0 10px!important;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.drawer .dp-cols .dbh::before{display:none!important}
+.drawer .dp-cols .dbh-h{font-size:12.5px;font-weight:450;color:var(--muted)}
+.drawer .dp-cols .dbh .tdn{font-size:11.5px;font-weight:650;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
+.drawer .dp-cols .dtodo .dbh .ux-link{margin-left:auto}
+.drawer .dp-cols .dtodo .dbh-h{display:none}
+.drawer .dupd .u3{padding:0!important;background:transparent!important;border:0!important}
+/* to do: one calm row per task, the actions as quiet links */
+.drawer .dp-side .dtask2,.drawer .dp-side .dtask2.first{background:transparent!important;border:0!important;border-bottom:1px solid color-mix(in srgb,var(--ink) 7%,transparent)!important;border-radius:0!important;padding:8px 0!important;margin:0!important;row-gap:6px}
+.drawer .dp-side .dtask2:last-of-type{border-bottom:0!important}
+.drawer .dp-side .dtask2 .dt-text{font-size:14px!important;font-weight:600}
+.drawer .dp-side .dtask2 .dt2-meta{display:none}
+.drawer .dp-side .dtask2 .dt-nextk{font-size:11px;font-weight:650;color:var(--cl);letter-spacing:0;text-transform:none}
+.drawer .dp-side .dtask2 .dt2-acts .btn:not(.primary){background:transparent;border:0;box-shadow:none;padding:2px 4px;color:var(--cl);font-weight:600}
+.drawer .dp-side .dtask2 .dt2-acts [data-act=taskdone]{margin-left:auto}.drawer .dp-side .dtask2 .dt2-acts [data-act=schedtask]{margin-left:0!important}
+.drawer .dp-side .dtask2 .dt2-acts{align-items:center}
+/* CV: the file as one row */
+.drawer .cvrow{display:flex;align-items:center;gap:10px}
+.drawer .cvfile{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);background:color-mix(in srgb,var(--paper,#fff) 70%,transparent);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.drawer .cvfile:hover{border-color:color-mix(in srgb,var(--cl) 45%,transparent)}
+.drawer .cvf-ic{flex:none;width:34px;height:40px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:750;color:#fff;background:#C8473B}
+.drawer .cvf-t{min-width:0;display:flex;flex-direction:column}.drawer .cvf-t b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drawer .cvf-t span{font-size:12px;color:var(--muted)}
+.drawer .cvsec .cvdz1 span{display:none}
+.drawer .dp-side .cvsec .cvmeta{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+/* activity: a quiet list under the tiles */
+.drawer .dp-side>.dact{background:transparent!important;border-color:transparent!important;padding:4px 4px 0!important}
+
+/* one header style for every part of the candidate card */
+.drawer .dproc .dbh,.drawer .dproc summary .dbh{font-size:14px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ink)}
+.drawer .dproc .dbh::before{display:none}
+.drawer .dproc .dmore>summary .small.muted{font-size:12.5px}
+.drawer .dp-side .dtask2 .dt2-acts .btn:not(.primary){background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 4px!important;color:var(--cl)!important;font-weight:600}
+.drawer .dp-side .dtask2 .dt2-acts .btn:not(.primary) svg{display:none}
+.drawer .cvsec .cvdz1{display:flex;gap:4px;align-items:baseline;justify-content:center;padding:12px!important}
+.drawer .cvf-ic.doc{background:#2B5797}
+
+.drawer .dupd .u3{grid-template-columns:minmax(0,1fr)}.drawer .dupd .u3>*{min-width:0}
+.drawer .dupd .u3 .u3-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.drawer .dp-side .dtask2 .dt2-acts [data-act=schedtask]{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px 4px!important;color:var(--cl)!important;font-weight:600}
+.drawer .dp-side .dtask2 .dt2-acts [data-act=schedtask] svg{display:none}
+.drawer .dp-side .dtask2>.dt-when,.drawer .dp-side .dtask2>.dt2-acts{margin-left:0!important}
+
+.drawer .u3 .u3-foot{gap:10px;margin-left:38px}.drawer .u3 .u3-foot .ux-move{gap:6px}.drawer .u3 .u3-foot .ux-move .btn:last-child{padding-right:2px}
+.drawer .dp-side .dtask2 .dt2-acts{padding:0!important;gap:4px 10px!important}.drawer .dp-side .dtask2 .dt2-acts .btn:not(.primary){padding:2px 0!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2305,7 +2356,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:354d3a6b36*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:fd4e38e402*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3510,6 +3561,13 @@ function cvViewHTML(m) { const p = MP.get(m.p) || {}, txt = m.text != null ? m.t
     <div class="acts">${m.has ? `<button class="btn sm" data-act="cvdl" data-p="${m.p}">Download</button><button class="btn sm quiet" data-act="cvtab" data-p="${m.p}">Open in new tab</button>` : ''}<button class="btn sm quiet" data-act="cvpick" data-p="${m.p}">Replace with a new CV</button><button class="btn sm quiet danger" data-act="cvdelv" data-p="${m.p}">Remove</button><button class="btn sm primary" data-act="modalclose">Close</button></div></div>
     ${m.has ? '' : '<div class="cvv-note small">The CV file itself isn\'t in this browser (it was added on another computer, or before Nimble kept files). Here is the text Nimble read from it. Replace it to have the file here too.</div>'}
     <div class="cvv-doc" id="cvv-doc">${m.busy ? '<div class="cvv-load small muted">Opening the CV…</div>' : txt != null ? `<div class="cvv-text">${esc(txt || 'No text found in this CV.').replace(/\n/g, '<br>')}</div>` : ''}</div>`; }
+/* open the CV exactly as it is: a PDF in the browser's own PDF viewer in a new tab, a Word file in Word. Only without the file here does Nimble show the text it read */
+function cvOrig(pid) { const p = MP.get(pid), c = (p && p.cv) || {}, isPdf = /pdf/i.test(c.type || '') || /\.pdf$/i.test(c.name || ''), w = isPdf ? window.open('', '_blank') : null;
+  kvGet('cv:' + pid).then(f => { if (!f) { if (w) w.close(); cvView(pid); return; }
+    const url = URL.createObjectURL(new Blob([f.data], { type: f.type || cvMime(f.name || '') }));
+    if (/pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name || '')) { if (w && !w.closed) w.location.href = url; else window.open(url, '_blank'); }
+    else { if (w) w.close(); const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); toast('Opening the CV in Word: it is in your downloads'); }
+    setTimeout(() => URL.revokeObjectURL(url), 120000); }).catch(() => { if (w) w.close(); toast('Could not open the CV'); }); }
 async function cvOpen(pid) { const p = MP.get(pid); try { const f = await kvGet('cv:' + pid); if (!f) { toast('The CV file is not in this browser (only its text). Upload it again to attach it.'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type }));
   if (/pdf/.test(f.type)) window.open(url, '_blank'); else { const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); } setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { toast('Could not open the CV'); } }
 /* key points: max 6 one-line bullets from profile, CV, transcript and notes */
@@ -7380,8 +7438,8 @@ function drawerHTML() {
   const p = MP.get(DRAWER.p); if (!p) { DRAWER = null; return ''; }
   const apps = S.apps.filter(a => a.personId === p.id).sort((x, y) => (x.id === DRAWER.a ? -1 : y.id === DRAWER.a ? 1 : 0) || (x.outcome === 'closed') - (y.outcome === 'closed'));
   const pr = p.profile;
-  const cvSec = `<section class="dsec cvsec" data-cvdrop="${p.id}"><div class="dbh">CV ${p.cv ? `<span class="small muted cv-nm">${esc(p.cv.name)} · added ${fmtDate(p.cv.addedOn)}</span>` : ''}</div>
-      ${p.cv ? `<div class="acts" style="justify-content:flex-start"><button class="btn sm" data-act="cvopen" data-p="${p.id}">Open CV</button><button class="btn sm quiet" data-act="cvpick" data-p="${p.id}">Replace</button><button class="btn sm quiet danger" data-act="cvdel" data-p="${p.id}">Remove</button></div>` : `<button class="cvdz" data-act="cvpick" data-p="${p.id}"><b>Upload CV</b> or drop it here<span>PDF or Word (.docx). Nimble reads it and tags skills, specialism and sector, so you find ${esc(firstName(p.name))} when you search.</span></button>`}
+  const cvSec = `<section class="dsec cvsec" data-cvdrop="${p.id}"><div class="dbh">CV</div>
+      ${p.cv ? `<div class="cvrow"><button class="cvfile" data-act="cvopen" data-p="${p.id}" title="Open the CV as it is">${/\.pdf$/i.test(p.cv.name || '') || /pdf/.test(p.cv.type || '') ? '<span class="cvf-ic">PDF</span>' : '<span class="cvf-ic doc">DOC</span>'}<span class="cvf-t"><b>${esc(p.cv.name || 'CV')}</b><span>Added ${fmtDate(p.cv.addedOn)}</span></span></button><button class="ux-link" data-act="cvpick" data-p="${p.id}">Replace</button><details class="menu"><summary class="ib" title="More" aria-label="More">⋯</summary><div class="pop tpop"><button data-act="cvview" data-p="${p.id}">Show the text Nimble read</button><button class="tdel" data-act="cvdel" data-p="${p.id}">Remove the CV</button></div></details></div>` : `<button class="cvdz cvdz1" data-act="cvpick" data-p="${p.id}"><b>Upload CV</b> or drop it here<span>PDF or Word (.docx). Nimble reads it and tags skills, specialism and sector, so you find ${esc(firstName(p.name))} when you search.</span></button>`}
       <div class="cvmeta"><label class="small">Sector <select class="inp sm" data-act-change="setsector" data-p="${p.id}"><option value="">Not set</option>${SECTORS.map(([n]) => `<option ${p.sector === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>${(p.specs || []).length ? `<span class="small">Specialism: ${(p.specs || []).map(x => `<span class="chip s-client">${esc(x)}</span>`).join(' ')}</span>` : ''}</div></section>`;
   const appBlock = (a, ai) => {
     const list = stagesFor(a.roleId), cur = stageOf(a), tasks = S.tasks.filter(t => t.appId === a.id && !t.done).sort((x, y) => (x.due || '9').localeCompare(y.due || '9'));
@@ -7411,12 +7469,12 @@ function drawerHTML() {
       ${a.offer || (a.outcome === 'active' && stageOf(a).kind === 'offer') ? `<div class="offbox"><span class="ob-k">Offer</span><span class="ob-v">${a.offer ? esc(offerLine(a.offer)) || '<span class="muted">No details yet</span>' : '<span class="muted">No details yet</span>'}</span><button class="btn sm quiet" data-act="offopen" data-a="${a.id}">${a.offer ? 'Edit' : 'Add details'}</button></div>` : ''}
       <section class="dpart2 dstage">${track}
       ${ev}</section>
-      <div class="dp-cols"><div class="dp-main">      ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec"><div class="dbh">Update <span class="small muted" style="font-weight:500;text-transform:none;letter-spacing:0">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}</div><div class="dp-side">
-      <section class="dpart2 dtodo"><div class="dbh">To do <span class="tdn">${tasks.length}</span>${live ? `<button class="ux-link" style="margin-left:auto" data-act="addtask" data-a="${a.id}">+ Task</button>` : ''}</div>
+      <div class="dp-cols"><div class="dp-main">      ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec"><div class="dbh">Update <span class="dbh-h">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}</div><div class="dp-side">
+      <section class="dpart2 dtodo"><div class="dbh">To do <span class="tdn">${tasks.length}</span><span class="dbh-h">Open tasks for this process</span>${live ? `<button class="ux-link" style="margin-left:auto" data-act="addtask" data-a="${a.id}">+ Task</button>` : ''}</div>
         ${tasks.map(taskRow).join('') || `<div class="dt-empty">${live ? 'Nothing planned. Log what happened above and pick the next step.' : 'Nothing open for this process.'}</div>`}
         </section>
       ${ai === 0 ? cvSec : ''}
-      <section class="dpart2"><div class="dbh">Activity</div>${a.outcome === 'active' ? '' : `<div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note" data-enter="addnote" data-a="${a.id}"><button class="btn" data-act="addnote" data-a="${a.id}">Save note</button></div>`}
+      <section class="dpart2 dact"><div class="dbh">Activity <span class="dbh-h">What has happened so far</span></div>${a.outcome === 'active' ? '' : `<div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note" data-enter="addnote" data-a="${a.id}"><button class="btn" data-act="addnote" data-a="${a.id}">Save note</button></div>`}
         <div class="dlog">${a.log.slice(0, 6).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div>
         ${a.log.length > 6 ? `<details class="dmorelog" data-k="dl_${a.id}" ${EXPANDED.has('dl_' + a.id) ? 'open' : ''}><summary class="small">Show ${a.log.length - 6} earlier</summary><div class="dlog">${a.log.slice(6, 60).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div></details>` : ''}</section></div></div>
       <details class="dpart2 dmore" data-k="dm_${a.id}" ${EXPANDED.has('dm_' + a.id) ? 'open' : ''}><summary><span class="dbh">Process details</span><span class="small muted">Fee, notice, salary, park, reject or close</span><span class="du-go">Open ▾</span></summary>
@@ -8629,7 +8687,8 @@ const ACT = {
     else if (up && OFFER_RE.test(up)) MODAL = { kind: 'offerdet', a: a.id, fresh: 1 };
     commit(); toast(`Saved for ${n}${nx ? `. ${nx} ${due === TODAY ? 'today' : 'on ' + dueLabel(due)}` : none ? '. No next step' : ''}${xmsg}`, true); },
   cvpick: el => { if (MODAL && MODAL.kind === 'intro') introRead(); CV_TARGET = el.dataset.p; document.getElementById('cvpick').click(); },
-  cvopen: el => cvView(el.dataset.p),
+  cvopen: el => cvOrig(el.dataset.p),
+  cvview: el => cvView(el.dataset.p),
   cvdl: el => cvDownload(el.dataset.p),
   cvtab: el => cvOpen(el.dataset.p),
   cvdelv: el => { const p = MP.get(el.dataset.p); if (!p) return; confirmBox(`Remove ${firstName(p.name)}'s CV?`, 'The file and the text Nimble read from it go. You can undo straight after.', 'Remove', () => { snapshot(); delete p.cv; p._ts = ''; kvSet('cv:' + p.id, null).catch(() => { }); MODAL = null; commit(); setTimeout(() => toast('CV removed', true)); }, true); },
