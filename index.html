@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4q+8SiGypIx4m2qn1XUnlpzJUYPa8F6ySkxbnZN2mjU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rck8QrYIxHprPhyVkEANRqiUQ0LmDP3me3jPwV9ndFE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2595,6 +2595,13 @@ main .col.slim .vl{color:var(--ink);opacity:.9;font-weight:700;background:rgba(2
 
 main .col.slim .vl,:root[data-theme] main .col.slim .vl{background:none!important;padding:0!important;color:var(--ink)!important;opacity:.8;font-weight:750}
 main .col.slim{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--cl)) 18%,transparent) 0,transparent 60%)!important}
+
+/* phases: a clear band over each group, the stages marked off underneath */
+.board .phg-h{font-size:13px!important;font-weight:800!important;color:var(--ink)!important;opacity:1!important;text-shadow:none!important;padding:6px 10px!important;margin:0 0 8px!important;border:0!important;border-radius:10px;background:rgba(255,255,255,.6);display:flex;align-items:center;gap:8px}
+.board .phg-h::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ink) 15%,transparent)}
+:root[data-theme=glass-dark] .board .phg-h,:root[data-theme=night] .board .phg-h{background:rgba(20,26,40,.6)}
+.board .phg{padding:0;border-radius:12px}
+.board{gap:12px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2617,7 +2624,7 @@ main .col.slim{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:f0692ea4ca*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:f4f4fdfcee*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3822,7 +3829,7 @@ function secDecorate() { try { document.body.classList.toggle('sp-bd', !!(S && S
     const b = document.createElement('span'); b.className = 'sbadge'; b.innerHTML = `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${SEC_ICO[k[2]]}</svg>`; h.prepend(b); h.classList.add('stitle');
     if (sec) { sec.style.setProperty('--sc', k[1]); sec.classList.add('stint'); } } } catch (e) { } }
 /* pipeline columns grouped in a few phases, with one small label above each group */
-const PIPE_PH = { source: 'Sourcing', screen: 'Sourcing', cvwait: 'Sourcing', cv: 'Client', review: 'Client', interview: 'Interviews', offer: 'Close', placed: 'Close' };
+const PIPE_PH = { source: 'Sourcing', screen: 'Sourcing', cvwait: 'Sourcing', cv: 'Sourcing', review: 'Intro', interview: 'Interviews', offer: 'Close', placed: 'Close' };
 function pipePhases(cols, html) { const out = []; let cur = null;
   cols.forEach((c, i) => { const ph = PIPE_PH[c.kind] || (cur ? cur.ph : 'Sourcing'); if (!cur || cur.ph !== ph) out.push(cur = { ph, h: [], full: 0 }); cur.h.push(html[i]); if (!/class="col slim/.test(html[i])) cur.full++; });
   return out.map(g => `<div class="phg" style="flex:${g.full || 0} 1 ${g.full ? 0 : 'auto'}"><div class="phg-h">${g.ph}</div><div class="phg-c">${g.h.join('')}</div></div>`).join(''); }
