@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4QzpgBnBzPqH5klb/9eNfX2e59n0+PE5g1RReNT1lX0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NxFzTX8tiTy8rMKVVkktvIfHVhO0FwxH2iOoQi4vwvo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2373,6 +2373,13 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 
 :root[data-theme=glass-dark] .drawer .cvfile,:root[data-theme=night] .drawer .cvfile{background:rgba(255,255,255,.07);color:var(--ink)}
 :root[data-theme=glass-dark] .drawer .dp-side>.dact,:root[data-theme=night] .drawer .dp-side>.dact{background:transparent!important;border-color:transparent!important}
+
+.crm-total{display:flex;align-items:flex-end;gap:10px 26px;flex-wrap:wrap;padding:6px 0 0}
+.crm-total .ct-big{display:flex;align-items:baseline;gap:10px}.crm-total .ct-big b{font-size:44px;line-height:1;font-weight:750;letter-spacing:-.02em;color:var(--ink)}.crm-total .ct-big span{font-size:16px;font-weight:600;color:var(--muted)}
+.crm-total .ct-parts{display:flex;gap:8px 18px;flex-wrap:wrap;padding-bottom:5px;font-size:14px;font-weight:550;color:var(--ink)}
+.crm-total .ct-parts>span{display:flex;align-items:center;gap:7px}.crm-total .ct-d{width:9px;height:9px;border-radius:50%;display:inline-block}
+.crm-total .ct-p{background:#3E7BD6}.crm-total .ct-pl{background:#2E9E74}.crm-total .ct-tp{background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.crm-total .ct-f{color:var(--muted);font-weight:500}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2395,7 +2402,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:758705ce1d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:fe36199578*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -7241,7 +7248,8 @@ function peopleHTML() {
       <td class="num">${touch ? (daysBetween(touch, TODAY) > 14 ? `<span class="tag" style="margin:0">${rel(touch)}</span>` : rel(touch)) : ''}</td>
       <td class="small muted">${esc((p.notes || '').slice(0, 80))}</td></tr>`).join('')}</tbody></table>` : '<div class="glass empty">Nobody here yet.</div>';
   }
-  return `<div class="head"><div><h1>People</h1><div class="sub">Rate people, note when they are available, and set a keep-warm date so nobody good goes cold.</div></div><button class="btn primary big" data-act="addcand">Add candidate</button></div>
+  const tAll = S.people.length, tP = S.people.filter(p => personStatusKey(p) === 'process').length, tPl = S.people.filter(p => personStatusKey(p) === 'placed').length;
+  return `<div class="head"><div><h1>People</h1><div class="crm-total"><div class="ct-big"><b>${tAll}</b><span>${tAll === 1 ? 'person' : 'people'} in Nimble</span></div><div class="ct-parts"><span><i class="ct-d ct-p"></i>${tP} in process</span><span><i class="ct-d ct-pl"></i>${tPl} placed</span><span><i class="ct-d ct-tp"></i>${tAll - tP - tPl} talent pool</span></div></div></div><button class="btn primary big" data-act="addcand">Add candidate</button></div>
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
       <div class="tabs glass">${[['all', 'Candidate CRM'], ['process', 'In process'], ['pool', 'Talent pool'], ['search', 'Talent search']].map(([k, l]) => `<button class="${PEOPLE_TAB === k ? 'on' : ''}" data-act="ptab" data-k="${k}">${l}</button>`).join('')}</div>
       ${PEOPLE_TAB === 'search' ? '' : `<input class="inp" id="pq" style="max-width:280px" placeholder="Filter by name, title, employer, skill" value="${esc(PEOPLE_Q)}">`}</div>${body}`;
@@ -7273,13 +7281,13 @@ function crmHTML(match) {
   const warmDue = S.people.filter(p => isISO(p.keepWarm) && p.keepWarm <= TODAY).length;
   const chip = (k, v, l) => `<button class="tf ${CRMF[k] === v ? 'on' : ''}" data-act="crmf" data-k="${k}" data-v="${v}">${l}</button>`;
   const stLab = { process: '<span class="ast prospect">In process</span>', placed: '<span class="ast client">Placed</span>', pool: '<span class="ast">Talent pool</span>' };
-  return `<div class="tbar crmbar">${chip('rating', 0, 'Any rating')}${chip('rating', 2, '★★ and up')}${chip('rating', 3, '★★★')}
+    return `<div class="tbar crmbar">${chip('rating', 0, 'Any rating')}${chip('rating', 2, '★★ and up')}${chip('rating', 3, '★★★')}
       <select class="inp" style="width:auto" data-act-change="crmavail"><option value="">Any availability</option>${AVAIL.map(([k, l]) => `<option value="${k}" ${CRMF.avail === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
       <select class="inp" style="width:auto" data-act-change="crmstatus"><option value="">Everyone</option><option value="process" ${CRMF.status === 'process' ? 'selected' : ''}>In process</option><option value="placed" ${CRMF.status === 'placed' ? 'selected' : ''}>Placed</option><option value="pool" ${CRMF.status === 'pool' ? 'selected' : ''}>Talent pool</option></select>
       <input id="crmloc" class="inp" style="max-width:170px" placeholder="Location" value="${esc(CRMF.loc)}">
       <button class="tf ${CRMF.cold ? 'on' : ''}" data-act="crmtog" data-k="cold">Going cold (30+ days)</button><button class="tf ${CRMF.warm ? 'on' : ''}" data-act="crmtog" data-k="warm">Keep warm due ${warmDue ? `<span class="badge">${warmDue}</span>` : ''}</button></div>
     <div class="tbar crmbar2">${specs.length ? sel('spec', 'Any specialism', specs) : ''}${sectors.length ? sel('sector', 'Any sector', sectors) : ''}${sel('source', 'Any source', SOURCES)}<select class="inp" style="width:auto" data-act-change="crmset" data-k="cv"><option value="">CV or not</option><option value="yes" ${CRMF.cv === 'yes' ? 'selected' : ''}>Has a CV</option><option value="no" ${CRMF.cv === 'no' ? 'selected' : ''}>No CV yet</option></select>
-      <span class="small muted" style="margin-left:auto">${rows.length} of ${all} · ${nP} in process · ${nPl} placed</span><button class="btn sm quiet" data-act="crmcsv" title="Download these candidates as a spreadsheet (CSV)">Export</button></div>
+      <span class="small muted" style="margin-left:auto">${rows.length !== all ? `Showing ${rows.length} of ${all}` : ''}</span><button class="btn sm quiet" data-act="crmcsv" title="Download these candidates as a spreadsheet (CSV)">Export</button></div>
     ${rows.length ? `<table class="tbl glass crmtbl"><thead><tr>${th('name', 'Candidate')}<th>Specialism and skills</th>${th('status', 'Status')}<th>Availability</th><th>Notice · salary</th><th>Contact</th>${th('touch', 'Last contact')}<th>Next step</th>${th('rating', 'Rating')}<th></th></tr></thead><tbody>${rows.slice(0, 300).map(x => { const p = x.p; return `<tr data-ctx="person" data-id="${p.id}">
       <td><button class="name" data-act="open" data-p="${p.id}">${esc(p.name)}</button><div class="ctx">${esc([p.title, p.employer].filter(Boolean).join(' · '))}</div><div class="ctx">${esc([p.location, p.source ? 'via ' + p.source : ''].filter(Boolean).join(' · '))}</div></td>
       <td>${(p.specs || []).length ? `<div class="small" style="font-weight:600">${esc(p.specs.join(', '))}</div>` : ''}${p.sector ? `<div class="ctx">${esc(p.sector)}</div>` : ''}${(p.skillsFound || p.tags || []).length ? `<div class="ctags">${(p.skillsFound && p.skillsFound.length ? p.skillsFound : p.tags).slice(0, 4).map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</td>
