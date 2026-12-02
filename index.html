@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WMRlHgrqmVH6YCBFThLaUmGjqfcupPFoHiA7VMobszo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4h58g5PLVs0kNNL61xjQksRWRODoZPBcF3cknqwD1zA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2465,10 +2465,10 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 /* ---------- BD gets its own accent: same idea, different feel. Round badges, a corner glow instead of a tinted top, a coloured edge, its own palette ---------- */
 .hn-card,.bdpanel{--b-todo:#C9961A;--b-upd:#5A57C9;--b-act:#B0567A;--b-ppl:#138C8A;--b-ang:#E0703A;--b-prof:#5E8C3A}
 .hn-card .t-ppl,.bdpanel .t-ppl{--tc:var(--b-ppl)}.hn-card .t-ang,.bdpanel .t-ang{--tc:var(--b-ang)}.hn-card .t-upd,.bdpanel .t-upd{--tc:var(--b-upd)}.hn-card .t-act,.bdpanel .t-act{--tc:var(--b-act)}.bdpanel .t-todo{--tc:var(--b-todo)}.bdpanel .t-prof{--tc:var(--b-prof)}
-.hn-card .hn-box[class*=" t-"],.bdpanel .cp-grid>.dproc{background:radial-gradient(120% 90px at 100% 0,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%),rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.55)!important;border-left:4px solid var(--tc)!important;border-radius:12px 18px 18px 12px!important}
-:root[data-theme=glass-dark] .hn-card .hn-box[class*=" t-"],:root[data-theme=night] .hn-card .hn-box[class*=" t-"],:root[data-theme=glass-dark] .bdpanel .cp-grid>.dproc,:root[data-theme=night] .bdpanel .cp-grid>.dproc{background:radial-gradient(120% 90px at 100% 0,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important;border-left:4px solid var(--tc)!important}
-.hn-card .dico,.bdpanel .dico,.drawer.bdpanel .dbh .dico{border-radius:50%!important;background:color-mix(in srgb,var(--tc) 16%,rgba(255,255,255,.7))!important;color:var(--tc)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 55%,transparent)!important;width:26px!important;height:26px!important}
-:root[data-theme=glass-dark] .hn-card .dico,:root[data-theme=night] .hn-card .dico,:root[data-theme=glass-dark] .bdpanel .dico,:root[data-theme=night] .bdpanel .dico{background:color-mix(in srgb,var(--tc) 22%,transparent);color:color-mix(in srgb,var(--tc) 60%,#fff)}
+main .x-none,.hn-card .hn-box[class*=" t-"]{background:radial-gradient(120% 90px at 100% 0,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%),rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.55)!important;border-left:4px solid var(--tc)!important;border-radius:12px 18px 18px 12px!important}
+:root[data-theme=glass-dark] .hn-card .hn-box[class*=" t-"],:root[data-theme=night] .hn-card .hn-box[class*=" t-"]{background:radial-gradient(120% 90px at 100% 0,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important;border-left:4px solid var(--tc)!important}
+.hn-card .dico{border-radius:50%!important;background:color-mix(in srgb,var(--tc) 16%,rgba(255,255,255,.7))!important;color:var(--tc)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 55%,transparent)!important;width:26px!important;height:26px!important}
+:root[data-theme=glass-dark] .hn-card .dico,:root[data-theme=night] .hn-card .dico{background:color-mix(in srgb,var(--tc) 22%,transparent);color:color-mix(in srgb,var(--tc) 60%,#fff)}
 
 /* a little more air between a tile's title and its first step */
 .drawer .dp-cols .dupd>.dbh,.bdpanel .cp-upd>.dbh{margin-bottom:16px!important}
@@ -2502,6 +2502,39 @@ section.glass.stint{background-image:linear-gradient(180deg,color-mix(in srgb,va
 .phead.ph2 .ph-line .mini .inp{height:26px!important;padding:0 8px!important;font-size:12.5px!important;border-radius:99px!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important}
 .phead.ph2 .ph-acts{gap:6px!important;align-self:start}
 .phead.ph2 .ph-acts .btn{height:32px;display:inline-flex;align-items:center}
+
+/* ---------- Tasks: one row per task, every row on the same columns ---------- */
+main .tkc .ttgrid{display:grid!important;grid-template-columns:1fr!important;gap:0!important}
+main .tkc .tt{display:grid!important;grid-template-columns:22px 170px 92px minmax(0,1fr) 200px 150px 92px!important;align-items:center!important;gap:0 14px!important;padding:9px 12px 9px 16px!important;border-radius:0!important;background:transparent!important;border:0!important;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)!important;box-shadow:none!important;transform:none!important;min-height:44px}
+main .tkc .tt:first-child{border-top:0!important}
+main .tkc .tt:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)!important}
+main .tkc .tt::before{top:12px!important;bottom:12px!important}
+main .tkc .tt .tcheck{margin:0!important}
+main .tkc .tt-who{display:flex;align-items:center;gap:6px;min-width:0}main .tkc .tt-who .tname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+main .tkc .tt-due{display:flex;align-items:center}
+main .tkc .tt-what{min-width:0;display:grid;gap:2px}main .tkc .tt-what .tttask{width:100%;margin:0!important;padding:0!important;opacity:1}
+main .tkc .tt-stage{display:flex;align-items:center;min-width:0}main .tkc .tt-stage .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main .tkc .tt-do{display:flex;align-items:center}main .tkc .tt-do .btn{white-space:nowrap}
+main .tkc .tt .ttacts{display:flex;justify-content:flex-end;gap:2px;opacity:.55}
+main .tkc .tro-h{padding:0 0 0 2px}
+@media (max-width:1100px){.tt{grid-template-columns:22px 150px 88px minmax(0,1fr) 92px!important}main .tkc .tt-stage,main .tkc .tt-do{display:none}}
+/* page heads: the sub line starts exactly under the title */
+.thead .sub b,.thead .sub .hotn{padding:0!important;margin:0!important;background:none!important}
+
+/* softer BD colours, each one fitting what it stands for:
+   people = calm teal (kept), angles = warm sand, update = soft lavender, history = dusty rose,
+   where you are = muted gold, details = sage */
+.hn-card,.bdpanel{--b-ppl:#3E9A97;--b-ang:#C99A5B;--b-upd:#8A86CF;--b-act:#B8899E;--b-todo:#C4A85E;--b-prof:#86A877}
+.hn-card .hn-box[class*=" t-"]{background:radial-gradient(120% 90px at 100% 0,color-mix(in srgb,var(--tc) 12%,transparent),transparent 70%),rgba(255,255,255,.55)!important;border-left:3px solid color-mix(in srgb,var(--tc) 75%,transparent)!important}
+.hn-card .dico{background:color-mix(in srgb,var(--tc) 12%,rgba(255,255,255,.75))!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 45%,transparent)!important}
+/* BD contact: the candidate-card tiles, with the soft BD colours */
+.bdpanel .cp-grid>.dproc{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 11%,rgba(255,255,255,.62)) 0,rgba(255,255,255,.5) 72px)!important;border:1px solid color-mix(in srgb,var(--tc) 16%,rgba(255,255,255,.5))!important;border-radius:16px!important}
+.bdpanel .cp-grid>.dproc::before{display:none}
+.drawer.bdpanel .dbh .dico{border-radius:8px!important;width:24px!important;height:24px!important;color:#fff!important;background:linear-gradient(140deg,color-mix(in srgb,var(--tc) 72%,#fff),var(--tc))!important;box-shadow:0 3px 8px color-mix(in srgb,var(--tc) 30%,transparent)!important}
+/* calm: no coloured line down the side of a process on the candidate card */
+.drawer .dproc::before{display:none!important}
+/* tasks: the date sits at the start of its column */
+main .tkc .tt-due>*{margin:0!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2524,7 +2557,7 @@ section.glass.stint{background-image:linear-gradient(180deg,color-mix(in srgb,va
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:2aa870defb*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:00349a9dbf*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4990,13 +5023,11 @@ function taskTile(t, showTrail) {
   const a = S.apps.find(x => x.id === t.appId), g = taskGrade(t), note = a ? lastNote(a) : '';
   return `<div class="tt ${g ? 'm' + g : ''} ${isISO(t.due) && t.due < TODAY ? 'late' : ''}" data-ctx="${a ? 'card' : ''}" data-id="${a ? a.id : ''}">
     <button class="tcheck" data-act="taskdone" data-t="${t.id}" title="${isRejNR(t) ? 'Tick when they did not respond: they go to To be rejected' : 'Done'}${t.auto && +(S.settings.autoRepeat ?? 0) > 0 ? ': it comes back in ' + (S.settings.autoRepeat ?? 0) + ' working days until the candidate moves on' : ''}" aria-label="Mark done"></button>
-    <div class="ttm">
-      <div class="ttt">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}">${esc(personOf(a).name)}</button>` : (t.clientId && MC.get(t.clientId) ? `<button class="tname" data-act="goclient" data-c="${t.clientId}">${esc(MC.get(t.clientId).name)}</button><span class="tt-cl">Client</span>` : '<span class="tname">General</span>')}${TF.due === 'now' && t.due === TODAY ? '' : dueChip(t)}</div>
-      ${a ? `<button class="tttask tt-msg" data-act="taskmsg" data-t="${t.id}" title="Open the ${esc(TPL[taskTpl(t, a)].label.toLowerCase())} message, ready to send">${esc(ttx(t))}<span class="tt-go">Message →</span></button>` : `<div class="tttask">${esc(ttx(t))}</div>`}
-      ${showTrail && a ? linkTrail(a, 'small') : ''}
-      ${a ? `<div class="ttmeta">${stageChip(a)}${note ? `<span class="ttnote" title="${esc(note)}">“${esc(note)}”</span>` : ''}</div>` : ''}
-      ${a && isSchedTask(t) ? `<div class="tt-sched">${schedBtn(t, a)}</div>` : ''}
-    </div>
+    <div class="tt-who">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}">${esc(personOf(a).name)}</button>` : (t.clientId && MC.get(t.clientId) ? `<button class="tname" data-act="goclient" data-c="${t.clientId}">${esc(MC.get(t.clientId).name)}</button><span class="tt-cl">Client</span>` : '<span class="tname">General</span>')}</div>
+    <div class="tt-due">${dueChip(t)}</div>
+    <div class="tt-what">${a ? `<button class="tttask tt-msg" data-act="taskmsg" data-t="${t.id}" title="Open the ${esc(TPL[taskTpl(t, a)].label.toLowerCase())} message, ready to send">${esc(ttx(t))}<span class="tt-go">Message →</span></button>` : `<div class="tttask">${esc(ttx(t))}</div>`}${showTrail && a ? linkTrail(a, 'small') : ''}</div>
+    <div class="tt-stage" ${note ? `title="Last note: ${esc(note)}"` : ''}>${a ? stageChip(a) : ''}</div>
+    <div class="tt-do">${a && isSchedTask(t) ? schedBtn(t, a) : ''}</div>
     <div class="ttacts">
       ${a ? `<button class="ib" data-act="taskcopy" data-t="${t.id}" title="Copy the ${esc(TPL[taskTpl(t, a)].label.toLowerCase())} message">${ICO_COPY}</button><button class="ib" data-act="taskmsg" data-t="${t.id}" title="Open the message to edit it first">${ICO_MSG}</button>
       <details class="menu"><summary class="ib" title="Add a note">${ICO_NOTE}</summary><div class="pop tpop"><input class="inp" id="tn_${t.id}" placeholder="Note on ${esc(personOf(a).name)}"><button class="btn primary" data-act="tasknote" data-t="${t.id}">Save note</button></div></details>` : ''}
