@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B+poStDZ5KzmV9cu1bfiGGQuzksfy9/FyYBp25gjXQM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WMRlHgrqmVH6YCBFThLaUmGjqfcupPFoHiA7VMobszo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2488,6 +2488,20 @@ section.glass.stint{background-image:linear-gradient(180deg,color-mix(in srgb,va
 @media (min-width:1101px){.pf2.pf2-split,.tu2,.td-main{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)!important;gap:14px!important}}
 .stitle{font-size:16px}
 .td-h:has(.stitle),.cardh:has(.stitle){padding-bottom:10px;margin-bottom:10px!important;border-bottom:1px solid color-mix(in srgb,var(--sc,var(--ink)) 14%,transparent)}
+
+/* ---------- pipeline: one header for role, client and region views ---------- */
+.main .ptop{display:flex!important;width:100%;box-sizing:border-box;align-items:center;gap:4px}
+.main .ptop .crumbs{margin-left:auto!important}
+.phead.ph2{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:6px 18px;padding:14px 18px!important;border-radius:16px;margin-bottom:10px!important}
+.phead.ph2 .ptitle{font-size:21px;margin:0}
+.phead.ph2 .ph-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.ph-c{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:550;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.ph-c.ok{background:color-mix(in srgb,#2E9E74 15%,transparent)}.ph-c.warn{background:color-mix(in srgb,#D9922E 20%,transparent);font-weight:650}
+.ph-c.hint{background:none;color:var(--muted);font-weight:450;padding:0 4px}
+.phead.ph2 .ph-line .mini{display:inline-flex;gap:6px;margin-left:auto!important;align-items:center}
+.phead.ph2 .ph-line .mini .inp{height:26px!important;padding:0 8px!important;font-size:12.5px!important;border-radius:99px!important;background:color-mix(in srgb,var(--ink) 5%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important}
+.phead.ph2 .ph-acts{gap:6px!important;align-self:start}
+.phead.ph2 .ph-acts .btn{height:32px;display:inline-flex;align-items:center}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2510,7 +2524,7 @@ section.glass.stint{background-image:linear-gradient(180deg,color-mix(in srgb,va
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:104745cb99*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:2aa870defb*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4156,9 +4170,9 @@ function dayPlan(tm) {
   const sp = srcPicks();
   for (const { r, h } of sp.yes) { const n = r.srcPlan.n || 3, done = S.apps.filter(a => a.roleId === r.id && a.created === TODAY).length;
     out.push({ cl: (MC.get(r.clientId) || {}).name || '', rank: 5, tag: 'Sourcing', cls: 'src', done: done >= n, html: `Source ${n} candidate${n > 1 ? 's' : ''} for <b>${esc(r.title)}</b>`, sub: `${esc((MC.get(r.clientId) || {}).name || '')} · <b>${Math.min(done, n)} of ${n}</b> added today`, acts: `<button class="btn sm quiet" data-act="matches" data-r="${r.id}">Find matches</button><button class="btn sm primary" data-act="addcand" data-r="${r.id}">Add candidate</button><button class="ib" data-act="srcundo" data-r="${r.id}" title="Not today after all">×</button>` }); }
-  for (const { r, h, g, days } of sp.ask) out.push({ cl: (MC.get(r.clientId) || {}).name || '', rank: 5.5, tag: 'Sourcing?', cls: 'src ask', html: `<b>${esc(r.title)}</b> at ${esc((MC.get(r.clientId) || {}).name || '')} <span class="chip sm">${g}</span>`,
+  for (const { r, h, g, days } of sp.ask) out.push({ cl: (MC.get(r.clientId) || {}).name || '', rank: 5.5, tag: 'Sourcing?', cls: 'src ask', html: `Source <b>(${Math.max(1, h.gap || 3)})</b> for <b>${esc(r.title)}</b> at ${esc((MC.get(r.clientId) || {}).name || '')} <span class="chip sm">${g}</span>`,
     sub: `${h.pre ? `${h.pre} before HM review` : 'Nobody before HM review'}${h.proc ? `, ${h.proc} in process with the client` : ''}. ${days >= 99 ? 'Never sourced.' : days ? `Last new candidate ${days} day${days > 1 ? 's' : ''} ago.` : 'New candidate added today.'} Source for this today?`,
-    acts: `<label class="small muted" style="display:flex;gap:6px;align-items:center">How many <input class="inp sm num" id="srcn_${r.id}" type="number" min="1" max="30" value="${Math.max(1, h.gap || 3)}" style="width:58px"></label><button class="btn sm primary" data-act="srcyes" data-r="${r.id}">Yes</button><button class="btn sm quiet" data-act="srcno" data-r="${r.id}" title="Back on your radar in a week">Not now</button>` });
+    acts: `<input type="hidden" id="srcn_${r.id}" value="${Math.max(1, h.gap || 3)}"><button class="btn sm primary" data-act="srcyes" data-r="${r.id}">Yes</button><button class="btn sm quiet" data-act="srcno" data-r="${r.id}" title="Back on your radar in a week">Not now</button>` });
   return out.sort((x, y) => (x.done - y.done) || x.rank - y.rank); }
 /* Today's plan, grouped per client: the client closest to money first, one compact line per thing to do.
    Calm by default: no colour per row, just a small kind label; the first open thing per client stands out. */
@@ -4900,12 +4914,12 @@ function pipelineHTML() {
           <input class="inp" type="number" min="0" step="500" value="${role.fee ?? ''}" placeholder="Fee per hire" title="Fee per hire" data-bind="role|${role.id}|fee|num" style="width:120px"></span>`;
     head = `<div class="ptop">${toggle}${showPath ? crumbsHTML() : ''}</div>
       <div class="phead ph2 glass"><div class="ph-l"><h1 class="ptitle"><button class="rc-open" data-act="rolecard" data-r="${role.id}" title="Open the role card">${role.hot ? '<span title="Urgent role" class="hotm" style="margin-right:6px">' + HOTI + '</span>' : ''}${esc(cl.name)} ${esc(role.title)}</button></h1>
-        <div class="ph-line">${[(role.openTo || []).length ? `Sourcers: <b>${role.openTo.map(id => esc(firstName(nameOf(id)))).join(', ')}</b>` : '', hl.healthy ? `${hl.pre} in sourcing` : `<b class="ph-warn">Source ${hl.gap} more</b>`, hl.late ? `${hl.late} in interviews or offer` : '', role.subregion ? esc(role.region) + ' · ' + esc(role.subregion) : ''].filter(Boolean).join('<span class="ph-dot">·</span>')}${roleMini}</div></div>
+        <div class="ph-line">${[hl.healthy ? `<span class="ph-c ok">${hl.pre} in sourcing</span>` : `<span class="ph-c warn">Source ${hl.gap} more</span>`, hl.late ? `<span class="ph-c">${hl.late} in interviews or offer</span>` : '', (role.openTo || []).length ? `<span class="ph-c">Sourcers: <b>${role.openTo.map(id => esc(firstName(nameOf(id)))).join(', ')}</b></span>` : '', role.subregion ? `<span class="ph-c">${esc(role.region)} · ${esc(role.subregion)}</span>` : ''].filter(Boolean).join('')}${roleMini}</div></div>
         <div class="acts ph-acts"><button class="btn quiet ${role.hot ? 'rs-hot' : role.teamOpen ? 'rs-open' : ''}" data-act="rsopen" data-r="${role.id}" title="Who can work on this role, and the goal">${role.hot ? HOTI + ' Urgent' : rOpenEff(role) ? 'Open to team' : 'Private'}${(role.openTo || []).length ? ' · ' + role.openTo.length : ''}</button><button class="btn quiet ${hasJD(role) ? '' : 'jd-miss'}" data-act="rolecard" data-r="${role.id}" title="Details, job description, interviewers, who runs it and team access">Role card${hasJD(role) ? '' : ' <span class="jd-dot" title="No job description yet">+ JD</span>'}</button><button class="btn quiet" data-act="rolemore" data-r="${role.id}" title="Ask AI, numbers, matches, careers page, edit role, stages">More ▾</button><button class="btn" data-act="introopen" data-c="${role.clientId}">Introduce</button><button class="btn primary" data-act="addcand" data-r="${role.id}">Add candidate</button></div></div>
       ${!rOn(role) ? `<div class="glass empty" style="margin-bottom:10px;padding:10px 14px">${clientOn(MC.get(role.clientId)) ? `This role is ${role.status}.` : `${esc(MC.get(role.clientId).name)} is inactive.`} Candidates keep their stage, and nothing from it shows on Today.</div>` : ''}`;
   } else {
     const title = SEL.client ? MC.get(SEL.client).name : SEL.sub ? SEL.sub : SEL.region || 'Everything live';
-    head = `<div class="ptop">${toggle}${showPath ? crumbsHTML() : ''}</div><div class="phead"><div class="ph-l"><h1 class="ptitle">${esc(title)}</h1><div class="ph-meta"><span class="small muted">${apps.length} live processes. Drag a card to move it, right-click for more.</span></div></div><div class="acts ph-acts">${SEL.client && rosterAll().length > 1 ? `<button class="btn quiet" data-act="cmgropen" data-c="${SEL.client}" title="Who runs this client">Client manager: ${esc(firstName(nameOf(clientOwnerId(MC.get(SEL.client)))))}</button>` : ''}${SEL.client ? `<button class="btn" data-act="editclient" data-c="${SEL.client}">Edit client</button><button class="btn" data-act="clienttask" data-c="${SEL.client}" title="A task for the relationship: alignment call, market update">+ Client task</button><button class="btn" data-act="introopen" data-c="${SEL.client}">Introduce candidates</button><button class="btn" data-act="addrole" data-c="${SEL.client}">Add role</button>` : ''}<button class="btn primary" data-act="addcand">Add candidate</button></div></div>`;
+    head = `<div class="ptop">${toggle}${showPath ? crumbsHTML() : ''}</div><div class="phead ph2 glass"><div class="ph-l"><h1 class="ptitle">${esc(title)}</h1><div class="ph-line"><span class="ph-c ok">${apps.length} live process${apps.length === 1 ? '' : 'es'}</span>${SEL.client ? (n => `<span class="ph-c">${n} active role${n === 1 ? '' : 's'}</span>`)(S.roles.filter(r => r.clientId === SEL.client && rOn(r)).length) : ''}<span class="ph-c hint">Drag a card to move it, right-click for more</span></div></div><div class="acts ph-acts">${SEL.client && rosterAll().length > 1 ? `<button class="btn quiet" data-act="cmgropen" data-c="${SEL.client}" title="Who runs this client">Client manager: ${esc(firstName(nameOf(clientOwnerId(MC.get(SEL.client)))))}</button>` : ''}${SEL.client ? `<button class="btn quiet" data-act="clienttask" data-c="${SEL.client}" title="A task for the relationship: alignment call, market update">+ Client task</button><button class="btn quiet" data-act="addrole" data-c="${SEL.client}">Add role</button><button class="btn quiet" data-act="editclient" data-c="${SEL.client}">Edit client</button><button class="btn" data-act="introopen" data-c="${SEL.client}">Introduce</button>` : ''}<button class="btn primary" data-act="addcand">Add candidate</button></div></div>`;
   }
   const rej = toRejectList(role);
   const closedN = 0;
