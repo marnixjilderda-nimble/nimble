@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yziq2Qfv73Yqoz6NGiMmmMdNkI27BjeVXKp56yZQoaw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4q+8SiGypIx4m2qn1XUnlpzJUYPa8F6ySkxbnZN2mjU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2577,13 +2577,14 @@ button.bdp-t{cursor:pointer}button.bdp-t:hover{filter:brightness(1.03)}
 .wt-nlist .wt-nw{flex:1;min-width:0}.wt-nlist .wt-na{display:flex;gap:6px;align-items:center;flex:none}
 .wt-none{padding:10px 16px!important}
 
-/* pipeline: stage titles that read on any wallpaper. A solid label per column, the stage colour as a left mark */
-main .col:not(.slim)>.ch{margin:-2px -2px 6px;padding:7px 9px 7px 10px;border-radius:9px;background:rgba(255,255,255,.82);box-shadow:inset 3px 0 0 var(--c,var(--cl)),0 1px 3px rgba(20,30,50,.08);color:#1d2430}
-:root[data-theme=glass-dark] main .col:not(.slim)>.ch,:root[data-theme=night] main .col:not(.slim)>.ch{background:rgba(20,26,40,.78);color:#eef2f7}
-main .col:not(.slim)>.ch .t{font-size:12.5px;font-weight:750;color:inherit}
-main .col:not(.slim)>.ch .dot{width:8px;height:8px;opacity:1}
-main .col:not(.slim)>.ch .num{color:inherit;opacity:.75;font-weight:700}
-main .col:not(.slim)>.ch .ch-mv{color:inherit;opacity:.6}
+/* pipeline: the stage title is a header of the column, not a card or a button: bold text on a tinted top band, with a coloured rule under it */
+main .col:not(.slim){background-image:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--cl)) 22%,rgba(255,255,255,.35)) 0,transparent 52px)!important}
+:root[data-theme=glass-dark] main .col:not(.slim),:root[data-theme=night] main .col:not(.slim){background-image:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--cl)) 26%,rgba(0,0,0,.25)) 0,transparent 52px)!important}
+main .col:not(.slim)>.ch{margin:0 2px 8px;padding:4px 2px 7px;border-radius:0;background:none;box-shadow:none;border-bottom:2px solid color-mix(in srgb,var(--c,var(--cl)) 75%,transparent);color:var(--ink)}
+main .col:not(.slim)>.ch .t{font-size:13.5px;font-weight:800;color:inherit;letter-spacing:-.005em}
+main .col:not(.slim)>.ch .dot{display:none}
+main .col:not(.slim)>.ch .num{color:inherit;opacity:.7;font-weight:700;font-size:12.5px}
+main .col:not(.slim)>.ch .ch-mv{color:inherit;opacity:.65}
 main .col.slim .vl{color:var(--ink);opacity:.9;font-weight:700;background:rgba(255,255,255,.7);padding:8px 3px;border-radius:7px}
 :root[data-theme=glass-dark] main .col.slim .vl,:root[data-theme=night] main .col.slim .vl{background:rgba(20,26,40,.7);color:#eef2f7}
 .board .phg-h{font-size:11.5px;font-weight:700;color:var(--ink);opacity:.85;text-shadow:0 1px 2px rgba(255,255,255,.4)}
@@ -2591,6 +2592,9 @@ main .col.slim .vl{color:var(--ink);opacity:.9;font-weight:700;background:rgba(2
 
 .bdt-l{all:unset;cursor:pointer;font-weight:700;color:var(--ink)}.bdt-l:hover{text-decoration:underline;text-underline-offset:2px}
 .bdt-l.sub{font-weight:600;color:inherit}
+
+main .col.slim .vl,:root[data-theme] main .col.slim .vl{background:none!important;padding:0!important;color:var(--ink)!important;opacity:.8;font-weight:750}
+main .col.slim{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--cl)) 18%,transparent) 0,transparent 60%)!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2613,7 +2617,7 @@ main .col.slim .vl{color:var(--ink);opacity:.9;font-weight:700;background:rgba(2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:6915b756f0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:f0692ea4ca*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
