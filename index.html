@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wYfeL/P1q5Ly3ppetnra2qk5OQBGgViPtmqk+QHGi9g=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1VjHqmEXuQA+j56JRkvMrTbcTI7hss1vNlDNJk5R6bM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2680,6 +2680,20 @@ main .tkc .tro-h .metal{transform:scale(.85)}
 .board .phg-c{gap:6px!important}
 .board{gap:10px!important}
 .board .phg .col{background:color-mix(in srgb,var(--colbg) 70%,transparent)!important}
+
+/* phases: title a step above the stages, lined up with the first stage's text, a rule under it; columns keep a readable width and the board scrolls sideways */
+.board .phg-h{margin:2px 0 8px 10px!important;padding:0 0 6px!important;border-bottom:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;margin-right:10px!important}
+.board .phg-h>span.phn{font-size:14.5px!important;font-weight:800!important;opacity:1!important;letter-spacing:0!important}
+.board .phg{min-width:auto!important;flex-shrink:0!important}
+.board .phg-c>.col:not(.slim){min-width:170px!important}
+.board{overflow-x:auto!important;scrollbar-width:thin}
+/* tasks: two clients side by side, the rows in a pair as tall as each other; long tasks wrap */
+main .tkc{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+main .tkc>*:not(.tcl){grid-column:1/-1;margin-top:0!important}
+main .tkc .tcl{margin:0!important}
+main .tkc .tt-task{white-space:normal!important;overflow:visible!important}
+main .tkc .tt-line{flex-wrap:wrap;row-gap:0}
+@media(max-width:1100px){main .tkc{grid-template-columns:1fr}}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2702,7 +2716,7 @@ main .tkc .tro-h .metal{transform:scale(.85)}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:be14d082c0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:8ddf56027c*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5090,7 +5104,7 @@ function pipelineHTML() {
     if (!list.length) return `<div class="vrow empty s-${colorOf(c)}" data-drop="${c.id}" id="col-${c.id}">${role ? `<button class="stgap vgap" data-act="stquick" data-r="${role.id}" data-after="${c.id}" title="Add a stage after ${esc(c.label)}">+</button>` : ''}<div class="vh"><span class="dot"></span><span class="t">${esc(c.label)}</span><span class="num muted">0</span></div><div class="vlist"><span class="vdrop">Drop a card here</span>${PRE.has(c.kind) ? `<button class="addc vadd" data-act="addcand" data-r="${role ? role.id : ''}" data-s="${c.id}" title="Add a candidate to ${esc(c.label)}">+ Add</button>` : ''}</div></div>`;
     return `<div class="vrow s-${colorOf(c)}" data-drop="${c.id}" id="col-${c.id}">${role ? `<button class="stgap vgap" data-act="stquick" data-r="${role.id}" data-after="${c.id}" title="Add a stage after ${esc(c.label)}">+</button>` : ''}<div class="vh"><span class="dot"></span><span class="t">${esc(c.label)}</span>${BULK.on ? `<button class="bcol" data-act="bulkcol" data-col="${c.id}" title="Select everyone in ${esc(c.label)}">All</button>` : `<span class="num">${list.length}</span>`}</div><div class="vlist">${colCards(c, list, card)}${PRE.has(c.kind) ? `<button class="addc vadd" data-act="addcand" data-r="${role ? role.id : ''}" data-s="${c.id}" title="Add a candidate to ${esc(c.label)}">+ Add candidate</button>` : ''}${c.kind === 'cv' && role && list.length ? `<button class="addc intro-c" data-act="introopen" data-c="${role.clientId}" data-r="${role.id}">${list.length > 1 ? 'Introduce all ' + list.length : 'Introduce to client'}</button>` : ''}</div></div>`; }).join('')}</div>`;
   const board = rows ? rowsBoard() : emptyRole ? `<div class="glass emptyrole" data-drop="${cols[0].id}"><h2>No candidates yet</h2><p class="muted">Add the first one, or drop a LinkedIn PDF anywhere on this page.</p><button class="btn primary big" data-act="addcand" data-r="${role.id}">Add candidate</button></div>` : `<div class="board" id="board">${pipePhases(cols, cols.map(c => { const list = byCol[c.id].sort(colOrder);
-    if (!list.length && !(role && ['source', 'screen', 'cvwait', 'cv', 'review'].includes(c.kind))) return `<div class="col slim s-${colorOf(c)}" data-drop="${c.id}" id="col-${c.id}" title="${esc(c.label)}">${role ? `<button class="stgap" data-act="stquick" data-r="${role.id}" data-after="${c.id}" title="Add a stage after ${esc(c.label)}">+</button>` : ''}<span class="vl">${esc(c.label)}</span>${PRE.has(c.kind) ? `<button class="addc slimadd" data-act="addcand" data-r="${role ? role.id : ''}" data-s="${c.id}" title="Add a candidate to ${esc(c.label)}">+</button>` : ''}</div>`;
+    if (!list.length) return `<div class="col slim s-${colorOf(c)}" data-drop="${c.id}" id="col-${c.id}" title="${esc(c.label)}">${role ? `<button class="stgap" data-act="stquick" data-r="${role.id}" data-after="${c.id}" title="Add a stage after ${esc(c.label)}">+</button>` : ''}<span class="vl">${esc(c.label)}</span>${PRE.has(c.kind) ? `<button class="addc slimadd" data-act="addcand" data-r="${role ? role.id : ''}" data-s="${c.id}" title="Add a candidate to ${esc(c.label)}">+</button>` : ''}</div>`;
     return `<div class="col s-${colorOf(c)}" data-drop="${c.id}" id="col-${c.id}">${role ? `<button class="stgap" data-act="stquick" data-r="${role.id}" data-after="${c.id}" title="Add a stage after ${esc(c.label)}">+</button>` : ''}<div class="ch"><span class="ch-l"><span class="dot"></span><span class="t" title="${esc(c.label)}">${esc(c.label)}</span>${c.ball === 'client' && c.kind !== 'offer' && c.kind !== 'placed' ? '<span class="ch-mv" title="The next move is with the client">client</span>' : c.ball === 'candidate' ? '<span class="ch-mv" title="The next move is with the candidate">cand.</span>' : ''}</span>${BULK.on && list.length ? `<button class="bcol" data-act="bulkcol" data-col="${c.id}" title="Select everyone in ${esc(c.label)}">All</button>` : `<span class="num muted">${list.length || ''}</span>`}</div>${colCards(c, list, card)}${PRE.has(c.kind) ? `<button class="addc" data-act="addcand" data-r="${role ? role.id : ''}" data-s="${c.id}" title="Add a candidate to ${esc(c.label)}">+ Add candidate</button>` : ''}${c.kind === 'cv' && role && list.length ? `<button class="addc intro-c" data-act="introopen" data-c="${role.clientId}" data-r="${role.id}">${list.length > 1 ? 'Introduce all ' + list.length : 'Introduce to client'}</button>` : ''}</div>`; }))}</div>`;
   const toggle = `${role ? `<button class="btn quiet treetoggle" data-act="stquick" data-r="${role.id}" title="Add a stage to this role and choose where it goes">+ Stage</button>` : ''}<button class="btn quiet treetoggle ${BULK.on ? 'on' : ''}" data-act="bulkon" title="Select several candidates and move, reject or close them in one go">${BULK.on ? '✓ Selecting' : 'Select'}</button><button class="btn quiet treetoggle viewtoggle" data-act="pipeview" title="${rows ? 'Show the stages as columns, side by side' : 'Show the stages under each other, with the candidates next to each stage'}">${rows ? '⇆ Columns view' : '⇅ Rows view'}</button><button class="btn quiet treetoggle" data-act="railtoggle" title="${S.settings.railCollapsed ? 'Show the full main menu' : 'Narrow the main menu for more room'}">${S.settings.railCollapsed ? 'Show menu' : 'Hide menu'}</button>` + (navMode !== 'path' ? `<button class="btn quiet treetoggle" data-act="treetoggle" title="${S.settings.treeHidden ? 'Show the tree' : 'Hide the tree for more room'}">${S.settings.treeHidden ? 'Show tree' : 'Hide tree'}</button>` : '');
   let head;
