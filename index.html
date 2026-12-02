@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dp8UoZloGvD7JQFsDnl+XvHoCBo0k3ibONJReoWEYW0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7xyBtlO2Weh4j8l3CJIJKy75m7gf5/SiG1CncAuuXFw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2418,6 +2418,13 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .hp-del{margin-top:2px}
 @media(max-width:700px){.hp-ways{grid-template-columns:1fr}.hp-or{padding:0}.hp-two{grid-template-columns:1fr}}
 .hp-ll+.hp-ll{margin-top:2px}
+
+.hp-slots{display:grid;gap:8px}.hp-slot{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.hp-sn{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--muted)}
+.hp-or2{font-size:12px;color:var(--muted);font-weight:600}
+.hp-fdrop{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap}
+.hp-fdrop:hover,.hp-fdrop.over{border-color:color-mix(in srgb,var(--cl) 60%,transparent);background:color-mix(in srgb,var(--cl) 6%,transparent)}
+@media(max-width:640px){.hp-slot{grid-template-columns:22px minmax(0,1fr)}.hp-or2{display:none}.hp-fdrop{grid-column:2}}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2440,7 +2447,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:6b53939a62*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:8f667be540*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -10115,7 +10122,12 @@ async function readCompany(link) {
     if (/sign ?in|join linkedin|authwall|log ?in/i.test(nm) && !/industry/i.test(txt)) return false;
     if (nm && !/linkedin/i.test(nm)) info.name = nm; const a = parseLIAbout(txt.replace(/^(Title|URL Source|Markdown Content|Published Time):.*$/gm, ''));
     for (const k of ['industry', 'size', 'hq', 'founded', 'specialties', 'about']) if (a[k] && !info[k]) info[k] = a[k]; if (a.website && !info.website) info.website = a.website; return !!(a.industry || a.size || a.hq || a.about); };
-  if (isLI) { try { if (applyLI(await coFetch(u))) info.read.push('LinkedIn'); } catch (e) {} }
+  if (isLI) { try { if (applyLI(await coFetch(u))) info.read.push('LinkedIn'); } catch (e) {}
+    /* LinkedIn hid the page: how search engines list it, then Claude with web search */
+    if (!info.read.length) { const r = await liViaSearch(u, 'co'); if (r && r.name) { info.name = r.name.replace(/\s*[:|].*$/, '').trim() || info.name; info.read.push('search results'); } }
+    if (!info.industry && !info.about) { const a = await aiWebJSON(`Look up the company behind this LinkedIn company page: ${u}\nReturn {"name": company name, "website": main website, "industry": industry, "size": employee range, "hq": headquarters city and country, "country": headquarters country, "about": two sentences on what they do}.`);
+      if (a && (a.name || a.about)) { for (const k of ['industry', 'size', 'hq', 'about', 'website']) if (a[k] && !info[k]) info[k] = String(a[k]); if (a.name) info.name = a.name; if (a.country) info.country = a.country; info.read.push('Claude web search'); } }
+    if (!info.website && info.read.length) { } }
   else { try { const txt = await coFetch(u), t = (/^Title:\s*(.+)$/m.exec(txt) || [])[1] || '';
       const nm = t.split(/\s+[|–—·:-]\s+/).map(x => x.trim()).filter(x => x && !/^(home|homepage|welcome|official site|start)$/i.test(x)); if (nm.length) info.name = nm.sort((x, y) => x.length - y.length)[0];
       const body = txt.split(/Markdown Content:/)[1] || txt; const paras = body.split(/\n{2,}/).map(coClean).filter(p => p.length > 70 && p.length < 700 && !/cookie|javascript|privacy|©|copyright|accept/i.test(p));
@@ -10967,24 +10979,29 @@ function hLevel(t) { t = String(t || '').toLowerCase(); if (/interim|freelance|r
   if (/head|director|vp|vice president|lead/.test(t)) return ['Business', 'ok', 'Leads a team: feels the pain of an open role.'];
   return ['Other', 'mid', 'Check their description: do they really decide?']; }
 /* adding people to a hunt: three plain ways in, then check the list and add */
-function hAddHTML(d) { const rows = HADD.rows || [], angs = d.angles || [];
-  return `<div class="hn-find hn-addp"><b class="hp-h">Add a person</b><p class="hp-sub">Use their LinkedIn link or drop their LinkedIn PDF or CV. Nimble reads who they are and what they do.</p>
-    <div class="hp-ways"><div class="hp-way"><span class="hp-wn">LinkedIn links</span>${(HADD.ll || (HADD.ll = ['', '', ''])).map((v, i) => `<input class="inp hp-ll" data-hl="${i}" placeholder="${i ? 'Another person: linkedin.com/in/…' : 'linkedin.com/in/jan-jansen'}" value="${esc(v)}" data-enter="hreadp">`).join('')}<div class="hn-chips"><button class="btn primary" data-act="hreadp">${HADD.reading ? 'Reading…' : 'Add these people'}</button><button class="ux-link" data-act="hlmore">+ Another person</button></div></div>
+function hPctx() { if (VIEW === 'huntnew' && HW && HW.step === 3) return { box: HW, d: { market: HW.ct, angles: HW.allAngs || [] }, wiz: 1 }; const d = dealById(HUNT); return HADD && d ? { box: HADD, d } : null; }
+function hEntryHTML(box) { const more = (box.rows || []).length;
+  return `<div class="hp-entry"><b class="hp-h">${more ? 'Add another person' : 'Add a person'}</b>
+    <div class="hp-ways"><div class="hp-way"><span class="hp-wn">Their LinkedIn link</span><div class="hp-in"><input class="inp" id="hn_one" placeholder="linkedin.com/in/jan-jansen" data-enter="hone"><button class="btn primary" data-act="hone">${box.reading ? 'Reading…' : 'Add'}</button></div></div>
       <div class="hp-or">or</div>
-      <div class="hp-way"><span class="hp-wn">LinkedIn PDF or CV</span><label class="hn-drop" data-hdrop="1"><input type="file" id="hn_pdf" accept=".pdf,.docx,.txt" multiple hidden data-act-change="hpdf"><span>${HADD.busy ? 'Reading…' : 'Drop the file here, or click to choose'}</span></label><span class="hp-tip">On LinkedIn: More › Save to PDF</span></div></div>
-    <details class="hp-man"><summary>Type someone in yourself</summary><div class="hn-man"><input class="inp sm" id="hn_mfn" placeholder="First name"><input class="inp sm" id="hn_mln" placeholder="Last name"><input class="inp sm" id="hn_mt" placeholder="Job title"><button class="btn sm primary" data-act="hman">Add</button></div></details></div>
-    ${rows.length ? `<div class="hp-check"><b class="hp-h">Check and add</b>${hRowsHTML(rows, angs)}<div class="hn-chips" style="margin-top:10px"><button class="btn primary" data-act="haddgo">Add ${rows.length} to the hunt</button><button class="btn" data-act="haddp">Cancel</button></div></div>` : `<div class="hn-chips" style="margin-top:8px"><button class="btn" data-act="haddp">Cancel</button></div>`}`; }
+      <div class="hp-way"><span class="hp-wn">Their LinkedIn PDF or CV</span><label class="hn-drop" data-hdrop="1"><input type="file" id="hn_pdf" accept=".pdf,.docx,.txt" multiple hidden data-act-change="hpdf"><span>${box.busy ? 'Reading…' : 'Drop it here, or click to choose'}</span></label></div></div>
+    <details class="hp-man"><summary>No link or file? Type them in</summary><div class="hn-man"><input class="inp sm" id="hn_mfn" placeholder="First name"><input class="inp sm" id="hn_mln" placeholder="Last name"><input class="inp sm" id="hn_mt" placeholder="Job title"><button class="btn sm primary" data-act="hman">Add</button></div></details></div>`; }
+function hAddHTML(d) { const rows = HADD.rows || [], angs = d.angles || [];
+  return `<div class="hn-find hn-addp">${rows.length ? `<b class="hp-h">${rows.length === 1 ? '1 person' : rows.length + ' people'} to add</b>${hRowsHTML(rows, angs)}` : ''}
+    ${hEntryHTML(HADD)}
+    <div class="hn-chips" style="margin-top:4px">${rows.length ? `<button class="btn primary" data-act="haddgo">Add ${rows.length} to the hunt</button>` : ''}<button class="btn" data-act="haddp">Cancel</button></div></div>`; }
 function hRowFromProfile(pr, d, fallbackName) { const cur = (pr.experience || [])[0] || {}, title = cur.title || pr.headline || '', v = hLevel(title);
   return { name: pr.name || fallbackName || '', title, linkedin: pr.linkedin || '', ch: 'li', when: v[0] === 'Skip' || v[0] === 'Talent' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: hLangGuess(d), v }; }
-async function hPdfFiles(files) { const d = dealById(HUNT); if (!d || !HADD) return; HADD.busy = 1; render(); const add = [];
+async function hPdfFiles(files) { const c = hPctx(); if (!c) return; const d = c.d, BX = c.box; if (c.wiz) hwRead(); else hRowsRead(BX.rows); BX.busy = 1; render(); const add = [];
   for (const f of [...files].slice(0, 15)) { try { const buf = await f.arrayBuffer(), nm = (f.name || '').replace(/\.(pdf|docx|txt)$/i, '').replace(/[_-]+/g, ' ').replace(/\b(cv|resume|profile|linkedin)\b/gi, '').trim();
     if (/\.pdf$/i.test(f.name || '') || /pdf/.test(f.type)) { const pr = await parseLinkedInPDF(buf.slice(0)); if (pr && (pr.name || (pr.experience || []).length)) { add.push(hRowFromProfile(pr, d, nm)); continue; } }
     const tx = String(await cvTextOf(f, buf) || ''), first = tx.split('\n').map(x => x.trim()).filter(Boolean), nm2 = first.find(x => /^[A-ZÀ-Ý][\p{L}'’.-]+(\s+[A-ZÀ-Ýa-z][\p{L}'’.-]+){1,3}$/u.test(x)) || nm, tl = first.find(x => x !== nm2 && x.length < 70 && /(manager|director|head|lead|officer|partner|ceo|cfo|cto|coo|vp|president|recruit|talent|hr|engineer|consultant)/i.test(x)) || '';
     const v = hLevel(tl); add.push({ name: nm2, title: tl, linkedin: '', ch: 'li', when: v[0] === 'Skip' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: hLangGuess(d), v }); } catch (e) { toast('Could not read ' + f.name); } }
-  HADD.rows = [...(HADD.rows || []), ...add]; HADD.busy = 0; render(); if (add.length) toast(`${add.length} ${add.length === 1 ? 'person' : 'people'} read. Check the names and titles below`); }
+  BX.rows = [...(BX.rows || []), ...add]; BX.busy = 0; render(); if (add.length) toast(`${add.length} ${add.length === 1 ? 'person' : 'people'} read. Check the names and titles below`); }
 function hRowsHTML(rows, angs) { const ini = n => esc(String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase());
   return `<div class="hp-rows">${rows.map((r, i) => `<div class="hp-row"><span class="hp-av">${ini(r.name)}</span>
-    <div class="hp-main"><div class="hp-two"><label class="hp-f"><span>Name</span><input class="inp" data-hr="${i}" data-k="name" value="${esc(r.name)}" placeholder="Full name"></label><label class="hp-f ${r.title ? '' : 'need'}"><span>Job title${r.title ? '' : ' · fill this in'}</span><input class="inp" data-hr="${i}" data-k="title" value="${esc(r.title)}" placeholder="e.g. CTO"></label></div>
+    <div class="hp-main"><div class="hp-two"><label class="hp-f"><span>Name</span><input class="inp" data-hr="${i}" data-k="name" value="${esc(r.name)}" placeholder="Full name"></label><label class="hp-f ${r.title ? '' : 'need'}"><span>Job title${r.title ? (r.from ? ` · from ${esc(r.from)}` : '') : ' · fill this in'}</span><input class="inp" data-hr="${i}" data-k="title" value="${esc(r.title)}" placeholder="e.g. CTO"></label></div>
+      ${r.unread && !r.title ? `<div class="hp-note">LinkedIn didn't show this profile to Nimble. Type the title, or drop their LinkedIn PDF (on their profile: More › Save to PDF) for a full read.</div>` : ''}
       ${r.title && r.v && r.v[1] !== 'ok' ? `<div class="hp-note ${r.v[1]}">${esc(r.v[2])}</div>` : ''}
       <div class="hp-set"><label class="hp-f"><span>Reach out by</span><span class="hn-seg">${[['li', 'LinkedIn'], ['em', 'Email']].map(([v, l]) => `<button class="${r.ch === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="ch" data-v="${v}">${l}</button>`).join('')}</span></label>
         <label class="hp-f"><span>When</span><span class="hn-seg">${[['now', 'Start now'], ['later', 'Keep for later']].map(([v, l]) => `<button class="${(r.when === 'skip' ? 'later' : r.when) === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="when" data-v="${v}">${l}</button>`).join('')}</span></label>
@@ -10996,11 +11013,39 @@ function hAngAddHTML() { return `<div class="hn-find"><div class="hn-chips">${[[
   <div class="hn-ctx" style="margin-top:6px">Page doesn't load? Open their careers page, press Ctrl+A and Ctrl+C, then click in the box below and press Ctrl+V.</div><textarea class="inp" id="hn_carpaste" rows="2" placeholder="Paste the careers page here"></textarea>${(HADD.jobs || []).length ? `<div class="hn-jobs">${HADD.jobs.map((j, i) => `<label><input type="checkbox" data-hj="${i}" ${j.on ? 'checked' : ''}> ${esc(j.t)}</label>`).join('')}</div><button class="btn sm primary" data-act="hcaradd">Add ticked jobs as angles</button>` : ''}`
     : HADD.k === 'vac' ? `<textarea class="inp" id="hn_vacs" rows="4" placeholder="Paste vacancy links or job titles, one per line. Several at once is fine.">${esc(HADD.vacs || '')}</textarea><div class="hn-chips"><button class="btn sm primary" data-act="hvacsave">Add vacancies</button><button class="btn sm" data-act="hangadd">Cancel</button>${HADD.busy ? '<span class="hn-ctx">Reading the vacancies…</span>' : ''}</div>`
     : `<input class="inp" id="hn_angt" placeholder="${HADD.k === 'cand' ? 'Candidate name' : 'e.g. Wide scope, Finance team'}"><div class="hn-chips"><button class="btn sm primary" data-act="hangsave">Add angle</button><button class="btn sm" data-act="hangadd">Cancel</button></div>`}</div>`; }
-/* what someone does, from their public LinkedIn page when LinkedIn shows it: "Jan Jansen - CTO - Acme | LinkedIn" */
-async function hReadTitles(rows, d) { await Promise.all(rows.filter(r => r.linkedin && !r.title).map(async r => { try { const tx = await coFetch(r.linkedin), tl = ((/^Title:\s*(.+)$/m.exec(tx) || [])[1] || '').replace(/\s*\|\s*LinkedIn.*$/i, '');
-    if (!tl || /sign ?in|log ?in|join linkedin|authwall|security verification/i.test(tl)) return; const parts = tl.split(/\s+[-–—]\s+/).map(x => x.trim()).filter(Boolean);
-    if (parts[0] && parts[0].split(' ').length <= 5) r.name = parts[0]; const ti = parts.length >= 3 ? parts[1] : parts[1] && !/^(\d+|.*connections?)$/i.test(parts[1]) ? parts[1].replace(/\s+(at|bij|@)\s+.+$/i, '') : '';
-    if (ti) { r.title = ti.slice(0, 80); r.v = hLevel(r.title); if (r.v[0] === 'Skip' || r.v[0] === 'Talent') r.when = 'later'; } } catch (e) { } })); }
+/* ---------- reading a LinkedIn person or company, with fallbacks ----------
+   LinkedIn often hides a page from a reader that isn't signed in. So Nimble tries, in order:
+   1. the page itself, 2. how search engines list it ("Jan Jansen - CEO - Tempu | LinkedIn"),
+   3. Apollo (if your Apollo key is in Settings), 4. Claude with web search (if your Nimble AI key is in Settings).
+   Whatever it finds is shown; anything still missing is marked to fill in. */
+const LI_WALL = /sign ?in|log ?in|join linkedin|authwall|security verification|sign up|inloggen|aanmelden|linkedin: log|page not found|^linkedin$/i;
+function liSplitTitle(t) { t = String(t || '').replace(/\s*[|·]\s*LinkedIn.*$/i, '').replace(/\s+[-–—]\s+LinkedIn$/i, '').trim(); if (!t || LI_WALL.test(t)) return null;
+  const parts = t.split(/\s+[-–—|]\s+/).map(x => x.trim()).filter(Boolean); if (!parts.length) return null;
+  const out = { name: parts[0].split(' ').length <= 6 ? parts[0] : '', title: '', company: '' };
+  if (parts.length >= 3) { out.title = parts[1]; out.company = parts[2]; }
+  else if (parts[1]) { const m = /^(.+?)\s+(?:at|bij|@|en|chez|bei)\s+(.+)$/i.exec(parts[1]); if (m) { out.title = m[1]; out.company = m[2]; } else if (!/^\d|connections?|followers?|volgers/i.test(parts[1])) out.title = parts[1]; }
+  out.title = out.title.replace(/\s*[.…]+$/, '').slice(0, 90); return out.name || out.title ? out : null; }
+async function liViaSearch(url, kind) { const slug = ((/linkedin\.com\/(?:in|company)\/([^/?#]+)/i.exec(url) || [])[1] || '').toLowerCase(); if (!slug) return null;
+  const q = encodeURIComponent((kind === 'co' ? 'linkedin.com/company/' : 'linkedin.com/in/') + slug);
+  for (const eng of ['https://html.duckduckgo.com/html/?q=' + q, 'https://www.bing.com/search?q=' + q]) { try { const tx = await coFetch(eng);
+      for (const m of tx.matchAll(/\[([^\]\n]{6,200})\]\((https?:[^)\s]+)\)/g)) { let href = m[2]; try { const u = new URL(href); href = decodeURIComponent(u.searchParams.get('uddg') || u.searchParams.get('u') || href); } catch (e) { }
+        if (!/linkedin\./i.test(m[1] + href) || !href.toLowerCase().includes(slug)) continue; const r = liSplitTitle(m[1]); if (r) { r.from = 'search'; return r; } } } catch (e) { } }
+  return null; }
+async function liViaApollo(url) { if (!apoKey()) return null; try { const r = await apoCall('/people/match', 'POST', { linkedin_url: url, reveal_personal_emails: false }), p = r.person || {}; if (!p.name && !p.title) return null;
+    return { name: p.name || [p.first_name, p.last_name].filter(Boolean).join(' '), title: p.title || '', company: (p.organization || {}).name || '', email: /email_not_unlocked|domain\.com$/i.test(p.email || '') ? '' : (p.email || ''), from: 'Apollo' }; } catch (e) { return null; } }
+async function aiWebJSON(prompt) { const key = aiKey(); if (!key) return null; try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: S.settings.aiModel || 'claude-sonnet-5-5', max_tokens: 900, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }], messages: [{ role: 'user', content: prompt + '\n\nAnswer with only one JSON object, no other text. Use empty strings for anything you could not find. Never guess.' }] }) });
+    if (!r.ok) return null; const j = await r.json(), t = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), a = t.indexOf('{'), b = t.lastIndexOf('}'); return a >= 0 && b > a ? JSON.parse(t.slice(a, b + 1)) : null; } catch (e) { return null; } }
+async function liPerson(url) { let best = { name: liSlugName(url), title: '', company: '', from: '' };
+  const take = r => { if (!r) return false; if (r.name && (!best.name || best.from === '')) best.name = r.name; if (r.title && !best.title) { best.title = r.title; best.from = r.from || best.from; } if (r.company && !best.company) best.company = r.company; if (r.email && !best.email) best.email = r.email; return !!best.title; };
+  try { const tx = await coFetch(url), r = liSplitTitle((/^Title:\s*(.+)$/m.exec(tx) || [])[1] || ''); if (r) { r.from = 'LinkedIn'; if (take(r)) return best; } } catch (e) { }
+  if (take(await liViaSearch(url, 'in'))) return best;
+  if (take(await liViaApollo(url))) return best;
+  if (take(await aiWebJSON(`Look up this LinkedIn profile: ${url}\nReturn {"name": full name, "title": their current job title, "company": their current employer}.`).then(r => r && { ...r, from: 'Claude web search' }))) return best;
+  return best; }
+async function hReadTitles(rows, d) { await Promise.all(rows.filter(r => r.linkedin && !r.title).map(async r => { const x = await liPerson(r.linkedin); if (x.name) r.name = x.name; if (x.email && !r.email) r.email = x.email;
+  if (x.title) { r.title = x.title; r.v = hLevel(r.title); r.from = x.from; if (r.v[0] === 'Skip' || r.v[0] === 'Talent') r.when = 'later'; } else r.unread = 1; })); }
 function hRowFromLine(line, d) { const [u, t] = String(line).split(/\s*,\s*/); const li = /linkedin\.com\/in\//i.test(u) ? (/^https?:/.test(u) ? u : 'https://' + u.replace(/^\/+/, '')) : '';
   const name = li ? liSlugName(li) : String(u || '').trim(), title = (t || '').trim(), v = hLevel(title); return { name, title, linkedin: li, ch: 'li', when: v[0] === 'Skip' || v[0] === 'Talent' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: hLangGuess(d), v }; }
 /* job titles only: a careers page or LinkedIn jobs page also has menus, buttons, footers and image labels. Those never become a vacancy */
@@ -11068,12 +11113,12 @@ function hAddPeople(d, rows, o) { o = o || {}; const a = accById(d.accountId); a
   for (const r of rows) { if (r.when === 'skip' || !String(r.name || '').trim()) continue; const k = liKey(r.linkedin), nm = coNorm(r.name);
     let c = a.contacts.find(x => (k && liKey(x.linkedin) === k) || coNorm(x.name) === nm);
     if (!c) { const clash = coClash({ name: r.name, linkedin: r.linkedin, company: a.name }); if (clash.length) { toast(`${r.name} is already in ${firstName(clash[0].ownerName || 'a colleague')}'s BD. Ask to work together`); continue; }
-      c = { id: uid('co'), created: TODAY, name: r.name.trim(), title: r.title || '', email: '', phone: '', linkedin: r.linkedin || '', market: d.market || a.market || '', ...(r.lang ? { lang: r.lang } : {}) }; a.contacts.push(c); }
+      c = { id: uid('co'), created: TODAY, name: r.name.trim(), title: r.title || '', email: r.email || '', phone: '', linkedin: r.linkedin || '', market: d.market || a.market || '', ...(r.lang ? { lang: r.lang } : {}) }; a.contacts.push(c); }
     if (hP(d, c.id)) continue; d.ppl = d.ppl || [];
     d.ppl.push({ co: c.id, ch: r.ch || 'li', s: 0, when: r.when || 'now', ang: r.ang || '', lang: r.lang || '', since: TODAY, fu: 0, next: r.when === 'later' ? '' : (o.next || 'Send connection request'), due: r.when === 'later' ? null : TODAY, ...(o.refBy ? { refBy: o.refBy } : {}) }); n++; }
   if (n) bdLog(d, 'system', `${n} ${n === 1 ? 'person' : 'people'} added`); hSync(d); return n; }
 /* ---------- new hunt ---------- */
-function huntNewHTML() { const w = HW || (HW = { step: 0, link: '', name: '', ct: '', info: null, jobs: [], angs: [], acc: '' }), steps = ['Company', 'Angles', 'Candidates', 'People', 'Create'];
+function huntNewHTML() { const w = HW || (HW = { step: 0, link: '', name: '', ct: '', info: null, jobs: [], angs: [], acc: '' }), steps = ['Company', 'Angles', 'Candidates', 'Stakeholders', 'Create'];
   let body = '';
   if (w.step === 0) body = `<div class="glass hn-sec"><h2>Start from a link or a name</h2><p class="hn-sub">LinkedIn company page, website, careers page or one vacancy link. Nimble reads it and fills in the company. Or just type the company.</p>
     <div class="hn-chips"><input class="inp" id="hw_link" style="flex:1;min-width:240px" placeholder="linkedin.com/company/…, website, careers page or vacancy link" value="${esc(w.link)}"><button class="btn primary" data-act="hwread">${w.busy ? 'Reading…' : 'Read'}</button></div>
@@ -11095,16 +11140,14 @@ function huntNewHTML() { const w = HW || (HW = { step: 0, link: '', name: '', ct
           <div class="hc-search"><input class="inp" data-hcq="${esc(x.t)}" value="${esc(q)}" placeholder="Search your candidates: skill, title, sector"><span class="small muted">${res.n} match${res.n === 1 ? '' : 'es'} in your database</span></div>
           ${res.list.length ? `<div class="hc-list">${res.list.map(p => `<div class="hc-p"><span class="hc-av">${esc((p.name || '?').split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase())}</span><div class="hc-pi"><b>${esc(p.name)}</b><span>${esc([p.title, p.employer].filter(Boolean).join(' at ') || '')}${p.location ? ' · ' + esc(p.location) : ''}</span>${(p.specs || []).length || (p.tags || []).length ? `<span class="hc-tags">${[...(p.specs || []), ...(p.tags || [])].slice(0, 4).map(t => `<i>${esc(t)}</i>`).join('')}</span>` : ''}</div><span class="hc-st">${{ process: 'In process', placed: 'Placed', pool: 'Talent pool' }[personStatusKey(p)] || ''}</span><button class="btn sm" data-act="hcpick" data-r="${esc(x.t)}" data-p="${p.id}">Pitch</button></div>`).join('')}</div>` : `<div class="hc-none small muted">${q ? 'Nobody in your database matches. Try another word, or skip.' : 'Type a skill or title to search.'}</div>`}</div>`; }).join('')
         : `<div class="hc-none">No roles picked in step 2, so there's nothing to match. Go back to tick vacancies, or skip.</div>`}
-      <div class="hn-chips" style="margin-top:14px"><button class="btn" data-act="hwback">Back</button><button class="btn primary" data-act="hwnext">${Object.values(pk).some(v => v.length) ? 'Next: people' : 'Skip: no candidate'}</button></div></div>`; }
-  if (w.step === 3) { const bool = S.settings.liBool || H_BOOL, url = 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(`${bool} "${String(w.name).split(/\s+\|\s+/)[0]}" ${w.ct}`);
-    body = `<div class="glass hn-sec"><h2>Who do you approach? <span class="hn-c">top-down, usually 3 now</span></h2>
-      <div class="hn-find"><b>1 · Find them on LinkedIn</b><div class="hn-ctx">Your saved search, with ${esc(w.name)} and ${esc(w.ct)} filled in.</div><input class="inp" id="hn_bool" value="${esc(bool)}"><div class="hn-chips"><a class="btn sm primary" href="${esc(url)}" target="_blank" rel="noopener">Open LinkedIn search</a><button class="btn sm" data-act="hboolsave">Save as my search</button></div>
-        <b style="margin-top:6px">2 · Paste the profiles you opened</b><textarea class="inp" id="hn_links" rows="4" placeholder="One per line. Add the title after a comma: linkedin.com/in/jan-jansen, CFO">${esc(w.links || '')}</textarea><div class="hn-chips"><button class="btn sm primary" data-act="hwreadp">Read profiles</button></div></div>
-      ${(w.rows || []).length ? hRowsHTML(w.rows, w.allAngs || []) : ''}
-      <div class="hn-chips" style="margin-top:12px"><button class="btn" data-act="hwback">Back</button><button class="btn primary" data-act="hwnext">Next: create</button><span class="hn-ctx">You can also add people later.</span></div></div>`; }
-  if (w.step === 4) { const rows = (w.rows || []).filter(r => r.when !== 'skip'), now = rows.filter(r => r.when === 'now');
-    body = `<div class="glass hn-sec"><h2>${esc(w.name)} - ${esc(w.ct)}</h2><div class="hn-stats" style="margin-top:10px"><div class="glass hn-stat"><b>${(w.allAngs || []).length || 1}</b><span>${esc(((w.allAngs || []).map(x => x.t).join(', ')) || 'Wide scope')}</span></div>${(n => n ? `<div class="glass hn-stat"><b>${n}</b><span>candidate${n === 1 ? '' : 's'} to pitch</span></div>` : '')(new Set(Object.values(w.pick || {}).flat()).size)}<div class="glass hn-stat"><b>${now.length}</b><span>people now</span></div><div class="glass hn-stat"><b>${rows.length - now.length}</b><span>later</span></div></div>
-      <p class="hn-sub">Creating it puts today's steps on BD Today, each with a draft ready to copy.</p><div class="hn-chips" style="margin-top:12px"><button class="btn" data-act="hwback">Back</button><button class="btn primary" data-act="hwcreate">Create hunt</button></div></div>`; }
+      <div class="hn-chips" style="margin-top:14px"><button class="btn" data-act="hwback">Back</button><button class="btn primary" data-act="hwnext">${Object.values(pk).some(v => v.length) ? 'Next: stakeholders' : 'Skip: no candidate'}</button></div></div>`; }
+  if (w.step === 3) { const rows = w.rows || [];
+    body = `<div class="glass hn-sec"><h2>Add stakeholders <span class="hn-c">optional</span></h2><p class="hn-sub">Who will you approach? Usually the decision maker, the business owner of the vacancy and a senior sales leader. No one yet? Skip: the hunt starts as a lead and you add people later.</p>
+      <div class="hn-find hn-addp">${rows.length ? `<b class="hp-h">${rows.length === 1 ? '1 person' : rows.length + ' people'}</b>${hRowsHTML(rows, w.allAngs || [])}` : ''}${hEntryHTML(w)}</div>
+      <div class="hn-chips" style="margin-top:12px"><button class="btn" data-act="hwback">Back</button><button class="btn primary" data-act="hwnext">${rows.length ? 'Next: create' : 'Skip: start as a lead'}</button></div></div>`; }
+  if (w.step === 4) { const rows = w.rows || [], now = rows.filter(r => r.when === 'now');
+    body = `<div class="glass hn-sec"><h2>${esc(w.name)} - ${esc(w.ct)}</h2><div class="hn-stats" style="margin-top:10px"><div class="glass hn-stat"><b>${(w.allAngs || []).length || 1}</b><span>${esc(((w.allAngs || []).map(x => x.t).join(', ')) || 'Wide scope')}</span></div>${(n => `<div class="glass hn-stat"><b>${n}</b><span>candidate${n === 1 ? '' : 's'} to pitch</span></div>`)(new Set(Object.values(w.pick || {}).flat()).size)}</div>
+      ${rows.length ? `<div class="hn-stats" style="margin-top:10px"><div class="glass hn-stat"><b>${now.length}</b><span>people to start now</span></div><div class="glass hn-stat"><b>${rows.length - now.length}</b><span>for later</span></div></div><p class="hn-sub">Creating it puts today's steps on BD Today, each with a draft ready to copy.</p>` : `<p class="hn-sub">No stakeholders yet, so this starts as a lead. Add people in the hunt when you have them.</p>`}<div class="hn-chips" style="margin-top:12px"><button class="btn" data-act="hwback">Back</button><button class="btn primary" data-act="hwcreate">Create hunt</button></div></div>`; }
   return `<div class="thead"><div class="thead-l"><h1>New hunt</h1><div class="sub">A company in a country, with angles and people.</div></div><button class="btn" data-act="view" data-v="deals">Hunts</button></div><div class="hn-wsteps">${steps.map((s, i) => `<span class="${w.step === i ? 'on' : ''}">${i + 1} · ${s}</span>`).join('')}</div>${body}`; }
 /* step 3: candidates from the recruitment database that fit a role */
 const HC_STOP = /^(senior|sr|junior|jr|medior|lead|principal|staff|head|of|and|en|the|de|het|a|an|ii|iii|i|m\/v|m\/f|m\/v\/x|f\/m\/d|eindhoven|amsterdam|rotterdam|utrecht|remote|hybrid|nl|netherlands|nederland)$/i;
@@ -11157,14 +11200,17 @@ const HUNT_ACT = {
   hlost: () => { const d = dealById(HUNT); if (!d) return; snapshot(); d.outcome = 'lost'; d.closedOn = TODAY; d.lostReason = 'Stopped'; bdLog(d, 'system', 'Hunt stopped'); HUNT = null; commit(); toast('Hunt stopped. It stays in your data', true); },
   haddp: () => { HADD = HADD && !HADD.ang ? null : { rows: [], links: '' }; render(); },
   hboolsave: () => { const b = (document.getElementById('hn_bool') || {}).value; if (!b) return; S.settings.liBool = b.trim(); save(); toast('Saved as your LinkedIn search', true); },
+  hone: async () => { const c = hPctx(); if (!c) return; const i = document.getElementById('hn_one'), v = ((i || {}).value || '').trim(); if (!v) { toast('Paste their LinkedIn link'); return; } if (c.wiz) hwRead(); else hRowsRead(c.box.rows);
+    const add = v.split(/[\n\s]+(?=(?:https?:\/\/)?(?:[a-z]{2,3}\.|www\.)?linkedin\.com)/).map(x => x.trim()).filter(Boolean).map(l => hRowFromLine(l, c.d)); c.box.rows = [...(c.box.rows || []), ...add]; c.box.reading = 1; render();
+    const fo = () => setTimeout(() => { const n = document.getElementById('hn_one'); n && n.focus(); }, 0); fo(); await hReadTitles(add, c.d); c.box.reading = 0; render(); fo(); },
   hlmore: () => { if (!HADD) return; HADD.ll = [...document.querySelectorAll('[data-hl]')].map(x => x.value); HADD.ll.push(''); render(); setTimeout(() => { const L = document.querySelectorAll('[data-hl]'); L[L.length - 1] && L[L.length - 1].focus(); }, 0); },
-  hreadp: async () => { const d = dealById(HUNT), t = [...document.querySelectorAll('[data-hl]')].map(x => x.value).join('\n') || ((document.getElementById('hn_links') || {}).value || ''); if (HADD) HADD.ll = ['', '', '']; const add = t.split(/[\n\s]+(?=(?:https?:\/\/)?(?:[a-z]{2,3}\.|www\.)?linkedin\.com)|\n/).map(x => x.trim()).filter(Boolean).map(l => hRowFromLine(l, d)); if (!add.length) { toast('Paste a LinkedIn link'); return; } HADD.links = ''; HADD.rows = [...(HADD.rows || []), ...add]; HADD.reading = 1; render();
+  hreadp: async () => { const d = dealById(HUNT), t = [...document.querySelectorAll('[data-hl]')].map(x => x.value).join('\n') || ((document.getElementById('hn_links') || {}).value || ''); if (HADD) HADD.ll = ['']; const add = t.split(/[\n\s]+(?=(?:https?:\/\/)?(?:[a-z]{2,3}\.|www\.)?linkedin\.com)|\n/).map(x => x.trim()).filter(Boolean).map(l => hRowFromLine(l, d)); if (!add.length) { toast('Paste a LinkedIn link'); return; } HADD.links = ''; HADD.rows = [...(HADD.rows || []), ...add]; HADD.reading = 1; render();
     await hReadTitles(add, d); if (HADD) { HADD.reading = 0; render(); } },
-  hrowdel: el => { const rows = HW && HW.step === 3 ? HW.rows : HADD && HADD.rows; if (HW && HW.step === 3) hwRead(); else hRowsRead(rows); if (rows) rows.splice(+el.dataset.i, 1); render(); },
-  hman: () => { const d = dealById(HUNT), g = id => ((document.getElementById(id) || {}).value || '').trim(), name = [g('hn_mfn'), g('hn_mln')].filter(Boolean).join(' '), title = g('hn_mt'); if (!name) { toast('Add at least a name'); return; } const v = hLevel(title);
-    HADD.rows = [...(HADD.rows || []), { name, title, linkedin: '', ch: 'li', when: v[0] === 'Skip' || v[0] === 'Talent' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: hLangGuess(d), v }]; render(); setTimeout(() => { const e = document.getElementById('hn_mfn'); e && e.focus(); }, 0); },
+  hrowdel: el => { const c = hPctx(), rows = c && c.box.rows; if (c && c.wiz) hwRead(); else hRowsRead(rows); if (rows) rows.splice(+el.dataset.i, 1); render(); },
+  hman: () => { const c = hPctx(); if (!c) return; const d = c.d; if (c.wiz) hwRead(); else hRowsRead(c.box.rows); const g = id => ((document.getElementById(id) || {}).value || '').trim(), name = [g('hn_mfn'), g('hn_mln')].filter(Boolean).join(' '), title = g('hn_mt'); if (!name) { toast('Add at least a name'); return; } const v = hLevel(title);
+    c.box.rows = [...(c.box.rows || []), { name, title, linkedin: '', ch: 'li', when: v[0] === 'Skip' || v[0] === 'Talent' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: hLangGuess(d), v }]; render(); setTimeout(() => { const e = document.getElementById('hn_mfn'); e && e.focus(); }, 0); },
   hpdf: el => { if (el.files && el.files.length) hPdfFiles(el.files); },
-  hrow: el => { const rows = HW && HW.step === 3 ? HW.rows : HADD && HADD.rows; if (HW && HW.step === 3) hwRead(); else hRowsRead(rows); const r = rows && rows[+el.dataset.i]; if (!r) return; r[el.dataset.k] = el.dataset.v; render(); },
+  hrow: el => { const c = hPctx(), rows = c && c.box.rows; if (c && c.wiz) hwRead(); else hRowsRead(rows); const r = rows && rows[+el.dataset.i]; if (!r) return; r[el.dataset.k] = el.dataset.v; render(); },
   haddgo: () => { const d = dealById(HUNT); if (!d) return; hRowsRead(HADD.rows); snapshot(); const n = hAddPeople(d, HADD.rows); HADD = null; commit(); toast(n ? `${n} added. Their first step is on BD Today` : 'Nobody added'); },
   hangadd: () => { HADD = HADD && HADD.ang ? null : { ang: 1, k: 'vac' }; render(); },
   hangk: el => { HADD.k = el.dataset.v; render(); },
