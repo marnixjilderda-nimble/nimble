@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZJQlzKG8oN1FnUG51QYJfxJJFDYx21HIjea+BbN+jAk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N/Jbz8LlAR1S3PZArYj2pe197Pozd7wjBgA8lNZqCjs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2334,6 +2334,45 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 
 .drawer .u3 .u3-foot{gap:10px;margin-left:38px}.drawer .u3 .u3-foot .ux-move{gap:6px}.drawer .u3 .u3-foot .ux-move .btn:last-child{padding-right:2px}
 .drawer .dp-side .dtask2 .dt2-acts{padding:0!important;gap:4px 10px!important}.drawer .dp-side .dtask2 .dt2-acts .btn:not(.primary){padding:2px 0!important}
+
+/* ---------- candidate card, with colour ---------- */
+.drawer{--t-upd:#3E7BD6;--t-todo:#D9922E;--t-cv:#D0574B;--t-notes:#2E9E74;--t-act:#7A6BD1}
+.drawer .dav{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,color-mix(in oklch,var(--tint,#7FAED4) 70%,#3E7BD6),color-mix(in oklch,var(--tint,#7FAED4) 40%,#7A6BD1));box-shadow:0 6px 18px color-mix(in srgb,var(--tint,#7FAED4) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35);margin-right:4px}
+.drawer .dhd{align-items:center}.drawer .dhd>.dav+.dname-w,.drawer .dhd>.dphoto+.dname-w{flex:1;min-width:0}.drawer .dhd .dname-w{flex:1;min-width:0}
+.drawer .dproc{background:linear-gradient(160deg,color-mix(in srgb,var(--c,var(--cl)) 9%,color-mix(in srgb,var(--card) 74%,transparent)) 0,color-mix(in srgb,var(--card) 70%,transparent) 220px);box-shadow:0 10px 30px rgba(20,30,50,.07)}
+.drawer .dtrack.tl button.past i{background:color-mix(in srgb,var(--c,var(--cl)) 55%,transparent)!important}
+.drawer .dtrack.tl button.cur i{background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--cl)) 70%,#fff),var(--c,var(--cl)))!important;height:5px!important;box-shadow:0 2px 8px color-mix(in srgb,var(--c,var(--cl)) 45%,transparent)}
+.drawer .dtrack.tl button.cur span{color:var(--ink);font-weight:700}
+.drawer .t-upd{--tc:var(--t-upd)}.drawer .t-todo{--tc:var(--t-todo)}.drawer .t-cv{--tc:var(--t-cv)}.drawer .t-notes{--tc:var(--t-notes)}.drawer .dact{--tc:var(--t-act)}
+.drawer .dp-main>.dpart2,.drawer .dp-side>.dpart2:not(.dact),.drawer .dp-side>.cvsec{background:linear-gradient(180deg,color-mix(in srgb,var(--tc,var(--cl)) 13%,rgba(255,255,255,.62)) 0,rgba(255,255,255,.5) 72px)!important;border-color:color-mix(in srgb,var(--tc,var(--cl)) 18%,rgba(255,255,255,.5))!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px rgba(20,30,50,.05)}
+:root[data-theme=glass-dark] .drawer .dp-main>.dpart2,:root[data-theme=glass-dark] .drawer .dp-side>.dpart2:not(.dact),:root[data-theme=glass-dark] .drawer .dp-side>.cvsec,:root[data-theme=night] .drawer .dp-main>.dpart2,:root[data-theme=night] .drawer .dp-side>.dpart2:not(.dact),:root[data-theme=night] .drawer .dp-side>.cvsec{background:linear-gradient(180deg,color-mix(in srgb,var(--tc,var(--cl)) 16%,rgba(255,255,255,.05)) 0,rgba(255,255,255,.04) 64px)!important;border-color:color-mix(in srgb,var(--tc,var(--cl)) 26%,rgba(255,255,255,.08))!important;box-shadow:none}
+.drawer .dbh .dico{flex:none;align-self:center;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,color-mix(in srgb,var(--tc,var(--cl)) 75%,#fff),var(--tc,var(--cl)));box-shadow:0 3px 8px color-mix(in srgb,var(--tc,var(--cl)) 35%,transparent)}
+.drawer .dbh:has(.dico){align-items:center!important}
+.drawer .dact .dbh .dico{width:22px;height:22px;border-radius:7px}
+/* update: chosen options and hover pick up the tile colour */
+.drawer .t-upd .u3-n,.drawer .t-upd .u3-s .u3-num{background:color-mix(in srgb,var(--t-upd) 14%,transparent)!important;color:var(--t-upd)!important;border-color:transparent!important}
+.drawer .t-upd .qchip{transition:background .12s,border-color .12s}
+.drawer .t-upd .qchip:hover:not(.on){border-color:color-mix(in srgb,var(--t-upd) 40%,transparent);background:color-mix(in srgb,var(--t-upd) 6%,rgba(255,255,255,.8))}
+.drawer .t-upd .qchip.on{background:var(--t-upd)!important;border-color:var(--t-upd)!important;color:#fff!important}.drawer .t-upd .qchip.on small{color:rgba(255,255,255,.85)!important}
+.drawer .t-upd .u3-foot .btn.primary,.drawer .t-upd [data-act=recsave]{background:var(--t-upd);border-color:var(--t-upd)}
+/* to do */
+.drawer .t-todo .tcheck{border-color:color-mix(in srgb,var(--t-todo) 70%,transparent)!important}.drawer .t-todo .tcheck:hover{background:color-mix(in srgb,var(--t-todo) 18%,transparent)}
+.drawer .t-todo .dt-nextk{color:var(--t-todo)!important}
+.drawer .t-todo .dbh .tdn{background:color-mix(in srgb,var(--t-todo) 16%,transparent)!important;color:color-mix(in srgb,var(--t-todo) 80%,#000)!important}
+.drawer .t-todo [data-act=taskdone].btn{background:var(--t-todo)!important;border-color:var(--t-todo)!important;color:#fff!important}
+/* notes */
+.drawer .dn-box{width:100%;min-height:96px;resize:vertical;line-height:1.5;background:rgba(255,255,255,.7);border-color:color-mix(in srgb,var(--t-notes) 18%,transparent)}
+.drawer .dn-box:focus{border-color:color-mix(in srgb,var(--t-notes) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--t-notes) 16%,transparent)}
+:root[data-theme=glass-dark] .drawer .dn-box,:root[data-theme=night] .drawer .dn-box{background:rgba(255,255,255,.06)}
+.drawer .dp-main{gap:14px}
+/* CV row */
+.drawer .cvfile{background:rgba(255,255,255,.75)}.drawer .cvfile:hover{border-color:color-mix(in srgb,var(--t-cv) 45%,transparent);box-shadow:0 4px 12px color-mix(in srgb,var(--t-cv) 14%,transparent)}
+/* PDF inside Nimble, drawn by the browser itself */
+.modal.cvpdf{width:min(1000px,calc(100vw - 24px))!important;max-width:none!important;height:calc(100vh - 40px);display:flex;flex-direction:column;padding:12px 14px!important}
+.cvp-h{display:flex;align-items:center;gap:10px;padding:0 2px 10px}.cvp-f{flex:1;width:100%;border:0;border-radius:10px;background:#525659}
+
+:root[data-theme=glass-dark] .drawer .cvfile,:root[data-theme=night] .drawer .cvfile{background:rgba(255,255,255,.07);color:var(--ink)}
+:root[data-theme=glass-dark] .drawer .dp-side>.dact,:root[data-theme=night] .drawer .dp-side>.dact{background:transparent!important;border-color:transparent!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2356,7 +2395,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:fd4e38e402*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:758705ce1d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3562,12 +3601,14 @@ function cvViewHTML(m) { const p = MP.get(m.p) || {}, txt = m.text != null ? m.t
     ${m.has ? '' : '<div class="cvv-note small">The CV file itself isn\'t in this browser (it was added on another computer, or before Nimble kept files). Here is the text Nimble read from it. Replace it to have the file here too.</div>'}
     <div class="cvv-doc" id="cvv-doc">${m.busy ? '<div class="cvv-load small muted">Opening the CV…</div>' : txt != null ? `<div class="cvv-text">${esc(txt || 'No text found in this CV.').replace(/\n/g, '<br>')}</div>` : ''}</div>`; }
 /* open the CV exactly as it is: a PDF in the browser's own PDF viewer in a new tab, a Word file in Word. Only without the file here does Nimble show the text it read */
-function cvOrig(pid) { const p = MP.get(pid), c = (p && p.cv) || {}, isPdf = /pdf/i.test(c.type || '') || /\.pdf$/i.test(c.name || ''), w = isPdf ? window.open('', '_blank') : null;
-  kvGet('cv:' + pid).then(f => { if (!f) { if (w) w.close(); cvView(pid); return; }
-    const url = URL.createObjectURL(new Blob([f.data], { type: f.type || cvMime(f.name || '') }));
-    if (/pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name || '')) { if (w && !w.closed) w.location.href = url; else window.open(url, '_blank'); }
-    else { if (w) w.close(); const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); toast('Opening the CV in Word: it is in your downloads'); }
-    setTimeout(() => URL.revokeObjectURL(url), 120000); }).catch(() => { if (w) w.close(); toast('Could not open the CV'); }); }
+function cvOrig(pid) { const p = MP.get(pid);
+  kvGet('cv:' + pid).then(f => { if (!f) { cvView(pid); return; }
+    const isPdf = /pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name || ''), url = URL.createObjectURL(new Blob([f.data], { type: isPdf ? 'application/pdf' : (f.type || cvMime(f.name || '')) }));
+    if (isPdf) { if (CVPDF_URL) URL.revokeObjectURL(CVPDF_URL); CVPDF_URL = url; MODAL = { kind: 'cvpdf', p: pid, name: f.name || 'CV.pdf', url }; render(); return; }
+    const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 120000);
+    if (!S.settings.wordTip) { S.settings.wordTip = 1; save(); toast('Opening in Word. To skip this step from now on: in Chrome, click the arrow next to the download and choose "Always open files of this type".', true); } }).catch(() => toast('Could not open the CV')); }
+let CVPDF_URL = null;
+function cvPdfHTML(m) { return `<div class="cvp-h"><b>${esc((MP.get(m.p) || {}).name || 'CV')}</b><span class="small muted">${esc(m.name)}</span><span style="flex:1"></span><button class="btn sm quiet" data-act="cvpick" data-p="${m.p}">Replace</button><button class="btn sm primary" data-act="modalclose">Close</button></div><iframe class="cvp-f" src="${m.url}#navpanes=0&view=FitH" title="CV"></iframe>`; }
 async function cvOpen(pid) { const p = MP.get(pid); try { const f = await kvGet('cv:' + pid); if (!f) { toast('The CV file is not in this browser (only its text). Upload it again to attach it.'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type }));
   if (/pdf/.test(f.type)) window.open(url, '_blank'); else { const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); } setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { toast('Could not open the CV'); } }
 /* key points: max 6 one-line bullets from profile, CV, transcript and notes */
@@ -7434,13 +7475,19 @@ function dueNice(d) { if (!isISO(d)) return 'Set a date'; const n = daysBetween(
   return n < 0 ? `${-n} day${n === -1 ? '' : 's'} late · ${w}` : n === 0 ? `Today · ${w}` : n === 1 ? `Tomorrow · ${w}` : `${w} · in ${n} days`; }
 const ICO_CAL = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>';
 function whenPickHTML(t) { return `<details class="menu dt-when"><summary class="dt-due ${tDueCls(t.due)}" title="Change the date">${ICO_CAL}<span>${esc(dueNice(t.due))}</span><i>▾</i></summary><div class="pop tpop dt-pop"><span class="small muted">Move to</span><div class="dt-qs">${[[0, 'Today'], [1, 'Tomorrow'], [2, 'In 2 days'], [3, 'In 3 days'], [7, 'Next week'], [14, 'In 2 weeks']].map(([n, l]) => `<button class="qchip ${t.due === dueIn(n) ? 'on' : ''}" data-act="taskmove" data-t="${t.id}" data-d="${n}">${l}${chipDay(n)}</button>`).join('')}</div><label class="small muted">Or pick a date<input class="inp" type="date" value="${t.due || ''}" data-bind="task|${t.id}|due|date"></label></div></details>`; }
+const ICO_DUPD = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg>';
+const ICO_DTODO = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg>';
+const ICO_CVDOC = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 1.8h5.2L12.5 5v9.2H4z"/><path d="M9 1.8V5.3h3.5M6 8.5h4.5M6 11h4.5" stroke-linecap="round"/></svg>';
+const ICO_DNOTE = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2.5h10v8l-3 3H3z"/><path d="M10 13.5v-3h3M5.5 6h5M5.5 8.5h3"/></svg>';
+const ICO_DACT = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.8V8l2.2 1.6"/></svg>';
 function drawerHTML() {
   const p = MP.get(DRAWER.p); if (!p) { DRAWER = null; return ''; }
   const apps = S.apps.filter(a => a.personId === p.id).sort((x, y) => (x.id === DRAWER.a ? -1 : y.id === DRAWER.a ? 1 : 0) || (x.outcome === 'closed') - (y.outcome === 'closed'));
   const pr = p.profile;
-  const cvSec = `<section class="dsec cvsec" data-cvdrop="${p.id}"><div class="dbh">CV</div>
+  const cvSec = `<section class="dsec cvsec t-cv" data-cvdrop="${p.id}"><div class="dbh"><span class="dico">${ICO_CVDOC}</span>CV</div>
       ${p.cv ? `<div class="cvrow"><button class="cvfile" data-act="cvopen" data-p="${p.id}" title="Open the CV as it is">${/\.pdf$/i.test(p.cv.name || '') || /pdf/.test(p.cv.type || '') ? '<span class="cvf-ic">PDF</span>' : '<span class="cvf-ic doc">DOC</span>'}<span class="cvf-t"><b>${esc(p.cv.name || 'CV')}</b><span>Added ${fmtDate(p.cv.addedOn)}</span></span></button><button class="ux-link" data-act="cvpick" data-p="${p.id}">Replace</button><details class="menu"><summary class="ib" title="More" aria-label="More">⋯</summary><div class="pop tpop"><button data-act="cvview" data-p="${p.id}">Show the text Nimble read</button><button class="tdel" data-act="cvdel" data-p="${p.id}">Remove the CV</button></div></details></div>` : `<button class="cvdz cvdz1" data-act="cvpick" data-p="${p.id}"><b>Upload CV</b> or drop it here<span>PDF or Word (.docx). Nimble reads it and tags skills, specialism and sector, so you find ${esc(firstName(p.name))} when you search.</span></button>`}
       <div class="cvmeta"><label class="small">Sector <select class="inp sm" data-act-change="setsector" data-p="${p.id}"><option value="">Not set</option>${SECTORS.map(([n]) => `<option ${p.sector === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>${(p.specs || []).length ? `<span class="small">Specialism: ${(p.specs || []).map(x => `<span class="chip s-client">${esc(x)}</span>`).join(' ')}</span>` : ''}</div></section>`;
+  const notesSec = `<section class="dpart2 dnotes t-notes"><div class="dbh"><span class="dico">${ICO_DNOTE}</span>Notes <span class="dbh-h">Call notes, sourcing notes or a transcript. The whole team sees them</span></div><textarea class="inp dn-box" rows="${Math.min(14, Math.max(4, (p.notes || '').split('\n').length + 1))}" data-bind="person|${p.id}|notes|text" placeholder="Paste or type anything on ${esc(firstName(p.name))}: what they said on the call, why they fit, notice, money, where they want to go…">${esc(p.notes || '')}</textarea>${(p.transcript || '').trim() ? `<div class="small muted" style="margin-top:6px">Also a transcript of ${(p.transcript || '').trim().split(/\s+/).length} words, under Key points for the client</div>` : ''}</section>`;
   const appBlock = (a, ai) => {
     const list = stagesFor(a.roleId), cur = stageOf(a), tasks = S.tasks.filter(t => t.appId === a.id && !t.done).sort((x, y) => (x.due || '9').localeCompare(y.due || '9'));
     const stageDates = list.filter(s => a.dates[s.id] || s.i <= cur.i).map(s => `<label class="field">${esc(s.label)}<input type="date" value="${a.dates[s.id] || ''}" data-bind="date|${a.id}|${s.id}|date"></label>`).join('');
@@ -7469,12 +7516,12 @@ function drawerHTML() {
       ${a.offer || (a.outcome === 'active' && stageOf(a).kind === 'offer') ? `<div class="offbox"><span class="ob-k">Offer</span><span class="ob-v">${a.offer ? esc(offerLine(a.offer)) || '<span class="muted">No details yet</span>' : '<span class="muted">No details yet</span>'}</span><button class="btn sm quiet" data-act="offopen" data-a="${a.id}">${a.offer ? 'Edit' : 'Add details'}</button></div>` : ''}
       <section class="dpart2 dstage">${track}
       ${ev}</section>
-      <div class="dp-cols"><div class="dp-main">      ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec"><div class="dbh">Update <span class="dbh-h">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}</div><div class="dp-side">
-      <section class="dpart2 dtodo"><div class="dbh">To do <span class="tdn">${tasks.length}</span><span class="dbh-h">Open tasks for this process</span>${live ? `<button class="ux-link" style="margin-left:auto" data-act="addtask" data-a="${a.id}">+ Task</button>` : ''}</div>
+      <div class="dp-cols"><div class="dp-main">      ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec t-upd"><div class="dbh"><span class="dico">${ICO_DUPD}</span>Update <span class="dbh-h">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}${ai === 0 ? notesSec : ''}</div><div class="dp-side">
+      <section class="dpart2 dtodo t-todo"><div class="dbh"><span class="dico">${ICO_DTODO}</span>To do <span class="tdn">${tasks.length}</span><span class="dbh-h">Open tasks for this process</span>${live ? `<button class="ux-link" style="margin-left:auto" data-act="addtask" data-a="${a.id}">+ Task</button>` : ''}</div>
         ${tasks.map(taskRow).join('') || `<div class="dt-empty">${live ? 'Nothing planned. Log what happened above and pick the next step.' : 'Nothing open for this process.'}</div>`}
         </section>
       ${ai === 0 ? cvSec : ''}
-      <section class="dpart2 dact"><div class="dbh">Activity <span class="dbh-h">What has happened so far</span></div>${a.outcome === 'active' ? '' : `<div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note" data-enter="addnote" data-a="${a.id}"><button class="btn" data-act="addnote" data-a="${a.id}">Save note</button></div>`}
+      <section class="dpart2 dact"><div class="dbh"><span class="dico">${ICO_DACT}</span>Activity <span class="dbh-h">What has happened so far</span></div>${a.outcome === 'active' ? '' : `<div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note" data-enter="addnote" data-a="${a.id}"><button class="btn" data-act="addnote" data-a="${a.id}">Save note</button></div>`}
         <div class="dlog">${a.log.slice(0, 6).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div>
         ${a.log.length > 6 ? `<details class="dmorelog" data-k="dl_${a.id}" ${EXPANDED.has('dl_' + a.id) ? 'open' : ''}><summary class="small">Show ${a.log.length - 6} earlier</summary><div class="dlog">${a.log.slice(6, 60).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div></details>` : ''}</section></div></div>
       <details class="dpart2 dmore" data-k="dm_${a.id}" ${EXPANDED.has('dm_' + a.id) ? 'open' : ''}><summary><span class="dbh">Process details</span><span class="small muted">Fee, notice, salary, park, reject or close</span><span class="du-go">Open ▾</span></summary>
@@ -7502,11 +7549,11 @@ function drawerHTML() {
       ${pr.skills.length ? `<div class="chips" style="margin-top:12px">${pr.skills.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div>` : ''}
       <details style="margin-top:12px"><summary class="small muted" style="cursor:pointer">Full text from the PDF</summary><pre class="small" style="white-space:pre-wrap;font-family:var(--body)">${esc(pr.raw)}</pre></details></div>` : '';
   return `<div class="scrim" data-act="closedrawer"></div><aside class="drawer" role="dialog" aria-label="${esc(p.name)}">
-    <div class="dhd">${p.photo ? `<img class="dphoto" src="${p.photo}" alt="">` : ""}<div class="dname-w"><input class="dname" value="${esc(p.name)}" data-bind="person|${p.id}|name|text" aria-label="Name" title="Click to change the name" spellcheck="false"><div class="dtitle"><input class="dti" value="${esc(p.title || '')}" placeholder="Current title" data-bind="person|${p.id}|title|text" aria-label="Current title" size="${Math.max(10, (p.title || '').length + 1)}"><span class="muted">at</span><input class="dti" value="${esc(p.employer || '')}" placeholder="Employer" data-bind="person|${p.id}|employer|text" aria-label="Employer" size="${Math.max(8, (p.employer || '').length + 1)}"></div>
+    <div class="dhd">${p.photo ? `<img class="dphoto" src="${p.photo}" alt="">` : `<span class="dav">${esc((p.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>`}<div class="dname-w"><input class="dname" value="${esc(p.name)}" data-bind="person|${p.id}|name|text" aria-label="Name" title="Click to change the name" spellcheck="false"><div class="dtitle"><input class="dti" value="${esc(p.title || '')}" placeholder="Current title" data-bind="person|${p.id}|title|text" aria-label="Current title" size="${Math.max(10, (p.title || '').length + 1)}"><span class="muted">at</span><input class="dti" value="${esc(p.employer || '')}" placeholder="Employer" data-bind="person|${p.id}|employer|text" aria-label="Employer" size="${Math.max(8, (p.employer || '').length + 1)}"></div>
       <div class="dcon">${(loc => loc ? `<span class="dc-i" title="Lives in">⌖ ${esc(loc)}</span>` : '')(p.location || (pr && pr.location) || '')}${p.email ? `<a class="dc-i" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}${p.phone ? `<a class="dc-i" href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : ''}${p.linkedin ? `<a class="dc-i" href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}${!p.email || !p.phone || !p.linkedin ? `<button class="dc-add" data-act="ddopen" data-p="${p.id}">+ ${!p.email && !p.phone ? 'Add contact details' : 'Add ' + [!p.email && 'email', !p.phone && 'phone', !p.linkedin && 'LinkedIn'].filter(Boolean).join(', ')}</button>` : ''}</div></div><button class="btn quiet" data-act="closedrawer">Close</button></div>
     ${apps.map(appBlock).join('')}
     ${(p.cvExp || []).length ? `<div class="dsec"><h4><span>Experience</span><span class="small muted">from the CV</span></h4>${p.cvExp.map(x => `<div class="cvx"><span class="small muted">${esc(x.from)}–${esc(x.to)}</span><span><b>${esc(x.title)}</b>${x.company ? ` · ${esc(x.company)}` : ''}</span></div>`).join('')}${p.dob ? `<div class="small muted" style="margin-top:4px">Date of birth: ${esc(p.dob)}</div>` : ''}</div>` : (p.dob ? `<div class="small muted" style="margin:4px 0">Date of birth: ${esc(p.dob)}</div>` : '')}
-    ${apps.length ? '' : cvSec}
+    ${apps.length ? '' : `<div class="dp-cols"><div class="dp-main">${notesSec}</div><div class="dp-side">${cvSec}</div></div>`}
     <div class="dsec"><h4><span>Key points for the client</span><button class="btn sm quiet" data-act="kpgen" data-p="${p.id}" data-a="${(apps[0] || {}).id || ''}">${(p.kp || '').trim() ? 'Make again' : 'Make key points'}</button></h4>
       <textarea class="inp kpbox" data-bind="person|${p.id}|kp|text" rows="${Math.min(7, Math.max(2, (p.kp || '').split('\n').length + 1))}" placeholder="Max 6 short lines. Made from the CV, LinkedIn profile, transcript and notes. Used when you introduce ${esc(firstName(p.name))} to a client.">${esc(p.kp || '')}</textarea>
       <details class="ddet" data-k="tr_${p.id}" ${EXPANDED.has('tr_' + p.id) ? 'open' : ''}><summary class="small">${(p.transcript || '').trim() ? 'Meeting transcript or notes (' + (p.transcript || '').trim().split(/\s+/).length + ' words)' : '+ Add a meeting transcript or notes'}</summary><textarea class="inp" style="margin-top:6px" rows="6" data-bind="person|${p.id}|transcript|text" placeholder="Paste the Teams transcript or your notes from the call. Motivation, notice period, salary and location are picked up for the key points.">${esc(p.transcript || '')}</textarea></details></div>
@@ -7718,6 +7765,7 @@ function modalHTML() {
       <div class="fgrid"><label class="field wide">Title<input id="lr_t" value="${esc(d.title)}"></label><label class="field">Grade<select id="lr_p">${['A', 'B', 'C'].map(g => `<option ${d.priority === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label><label class="field">Openings<input id="lr_o" type="number" min="1" value="${esc(String(d.openings))}" placeholder="no limit"></label>
       <label class="field wide">Salary<input id="lr_s" value="${esc(d.salary)}" placeholder="e.g. €70,000 to €85,000"></label><label class="field wide">Notes<textarea id="lr_n" rows="3">${esc(d.notes)}</textarea></label></div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="lrolesave">Save</button></div>`;
+  } else if (m.kind === 'cvpdf') { wide = 'wide cvw cvpdf'; inner = cvPdfHTML(m);
   } else if (m.kind === 'cvview') { wide = 'wide cvw'; inner = cvViewHTML(m);
   } else if (m.kind === 'mkview') { wide = 'wide'; inner = mkViewHTML(m);
   } else if (m.kind === 'offerdet') { inner = offerDetHTML(m);
