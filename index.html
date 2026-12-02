@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aNFfbmBlY73O9NSiagOm8hfg8xP2zMVPyKI8VRTxvxQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wYfeL/P1q5Ly3ppetnra2qk5OQBGgViPtmqk+QHGi9g=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2649,6 +2649,37 @@ main .col:not(.slim)>.ch .t{font-size:12.5px!important;font-weight:700!important
 .modal .mt-h .u3-n,.modal .iv-step .u3-n{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--cl) 16%,transparent);color:var(--cl);border:0}
 .modal .fgrid{align-items:start!important}
 .modal .fgrid .field input{height:38px}
+
+/* ---------- Tasks: calm list per client and role ---------- */
+main .tkc .ttgrid{display:block!important}
+main .tkc .tt{display:grid!important;grid-template-columns:22px minmax(0,1fr) 32px!important;grid-template-rows:auto auto;column-gap:12px!important;row-gap:1px!important;align-items:center!important;padding:9px 6px 9px 4px!important;min-height:0!important;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent)!important;background:none!important}
+main .tkc .tt::before{display:none!important}
+main .tkc .tt .tcheck{grid-row:1/3;align-self:center}
+main .tkc .tt-line{grid-column:2;display:flex;align-items:baseline;gap:7px;min-width:0;font-size:14px}
+main .tkc .tt-line .tname{font-weight:700;white-space:nowrap}
+main .tkc .tt-dot{color:var(--muted)}
+main .tkc .tt-task{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+main .tkc .tt-due2{flex:none;margin-left:6px;font-size:12px;font-weight:650;color:var(--muted)}main .tkc .tt-due2.late{color:var(--hot)}
+main .tkc .tt-ctx{grid-column:2;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);min-width:0}
+main .tkc .tt-ctx button{all:unset;cursor:pointer;color:var(--muted)}main .tkc .tt-ctx button:hover{color:var(--ink);text-decoration:underline}
+main .tkc .tt-ctx .tt-sch{all:unset;cursor:pointer;color:var(--cl);font-weight:650}
+main .tkc .tt .ttacts{grid-column:3;grid-row:1/3;opacity:.5}main .tkc .tt:hover .ttacts{opacity:1}
+main .tkc .tt-who,main .tkc .tt-due,main .tkc .tt-what,main .tkc .tt-stage,main .tkc .tt-do{display:contents}
+main .tkc .tcl{padding:16px 18px!important}
+main .tkc .tcl-h{padding-bottom:6px;margin-bottom:4px!important}
+main .tkc .tro{margin-top:10px!important}main .tkc .tro-h{font-size:12.5px;color:var(--muted);margin:0 0 2px!important}
+main .tkc .tro-h .metal{transform:scale(.85)}
+
+/* ---------- pipeline phases: each phase is one frosted panel holding its columns, the name small in its top-left corner ---------- */
+.board .phg{padding:8px!important;border-radius:16px!important;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.45);box-shadow:0 4px 16px rgba(20,30,50,.06)}
+:root[data-theme=glass-dark] .board .phg,:root[data-theme=night] .board .phg{background:rgba(16,22,34,.38);border-color:rgba(255,255,255,.08)}
+.board .phg-h{display:block!important;margin:0 0 7px 4px!important;padding:0!important;border:0!important;background:none!important;color:var(--ink)!important}
+.board .phg-h::after,.board .phg-h::before{display:none!important;content:none!important}
+.board .phg-h>span.phn{all:unset;font-size:11.5px;font-weight:750;letter-spacing:.02em;color:var(--ink);opacity:.8}
+:root[data-theme=glass-dark] .board .phg-h>span.phn,:root[data-theme=night] .board .phg-h>span.phn{color:#eef2f7}
+.board .phg-c{gap:6px!important}
+.board{gap:10px!important}
+.board .phg .col{background:color-mix(in srgb,var(--colbg) 70%,transparent)!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2671,7 +2702,7 @@ main .col:not(.slim)>.ch .t{font-size:12.5px!important;font-weight:700!important
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:b777f7256e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:be14d082c0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5147,14 +5178,9 @@ function taskTile(t, showTrail) {
   const a = S.apps.find(x => x.id === t.appId), g = taskGrade(t), note = a ? lastNote(a) : '';
   return `<div class="tt ${g ? 'm' + g : ''} ${isISO(t.due) && t.due < TODAY ? 'late' : ''}" data-ctx="${a ? 'card' : ''}" data-id="${a ? a.id : ''}">
     <button class="tcheck" data-act="taskdone" data-t="${t.id}" title="${isRejNR(t) ? 'Tick when they did not respond: they go to To be rejected' : 'Done'}${t.auto && +(S.settings.autoRepeat ?? 0) > 0 ? ': it comes back in ' + (S.settings.autoRepeat ?? 0) + ' working days until the candidate moves on' : ''}" aria-label="Mark done"></button>
-    <div class="tt-who">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}">${esc(personOf(a).name)}</button>` : (t.clientId && MC.get(t.clientId) ? `<button class="tname" data-act="goclient" data-c="${t.clientId}">${esc(MC.get(t.clientId).name)}</button><span class="tt-cl">Client</span>` : '<span class="tname">General</span>')}</div>
-    <div class="tt-due">${dueChip(t)}</div>
-    <div class="tt-what">${a ? `<button class="tttask tt-msg" data-act="taskmsg" data-t="${t.id}" title="Open the ${esc(TPL[taskTpl(t, a)].label.toLowerCase())} message, ready to send">${esc(ttx(t))}<span class="tt-go">Message →</span></button>` : `<div class="tttask">${esc(ttx(t))}</div>`}${showTrail && a ? linkTrail(a, 'small') : ''}</div>
-    <div class="tt-stage" ${note ? `title="Last note: ${esc(note)}"` : ''}>${a ? stageChip(a) : ''}</div>
-    <div class="tt-do">${a && isSchedTask(t) ? schedBtn(t, a) : ''}</div>
+    <div class="tt-line"><span class="tt-who">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}'s card">${esc(personOf(a).name)}</button>` : (t.clientId && MC.get(t.clientId) ? `<button class="tname" data-act="goclient" data-c="${t.clientId}">${esc(MC.get(t.clientId).name)}</button><span class="tt-cl">Client</span>` : '<span class="tname">General</span>')}</span><span class="tt-dot">·</span><span class="tt-task">${esc(ttx(t))}</span>${isISO(t.due) && t.due !== TODAY ? `<span class="tt-due2 ${t.due < TODAY ? 'late' : ''}">${t.due < TODAY ? daysBetween(t.due, TODAY) + 'd late' : esc(fmtDate(t.due))}</span>` : ''}</span></div>
+    ${a ? `<div class="tt-ctx"><button data-act="goclient" data-c="${(clientOf(a) || {}).id || ''}" title="Open the client">${esc((clientOf(a) || {}).name || '')}</button><span>·</span><button data-act="gorole" data-r="${a.roleId}" title="Open the role in the pipeline">${esc((roleOf(a) || {}).title || '')}</button>${a && isSchedTask(t) ? `<span>·</span>${schedBtn(t, a, 'tt-sch')}` : ''}</div>` : ''}
     <div class="ttacts">
-      ${a ? `<button class="ib" data-act="taskcopy" data-t="${t.id}" title="Copy the ${esc(TPL[taskTpl(t, a)].label.toLowerCase())} message">${ICO_COPY}</button><button class="ib" data-act="taskmsg" data-t="${t.id}" title="Open the message to edit it first">${ICO_MSG}</button>
-      <details class="menu"><summary class="ib" title="Add a note">${ICO_NOTE}</summary><div class="pop tpop"><input class="inp" id="tn_${t.id}" placeholder="Note on ${esc(personOf(a).name)}"><button class="btn primary" data-act="tasknote" data-t="${t.id}">Save note</button></div></details>` : ''}
       <details class="menu"><summary class="ib" title="Edit, move or remove">⋯</summary><div class="pop tpop">
         <label class="small muted">Task<input class="inp" value="${esc(t.text)}" data-bind="task|${t.id}|text|text"></label>
         <label class="small muted">Due<input class="inp" type="date" value="${t.due || ''}" data-bind="task|${t.id}|due|date"></label>
