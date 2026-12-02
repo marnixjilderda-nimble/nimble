@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QZRXYvKaiDNLDWw2ZwHlmrZRyrQdZIS0XvhRJ8xpiAw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HtI+otkENrNGoRCUqWM4kbNPAw/4yMMDoAkX5NHqnAg=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2696,6 +2696,10 @@ main .tkc .tt-line{flex-wrap:wrap;row-gap:0}
 @media(max-width:1100px){main .tkc{grid-template-columns:1fr}}
 
 :root .board .phg-h>span.phn,:root[data-theme] .board .phg-h>span.phn{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* pipeline view: sit a little lower, so the block is centred in the screen rather than pressed to the top */
+main .pipe{margin-top:clamp(10px,5vh,56px)}
+main .pipe .board{min-height:calc(100vh - 380px - clamp(10px,5vh,56px))}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2718,7 +2722,7 @@ main .tkc .tt-line{flex-wrap:wrap;row-gap:0}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:4f860b6154*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6c58516a63*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
