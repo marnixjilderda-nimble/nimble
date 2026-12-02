@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QKhL8cH7aSlN+QbakkkxnJBa9hwtSMpUre80Q5Tpdio=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oMtYTtFqplMDpo1LbvIT15UT0yIh0F1Mi5j6WmWbubs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2461,6 +2461,18 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .bdpanel .cp-grid .dbh{font-size:14px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ink);display:flex;align-items:center;gap:9px;margin-bottom:10px}.bdpanel .cp-grid .dbh::before{display:none}
 .bdpanel .cp-upd .u3{padding:0!important;background:transparent!important;border:0!important}
 .t-todo{--tc:var(--t-todo)}.t-upd{--tc:var(--t-upd)}.t-act{--tc:var(--t-act)}
+
+/* ---------- BD gets its own accent: same idea, different feel. Round badges, a corner glow instead of a tinted top, a coloured edge, its own palette ---------- */
+.hn-card,.bdpanel{--b-todo:#C9961A;--b-upd:#5A57C9;--b-act:#B0567A;--b-ppl:#138C8A;--b-ang:#E0703A;--b-prof:#5E8C3A}
+.hn-card .t-ppl,.bdpanel .t-ppl{--tc:var(--b-ppl)}.hn-card .t-ang,.bdpanel .t-ang{--tc:var(--b-ang)}.hn-card .t-upd,.bdpanel .t-upd{--tc:var(--b-upd)}.hn-card .t-act,.bdpanel .t-act{--tc:var(--b-act)}.bdpanel .t-todo{--tc:var(--b-todo)}.bdpanel .t-prof{--tc:var(--b-prof)}
+.hn-card .hn-box[class*=" t-"],.bdpanel .cp-grid>.dproc{background:radial-gradient(120% 90px at 100% 0,color-mix(in srgb,var(--tc) 18%,transparent),transparent 70%),rgba(255,255,255,.55)!important;border:1px solid rgba(255,255,255,.55)!important;border-left:4px solid var(--tc)!important;border-radius:12px 18px 18px 12px!important}
+:root[data-theme=glass-dark] .hn-card .hn-box[class*=" t-"],:root[data-theme=night] .hn-card .hn-box[class*=" t-"],:root[data-theme=glass-dark] .bdpanel .cp-grid>.dproc,:root[data-theme=night] .bdpanel .cp-grid>.dproc{background:radial-gradient(120% 90px at 100% 0,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.08)!important;border-left:4px solid var(--tc)!important}
+.hn-card .dico,.bdpanel .dico,.drawer.bdpanel .dbh .dico{border-radius:50%!important;background:color-mix(in srgb,var(--tc) 16%,rgba(255,255,255,.7))!important;color:var(--tc)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 55%,transparent)!important;width:26px!important;height:26px!important}
+:root[data-theme=glass-dark] .hn-card .dico,:root[data-theme=night] .hn-card .dico,:root[data-theme=glass-dark] .bdpanel .dico,:root[data-theme=night] .bdpanel .dico{background:color-mix(in srgb,var(--tc) 22%,transparent);color:color-mix(in srgb,var(--tc) 60%,#fff)}
+
+/* a little more air between a tile's title and its first step */
+.drawer .dp-cols .dupd>.dbh,.bdpanel .cp-upd>.dbh{margin-bottom:16px!important}
+.drawer .dupd .u3-pair,.bdpanel .cp-upd .u3-pair{margin-top:2px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2483,7 +2495,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:87a79932e5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:223bae86a1*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
