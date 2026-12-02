@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KOQcR+wUzs0ClMRMJVzORDnOjKS3zDuUGxCXhX3Y0Ks=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yziq2Qfv73Yqoz6NGiMmmMdNkI27BjeVXKp56yZQoaw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2588,6 +2588,9 @@ main .col.slim .vl{color:var(--ink);opacity:.9;font-weight:700;background:rgba(2
 :root[data-theme=glass-dark] main .col.slim .vl,:root[data-theme=night] main .col.slim .vl{background:rgba(20,26,40,.7);color:#eef2f7}
 .board .phg-h{font-size:11.5px;font-weight:700;color:var(--ink);opacity:.85;text-shadow:0 1px 2px rgba(255,255,255,.4)}
 :root[data-theme=glass-dark] .board .phg-h,:root[data-theme=night] .board .phg-h{text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+.bdt-l{all:unset;cursor:pointer;font-weight:700;color:var(--ink)}.bdt-l:hover{text-decoration:underline;text-underline-offset:2px}
+.bdt-l.sub{font-weight:600;color:inherit}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2610,7 +2613,7 @@ main .col.slim .vl{color:var(--ink);opacity:.9;font-weight:700;background:rgba(2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:39b9fac920*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6915b756f0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -11122,13 +11125,16 @@ function huntTodayHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); c
     <button class="glass bdp-t bdp-go" data-act="view" data-v="deals"><span class="bdp-k">Going quiet</span><b>${quiet}</b><span class="bdp-s">${quiet ? `hunt${quiet === 1 ? '' : 's'} without a step in 2 weeks` : 'Every hunt moved in the last 2 weeks'}</span></button></div>`;
   /* the plan: the same lanes as recruitment Today, one main button per line */
   const row = x => `<div class="ln-r"><div class="ln-t"><div><span class="ln-tag">${esc(x.tag)}</span>${x.html}</div><div class="small muted">${x.sub}</div></div><div class="acts">${x.acts}</div></div>`;
+  /* every name opens: the person opens their contact card, the company its account, the hunt the hunt */
+  const pn = x => `<button class="bdt-l" data-act="hcon" data-k="${x.d.accountId}:${x.p.co}" title="Open ${esc(x.p.c.name || 'the contact')}">${esc(x.p.c.name || '?')}</button>`;
+  const where = x => { const a = accById(x.d.accountId) || {}; return `${esc(x.p.c.title || '')}${x.p.c.title ? ' · ' : ''}<button class="bdt-l sub" data-act="bdacc" data-id="${a.id}" title="Open ${esc(a.name || 'the company')}">${esc(a.name || '?')}</button> · <button class="bdt-l sub" data-act="hopen" data-id="${x.d.id}" title="Open the hunt">${esc(hName(x.d).replace((a.name || '') + ' - ', ''))}</button>`; };
   const rep = T.filter(x => x.rep), fu = T.filter(x => !x.rep);
   const L = [
-    ['bdrep', 'Answer replies', rep.map(x => ({ tag: x.p.ch === 'em' ? 'Email' : 'LinkedIn', html: `Answer <b>${esc(x.p.c.name || '?')}</b>`, sub: `${esc(x.p.c.title || '')}${x.p.c.title ? ' · ' : ''}${esc(hName(x.d))}`, acts: `<button class="btn sm primary" data-act="hopen" data-id="${x.d.id}" data-c="${x.p.co}">Answer</button>` }))],
-    ['bddec', 'Decide', D.map(x => x.hunt ? { tag: 'Hunt', html: `<b>${esc(hName(x.d))}</b> went quiet`, sub: esc(x.why), acts: `<details class="menu"><summary class="ib" title="More options">⋯</summary><div class="pop tpop"><button data-act="hdeci" data-d="${x.d.id}" data-v="stop">Stop the hunt</button>${(x.d.ppl || []).some(p => p.when === 'later') ? `<button data-act="hdeci" data-d="${x.d.id}" data-v="later">Start the people kept for later</button>` : ''}</div></details><button class="btn sm primary" data-act="hdeci" data-d="${x.d.id}" data-v="park">Park 3 months</button>` }
-      : { tag: 'Quiet', html: `<b>${esc(x.p.c.name || '?')}</b> didn't respond`, sub: `${esc(x.why)} · ${esc(hName(x.d))}`, acts: `<details class="menu"><summary class="ib" title="More options">⋯</summary><div class="pop tpop"><button data-act="hdec" data-d="${x.d.id}" data-c="${x.p.co}" data-v="keep">Keep going with ${esc(firstName(x.p.c.name || ''))}</button><button data-act="hdec" data-d="${x.d.id}" data-c="${x.p.co}" data-v="stop">Stop with ${esc(firstName(x.p.c.name || ''))}</button></div></details><button class="btn sm primary" data-act="hdec" data-d="${x.d.id}" data-c="${x.p.co}" data-v="next">${(x.d.ppl || []).some(p => p.when === 'later') ? 'Next person' : 'Find next person'}</button>` })],
-    ['bdfu', 'Follow up', fu.map(x => ({ tag: x.p.ch === 'em' ? 'Email' : 'LinkedIn', html: `${esc(x.p.next)} · <b>${esc(x.p.c.name || '?')}</b>`, sub: `${esc(x.p.c.title || '')}${x.p.c.title ? ' · ' : ''}${esc(hName(x.d))}${isISO(x.p.due) && x.p.due < TODAY ? ` · <span class="hotn">${daysBetween(x.p.due, TODAY)}d late</span>` : ''}`, acts: `<button class="btn sm" data-act="hopen" data-id="${x.d.id}" data-c="${x.p.co}">Open</button>` }))],
-    ['bdnew', 'Start a hunt', ready.slice(0, 20).map(d => ({ tag: 'Ready', html: `<b>${esc(hName(d))}</b>`, sub: 'No people yet', acts: `<button class="btn sm" data-act="hopen" data-id="${d.id}">Add people</button>` }))]];
+    ['bdrep', 'Answer replies', rep.map(x => ({ tag: x.p.ch === 'em' ? 'Email' : 'LinkedIn', html: `Answer ${pn(x)}`, sub: where(x), acts: `<button class="btn sm primary" data-act="hopen" data-id="${x.d.id}" data-c="${x.p.co}">Answer</button>` }))],
+    ['bddec', 'Decide', D.map(x => x.hunt ? { tag: 'Hunt', html: `<button class="bdt-l" data-act="hopen" data-id="${x.d.id}">${esc(hName(x.d))}</button> went quiet`, sub: esc(x.why), acts: `<details class="menu"><summary class="ib" title="More options">⋯</summary><div class="pop tpop"><button data-act="hdeci" data-d="${x.d.id}" data-v="stop">Stop the hunt</button>${(x.d.ppl || []).some(p => p.when === 'later') ? `<button data-act="hdeci" data-d="${x.d.id}" data-v="later">Start the people kept for later</button>` : ''}</div></details><button class="btn sm primary" data-act="hdeci" data-d="${x.d.id}" data-v="park">Park 3 months</button>` }
+      : { tag: 'Quiet', html: `${pn(x)} didn't respond`, sub: `${esc(x.why)} · ${where(x)}`, acts: `<details class="menu"><summary class="ib" title="More options">⋯</summary><div class="pop tpop"><button data-act="hdec" data-d="${x.d.id}" data-c="${x.p.co}" data-v="keep">Keep going with ${esc(firstName(x.p.c.name || ''))}</button><button data-act="hdec" data-d="${x.d.id}" data-c="${x.p.co}" data-v="stop">Stop with ${esc(firstName(x.p.c.name || ''))}</button></div></details><button class="btn sm primary" data-act="hdec" data-d="${x.d.id}" data-c="${x.p.co}" data-v="next">${(x.d.ppl || []).some(p => p.when === 'later') ? 'Next person' : 'Find next person'}</button>` })],
+    ['bdfu', 'Follow up', fu.map(x => ({ tag: x.p.ch === 'em' ? 'Email' : 'LinkedIn', html: `${esc(x.p.next)} · ${pn(x)}`, sub: `${where(x)}${isISO(x.p.due) && x.p.due < TODAY ? ` · <span class="hotn">${daysBetween(x.p.due, TODAY)}d late</span>` : ''}`, acts: `<button class="btn sm" data-act="hopen" data-id="${x.d.id}" data-c="${x.p.co}">Open</button>` }))],
+    ['bdnew', 'Start a hunt', ready.slice(0, 20).map(d => ({ tag: 'Ready', html: `<button class="bdt-l" data-act="hopen" data-id="${d.id}">${esc(hName(d))}</button>`, sub: 'No people yet', acts: `<button class="btn sm" data-act="hopen" data-id="${d.id}">Add people</button>` }))]];
   const open = L.reduce((n, l) => n + l[2].length, 0);
   const lanes = L.map(([k, l, xs]) => { if (!xs.length) return ''; const more = PLANOPEN.has(k); return `<div class="ln ln-${k}"><div class="ln-h"><i class="ln-dot"></i>${l}<span class="ln-n">${xs.length}</span></div>${xs.slice(0, more ? 60 : 4).map(row).join('')}${xs.length > 4 ? `<button class="ux-link ln-more" data-act="planmore" data-k="${k}">${more ? 'Show less' : `Show all ${xs.length}`}</button>` : ''}</div>`; }).join('');
   const meetHTML = meets.map(d => `<div class="ag-row"><span class="ag-time">${esc(d.meetOn === TODAY ? (d.meetTime || 'Today') : fmtDate(d.meetOn))}</span><span class="ag-k bd">Meeting</span><div class="ag-who">${hl(d)}</div></div>`).join('') || '<div class="small muted">No meetings planned.</div>';
