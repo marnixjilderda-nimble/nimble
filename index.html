@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKdnbtaRa39fIDS70AmzW44TuxHQBiJcT69oMO30tj0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dp8UoZloGvD7JQFsDnl+XvHoCBo0k3ibONJReoWEYW0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2403,7 +2403,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .hn-addp .hp-h{font-size:15px}.hn-addp .hp-sub{margin:2px 0 6px;font-size:13px;color:var(--muted)}
 .hp-ways{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start}
 .hp-way{display:grid;gap:6px}.hp-wn{font-size:13px;font-weight:650}.hp-in{display:flex;gap:8px}.hp-in .inp{flex:1}.hp-tip{font-size:12px;color:var(--muted)}
-.hp-or{align-self:center;font-size:12px;font-weight:650;color:var(--muted);padding-top:18px}
+.hp-or{align-self:start;padding-top:36px!important;font-size:12px;font-weight:650;color:var(--muted);padding-top:18px}
 .hn-addp .hn-drop{padding:11px 14px;text-align:center}
 .hp-man>summary{cursor:pointer;font-size:12.5px;color:var(--muted);font-weight:600}.hp-man[open]>summary{margin-bottom:8px}
 .hp-check{margin-top:14px;display:grid;gap:10px}
@@ -2417,6 +2417,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .hp-set{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}.hp-set .inp{min-width:150px}
 .hp-del{margin-top:2px}
 @media(max-width:700px){.hp-ways{grid-template-columns:1fr}.hp-or{padding:0}.hp-two{grid-template-columns:1fr}}
+.hp-ll+.hp-ll{margin-top:2px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2439,7 +2440,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:f84b837531*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6b53939a62*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -10968,7 +10969,7 @@ function hLevel(t) { t = String(t || '').toLowerCase(); if (/interim|freelance|r
 /* adding people to a hunt: three plain ways in, then check the list and add */
 function hAddHTML(d) { const rows = HADD.rows || [], angs = d.angles || [];
   return `<div class="hn-find hn-addp"><b class="hp-h">Add a person</b><p class="hp-sub">Use their LinkedIn link or drop their LinkedIn PDF or CV. Nimble reads who they are and what they do.</p>
-    <div class="hp-ways"><div class="hp-way"><span class="hp-wn">LinkedIn link</span><div class="hp-in"><input class="inp" id="hn_links" placeholder="linkedin.com/in/jan-jansen" value="${esc(HADD.links || '')}" data-enter="hreadp"><button class="btn primary" data-act="hreadp">${HADD.reading ? 'Reading…' : 'Add'}</button></div><span class="hp-tip">Several at once? One link per line works too.</span></div>
+    <div class="hp-ways"><div class="hp-way"><span class="hp-wn">LinkedIn links</span>${(HADD.ll || (HADD.ll = ['', '', ''])).map((v, i) => `<input class="inp hp-ll" data-hl="${i}" placeholder="${i ? 'Another person: linkedin.com/in/…' : 'linkedin.com/in/jan-jansen'}" value="${esc(v)}" data-enter="hreadp">`).join('')}<div class="hn-chips"><button class="btn primary" data-act="hreadp">${HADD.reading ? 'Reading…' : 'Add these people'}</button><button class="ux-link" data-act="hlmore">+ Another person</button></div></div>
       <div class="hp-or">or</div>
       <div class="hp-way"><span class="hp-wn">LinkedIn PDF or CV</span><label class="hn-drop" data-hdrop="1"><input type="file" id="hn_pdf" accept=".pdf,.docx,.txt" multiple hidden data-act-change="hpdf"><span>${HADD.busy ? 'Reading…' : 'Drop the file here, or click to choose'}</span></label><span class="hp-tip">On LinkedIn: More › Save to PDF</span></div></div>
     <details class="hp-man"><summary>Type someone in yourself</summary><div class="hn-man"><input class="inp sm" id="hn_mfn" placeholder="First name"><input class="inp sm" id="hn_mln" placeholder="Last name"><input class="inp sm" id="hn_mt" placeholder="Job title"><button class="btn sm primary" data-act="hman">Add</button></div></details></div>
@@ -11156,7 +11157,8 @@ const HUNT_ACT = {
   hlost: () => { const d = dealById(HUNT); if (!d) return; snapshot(); d.outcome = 'lost'; d.closedOn = TODAY; d.lostReason = 'Stopped'; bdLog(d, 'system', 'Hunt stopped'); HUNT = null; commit(); toast('Hunt stopped. It stays in your data', true); },
   haddp: () => { HADD = HADD && !HADD.ang ? null : { rows: [], links: '' }; render(); },
   hboolsave: () => { const b = (document.getElementById('hn_bool') || {}).value; if (!b) return; S.settings.liBool = b.trim(); save(); toast('Saved as your LinkedIn search', true); },
-  hreadp: async () => { const d = dealById(HUNT), t = (document.getElementById('hn_links') || {}).value || ''; const add = t.split(/[\n\s]+(?=(?:https?:\/\/)?(?:[a-z]{2,3}\.|www\.)?linkedin\.com)|\n/).map(x => x.trim()).filter(Boolean).map(l => hRowFromLine(l, d)); if (!add.length) { toast('Paste a LinkedIn link'); return; } HADD.links = ''; HADD.rows = [...(HADD.rows || []), ...add]; HADD.reading = 1; render();
+  hlmore: () => { if (!HADD) return; HADD.ll = [...document.querySelectorAll('[data-hl]')].map(x => x.value); HADD.ll.push(''); render(); setTimeout(() => { const L = document.querySelectorAll('[data-hl]'); L[L.length - 1] && L[L.length - 1].focus(); }, 0); },
+  hreadp: async () => { const d = dealById(HUNT), t = [...document.querySelectorAll('[data-hl]')].map(x => x.value).join('\n') || ((document.getElementById('hn_links') || {}).value || ''); if (HADD) HADD.ll = ['', '', '']; const add = t.split(/[\n\s]+(?=(?:https?:\/\/)?(?:[a-z]{2,3}\.|www\.)?linkedin\.com)|\n/).map(x => x.trim()).filter(Boolean).map(l => hRowFromLine(l, d)); if (!add.length) { toast('Paste a LinkedIn link'); return; } HADD.links = ''; HADD.rows = [...(HADD.rows || []), ...add]; HADD.reading = 1; render();
     await hReadTitles(add, d); if (HADD) { HADD.reading = 0; render(); } },
   hrowdel: el => { const rows = HW && HW.step === 3 ? HW.rows : HADD && HADD.rows; if (HW && HW.step === 3) hwRead(); else hRowsRead(rows); if (rows) rows.splice(+el.dataset.i, 1); render(); },
   hman: () => { const d = dealById(HUNT), g = id => ((document.getElementById(id) || {}).value || '').trim(), name = [g('hn_mfn'), g('hn_mln')].filter(Boolean).join(' '), title = g('hn_mt'); if (!name) { toast('Add at least a name'); return; } const v = hLevel(title);
