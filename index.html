@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rck8QrYIxHprPhyVkEANRqiUQ0LmDP3me3jPwV9ndFE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mdakdZzDa71H81AWVanLZYlJfkhbLzLlS0WlcwHR02s=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2253,7 +2253,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 :root[data-theme=glass-dark]{--panel:color-mix(in srgb,color-mix(in oklch,var(--tint) 24%,#0d1118) 56%,transparent);--colbg:color-mix(in srgb,color-mix(in oklch,var(--tint) 40%,#ffffff) 4%,transparent);--fr-bg:color-mix(in oklab,var(--tint,#7FAED4) 16%,rgba(20,28,48,.50))}
 :root[data-theme=glass-light]{--panel:color-mix(in srgb,rgba(255,255,255,.56) 90%,var(--tint) 10%);--colbg:color-mix(in srgb,rgba(255,255,255,.28) 85%,var(--tint) 15%);--fr-bg:color-mix(in oklab,var(--tint,#7FAED4) 14%,rgba(250,252,255,.50))}
 /* candidate card: everything in one look */
-.u3:not(.u3-all) .u3-pair .flow>.chips .qchip:nth-child(n+4):not(.u3-mbtn):not(.on){display:none}
+.u3:not(.u3-all) .u3-pair .flow>.chips .qchip:nth-child(n+4):not(.u3-mbtn):not(.on):not(.q-keep){display:none}
 .drawer .dproc .dpart2{padding-top:10px;margin-top:10px}
 .drawer .dproc .dpart2>.dbh{margin-bottom:6px}
 .drawer .dproc .dmove{margin-top:6px;padding:6px 10px;gap:6px 14px}
@@ -2602,6 +2602,16 @@ main .col.slim{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c
 :root[data-theme=glass-dark] .board .phg-h,:root[data-theme=night] .board .phg-h{background:rgba(20,26,40,.6)}
 .board .phg{padding:0;border-radius:12px}
 .board{gap:12px!important}
+
+/* pipeline the other way round: the phase is the big title with its rule, the stages sit smaller underneath */
+.board .phg-h{font-size:16px!important;font-weight:800!important;padding:2px 2px 6px!important;margin:0 0 8px!important;background:none!important;border-radius:0!important;border-bottom:2px solid color-mix(in srgb,var(--ink) 30%,transparent)!important;text-shadow:0 1px 3px rgba(255,255,255,.45)!important}
+:root[data-theme=glass-dark] .board .phg-h,:root[data-theme=night] .board .phg-h{text-shadow:0 1px 3px rgba(0,0,0,.6)!important}
+.board .phg-h::after{display:none!important}
+main .col:not(.slim)>.ch{border-bottom:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;padding:2px 2px 6px!important}
+main .col:not(.slim)>.ch .t{font-size:12.5px!important;font-weight:700!important}
+/* role header: status, grade and fee sit with the facts, not floating in the middle */
+.phead.ph2 .ph-line .mini{margin-left:6px!important;padding-left:10px;border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
+.qchip.q-no{border-style:dashed}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2624,7 +2634,7 @@ main .col.slim{background-image:linear-gradient(180deg,color-mix(in srgb,var(--c
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:f4f4fdfcee*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:3239b6a43a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -10456,13 +10466,13 @@ function flowUpdHTML(p, key, cur) { if (p === 'ru' || p === 'rm') return recChip
 const BD_FLOW = {
   out: [['Request sent', 'Connection request sent'], ['Accepted', 'Connection request accepted'], ['Message sent', 'LinkedIn message sent'], ['They replied', 'They replied'], ['Meeting scheduled', 'Meeting booked'], ['No reply', 'No response'], ['Not interested', 'Not interested']],
   conv: [['Waiting for their answer', 'Waiting for their answer'], ['Wants to meet', 'Interested, wants to meet'], ['Meeting scheduled', 'Meeting booked'], ['Referred me to…', 'Referred me to someone else'], ['Gone quiet', 'No response'], ['Not interested', 'Not interested']],
-  meet: [['Meeting scheduled', 'Meeting booked'], ['Rescheduled', 'Meeting rescheduled'], ['No-show', 'No-show on the meeting'], ['Meeting held', 'Meeting held']],
-  close: [['Proposal / T&Cs sent', 'Proposal / T&Cs sent'], ['Negotiating', 'Negotiating the terms'], ['Waiting on their side', 'Waiting on their side']] };
+  meet: [['Meeting scheduled', 'Meeting booked'], ['Rescheduled', 'Meeting rescheduled'], ['No-show', 'No-show on the meeting'], ['Meeting held', 'Meeting held'], ['Not interested', 'Not interested']],
+  close: [['Proposal / T&Cs sent', 'Proposal / T&Cs sent'], ['Negotiating', 'Negotiating the terms'], ['Waiting on their side', 'Waiting on their side'], ['Not interested', 'Not interested']] };
 const BD_PH_LBL = { out: 'Outreach', conv: 'In conversation', meet: 'Meeting', close: 'Closing' };
 function bdPhaseOf(d, c) { if (!d) return c && (c.log || []).some(l => l.type === 'contact' && signalWeight(l.text) >= 2) ? 'conv' : 'out'; if (d.stage === 'meeting') return 'meet'; if (['proposal', 'negotiation'].includes(d.stage)) return 'close'; return c && contactHeat(c, d).lvl >= 2 ? 'conv' : 'out'; }
 function coFind(cid) { for (const a of S.accounts || []) { const c = (a.contacts || []).find(x => x.id === cid); if (c) return { a, c }; } return {}; }
 function bdChipsHTML(p, key, cur, otherId, extra) { let d = null, c = null; if (p === 'cu') { d = dealById(key); c = d && coById(d.accountId, coSel(d)[0]); } else { const f = coFind(key); c = f.c; d = f.a && (S.deals || []).find(x => x.accountId === f.a.id && x.outcome === 'open' && dealCoIds(x).includes(key)) || null; }
-  const ph = bdPhaseOf(d, c), L = BD_FLOW[ph] || [], ch = ([l, v]) => `<button class="qchip ${cur === v ? 'on' : ''}" data-act="flowu" data-p="${p}" data-key="${key}" data-v="${esc(v)}">${esc(l)}</button>`, more = !!cur && !L.some(x => x[1] === cur);
+  const ph = bdPhaseOf(d, c), L = BD_FLOW[ph] || [], ch = ([l, v]) => `<button class="qchip ${cur === v ? 'on' : ''} ${v === 'Not interested' ? 'q-keep q-no' : ''}" data-act="flowu" data-p="${p}" data-key="${key}" data-v="${esc(v)}">${esc(l)}</button>`, more = !!cur && !L.some(x => x[1] === cur);
   if (otherId === 'more') return u3More(CO_GROUPS, ch, more);
   if (otherId) return `<div class="flow"><div class="chips">${L.map(ch).join('')}</div></div>${flowDetHTML(p, key, cur)}${extra || ''}${u3Other(otherId, 'Or type what happened')}`;
   return `<div class="flow">${p === 'cu' ? '' : `<div class="ph-tag">${BD_PH_LBL[ph]} phase</div>`}<div class="chips">${L.map(ch).join('')}</div><details class="fmore" ${more ? 'open' : ''}><summary class="small">More…</summary>${CO_GROUPS.map(([g, xs]) => `<div class="fg"><span class="fg-h">${g}</span><div class="chips">${xs.map(ch).join('')}</div></div>`).join('')}</details></div>${flowDetHTML(p, key, cur)}`; }
