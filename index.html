@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KRCmfsKCjl0eoFSK65c/IFqDMX7Pf1OAknyQ7CihRmM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QKhL8cH7aSlN+QbakkkxnJBa9hwtSMpUre80Q5Tpdio=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2447,6 +2447,20 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 .hn-box>summary{display:flex;align-items:center;gap:9px}
 .drawer .dsec[class*=" t-"]>h4,.drawer .dsec[class*=" t-"] summary h4{display:flex;align-items:center;gap:9px}
 .hn-grid{align-items:stretch!important}
+
+.tt-cl,.tro-rel{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,#2E9E74 16%,transparent);color:#1f7a58;margin-left:6px}
+.ln-r .ln-tag:is(:empty){display:none}
+
+/* BD contact: the same coloured tiles, in a tidy grid */
+.drawer.bdpanel{width:min(1040px,calc(100vw - 20px))!important}
+.bdpanel .cp-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"upd where" "upd opp" "log det";gap:14px;align-items:stretch;margin-top:12px}
+.bdpanel .cp-where{grid-area:where}.bdpanel .cp-upd{grid-area:upd}.bdpanel .cp-det{grid-area:det}.bdpanel .cp-opp{grid-area:opp}.bdpanel .cp-log{grid-area:log}
+@media(max-width:980px){.bdpanel .cp-grid{grid-template-columns:1fr;grid-template-areas:"where" "upd" "opp" "log" "det"}}
+.bdpanel .cp-grid>.dproc{margin:0!important;padding:14px 16px!important;border-radius:16px!important;min-width:0;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 12%,rgba(255,255,255,.62)) 0,rgba(255,255,255,.5) 72px)!important;border:1px solid color-mix(in srgb,var(--tc) 18%,rgba(255,255,255,.5))!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 18px rgba(20,30,50,.05)}
+:root[data-theme=glass-dark] .bdpanel .cp-grid>.dproc,:root[data-theme=night] .bdpanel .cp-grid>.dproc{background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 16%,rgba(255,255,255,.05)) 0,rgba(255,255,255,.04) 64px)!important;border-color:color-mix(in srgb,var(--tc) 26%,rgba(255,255,255,.08))!important;box-shadow:none}
+.bdpanel .cp-grid .dbh{font-size:14px;font-weight:650;letter-spacing:0;text-transform:none;color:var(--ink);display:flex;align-items:center;gap:9px;margin-bottom:10px}.bdpanel .cp-grid .dbh::before{display:none}
+.bdpanel .cp-upd .u3{padding:0!important;background:transparent!important;border:0!important}
+.t-todo{--tc:var(--t-todo)}.t-upd{--tc:var(--t-upd)}.t-act{--tc:var(--t-act)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2469,7 +2483,7 @@ html[data-font="hanken"]{--body:"Hanken Grotesk",system-ui,sans-serif!important;
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0bd9e65584*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:87a79932e5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -2735,11 +2749,13 @@ function noticeRecipients(a) { const r = MR.get(a.roleId), actor = ACTOR || myUi
   if (own && own !== actor && own !== myUid() || (own === myUid() && actor !== myUid())) out.add(own);
   const mg = r && roleMgrId(r); if (mg && mg !== actor && !out.has(mg)) out.add(mg); if (actor !== myUid()) out.add(myUid()); out.delete(actor); return [...out].filter(Boolean); }
 /* task pop-up: pick many candidates / contacts / companies / opportunities at once */
-function tkItem(x) { if (x.t === 'app') { const a = appById(x.id); return a ? { k: 'Candidate', l: personOf(a).name, sub: roleName(a) } : null; }
+function tkItem(x) { if (x.t === 'cl') { const c = MC.get(x.id); return c ? { k: 'Client', l: c.name, sub: 'relationship' } : null; }
+  if (x.t === 'app') { const a = appById(x.id); return a ? { k: 'Candidate', l: personOf(a).name, sub: roleName(a) } : null; }
   if (x.t === 'co') { const [aid, cid] = x.id.split(':'), ac = accById(aid), c = ac && coById(aid, cid); return c ? { k: 'Contact', l: c.name || '?', sub: ac.name } : null; }
   if (x.t === 'acc') { const ac = accById(x.id); return ac ? { k: 'Company', l: ac.name, sub: ac.market || '' } : null; }
   if (x.t === 'deal') { const d = dealById(x.id); return d ? { k: 'Opportunity', l: (accById(d.accountId) || {}).name + (d.title ? ' · ' + d.title : ''), sub: '' } : null; } return null; }
 function tkSearch(q) { q = String(q || '').trim().toLowerCase(); if (!q) return []; const hit = s => String(s || '').toLowerCase().includes(q), out = [];
+  for (const c of S.clients || []) if (hit(c.name)) out.push({ t: 'cl', id: c.id });
   for (const a of S.apps.filter(isLive)) if (hit(personOf(a).name)) out.push({ t: 'app', id: a.id });
   for (const ac of S.accounts || []) { if (hit(ac.name)) { out.push({ t: 'acc', id: ac.id }); for (const d of S.deals.filter(d => d.accountId === ac.id && d.outcome === 'open')) out.push({ t: 'deal', id: d.id }); } for (const c of ac.contacts || []) if (!c.inactive && hit(c.name)) out.push({ t: 'co', id: ac.id + ':' + c.id }); }
   return out.slice(0, 9); }
@@ -4079,6 +4095,13 @@ function srcPicks() { /* max 2 roles: A before B before C, then longest without 
 /* the highest priority there is: invoices to send (due within 2 days or overdue) */
 document.addEventListener('input', e => { const id = e.target && e.target.id; if (id !== 'ask_sal' && id !== 'ask_pct') return; const s2 = +(document.getElementById('ask_sal') || {}).value || 0, p2 = +(document.getElementById('ask_pct') || {}).value || 0, f = document.getElementById('ask_f'); if (f && s2 && p2) f.value = Math.round(s2 * p2 / 100); });
 function invoicePlan() { return (S.tasks || []).filter(t => t.invoice && !t.done && isISO(t.due) && t.due <= addDays(TODAY, 2)).map(t => { const a = appById(t.appId); return { cl: a ? (clientOf(a) || {}).name || '' : '', rank: -1, tag: 'Invoice', cls: 'of', html: esc(t.text), sub: t.due < TODAY ? `<span class="pf-neg">due ${esc(fmtDate(t.due))}</span>` : t.due === TODAY ? 'today' : `on ${esc(fmtDate(t.due))}`, acts: `<button class="btn sm primary" data-act="taskdone" data-t="${t.id}">Sent</button>` }; }); }
+/* ---------- client tasks: the relationship, not one candidate ---------- */
+const CLIENT_TASKS = ['Plan an alignment call: search and market', 'Share a market update', 'Review the search: what works, what not', 'Check in on their hiring plans', 'Send a shortlist overview', 'Ask for feedback on our service'];
+const CARE_DAYS = 21;
+function clientLastTouch(c) { const d = [c.lastCall, c.lastUpdate, ...S.tasks.filter(t => t.clientId === c.id && t.done && t.doneOn).map(t => t.doneOn)].filter(isISO).sort(); return d.pop() || ''; }
+function clientCare() { const out = []; for (const c of S.clients || []) { if (!clientOn(c) || (isISO(c.careSnooze) && c.careSnooze > TODAY)) continue; const rs = S.roles.filter(r => r.clientId === c.id && rOn(r)); if (!rs.length) continue;
+    if (S.tasks.some(t => t.clientId === c.id && !t.done)) continue; const since = clientLastTouch(c) || rs.map(r => r.created || r.opened || '').filter(isISO).sort()[0] || ''; if (!since) continue; const n = daysBetween(since, TODAY); if (n < CARE_DAYS) continue;
+    out.push({ c, n, touched: !!clientLastTouch(c) }); } return out.sort((x, y) => (PRI[x.c.priority] ?? 1) - (PRI[y.c.priority] ?? 1) || y.n - x.n); }
 function dayPlan(tm) {
   const live = tm.live, out = invoicePlan(), ivs = a => { const st = stagesFor(a.roleId).filter(x => x.kind === 'interview'); return { n: st.findIndex(x => x.id === stageOf(a).id), last: st.length - 1, label: stageOf(a).label }; };
   const who = a => `<button class="name" data-act="open" data-p="${a.personId}" data-a="${a.id}">${esc(personOf(a).name)}</button>`, ctx = a => `${esc(roleOf(a).title)} · ${esc((clientOf(a) || {}).name || '')}`;
@@ -4091,6 +4114,11 @@ function dayPlan(tm) {
   const byC = (kind, f) => { const m = new Map(); live.filter(a => stageOf(a).kind === kind && (!f || f(a))).forEach(a => { const c = clientOf(a); if (!c) return; if (!m.has(c.id)) m.set(c.id, { c, apps: [] }); m.get(c.id).apps.push(a); }); return [...m.values()]; };
   for (const { c, apps } of byC('cv')) out.push({ cl: c.name, rank: 3, tag: 'CVs ready', cls: 'cv', html: `Introduce ${apps.length} CV${apps.length > 1 ? 's' : ''} to <b>${esc(c.name)}</b>`, sub: apps.map(a => esc(personOf(a).name)).join(', '), acts: `<button class="btn sm primary" data-act="introopen" data-c="${c.id}">Introduce</button>` });
   for (const { c, apps } of byC('review', a => isISO(a.since) && daysBetween(a.since, TODAY) >= 3)) out.push({ cl: c.name, rank: 4, tag: 'Feedback', cls: 'rv', html: `Chase <b>${esc(c.name)}</b> for feedback on ${apps.length} CV${apps.length > 1 ? 's' : ''}`, sub: apps.map(a => `${esc(personOf(a).name)} (${daysBetween(a.since, TODAY)}d)`).join(', '), acts: `<button class="btn sm" data-act="msg" data-a="${apps[0].id}" data-t="clientChase">Ask client</button>` });
+  for (const t of S.tasks.filter(t => t.clientId && !t.done && isISO(t.due) && t.due <= TODAY)) { const c = MC.get(t.clientId); if (!c) continue;
+    out.push({ cl: c.name, rank: 3.5, tag: 'Client', cls: 'clt', html: `${esc(t.text)} · <b>${esc(c.name)}</b>`, sub: t.due < TODAY ? `${daysBetween(t.due, TODAY)} day${daysBetween(t.due, TODAY) === 1 ? '' : 's'} late` : 'Today',
+      acts: `<button class="btn sm quiet" data-act="ctlater" data-t="${t.id}" title="Move it to next week">Next week</button><button class="btn sm primary" data-act="taskdone" data-t="${t.id}">Done</button>` }); }
+  for (const { c, n, touched } of clientCare()) out.push({ cl: c.name, rank: 4.5, tag: 'Client care', cls: 'clt care', html: `${touched ? 'No call with' : 'No alignment call yet with'} <b>${esc(c.name)}</b> ${touched ? `in ${n >= 28 ? Math.floor(n / 7) + ' weeks' : n + ' days'}` : `after ${n >= 28 ? Math.floor(n / 7) + ' weeks' : n + ' days'} on their roles`}`,
+    sub: 'Plan a call to align on the search and the market. It keeps you their advisor, not just a supplier.', acts: `<button class="btn sm quiet" data-act="carehad" data-c="${c.id}" title="You spoke recently: Nimble counts from today">We spoke</button><button class="btn sm quiet" data-act="careno" data-c="${c.id}" title="Ask again in 2 weeks">Not now</button><button class="btn sm primary" data-act="careplan" data-c="${c.id}">Plan the call</button>` });
   const sp = srcPicks();
   for (const { r, h } of sp.yes) { const n = r.srcPlan.n || 3, done = S.apps.filter(a => a.roleId === r.id && a.created === TODAY).length;
     out.push({ cl: (MC.get(r.clientId) || {}).name || '', rank: 5, tag: 'Sourcing', cls: 'src', done: done >= n, html: `Source ${n} candidate${n > 1 ? 's' : ''} for <b>${esc(r.title)}</b>`, sub: `${esc((MC.get(r.clientId) || {}).name || '')} · <b>${Math.min(done, n)} of ${n}</b> added today`, acts: `<button class="btn sm quiet" data-act="matches" data-r="${r.id}">Find matches</button><button class="btn sm primary" data-act="addcand" data-r="${r.id}">Add candidate</button><button class="ib" data-act="srcundo" data-r="${r.id}" title="Not today after all">×</button>` }); }
@@ -4101,7 +4129,7 @@ function dayPlan(tm) {
 /* Today's plan, grouped per client: the client closest to money first, one compact line per thing to do.
    Calm by default: no colour per row, just a small kind label; the first open thing per client stands out. */
 let PLANOPEN = new Set();
-const LANES = [['money', 'Close the money', x => x.cls === 'of'], ['iv', 'Interviews', x => x.cls === 'iv'], ['cl', 'Clients', x => x.cls === 'cv' || x.cls === 'rv'], ['src', 'Sourcing', x => String(x.cls).startsWith('src')]];
+const LANES = [['money', 'Close the money', x => x.cls === 'of'], ['iv', 'Interviews', x => x.cls === 'iv'], ['cl', 'Clients', x => x.cls === 'cv' || x.cls === 'rv' || String(x.cls).startsWith('clt')], ['src', 'Sourcing', x => String(x.cls).startsWith('src')]];
 function planHTML(tm) { const items = dayPlan(tm), open = items.filter(x => !x.done).length;
   const row = x => `<div class="ln-r ${x.done ? 'done' : ''}"><div class="ln-t"><div><span class="ln-tag">${x.done ? '✓ ' : ''}${esc(x.tag)}</span>${x.html}</div><div class="small muted">${x.sub}</div></div><div class="acts">${x.done ? '' : x.acts}</div></div>`;
   const lanes = LANES.map(([k, l, f]) => { const xs = items.filter(f); if (!xs.length) return ''; const op = xs.filter(x => !x.done).length, more = PLANOPEN.has(k);
@@ -4843,7 +4871,7 @@ function pipelineHTML() {
       ${!rOn(role) ? `<div class="glass empty" style="margin-bottom:10px;padding:10px 14px">${clientOn(MC.get(role.clientId)) ? `This role is ${role.status}.` : `${esc(MC.get(role.clientId).name)} is inactive.`} Candidates keep their stage, and nothing from it shows on Today.</div>` : ''}`;
   } else {
     const title = SEL.client ? MC.get(SEL.client).name : SEL.sub ? SEL.sub : SEL.region || 'Everything live';
-    head = `<div class="ptop">${toggle}${showPath ? crumbsHTML() : ''}</div><div class="phead"><div class="ph-l"><h1 class="ptitle">${esc(title)}</h1><div class="ph-meta"><span class="small muted">${apps.length} live processes. Drag a card to move it, right-click for more.</span></div></div><div class="acts ph-acts">${SEL.client && rosterAll().length > 1 ? `<button class="btn quiet" data-act="cmgropen" data-c="${SEL.client}" title="Who runs this client">Client manager: ${esc(firstName(nameOf(clientOwnerId(MC.get(SEL.client)))))}</button>` : ''}${SEL.client ? `<button class="btn" data-act="editclient" data-c="${SEL.client}">Edit client</button><button class="btn" data-act="introopen" data-c="${SEL.client}">Introduce candidates</button><button class="btn" data-act="addrole" data-c="${SEL.client}">Add role</button>` : ''}<button class="btn primary" data-act="addcand">Add candidate</button></div></div>`;
+    head = `<div class="ptop">${toggle}${showPath ? crumbsHTML() : ''}</div><div class="phead"><div class="ph-l"><h1 class="ptitle">${esc(title)}</h1><div class="ph-meta"><span class="small muted">${apps.length} live processes. Drag a card to move it, right-click for more.</span></div></div><div class="acts ph-acts">${SEL.client && rosterAll().length > 1 ? `<button class="btn quiet" data-act="cmgropen" data-c="${SEL.client}" title="Who runs this client">Client manager: ${esc(firstName(nameOf(clientOwnerId(MC.get(SEL.client)))))}</button>` : ''}${SEL.client ? `<button class="btn" data-act="editclient" data-c="${SEL.client}">Edit client</button><button class="btn" data-act="clienttask" data-c="${SEL.client}" title="A task for the relationship: alignment call, market update">+ Client task</button><button class="btn" data-act="introopen" data-c="${SEL.client}">Introduce candidates</button><button class="btn" data-act="addrole" data-c="${SEL.client}">Add role</button>` : ''}<button class="btn primary" data-act="addcand">Add candidate</button></div></div>`;
   }
   const rej = toRejectList(role);
   const closedN = 0;
@@ -4915,7 +4943,7 @@ function taskTile(t, showTrail) {
   return `<div class="tt ${g ? 'm' + g : ''} ${isISO(t.due) && t.due < TODAY ? 'late' : ''}" data-ctx="${a ? 'card' : ''}" data-id="${a ? a.id : ''}">
     <button class="tcheck" data-act="taskdone" data-t="${t.id}" title="${isRejNR(t) ? 'Tick when they did not respond: they go to To be rejected' : 'Done'}${t.auto && +(S.settings.autoRepeat ?? 0) > 0 ? ': it comes back in ' + (S.settings.autoRepeat ?? 0) + ' working days until the candidate moves on' : ''}" aria-label="Mark done"></button>
     <div class="ttm">
-      <div class="ttt">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}">${esc(personOf(a).name)}</button>` : '<span class="tname">General</span>'}${TF.due === 'now' && t.due === TODAY ? '' : dueChip(t)}</div>
+      <div class="ttt">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}">${esc(personOf(a).name)}</button>` : (t.clientId && MC.get(t.clientId) ? `<button class="tname" data-act="goclient" data-c="${t.clientId}">${esc(MC.get(t.clientId).name)}</button><span class="tt-cl">Client</span>` : '<span class="tname">General</span>')}${TF.due === 'now' && t.due === TODAY ? '' : dueChip(t)}</div>
       ${a ? `<button class="tttask tt-msg" data-act="taskmsg" data-t="${t.id}" title="Open the ${esc(TPL[taskTpl(t, a)].label.toLowerCase())} message, ready to send">${esc(ttx(t))}<span class="tt-go">Message →</span></button>` : `<div class="tttask">${esc(ttx(t))}</div>`}
       ${showTrail && a ? linkTrail(a, 'small') : ''}
       ${a ? `<div class="ttmeta">${stageChip(a)}${note ? `<span class="ttnote" title="${esc(note)}">“${esc(note)}”</span>` : ''}</div>` : ''}
@@ -4934,7 +4962,7 @@ function taskTile(t, showTrail) {
 const appOfT = t => S.apps.find(x => x.id === t.appId);
 function byClientHTML(list) {
   const clients = new Map();
-  for (const t of list) { const a = appOfT(t), r = a && roleOf(a), cid = r ? r.clientId : '_gen'; if (!clients.has(cid)) clients.set(cid, new Map()); const roles = clients.get(cid), rid = r ? r.id : '_gen'; if (!roles.has(rid)) roles.set(rid, []); roles.get(rid).push(t); }
+  for (const t of list) { const a = appOfT(t), r = a && roleOf(a), cid = r ? r.clientId : t.clientId && MC.get(t.clientId) ? t.clientId : '_gen'; if (!clients.has(cid)) clients.set(cid, new Map()); const roles = clients.get(cid), rid = r ? r.id : t.clientId ? '_rel' : '_gen'; if (!roles.has(rid)) roles.set(rid, []); roles.get(rid).push(t); }
   const best = ts => Math.min(...ts.map(taskRank)), urgent = ts => ts.map(t => t.due || '9').sort()[0];
   return [...clients.entries()].map(([cid, roles]) => ({ cid, roles: [...roles.entries()], all: [...roles.values()].flat() }))
     .sort((x, y) => (x.cid === '_gen') - (y.cid === '_gen') || best(x.all) - best(y.all) || urgent(x.all).localeCompare(urgent(y.all)))
@@ -4944,7 +4972,7 @@ function byClientHTML(list) {
       return `<section class="tcl glass">
         <header class="tcl-h">${head}<span class="tcl-n">${all.length} task${all.length === 1 ? '' : 's'}${late ? ` · <b class="hotn">${late} late</b>` : ''}</span><button class="btn quiet sm" data-act="taskdoneall" data-ids="${all.map(t => t.id).join(',')}" title="Tick off every task for this client at once">All done</button></header>
         ${roles.sort((x, y) => best(x[1]) - best(y[1])).map(([rid, ts]) => { const r = rid !== '_gen' && MR.get(rid), g = ts[0] ? taskGrade(ts[0]) : '';
-          return `<div class="tro ${g ? 'm' + g : ''}"><div class="tro-h">${g ? `<span class="metal m${g}" title="Grade ${g}">${g}</span>` : ''}${r ? `<button data-act="gorole" data-r="${rid}" title="Open this role in the pipeline">${esc(r.title)}</button>` : '<span>Other</span>'}<span class="tro-n">${ts.length}</span></div>
+          return `<div class="tro ${g ? 'm' + g : ''}"><div class="tro-h">${g ? `<span class="metal m${g}" title="Grade ${g}">${g}</span>` : ''}${r ? `<button data-act="gorole" data-r="${rid}" title="Open this role in the pipeline">${esc(r.title)}</button>` : rid === '_rel' ? '<span class="tro-rel">Relationship</span>' : '<span>Other</span>'}<span class="tro-n">${ts.length}</span></div>
           <div class="ttgrid">${ts.sort(taskSort).map(t => taskTile(t, false)).join('')}</div></div>`; }).join('')}
       </section>`; }).join('');
 }
@@ -7401,7 +7429,7 @@ function clientsHTML() {
     const live = S.apps.filter(a => isLive(a) && roleOf(a).clientId === c.id), val = live.reduce((s, a) => s + weighted(a), 0);
     return `<div class="ccard glass ${clientOn(c) ? '' : 'off'}" data-ctx="client" data-id="${c.id}">
       <div class="chead"><div style="min-width:0"><h3>${esc(c.name)} ${gradeTag(c.priority)}${clientOn(c) ? '' : ' <span class="tag" style="vertical-align:middle">inactive</span>'}</h3><div class="small muted">${live.length} live, ${money(val)} weighted. Update sent ${c.lastUpdate ? rel(c.lastUpdate) : 'never'}.</div></div>
-        <div class="acts"><button class="btn primary" data-act="clientupd" data-c="${c.id}" ${live.length ? '' : 'disabled'}>Write update</button><button class="btn" data-act="addrole" data-c="${c.id}">Add role</button><button class="btn" data-act="bdcrm" data-c="${c.id}" title="Contacts, opportunities, fees and history">CRM</button><button class="btn" data-act="editclient" data-c="${c.id}">Edit</button></div></div>
+        <div class="acts"><button class="btn primary" data-act="clientupd" data-c="${c.id}" ${live.length ? '' : 'disabled'}>Write update</button><button class="btn" data-act="clienttask" data-c="${c.id}" title="A task for the relationship: alignment call, market update">+ Client task</button><button class="btn" data-act="addrole" data-c="${c.id}">Add role</button><button class="btn" data-act="bdcrm" data-c="${c.id}" title="Contacts, opportunities, fees and history">CRM</button><button class="btn" data-act="editclient" data-c="${c.id}">Edit</button></div></div>
       <div class="fgrid" style="grid-template-columns:1fr 110px"><label class="field">Main contact<input value="${esc(c.contact || '')}" placeholder="Name of your contact" data-bind="client|${c.id}|contact|text"></label>
       <label class="field">Grade<select data-bind="client|${c.id}|priority|text">${['A', 'B', 'C'].map(g => `<option ${c.priority === g ? 'selected' : ''}>${g}</option>`).join('')}</select></label></div>
       <div class="croles">${roles.map(r => { const h = roleHealth(r); return `<div class="crole" data-ctx="role" data-id="${r.id}">
@@ -7824,12 +7852,13 @@ function modalHTML() {
   } else if (m.kind === 'task') {
     const a = m.a && S.apps.find(x => x.id === m.a);
     const quick = [['Today', 0], ['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7]].map(([l, n]) => [l + chipDay(n), dueIn(n)]);
-    inner = `<h3>${a ? `Task for ${esc(personOf(a).name)}` : 'Add task'}</h3>${a ? `<p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. It shows on Today when it's due, and on the card until then.</p>` : ''}
-      <div class="small muted" style="margin-bottom:6px">Quick tasks</div><div class="chips presets" style="margin-bottom:12px">${S.settings.taskPresets.map(t => `<span class="preset"><button data-act="tasktext" data-v="${esc(t)}">${esc(t)}</button><button class="px" data-act="presetdel" data-v="${esc(t)}" title="Remove this quick task" aria-label="Remove ${esc(t)}">×</button></span>`).join('')}<button class="padd" data-act="presetadd" title="Type a task below, then click to keep it here">+ Save typed task as quick task</button></div>
+    const mc = !a && (m.pick || []).find(x => x.t === 'cl'), mcl = mc && MC.get(mc.id);
+    inner = `<h3>${a ? `Task for ${esc(personOf(a).name)}` : mcl && (m.pick || []).length === 1 ? `Client task for ${esc(mcl.name)}` : 'Add task'}</h3>${mcl ? `<p class="small muted" style="margin-top:-6px">For the relationship, not one candidate: aligning on the search, sharing the market, being their advisor.</p><div class="small muted" style="margin-bottom:6px">Client tasks</div><div class="chips presets" style="margin-bottom:12px">${CLIENT_TASKS.map(t => `<span class="preset"><button data-act="tasktext" data-v="${esc(t)}">${esc(t)}</button></span>`).join('')}</div>` : ''}${a ? `<p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. It shows on Today when it's due, and on the card until then.</p>` : ''}
+      ${mcl ? '' : `<div class="small muted" style="margin-bottom:6px">Quick tasks</div>`}<div class="chips presets" style="margin-bottom:12px;${mcl ? 'display:none' : ''}">${S.settings.taskPresets.map(t => `<span class="preset"><button data-act="tasktext" data-v="${esc(t)}">${esc(t)}</button><button class="px" data-act="presetdel" data-v="${esc(t)}" title="Remove this quick task" aria-label="Remove ${esc(t)}">×</button></span>`).join('')}<button class="padd" data-act="presetadd" title="Type a task below, then click to keep it here">+ Save typed task as quick task</button></div>
       <label class="field">What<input id="tk_text" value="${esc(m.text || '')}" placeholder="e.g. Call about the offer" autofocus></label>
       <div class="field" style="margin-top:10px">When<div class="chips">${quick.map(([l, d]) => `<button class="${m.due === d ? 'on' : ''}" data-act="taskdue" data-v="${d}">${l}</button>`).join('')}<input type="date" class="inp" style="width:auto" id="tk_due" value="${m.due || ''}"></div></div>
       ${a ? '' : `<div class="field" style="margin-top:10px">About <span class="muted">(optional: pick as many candidates, contacts, companies or opportunities as you like, each gets the task)</span>
-        <div class="tkp">${(m.pick || []).map((x, i) => { const it = tkItem(x); return it ? `<span class="tkchip"><i>${esc(it.k)}</i>${esc(it.l)}<button data-act="tkunpick" data-i="${i}" aria-label="Remove">×</button></span>` : ''; }).join('')}<input id="tk_q" class="inp" autocomplete="off" placeholder="${(m.pick || []).length ? 'Add more…' : 'Type a name: candidate, contact, company…'}" value="${esc(m.q || '')}"></div><div id="tk_res" class="tkres">${tkResHTML(m)}</div></div>`}
+        <div class="tkp">${(m.pick || []).map((x, i) => { const it = tkItem(x); return it ? `<span class="tkchip"><i>${esc(it.k)}</i>${esc(it.l)}<button data-act="tkunpick" data-i="${i}" aria-label="Remove">×</button></span>` : ''; }).join('')}<input id="tk_q" class="inp" autocomplete="off" placeholder="${(m.pick || []).length ? 'Add more…' : 'Type a name: client, candidate, contact, company…'}" value="${esc(m.q || '')}"></div><div id="tk_res" class="tkres">${tkResHTML(m)}</div></div>`}
       ${rosterAll().length > 1 ? `<label class="field" style="margin-top:10px">For${ownerSelect('tk_for', m.forId || myUid())}</label>` : ''}
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="savetask">${(m.pick || []).length > 1 ? `Add ${m.pick.length} tasks` : 'Add task'}</button></div>`;
   } else if (m.kind === 'hok') { const ok = (HOK || {})[m.r] || {}, u = m.until || ok.until || dueIn(7);
@@ -8545,7 +8574,7 @@ function recUpdHTML_old(a) { const dn = RUDUE[a.id] ?? 2;
     <div class="acts" style="justify-content:flex-start;margin-top:8px"><button class="btn primary sm" data-act="recsave" data-a="${a.id}">Save</button></div></div>`; }
 /* tick a task off; automatic tasks come back every N working days until the candidate moves on or is closed */
 function doneTask(t) {
-  if (!t || t.done) return null; t.done = true; t.doneOn = TODAY; const a = appById(t.appId); if (a) addLog(a, 'contact', t.text);
+  if (!t || t.done) return null; t.done = true; t.doneOn = TODAY; const a = appById(t.appId); if (a) addLog(a, 'contact', t.text); if (t.clientId) { const c = MC.get(t.clientId); if (c) c.lastCall = TODAY; }
   const rep = +(S.settings.autoRepeat ?? 0);
   if (t.auto && a && a.outcome === 'active' && rep > 0 && String(t.auto).split('@')[0] === stageOf(a).id && !S.tasks.some(x => x.appId === a.id && x.auto === t.auto && !x.done)) {
     const due = addWorkdays(TODAY, rep); S.tasks.push({ id: uid('t'), appId: a.id, text: t.text, due, done: false, auto: t.auto, created: TODAY, repeat: true }); return due;
@@ -8779,6 +8808,7 @@ const ACT = {
     const text = document.getElementById('tk_text').value.trim() || 'Follow up', due = document.getElementById('tk_due').value || null;
     if (!MODAL.a && (MODAL.pick || []).length) { const fr0 = document.getElementById('tk_for'), to = fr0 && fr0.value && fr0.value !== myUid() ? fr0.value : null; snapshot(); let n = 0;
       for (const x of MODAL.pick) { const it = tkItem(x); if (!it) continue; n++;
+        if (x.t === 'cl' && !to) { S.tasks.push({ id: uid('t'), appId: null, clientId: x.id, kind: 'client', text, due, done: false, created: TODAY }); continue; }
         if (x.t === 'app') { const a = appById(x.id); if (to) { pushNotice(to, a, `${S.settings.userName || 'Your colleague'} gave you a task for ${personOf(a).name}`, { text, due: due || TODAY, auto: true }, 'task'); addLog(a, 'system', `Task for ${nameOf(to)}: ${text}`); } else S.tasks.push({ id: uid('t'), appId: a.id, text, due, done: false, created: TODAY }); continue; }
         if (to) { pushTaskNotice(to, text, due, it.l + (it.sub ? ' (' + it.sub + ')' : '')); continue; }
         const [aid, cid] = x.t === 'co' ? x.id.split(':') : [x.t === 'acc' ? x.id : (dealById(x.id) || {}).accountId, ''];
@@ -9357,6 +9387,11 @@ const ACT = {
     syncAutoTasks(a); MODAL = null; commit(); toast(d ? `${a.nextLabel || 'Saved'}: ${DOW[new Date(d + 'T12:00:00').getDay()]} ${fmtDate(d)}${a.nextTime ? ' at ' + a.nextTime : ''}${tk}` : 'Saved', true);
   },
   editrole: el => { CTX = null; MODAL = { kind: 'editrole', r: el.dataset.r }; render(); },
+  careplan: el => { const c = MC.get(el.dataset.c); if (!c) return; snapshot(); S.tasks.push({ id: uid('t'), appId: null, clientId: c.id, kind: 'client', text: 'Plan an alignment call: search and market', due: TODAY, done: false, created: TODAY }); commit(); toast(`Client task added for ${c.name}`, true); },
+  carehad: el => { const c = MC.get(el.dataset.c); if (!c) return; snapshot(); c.lastCall = TODAY; commit(); toast(`Noted: you spoke with ${c.name} today`); },
+  careno: el => { const c = MC.get(el.dataset.c); if (!c) return; snapshot(); c.careSnooze = addDays(TODAY, 14); commit(); toast('Nimble asks again in 2 weeks'); },
+  ctlater: el => { const t = S.tasks.find(x => x.id === el.dataset.t); if (!t) return; snapshot(); t.due = addDays(TODAY, 7); commit(); toast('Moved to next week'); },
+  clienttask: el => { CTX = null; MODAL = { kind: 'task', a: null, text: '', due: addDays(TODAY, 1), pick: [{ t: 'cl', id: el.dataset.c }] }; render(); setTimeout(() => { const i = document.getElementById('tk_text'); i && i.focus(); }); },
   editclient: el => { CTX = null; MODAL = { kind: 'editclient', c: el.dataset.c }; render(); },
   saveeditrole: el => {
     const r = MR.get(el.dataset.r), v = id => document.getElementById(id).value.trim();
@@ -11319,20 +11354,20 @@ function contactPanelHTML(k) {
   return `<div class="scrim" data-act="bdclose"></div><aside class="drawer bdpanel" role="dialog" aria-label="${esc(c.name)}">
     <div class="bp-h"><div style="min-width:0"><div class="trail"><button data-act="bdacc" data-id="${a.id}">${esc(a.name)}</button><i>›</i><span>contact</span></div><h2 style="margin-top:4px">${esc(c.name || 'Contact')}${c.inactive ? ' <span class="chip" style="vertical-align:middle">Inactive</span>' : ''}</h2><div class="sub">${esc(c.title || '')}${c.title ? ' at ' : ''}<button class="co-link" data-act="bdacc" data-id="${a.id}" title="Open ${esc(a.name)}">${esc(a.name)} ↗</button>${(c.location || (c.profile || {}).location) ? ' · ' + esc(c.location || (c.profile || {}).location) : ''}</div>${(p => p.length ? `<div class="small muted" style="margin-top:3px">Before: ${p.map(x => `${x.accId && accById(x.accId) ? `<button class="co-link" data-act="bdacc" data-id="${x.accId}">${esc(x.acc)}</button>` : esc(x.acc)}${x.until ? ` (until ${fmtDate(x.until)})` : ''}`).join(', ')}</div>` : '')(coPast(c))}</div><button class="btn quiet" data-act="bdclose">Close</button></div>
     <div class="bp-acts">${(od => od ? `<button class="btn sm ai-btn" data-act="aiopen" data-k="co" data-id="${od.id}" data-co="${c.id}">${ICO_AI}Ask AI</button>` : '')(opps.find(d => d.outcome === 'open'))}${c.inactive ? `<span class="small muted">Inactive since ${fmtDate(c.inactive)}. Hidden from opportunities and tasks.</span>` : ''}<button class="btn sm ${c.inactive ? 'primary' : ''}" data-act="coinactive" data-k="${k}">${c.inactive ? 'Make active again' : 'Make inactive'}</button><button class="btn sm quiet danger" data-act="codelask" data-k="${k}">Delete contact</button></div>
-    ${(ts => true ? `<div class="dproc"><div class="dbh">Where you are<button class="btn sm" style="margin-left:auto" data-act="cotask" data-k="${k}">+ Add task</button></div><div class="cr-u" style="padding:2px 6px 6px"><span class="cr-k">Last</span>${(l => l ? `<span>${esc(ltx(l))} <span class="muted">· ${fmtDate(l.date)}</span></span>` : '<span class="muted">nothing yet</span>')(coLast(c))}</div>${ts.map(t => bdTaskRow(t, false, true, true)).join('') || '<div class="small muted" style="padding:4px 6px">No next step.</div>'}</div>` : '')(coTasks(c.id))}
-    ${(os => `<div class="dproc"><div class="dbh">Update</div><div class="coupd" style="margin-top:0">
+    ${(ts => true ? `<div class="cp-grid"><div class="dproc t-todo cp-where"><div class="dbh"><span class="dico">${ICO_DTODO}</span>Where you are<button class="btn sm" style="margin-left:auto" data-act="cotask" data-k="${k}">+ Add task</button></div><div class="cr-u" style="padding:2px 6px 6px"><span class="cr-k">Last</span>${(l => l ? `<span>${esc(ltx(l))} <span class="muted">· ${fmtDate(l.date)}</span></span>` : '<span class="muted">nothing yet</span>')(coLast(c))}</div>${ts.map(t => bdTaskRow(t, false, true, true)).join('') || '<div class="small muted" style="padding:4px 6px">No next step.</div>'}</div>` : '')(coTasks(c.id))}
+    ${(os => `<div class="dproc t-upd cp-upd"><div class="dbh"><span class="dico">${ICO_DUPD}</span>Update</div><div class="coupd" style="margin-top:0">
       ${os.length > 1 ? `<label class="field" style="margin-bottom:8px">For opportunity<select class="inp" id="cp_opp_${c.id}">${os.map(d => `<option value="${d.id}">${esc(d.title || 'Opportunity')} · ${esc(dealStage(d).label)}</option>`).join('')}<option value="_new">+ Start a new opportunity</option></select></label>` : os.length ? `<input type="hidden" id="cp_opp_${c.id}" value="${os[0].id}"><div class="small muted" style="margin-bottom:6px">For ${esc(os[0].title || 'the opportunity')} · ${esc(dealStage(os[0]).label)}</div>` : `<input type="hidden" id="cp_opp_${c.id}" value="_new"><div class="small muted" style="margin-bottom:6px">No open opportunity with ${esc(firstName(c.name || ''))} yet. Saving starts one at ${esc(a.name)}, so the next step lands in your tasks.</div>`}
       <div class="ux2 u3"><div class="u3-phase">${BD_PH_LBL[bdPhaseOf(os[0] || null, c)]} phase</div><div class="u3-pair">${u3Step(1, 'What happened', bdChipsHTML('cp', c.id, FLOWU['cp' + c.id] || '', `cp_u_${c.id}`))}
       ${u3Step(2, "What's next", `<div class="chips nxopts" id="cp_nxo_${c.id}">${flowNxHTML('cp', c.id, flowNext(FLOWU['cp' + c.id] || '', c, os[0] || null), FLOWN['cp' + c.id] || '')}</div><div class="small cu-hint" id="cp_hint_${c.id}">${esc(flowNext(FLOWU['cp' + c.id] || '', c, os[0] || null).hint || '')}</div>${flowNdetHTML('cp', c.id, FLOWN['cp' + c.id] || '')}${u3Other(`cp_n_${c.id}`, 'Type your own next step')}`)}</div>
       ${bdChipsHTML('cp', c.id, FLOWU['cp' + c.id] || '', 'more')}
       ${u3Step(3, 'When', `<div class="chips u3-due">${CO_DUE_S.map(([n, l]) => `<button class="qchip ${n === 2 ? 'on' : ''}" data-act="cpdue" data-c="${c.id}" data-n="${n}">${l}${chipDay(n)}</button>`).join('')}<input type="date" class="inp cu-date" id="cp_dt_${c.id}" min="${TODAY}" title="Pick a date"></div><span class="u3-dl" id="cp_dl_${c.id}">${dueLabel(dueOf(2))}</span>`)}
       <div class="u3-foot"><button class="btn primary" data-act="cpsave" data-k="${k}">Save</button></div></div></div></div>`)(opps.filter(d => d.outcome === 'open' && !isPaused(d, c.id)))}
-    <div class="dproc"><div class="dbh">Details</div><label class="field" style="margin:0 0 8px">Company <span class="small muted">(changed jobs? pick the new company: the history stays with the contact)</span><select class="inp" data-act-change="coacc" data-k="${k}">${S.accounts.filter(x => isBD(x) || x.status === 'client' || x.id === a.id).sort((x, y) => x.name.localeCompare(y.name)).map(x => `<option value="${x.id}" ${x.id === a.id ? 'selected' : ''}>${esc(x.name)}${x.market ? ' · ' + esc(x.market) : ''}</option>`).join('')}</select></label>${contactCardHTML(a, c, false)}</div>
-    <div class="dproc"><div class="dbh">Opportunities <button class="btn sm" style="margin-left:auto" data-act="bdadddeal" data-acc="${a.id}" data-co="${c.id}">+ New opportunity</button></div>
+    <div class="dproc t-prof cp-det"><div class="dbh"><span class="dico">${ICO_PROF}</span>Details</div><label class="field" style="margin:0 0 8px">Company <span class="small muted">(changed jobs? pick the new company: the history stays with the contact)</span><select class="inp" data-act-change="coacc" data-k="${k}">${S.accounts.filter(x => isBD(x) || x.status === 'client' || x.id === a.id).sort((x, y) => x.name.localeCompare(y.name)).map(x => `<option value="${x.id}" ${x.id === a.id ? 'selected' : ''}>${esc(x.name)}${x.market ? ' · ' + esc(x.market) : ''}</option>`).join('')}</select></label>${contactCardHTML(a, c, false)}</div>
+    <div class="dproc t-ang cp-opp"><div class="dbh"><span class="dico">${ICO_ANG}</span>Opportunities <button class="btn sm" style="margin-left:auto" data-act="bdadddeal" data-acc="${a.id}" data-co="${c.id}">+ New opportunity</button></div>
       ${opps.map(d => `<button class="bp-deal ${d.outcome}" data-act="bddeal" data-id="${d.id}" data-ctx="bdopp"><span><b>${esc(d.title || 'Opportunity')}</b></span><span>${d.outcome === 'open' ? `<span class="chip">${esc(dealStage(d).label)}</span>${nextChip(d)}` : `<span class="chip">${esc(outLabel(d))}</span>`}</span></button>`).join('') || '<div class="small muted">No opportunities with this contact yet.</div>'}</div>
-    <div class="dproc"><div class="dbh">Notes and activity</div>
+    <div class="dproc t-act cp-log"><div class="dbh"><span class="dico">${ICO_DACT}</span>Notes and activity</div>
       <div class="dnote"><input class="inp" id="cn_${c.id}" placeholder="Log a call, message or note with ${esc(firstName(c.name || ''))}"><button class="btn" data-act="conote" data-k="${k}">Save</button></div>
-      <div class="dlog">${log.map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${l.src ? `<b class="muted">${esc(l.src)}:</b> ` : ''}${esc(ltx(l))}${!l.src && l.id ? ` <button class="cr-ed" data-act="editlog" data-k="${k}" data-l="${l.id}" title="Edit">✎</button>` : ''}</span></div>`).join('') || '<div class="small muted">Nothing logged yet.</div>'}</div></div></aside>`;
+      <div class="dlog">${log.map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${l.src ? `<b class="muted">${esc(l.src)}:</b> ` : ''}${esc(ltx(l))}${!l.src && l.id ? ` <button class="cr-ed" data-act="editlog" data-k="${k}" data-l="${l.id}" title="Edit">✎</button>` : ''}</span></div>`).join('') || '<div class="small muted">Nothing logged yet.</div>'}</div></div></div></aside>`;
 }
 /* ---------- Accounts (client CRM) ---------- */
 function accountsHTML() {
