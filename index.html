@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mdakdZzDa71H81AWVanLZYlJfkhbLzLlS0WlcwHR02s=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aNFfbmBlY73O9NSiagOm8hfg8xP2zMVPyKI8VRTxvxQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2612,6 +2612,43 @@ main .col:not(.slim)>.ch .t{font-size:12.5px!important;font-weight:700!important
 /* role header: status, grade and fee sit with the facts, not floating in the middle */
 .phead.ph2 .ph-line .mini{margin-left:6px!important;padding-left:10px;border-left:1px solid color-mix(in srgb,var(--ink) 14%,transparent)}
 .qchip.q-no{border-style:dashed}
+
+/* ---------- pop-ups: one format everywhere ----------
+   header (title + one line), then the parts as calm tiles, then one footer bar with the buttons */
+.modal{padding:22px 24px 0!important}
+.modal>h3{font-size:19px!important;margin:0 0 4px!important;line-height:1.25}
+.modal>h3+p.small,.modal>h3+.small.muted,.modal>h3+p{margin:0 0 16px!important;color:var(--muted)}
+.modal .field{display:grid;gap:5px;margin:0 0 12px}
+.modal .field>span:first-child,.modal label.field{font-size:12.5px;font-weight:650;color:var(--ink)}
+.modal label.field>.muted,.modal .field .muted{font-weight:450}
+.modal .field .inp,.modal .field input:not([type=checkbox]):not([type=radio]),.modal .field select,.modal .field textarea{font-weight:450;font-size:14px}
+.modal .fgrid{gap:12px!important;margin-bottom:2px}
+.modal .acts:last-child{position:sticky;bottom:0;margin:12px -24px 0!important;padding:14px 24px 18px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:inherit;display:flex;justify-content:flex-end;gap:8px;z-index:2;border-radius:0 0 20px 20px;-webkit-backdrop-filter:var(--blur,blur(14px));backdrop-filter:var(--blur,blur(14px))}
+.modal .acts:last-child .btn.primary{min-width:96px}
+.modal .acts:last-child>.btn:first-child:not(.primary){margin-right:auto}
+/* tiles, like the parts of the candidate card */
+.modal .mt,.modal .iv-step{border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-radius:14px;padding:14px 16px 4px;margin:0 0 12px;background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.modal .mt-h,.modal .iv-step>.ib-sh{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;margin:0 0 12px!important;padding:0!important;border:0!important}
+.modal .iv-step .calhow-g{margin-bottom:12px}
+.modal .iv-step>.ux-link{display:inline-block;margin:2px 0 6px}
+.modal .iv-step>.small.muted{margin-bottom:10px}
+.modal .iv-step .cal-skip{display:flex;gap:6px;align-items:center;margin:0 0 12px}
+.modal .chips{margin-bottom:12px}
+
+.modal .fgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:700px){.modal .fgrid.three{grid-template-columns:1fr!important}}
+/* pipeline phases: readable on any wallpaper, the photo still shows around them */
+.board .phg-h{display:flex!important;align-items:center;gap:10px;border-bottom:0!important;padding:0!important;margin:0 0 8px!important}
+.board .phg-h::before{content:attr(data-l);display:none}
+.board .phg-h{color:transparent}
+.board .phg-h>span.phn{color:var(--ink);font-size:15px;font-weight:800;padding:4px 14px;border-radius:99px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 4px rgba(20,30,50,.12);white-space:nowrap}
+:root[data-theme=glass-dark] .board .phg-h>span.phn,:root[data-theme=night] .board .phg-h>span.phn{background:rgba(20,26,40,.75);color:#eef2f7}
+.board .phg-h::after{content:""!important;display:block!important;flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.65)!important;box-shadow:0 1px 2px rgba(20,30,50,.15)}
+:root[data-theme=glass-dark] .board .phg-h::after,:root[data-theme=night] .board .phg-h::after{background:rgba(20,26,40,.6)!important}
+
+.modal .mt-h .u3-n,.modal .iv-step .u3-n{flex:none;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--cl) 16%,transparent);color:var(--cl);border:0}
+.modal .fgrid{align-items:start!important}
+.modal .fgrid .field input{height:38px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -2634,7 +2671,7 @@ main .col:not(.slim)>.ch .t{font-size:12.5px!important;font-weight:700!important
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:3239b6a43a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:b777f7256e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3842,7 +3879,7 @@ function secDecorate() { try { document.body.classList.toggle('sp-bd', !!(S && S
 const PIPE_PH = { source: 'Sourcing', screen: 'Sourcing', cvwait: 'Sourcing', cv: 'Sourcing', review: 'Intro', interview: 'Interviews', offer: 'Close', placed: 'Close' };
 function pipePhases(cols, html) { const out = []; let cur = null;
   cols.forEach((c, i) => { const ph = PIPE_PH[c.kind] || (cur ? cur.ph : 'Sourcing'); if (!cur || cur.ph !== ph) out.push(cur = { ph, h: [], full: 0 }); cur.h.push(html[i]); if (!/class="col slim/.test(html[i])) cur.full++; });
-  return out.map(g => `<div class="phg" style="flex:${g.full || 0} 1 ${g.full ? 0 : 'auto'}"><div class="phg-h">${g.ph}</div><div class="phg-c">${g.h.join('')}</div></div>`).join(''); }
+  return out.map(g => `<div class="phg" style="flex:${g.full || 0} 1 ${g.full ? 0 : 'auto'}"><div class="phg-h"><span class="phn">${g.ph}</span></div><div class="phg-c">${g.h.join('')}</div></div>`).join(''); }
 function cvvKeep() { if (!CVV_NODE || !MODAL || MODAL.kind !== 'cvview' || MODAL.busy) return; const b = document.getElementById('cvv-doc'); if (b && CVV_NODE.parentNode !== b) b.appendChild(CVV_NODE); }
 async function cvView(pid) { const p = MP.get(pid); if (!p) return; let f = null; try { f = await kvGet('cv:' + pid); } catch (e) { }
   CVV_NODE = document.createElement('div'); CVV_NODE.className = 'cvv-pages'; MODAL = { kind: 'cvview', p: pid, has: !!f, name: (f && f.name) || (p.cv || {}).name || 'CV', type: (f && f.type) || (p.cv || {}).type || '', busy: !!f }; render();
@@ -5644,12 +5681,12 @@ function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
         : x ? (x.email ? `<span class="small muted ivr-e">${esc(x.email)}</span>` : `<input class="inp" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email of ${esc(firstName(x.name))}">`) : ''}
       ${rows.length > 1 ? `<button class="ib" data-act="askwdel" data-i="${i}" title="Remove">×</button>` : ''}</div>`; };
   const chaseSel = () => { const dflt = autoRules().interview.days, cur = a.chaseDays ?? dflt; return `<label class="field" style="margin-top:10px">Chase the client for feedback<select class="inp" id="ask_ch">${[[1, 'The workday after'], [2, '2 workdays after'], [3, '3 workdays after'], [5, 'A week after'], [-1, "Don't remind me"]].map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}${v === dflt ? ' (usual)' : ''}</option>`).join('')}</select></label>`; };
-  const step = (n, t, body) => `<div class="iv-step"><div class="ib-sh"><span class="u3-n">${n}</span>${t}</div>${body}</div>`;
+  const step = (n, t, body) => `<div class="iv-step mt"><div class="ib-sh mt-h"><span class="u3-n">${n}</span>${t}</div>${body}</div>`;
   const opt = (act, v, on, t, d) => `<button type="button" class="calhow-o ${on ? 'on' : ''}" data-act="${act}" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
   const who = ivAvailWho(a), whoCur = m.aw || who[0].id;
   const dVal = m.d ?? (m.change ? a.nextInterview || '' : a.nextInterview && a.nextInterview >= TODAY ? a.nextInterview : ''), tVal = m.t ?? (a.nextTime || '');
   const s1 = step(1, 'When?', `${fixed ? '' : `<div class="calhow-g">${opt('ivwhen', 'date', when === 'date', 'Date and time are agreed', 'Fill them in below and send the invite.')}${opt('ivwhen', 'avail', when === 'avail', 'Not agreed yet', `Someone gets ${fn}'s availability first. You plan it here once it's agreed.`)}</div>`}
-    ${when === 'avail' ? `<div class="fgrid"><label class="field">Who gets ${fn}'s availability?<select class="inp" id="ask_aw">${who.map(x => `<option value="${esc(x.id)}" ${x.id === whoCur ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label><label class="field">By when?<input type="date" id="ask_ad" value="${esc(m.ad || TODAY)}"></label></div>`
+    ${when === 'avail' ? `<div class="fgrid"><label class="field">Who gets ${fn}'s availability?<select class="inp" id="ask_aw">${who.map(x => `<option value="${esc(x.id)}" ${x.id === whoCur ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label><label class="field">By when?<input type="date" id="ask_ad" value="${esc(m.ad || TODAY)}"></label></div><label class="field">Note with the task <span class="muted">(optional)</span><input class="inp" id="ask_an" value="${esc(m.an || '')}" placeholder="e.g. Get availability for the next 2 weeks, mornings work best for the client"></label>`
       : `<div class="chips" style="margin-bottom:10px">${[['Today', TODAY], ['Tomorrow', dueIn(1)], ['In 2 days', dueIn(2)], ['In 3 days', dueIn(3)], ['Next week', addDays(TODAY, 7)]].map(([l, d]) => `<button data-act="askquick" data-v="${d}">${l} <small class="cd">${DOW[new Date(d + 'T12:00:00').getDay()]} ${+d.slice(8)}</small></button>`).join('')}</div>
       <div class="fgrid"><label class="field">Date<input type="date" id="ask_d" value="${esc(dVal)}"></label><label class="field">Time<input type="time" id="ask_t" value="${esc(tVal)}"></label></div>`}`);
   const s2 = step(2, `Who interviews ${fn}?`, `<div class="ivrs">${rows.map(rowH).join('')}</div><button class="ux-link" data-act="askwadd">+ Add another interviewer</button><div class="small muted">New interviewers are saved as contacts at ${esc(cl.name || 'the client')}.</div>`);
@@ -5678,7 +5715,7 @@ function ivSaveWith(a) { const m = MODAL; ivRowsRead(m); const ws = ivPeople(m, 
   if (ws.length) addLog(a, 'system', `Interviewers: ${ws.map(w => w.name + (w.title ? ' (' + w.title + ')' : '')).join(', ')}${m.cinv ? '; the client sends the invite' : ''}`);
   if (added) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `Added ${added} new contact${added === 1 ? '' : 's'} to ${cl.name}`; return { ws, fx }; }
 function ivAvailSave(a) { const m = MODAL, { ws } = ivSaveWith(a), who = (document.getElementById('ask_aw') || {}).value || realUid(), due = (document.getElementById('ask_ad') || {}).value || TODAY, pn = personOf(a).name, lbl = (m.label || stageOf(a).label).toLowerCase();
-  const txt = `Get availability from ${pn} for the ${lbl}${ws.length ? ' with ' + ws.map(w => firstName(w.name)).join(', ') : ''}`; a.nextLabel = m.label || a.nextLabel || '';
+  const note = ((document.getElementById('ask_an') || {}).value || '').trim(), txt = `Get availability from ${pn} for the ${lbl}${ws.length ? ' with ' + ws.map(w => firstName(w.name)).join(', ') : ''}${note ? ': ' + note : ''}`; a.nextLabel = m.label || a.nextLabel || '';
   if (who === myUid() || who === realUid()) { S.tasks.push({ id: uid('t'), appId: a.id, text: txt, due, done: false, created: TODAY }); AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `Task: get ${firstName(pn)}'s availability, ${fmtDate(due)}`; }
   else { pushNotice(who, a, `${firstName(realName())} asks you to get ${firstName(pn)}'s availability for the ${lbl} (${roleName(a)})`, { text: txt, due }, 'avail'); S.tasks.push({ id: uid('t'), appId: a.id, text: txt, due, done: true, doneOn: TODAY, created: TODAY, sentTo: who }); addLog(a, 'system', `Get availability: task sent to ${nameOf(who)}, ${fmtDate(due)}`); AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `Task sent to ${firstName(nameOf(who))}: get ${firstName(pn)}'s availability`; }
   if (m.task) { const t = S.tasks.find(x => x.id === m.task); if (t && !t.done && !/^plan /i.test(t.text || '')) { t.done = true; t.doneOn = TODAY; } }
@@ -8689,14 +8726,14 @@ const recFlowHit = v => { for (const k in REC_FLOW) { const h = REC_FLOW[k].find
 const OFFER_RE = /offer made|written offer sent|offer (sent|extended)/i;
 const OFFER_F = [['base', 'Base salary incl. holiday allowance', 'Total gross per year, e.g. €92,000'], ['bonus', 'Bonus', 'e.g. 15% target'], ['other', 'Equity, benefits, car, other', 'e.g. share plan, lease car, 28 days off'], ['notice', 'Their notice period', 'e.g. 1 month']];
 const offerLine = o => o ? [o.base, o.bonus && 'bonus ' + o.bonus, o.other, o.start && 'start ' + fmtDate(o.start), o.by && 'answer by ' + fmtDate(o.by)].filter(Boolean).join(' · ') : '';
-function offerDetHTML(m) { const a = appById(m.a); if (!a) { MODAL = null; return ''; } const o = a.offer || {}, fn = esc(firstName(personOf(a).name));
-  return `<h3>${fn}'s offer</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. Fill in what is on the table${m.fresh ? ' now the offer is out' : ''}; it shows on ${fn}'s card and fills in the placement later.</p>
-    <div class="fgrid">${OFFER_F.slice(0, 1).map(([k, l, ph]) => `<label class="field">${l}<input id="of_${k}" value="${esc(o[k] || '')}" placeholder="${esc(ph)}"><span class="small muted">Total gross compensation per year. The fee is calculated on this${(clientOf(a) || {}).feePct ? ` (${clientOf(a).feePct}%)` : ''}.</span></label>`).join('')}
-      <label class="field">Start date<input type="date" id="of_start" value="${esc(o.start || a.startDate || '')}"></label>
-      ${OFFER_F.slice(1).map(([k, l, ph]) => `<label class="field ${k === 'other' ? 'wide' : ''}">${l}<input id="of_${k}" value="${esc(o[k] || (k === 'notice' ? a.notice || '' : ''))}" placeholder="${esc(ph)}"></label>`).join('')}
-      <label class="field">Answer expected by<input type="date" id="of_by" value="${esc(o.by || '')}" min="${TODAY}"></label>
-      <label class="field wide">Notes<textarea id="of_notes" rows="2" placeholder="Conditions, what the candidate thinks of it, counter-offer risk">${esc(o.notes || '')}</textarea></label></div>
-    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.fresh ? 'Later' : 'Cancel'}</button><button class="btn primary" data-act="offsave">Save offer</button></div>`; }
+function offerDetHTML(m) { const a = appById(m.a); if (!a) { MODAL = null; return ''; } const o = a.offer || {}, fn = esc(firstName(personOf(a).name)), F = k => OFFER_F.find(x => x[0] === k) || [k, k, ''];
+  const inp = (k, extra) => { const [, l, ph] = F(k); return `<label class="field">${l}<input id="of_${k}" value="${esc(o[k] || (k === 'notice' ? a.notice || '' : ''))}" placeholder="${esc(ph)}">${extra || ''}</label>`; };
+  const tile = (n, t, body) => `<div class="mt"><div class="mt-h"><span class="u3-n">${n}</span>${t}</div>${body}</div>`;
+  return `<h3>${fn}'s offer</h3><p class="small muted">${esc(roleName(a))}. Fill in what is on the table${m.fresh ? ' now the offer is out' : ''}; it shows on ${fn}'s card and fills in the placement later.</p>
+    ${tile(1, 'The package', `<div class="fgrid">${inp('base', `<span class="small muted">Total gross per year. The fee is calculated on this${(clientOf(a) || {}).feePct ? ` (${clientOf(a).feePct}%)` : ''}.</span>`)}${inp('bonus')}</div>${inp('other')}`)}
+    ${tile(2, 'Timing', `<div class="fgrid three"><label class="field">Start date<input type="date" id="of_start" value="${esc(o.start || a.startDate || '')}"></label>${inp('notice')}<label class="field">Answer expected by<input type="date" id="of_by" value="${esc(o.by || '')}" min="${TODAY}"></label></div>`)}
+    ${tile(3, 'Notes', `<label class="field"><textarea id="of_notes" rows="2" placeholder="Conditions, what the candidate thinks of it, counter-offer risk">${esc(o.notes || '')}</textarea></label>`)}
+    <div class="acts"><button class="btn" data-act="modalclose">${m.fresh ? 'Later' : 'Cancel'}</button><button class="btn primary" data-act="offsave">Save offer</button></div>`; }
 const OFFER_NEXT = [['Get comp details clear with the candidate', 0], ['Get offer details clear with the client', 0], ['Pass the comp details to the client', 0], ['Pre-close the candidate', 0], ['Get the written offer across', 1], ['Check for a counter-offer', 1], ['Follow up on the offer', 2], ['Get back to the client on the answer', 1]];
 function recFlowNext(v, a) { if (a && recKey(a) === 'offer') return { o: OFFER_NEXT, hint: '', nonone: true, noauto: true };
   const h = a && recFlowHit(String(v || '').trim()); if (h) { const fn = firstName(personOf(a).name || ''), o = h[2](fn), x = h[3] || {}; return { o, hint: x.hint || '', cancel: x.cancel || null, askdate: !!x.askdate, nonone: true }; }
