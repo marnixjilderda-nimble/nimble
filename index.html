@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n2Um9iPPKcVN5xGOZlj/o6NWvEw2TZH/Nsl4ZYXHnZY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ID41bx5twQ/DQ216qTiKUcPc1jJ8Jz65mHniGsffTzk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3000,6 +3000,8 @@ main .opp-main .hn-legend{margin-top:12px}
 .hn-tcm .pop{min-width:270px}.hn-tcm .pop .inp{width:100%;margin-bottom:6px}
 .hn-tcr{display:grid;gap:2px;max-height:240px;overflow-y:auto}
 .hn-tcrow{display:grid;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:6px 7px;border-radius:7px;cursor:pointer}.hn-tcrow:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.hn-tcrow b{font-size:13px;font-weight:600}
+
+.tree-title{font-size:14px;font-weight:700;color:var(--ink);padding:4px 6px 8px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3022,7 +3024,7 @@ main .opp-main .hn-legend{margin-top:12px}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:84c4f76eba*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:3d168ee8e2*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4768,10 +4770,10 @@ function treeHTML() {
   const xClient = (rg, cn, list) => { const key = 'xcl:' + rg + '/' + cn, open = q ? true : !isCollapsed(key, list.some(c => SEL.xrole === c.owner + '|' + c.roleId) || list.length <= 4), so = (list[0] || {}).salesId, onlyMgr = list.every(c => c.mgrId === so); return `<button class="tn client xclient" data-act="togglekey" data-key="${esc(key)}">${car(open)}<span class="lab">${esc(cn)}</span>${so !== myUid() && onlyMgr ? whoChip(so, 'Client and role manager', 'cl') : whoChip(so, 'Client manager', 'cl')}<span class="cnt">${list.reduce((n, c) => n + c.apps.filter(a => a.o === 'active').length, 0)}</span></button>${open ? `<div class="tkids roles">${list.map(xNode).join('')}</div>` : ''}`; };
   const xRegion = (rg, list) => { const key = 'xrg:' + rg, open = q ? true : !isCollapsed(key, true), byC = [...new Set(list.map(c => c.client))].sort(); return `<div class="tbox glass country xcountry"><button class="tn region" data-act="togglekey" data-key="${esc(key)}">${car(open)}<span class="lab">${flagHTML(rg)}${esc(rg)}</span><span class="cnt">${list.reduce((n, c) => n + c.apps.filter(a => a.o === 'active').length, 0)}</span></button>${open ? `<div class="tkids">${byC.map(cn => xClient(rg, cn, list.filter(c => c.client === cn))).join('')}</div>` : ''}</div>`; };
   const sw = srcAllN ? `<div class="tsw">${mode === 'split' ? `<div class="tsw-seg"><button class="${side === 'mine' ? 'on' : ''}" data-act="treeside" data-v="mine">My roles</button><button class="${side === 'src' ? 'on' : ''}" data-act="treeside" data-v="src">Sourcing for <span>${srcAllN}</span></button></div>` : '<span class="tsw-l">My roles and sourcing</span>'}<button class="tsw-m" data-act="treemode" title="${mode === 'split' ? 'Show colleagues\' roles mixed in with yours' : 'Show My roles and Sourcing for separately'}" aria-label="Change how colleagues' roles show">${mode === 'split' ? '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h10M3 8h10M3 12h10"/></svg>' : '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="5" height="10" rx="1.5"/><rect x="9" y="3" width="5" height="10" rx="1.5"/></svg>'}</button></div>` : '';
-  if (side === 'src') { let hs = `<div class="tbox glass">${sw}<div class="tq"><input class="inp" placeholder="Filter roles" id="treeq" value="${esc(TREE_Q)}"><button class="tq-add" data-act="addcountry" title="Add a country">+ Country</button></div></div>`; const rgs = [...new Set(xr.map(c => c.region || 'Other'))].sort();
+  if (side === 'src') { let hs = `<div class="tbox glass"><div class="tree-title">Pipelines</div>${sw}<div class="tq"><input class="inp" placeholder="Filter roles" id="treeq" value="${esc(TREE_Q)}"><button class="tq-add" data-act="addcountry" title="Add a country">+ Country</button></div></div>`; const rgs = [...new Set(xr.map(c => c.region || 'Other'))].sort();
     hs += rgs.map(rg => xRegion(rg, xr.filter(c => (c.region || 'Other') === rg))).join('') || '<div class="tbox glass"><div class="small muted" style="padding:6px 10px">No roles match.</div></div>';
     hs += `<div class="tbox glass tfoot"><button class="btn quiet" style="justify-content:flex-start;padding-left:2px" data-act="view" data-v="teamroles">Find more roles in the Marketplace</button>${treeLegend()}</div>`; return `<nav class="tree">${hs}</nav>`; }
-  let h = `<div class="tbox glass">${sw}<div class="tq"><input class="inp" placeholder="Filter roles" id="treeq" value="${esc(TREE_Q)}"><button class="tq-add" data-act="addcountry" title="Add a country">+ Country</button></div>
+  let h = `<div class="tbox glass"><div class="tree-title">Pipelines</div>${sw}<div class="tq"><input class="inp" placeholder="Filter roles" id="treeq" value="${esc(TREE_Q)}"><button class="tq-add" data-act="addcountry" title="Add a country">+ Country</button></div>
     <button class="tn all ${!SEL.region && !SEL.client && !SEL.role ? 'on' : ''}" data-act="selall"><span class="lab">Everything live</span><span class="cnt">${S.apps.filter(isLive).length}</span></button>`;
   const pins = S.settings.pins.map(id => MR.get(id)).filter(Boolean);
   if (pins.length && !q) h += `<div class="tsec">Pinned</div>${pins.map(r => roleNode(r, true)).join('')}`;
