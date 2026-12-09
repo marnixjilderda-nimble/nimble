@@ -2708,7 +2708,10 @@ main .pipe .board{min-height:calc(100vh - 380px - clamp(10px,5vh,56px))}
 
 /* big to small in two steps: Nimble menu full height, the tree one step in (a single tall column), then the pipeline */
 main .pipe{margin-top:0}
-main .pipe>div:last-child{margin-top:clamp(10px,5vh,56px)}
+main .pipe>div:last-child{margin-top:22px}
+main .pipe>.pmain{display:flex;flex-direction:column;min-height:calc(100vh / var(--z,1) - 88px - var(--tb,0px))}
+main .pipe>.pmain>.board{flex:1 1 auto;min-height:0!important}
+main .pipe>.pmain>.rejstrip{margin-bottom:0}
 main .pipe>.tree{position:sticky;top:calc(22px + var(--tb,0px));height:calc(100vh / var(--z,1) - 44px - var(--tb,0px))!important;max-height:none!important;display:flex;flex-direction:column;gap:0;padding:6px;box-sizing:border-box;background:var(--panel);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;overflow-y:auto;scrollbar-width:thin}
 main .pipe>.tree>.tbox{flex:0 0 auto;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;padding:6px 4px}
 main .pipe>.tree>.tbox:last-child{border-bottom:0!important}
