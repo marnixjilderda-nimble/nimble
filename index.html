@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EQ6l1dU3OWGSMqtpQ0rIPQd5B7Xh5BQFRH+gDKB3lQc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2HLpMFC8mQ+WC9G9CldIwwV/Lr18I7hrqYGlOzFnstw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2927,6 +2927,40 @@ main .opp-main .hn-legend{margin-top:12px}
 .opp-bw{background:color-mix(in srgb,var(--panel) 55%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);border-radius:20px;padding:10px}
 .opp-bw .opp-col{background:color-mix(in srgb,var(--card) 55%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;min-height:calc(100vh / var(--z,1) - 320px)!important}
 .opp-tree{height:calc(100vh / var(--z,1) - 300px + 22px)!important}
+
+/* opportunities v4: one top bar, one frame with Countries and BD flow, quieter type */
+.opp-top{background:var(--panel);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;padding:14px 16px;margin:4px 0 14px;display:grid;gap:12px}
+.ot-r1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.ot-r1 h1{margin:0!important;font-size:24px!important}
+.ot-r2{display:flex;align-items:center;gap:10px}
+.ot-r2 #hn_q{flex:0 1 460px;background:var(--input,var(--card))!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+.ot-r2 .opp-ord{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);font-weight:600}
+.ot-r2 .opp-ord select{background:var(--input,var(--card));color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:6px 26px 6px 9px;font-weight:600;font-size:12.5px}
+.opp-top .opp-stats button{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.opp-top .opp-stats button b{font-weight:700}
+.opp-frame{display:grid;grid-template-columns:210px minmax(0,1fr);background:var(--panel);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:18px;min-height:calc(100vh / var(--z,1) - 290px)}
+.of-left{padding:12px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.of-right{padding:12px;min-width:0}
+.of-h{font-size:12px;font-weight:600;color:var(--muted);padding:0 6px 8px}
+.of-h2{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.oc-list{display:grid;gap:2px;margin-top:4px;padding-top:6px;border-top:1px solid var(--line)}
+.oc-row{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:4px;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:7px 8px;border-radius:9px;cursor:pointer}
+.oc-row:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.oc-row.on{background:color-mix(in srgb,var(--cl,#14ADB8) 14%,transparent)}
+.oc-n{font-size:13.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc-c{font-size:12.5px;font-weight:600;color:var(--muted)}
+.oc-s{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}
+.oc-plus{border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:8px;text-align:left;cursor:pointer}
+.oc-close{display:flex;align-items:center;justify-content:space-between;gap:6px;border:0;background:none;color:var(--ink);font:inherit;padding:6px 8px;border-radius:9px;cursor:pointer;text-align:left}
+.oc-close:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.oc-close .oc-n{font-size:13px}
+.oc-close .opp-chip{padding:2px 4px}
+.opp-frame .opp-board{gap:8px!important}
+.opp-frame .opp-col{background:color-mix(in srgb,var(--ink) 3%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;border-radius:12px!important;min-height:calc(100vh / var(--z,1) - 350px)!important;padding:8px 6px!important}
+.opp-frame .opp-ch{font-size:13px!important;font-weight:600!important;border-bottom-width:1.5px!important}
+.opp-frame .opp-si{width:22px;height:22px}
+.opp-frame .hn-hc b{font-weight:600!important}
+.opp-frame .opp-col.money{background:color-mix(in srgb,#2E9E5E 7%,transparent)!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -11684,21 +11718,20 @@ function huntsHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); const
   const ctOf = d => ctryCanon(d.market || (accById(d.accountId) || {}).market || ''), coName = d => (accById(d.accountId) || {}).name || hName(d), angle = d => (d.angles || []).map(a => a.t).join(', ');
   const live = all.filter(d => d.outcome !== 'parked');
   const sumOf = ds => { const ch = H_ST.map((st, k) => [k, ds.filter(d => hStage(d) === k).length]).filter(([, n]) => n); return ch.length ? ch.map(([k, n]) => `<span class="opp-chip" style="--sc:${H_SC[k]}" title="${n} ${esc(H_ST[k])}">${H_SI[k]}${n}</span>`).join('') : '<span class="small muted">Nothing yet</span>'; };
-  const ctRow = (v, label, ds) => `<button class="opp-ct ${HF.ct === v ? 'on' : ''}" data-act="hfct" data-v="${esc(v)}" ${v ? `draggable="true" data-hct="${esc(v)}"` : ''}><span class="opp-ctn">${esc(label)}</span><span class="opp-ctc">${ds.length}</span><span class="opp-cts">${sumOf(ds)}</span></button>`;
+  const ctRow = (v, label, ds, plain) => `<button class="oc-row ${HF.ct === v ? 'on' : ''}" data-act="hfct" data-v="${esc(v)}" ${v ? `draggable="true" data-hct="${esc(v)}"` : ''}><span class="oc-n">${esc(label)}</span><span class="oc-c">${ds.length}</span>${plain ? '' : `<span class="oc-s">${sumOf(ds)}</span>`}</button>`;
   const close = live.filter(d => hStage(d) >= 3).sort((x, y) => hStage(y) - hStage(x) || hAdded(y).localeCompare(hAdded(x))).slice(0, 8);
-  const tree = `<nav class="opp-tree"><div class="opp-sec"><div class="opp-th"><span>Countries</span><button class="opp-all ${!HF.ct ? 'on' : ''}" data-act="hfct" data-v="" title="Show every country">All <b>${live.length}</b></button></div>${hCountries(all).map(c => ctRow(c.n, c.n, live.filter(d => ctOf(d) === c.n))).join('')}
-      ${HF.add ? `<span class="hn-ctadd opp-add"><input class="inp sm" id="hn_ctnew" data-ctry autocomplete="off" placeholder="Pick a country"><button class="btn sm primary" data-act="hctaddgo">Add</button><button class="btn sm" data-act="hctadd">Cancel</button></span>` : '<button class="opp-plus" data-act="hctadd">+ Country</button>'}</div>
-    <div class="opp-sec opp-close"><div class="opp-h">Closest to a client</div>${close.map(d => `<button class="opp-it" data-act="hopen" data-id="${d.id}"><span class="opp-n">${esc(coName(d))} <span class="muted">· ${esc(ctOf(d))}</span></span><span class="opp-s s${hStage(d)}">${esc(H_ST[hStage(d)])}</span></button>`).join('') || '<div class="small muted" style="padding:4px 8px">No meetings or T&amp;Cs yet.</div>'}</div></nav>`;
+  const tree = `<div class="of-left"><div class="of-h">Countries</div>${ctRow('', 'All', live, true)}<div class="oc-list">${hCountries(all).map(c => ctRow(c.n, c.n, live.filter(d => ctOf(d) === c.n))).join('')}</div>
+      ${HF.add ? `<span class="hn-ctadd opp-add"><input class="inp sm" id="hn_ctnew" data-ctry autocomplete="off" placeholder="Pick a country"><button class="btn sm primary" data-act="hctaddgo">Add</button><button class="btn sm" data-act="hctadd">Cancel</button></span>` : '<button class="oc-plus" data-act="hctadd">+ Country</button>'}
+      <div class="of-h of-h2">Closest to a client</div>${close.map(d => `<button class="oc-close" data-act="hopen" data-id="${d.id}"><span class="oc-n">${esc(coName(d))}</span><span class="opp-chip" style="--sc:${H_SC[hStage(d)]}" title="${esc(H_ST[hStage(d)])}">${H_SI[hStage(d)]}</span></button>`).join('') || '<div class="small muted" style="padding:2px 8px">No meetings or T&amp;Cs yet.</div>'}</div>`;
   const COMPACT = new Set(), LIM = 12; HF.more = HF.more || {};
   const row = d => { const ps = hPeople(d), nx = ps.filter(p => hActive(p) && p.next && p.due).sort((x, y) => String(x.due).localeCompare(String(y.due)))[0];
     return `<button class="opp-row" data-act="hopen" data-id="${d.id}" title="${esc(hName(d))}${angle(d) ? ' · ' + esc(angle(d)) : ''}"><span class="opp-rn">${esc(coName(d))}${HF.ct ? '' : ` <span class="muted">${esc(ctOf(d))}</span>`}</span><span class="opp-ra">${esc(angle(d) || 'No angle yet')}</span>${nx && nx.due < TODAY ? '<i class="opp-late" title="Next step is late"></i>' : ''}</button>`; };
   const colBody = (i, C) => { const L = hSortCards(C), k = 's' + i, all2 = HF.more[k], shown = all2 ? L : L.slice(0, LIM);
     return shown.map(card).join('') + (L.length > LIM ? `<button class="opp-more" data-act="hmore" data-v="${k}">${all2 ? 'Show fewer' : `+ ${L.length - LIM} more`}</button>` : ''); };
-  return `<div class="thead opp-head"><div class="thead-l"><h1>Opportunities</h1><div class="opp-stats">${stats.map(([k, n, l]) => `<button class="${HF.st === k ? 'on' : ''} ${k === 'nonext' && n ? 'warn' : ''}" data-act="hfst" data-v="${k}" title="${k ? 'Show only these; click again for all' : 'Show all running opportunities'}"><b>${n}</b> ${l}</button>`).join('')}</div></div><button class="btn primary" data-act="hnew">+ New opportunity</button></div>
-    <div class="opp-bar"><input class="inp" id="hn_q" placeholder="Search a company, angle or person" value="${esc(HF.q)}"><span class="opp-ord"><span>Order</span><select data-act-change="hctsort" aria-label="Order of the opportunities">${H_CTSORT.map(([v, l]) => `<option value="${v}" ${hSortKey() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></span></div>
-    <div class="opp-wrap">${tree}<div class="opp-main"><div class="opp-bw"><div class="hn-board opp-board">${H_ST.map((st, i) => { const C = open.filter(d => hStage(d) === i); return `<section class="opp-col ${i === 5 ? 'money' : ''}" style="--sc:${H_SC[i]}"><div class="opp-ch"><span class="opp-chl"><i class="opp-si">${H_SI[i]}</i>${st}</span><span class="num">${C.length || ''}</span></div><div class="hn-col">${colBody(i, C)}</div></section>`; }).join('')}</div></div>
+  return `<div class="opp-top"><div class="ot-r1"><h1>Opportunities</h1><div class="opp-stats">${stats.map(([k, n, l]) => `<button class="${HF.st === k ? 'on' : ''} ${k === 'nonext' && n ? 'warn' : ''}" data-act="hfst" data-v="${k}" title="${k ? 'Show only these; click again for all' : 'Show all running opportunities'}"><b>${n}</b> ${l}</button>`).join('')}</div></div><div class="ot-r2"><input class="inp" id="hn_q" placeholder="Search a company, angle or person" value="${esc(HF.q)}"><span class="opp-ord"><span>Order</span><select data-act-change="hctsort" aria-label="Order of the opportunities">${H_CTSORT.map(([v, l]) => `<option value="${v}" ${hSortKey() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></span><button class="btn primary" data-act="hnew">+ New opportunity</button></div></div>
+    <div class="opp-frame">${tree}<div class="of-right"><div class="of-h">BD flow</div><div class="hn-board opp-board">${H_ST.map((st, i) => { const C = open.filter(d => hStage(d) === i); return `<section class="opp-col ${i === 5 ? 'money' : ''}" style="--sc:${H_SC[i]}"><div class="opp-ch"><span class="opp-chl"><i class="opp-si">${H_SI[i]}</i>${st}</span><span class="num">${C.length || ''}</span></div><div class="hn-col">${colBody(i, C)}</div></section>`; }).join('')}</div></div></div>
     <div class="hn-legend"><span><i class="hn-dot go"></i>approached</span><span><i class="hn-dot rep"></i>replied</span><span><i class="hn-dot quiet"></i>gone quiet</span><span><i class="hn-dot"></i>later / not started</span><span><i class="hn-dot stop"></i>stopped</span><span><i class="opp-late"></i>next step late</span></div>
-    ${parked.length ? `<details class="glass hn-sec" style="margin-top:14px"><summary><b>Parked</b> <span class="hn-c">${parked.length}</span></summary>${parked.map(d => `<div class="hn-it"><div>${`<button class="hn-link" data-act="hopen" data-id="${d.id}">${esc(hName(d))}</button>`}<div class="hn-ctx">until ${esc(fmtDate(d.parkedUntil || TODAY))}</div></div><div class="hn-acts"><button class="btn sm" data-act="dealunpark" data-d="${d.id}">Back in play</button></div></div>`).join('')}</details>` : ''}</div></div>`; }
+    ${parked.length ? `<details class="glass hn-sec" style="margin-top:14px"><summary><b>Parked</b> <span class="hn-c">${parked.length}</span></summary>${parked.map(d => `<div class="hn-it"><div>${`<button class="hn-link" data-act="hopen" data-id="${d.id}">${esc(hName(d))}</button>`}<div class="hn-ctx">until ${esc(fmtDate(d.parkedUntil || TODAY))}</div></div><div class="hn-acts"><button class="btn sm" data-act="dealunpark" data-d="${d.id}">Back in play</button></div></div>`).join('')}</details>` : ''}`; }
 /* ---------- the hunt card ---------- */
 const H_PSORT = [['progress', 'Progress'], ['senior', 'Seniority'], ['recent', 'Most recent engagement']];
 const H_LVL = { Exec: 0, Business: 1, Sales: 2, Other: 3, Talent: 4, Skip: 5 };
