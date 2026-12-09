@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RphrTXkkXY1ITA1PwGl0tCvyaYmN9qV6UwhtyoRO6xw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H5EK5HJVcf5y/4VdsX34lETjqyDCpQBbG/umeIWVjeo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2778,6 +2778,12 @@ main .tcl .tt.tg .tcheck{align-self:center;margin:0!important}
 main .tcl .tt.tg .tt-line>*{line-height:1.35}
 /* no + between stages on the board; use + Stage at the top */
 main .board .stgap{display:none!important}
+
+/* grades are priorities, not medals: A high, B medium, C low, in the same flat style as the grade tags in the tree */
+.mA{--g:var(--me)!important}.mB{--g:#7B8696!important}.mC{--g:#AEB6C2!important}
+.metal{background:color-mix(in srgb,var(--g) 30%,transparent)!important;color:color-mix(in srgb,var(--g) 70%,#000)!important;box-shadow:none!important;border-radius:5px!important;font-weight:800!important;font-size:10.5px!important;width:18px!important;height:18px!important;transform:none!important}
+.metal.mB{color:#5C6776!important}.metal.mC{color:#7E8896!important}
+:root[data-theme=glass-dark] .metal.mB,:root[data-theme=night] .metal.mB{color:#C3CAD4!important}:root[data-theme=glass-dark] .metal.mC,:root[data-theme=night] .metal.mC{color:#A3ACB8!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -5337,7 +5343,7 @@ function tasksHTML() {
       <div class="tprog" title="Ticked off today"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="tr-bg"/><circle cx="18" cy="18" r="15.5" class="tr-fg" style="stroke-dasharray:${pct * 0.974} 100"/></svg><div><b>${doneToday}</b> done today<span>${dueNow} still due</span></div></div>
       <button class="btn primary big" data-act="addtask">Add task</button></div>
     <div class="tbar">${seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']])}${seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']])}
-      <span class="tbar-g">${gchip('', 'All')}${gchip('A', 'Gold')}${gchip('B', 'Silver')}${gchip('C', 'Bronze')}</span>
+      <span class="tbar-g">${gchip('', 'All')}${gchip('A', 'High priority')}${gchip('B', 'Medium')}${gchip('C', 'Low')}</span>
       <input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div>
     <div class="tkc">${body}</div>${kwBoxHTML()}${rejBoxHTML()}`;
 }
