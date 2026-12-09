@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5QcmucA+B0nQnjEo/2flCTIqiH6D9qZcm9R9efo3tVk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1lW9SUCWFXpNorT+6vYKu7fPW5tyc0j/8fNHmyYMT4o=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2732,6 +2732,15 @@ main .pipe>.tree>.tbox:nth-last-child(2){border-bottom:0!important}
 .tleg{display:flex;gap:12px;align-items:center;font-size:11.5px;color:var(--muted);margin-top:6px;white-space:nowrap}
 .tn .tn-who{flex:none;margin-left:4px}
 .tleg .tn-who{margin-right:3px}
+
+/* add candidate: from the database */
+.ac-mode{margin:-4px 0 14px;display:inline-flex}
+.acdb{display:grid;gap:5px;max-height:min(46vh,420px);overflow-y:auto;padding-right:2px}
+.acdb-e{padding:10px 2px}
+.acdb-r{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.acdb-r.in{opacity:.6}
+.acdb-t{display:grid;gap:2px;min-width:0}.acdb-t>.small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acdb-k{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.acdb-k .tag{margin:0;font-size:11px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -8210,9 +8219,17 @@ function modalHTML() {
     const d = m.d, roles = S.roles.filter(r => rOn(r)), stl = d.roleId ? stagesFor(d.roleId) : [];
     const existing = d.name && S.people.find(p => p.name.toLowerCase() === d.name.trim().toLowerCase());
     const cvStage = d.roleId && d.stage && (stagesFor(d.roleId).find(x => x.id === d.stage) || {}).kind === 'cv';
-    inner = `<h3>Add candidate${cvStage ? ' to CV received' : ''}</h3>
+    const mode = m.mode || 'new', seg = `<div class="segc ac-mode"><button class="${mode === 'new' ? 'on' : ''}" data-act="acmode" data-v="new">New candidate</button><button class="${mode === 'db' ? 'on' : ''}" data-act="acmode" data-v="db">From the database <span class="muted">${S.people.length}</span></button></div>`;
+    const rolePick = `<label class="field">Role<select data-mbind="roleId" data-rerender="1">${roleOptions(roles, d.roleId)}</select></label><label class="field">Stage<select data-mbind="stage">${stl.map(s => `<option value="${s.id}" ${s.id === d.stage ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>`;
+    if (mode === 'db') inner = `<h3>Add candidate${cvStage ? ' to CV received' : ''}</h3>${seg}
+      <div class="fgrid" style="margin-bottom:4px">${rolePick}</div>
+      <label class="field wide">Search<input id="ac_q" value="${esc(m.q || '')}" placeholder="A name, or keywords like Java, Intune, Amsterdam, SAP FICO" autocomplete="off"></label>
+      <div class="small muted" style="margin:-4px 0 8px">Searches names, titles, employers, locations, skills, notes and the text of their CVs and LinkedIn profiles. Several words: everyone who matches all of them.</div>
+      <div class="acdb" id="acdbres">${acDbHTML(m.q || '')}</div>
+      <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button></div>`;
+    else inner = `<h3>Add candidate${cvStage ? ' to CV received' : ''}</h3>${seg}
       ${cvStage ? `<div class="dz ${m.cvFile ? 'dz-ok' : ''}" id="dz" data-act="cvnewpick"><b>${m.cvFile ? 'CV: ' + esc(m.cvFile.name) : 'Add their CV (required)'}</b><div class="small" style="margin-top:4px">Click to pick it, or drop a PDF or Word file here. Nimble reads the name, email and phone from it.</div></div>` : ''}
-      <div class="dz" id="dz" data-act="pdfnew" ${cvStage ? 'hidden' : ''}><b>Paste their LinkedIn link below and click Read</b>, or drop a LinkedIn PDF here<div class="small" style="margin-top:4px">The link fills in the basics. The PDF (on a profile: More, then Save to PDF) gives the full career history.</div></div>
+      <div class="dz" id="dz" data-act="pdfnew" ${cvStage ? 'hidden' : ''}><b>Paste their LinkedIn link below and click Read</b>, or drop a LinkedIn PDF or their CV (PDF or Word) here<div class="small" style="margin-top:4px">The link fills in the basics. The LinkedIn PDF (on a profile: More, then Save to PDF) gives the full career history; a CV fills in name, email and phone and is attached.</div></div>
       ${d.profile ? `<div class="small" style="margin:-6px 0 12px"><span class="tag ok" style="margin:0">Profile read</span> ${d.profile.experience.length} roles, ${d.profile.education.length} schools. You'll see it all when you open the candidate.</div>` : ''}
       <div class="fgrid">
       <label class="field wide">LinkedIn link<span style="display:flex;gap:6px"><input data-mbind="linkedin" value="${esc(d.linkedin)}" placeholder="Paste a linkedin.com/in/... link and click Read"><button class="btn sm" data-act="acliread">Read</button></span></label>
@@ -8966,6 +8983,19 @@ function linkTrail(a, cls = '') { const r = roleOf(a), c = clientOf(a); if (!r) 
 function goRole(rid) { const r = MR.get(rid); SEL = { region: r.region, sub: null, client: r.clientId, role: r.id }; VIEW = 'pipeline'; DRAWER = null; JUMP = null; CRUMB = null; save(); render(); }
 /* while typing a name: people already in Nimble that match, to pick instead of making a duplicate */
 const normName = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+/* add a candidate from the database: by name or by keywords, across everything Nimble knows about a person */
+function acDbHits(q) { const t = normName(q); if (t.length < 2) return []; const rid = MODAL && MODAL.d && MODAL.d.roleId, toks = t.split(' ').filter(Boolean), out = [];
+  for (const p of S.people) { const n = normName(p.name), nameHit = toks.every(w => n.includes(w)); let txt = null; if (!nameHit) { txt = personText(p); if (!peopleMatch(t, txt)) continue; }
+    const pr = p.profile || {}, src = [['', [p.title, p.employer, p.location].join(' ')], ['in CV', (p.cv || {}).text], ['on LinkedIn', [pr.headline, pr.summary, (pr.experience || []).map(e => e.title + ' ' + e.company).join(' '), (pr.skills || []).join(' ')].join(' ')], ['in notes', [p.notes, p.transcript].join(' ')]];
+    const kw = nameHit ? [] : toks.map(w => { const tg = (p.tags || []).find(g => tokMatcher(w)(String(g).toLowerCase())); if (tg) return tg; const m = tokMatcher(w), f = src.find(([, v]) => v && m(String(v).toLowerCase())); return f && f[0] ? `${w} ${f[0]}` : ''; }).filter(Boolean);
+    const apps = S.apps.filter(a => a.personId === p.id), inRole = rid && apps.some(a => a.roleId === rid && a.outcome !== 'closed'), live = apps.filter(isLive), last = apps.map(a => a.since || a.created || '').sort().pop() || '';
+    out.push({ p, nameHit, kw: [...new Set(kw)], inRole, live, last }); }
+  return out.sort((a, b) => (b.nameHit - a.nameHit) || (a.inRole - b.inRole) || (b.last || '').localeCompare(a.last || '') || a.p.name.localeCompare(b.p.name)); }
+function acDbHTML(q) { if (normName(q).length < 2) return `<div class="small muted acdb-e">Type a name or a keyword to search ${S.people.length} people.</div>`; const L = acDbHits(q);
+  if (!L.length) return `<div class="small muted acdb-e">Nobody matches "${esc(q)}". Try one keyword, or add them as a new candidate.</div>`;
+  return `<div class="small muted" style="margin-bottom:4px">${L.length} match${L.length === 1 ? '' : 'es'}${L.length > 40 ? ', showing the first 40' : ''}</div>` + L.slice(0, 40).map(x => { const p = x.p, proc = x.live.length ? x.live.slice(0, 2).map(a => `${(roleOf(a) || {}).title || ''} · ${stageOf(a).label}`).join(', ') + (x.live.length > 2 ? ` +${x.live.length - 2}` : '') : '';
+    return `<div class="acdb-r ${x.inRole ? 'in' : ''}"><span class="av sm">${esc(initials(p.name))}</span><span class="acdb-t"><b>${esc(p.name)}</b><span class="small muted">${esc([p.title, p.employer].filter(Boolean).join(' at '))}${p.location ? ' · ' + esc(p.location) : ''}</span>${x.kw.length || proc ? `<span class="acdb-k">${x.kw.map(k => `<span class="tag">${esc(k)}</span>`).join('')}${proc ? `<span class="small muted">Now: ${esc(proc)}</span>` : ''}</span>` : ''}</span>${x.inRole ? '<span class="small muted">In this role</span>' : `<button class="btn sm" data-act="acdbadd" data-p="${esc(p.id)}">Add</button>`}<button class="btn sm quiet" data-act="acdbopen" data-p="${esc(p.id)}" title="Open their card">Open</button></div>`; }).join(''); }
+document.addEventListener('input', e => { const t = e.target; if (!t || t.id !== 'ac_q' || !MODAL || MODAL.kind !== 'addcand') return; MODAL.q = t.value; const box = document.getElementById('acdbres'); if (box) box.innerHTML = acDbHTML(t.value); });
 function candMatches(q, max) { const t = normName(q); if (t.length < 2) return []; const parts = t.split(' ');
   const out = []; for (const p of S.people) { const n = normName(p.name), extra = normName([p.email, p.linkedin, p.phone].join(' ')); if (!parts.every(w => n.includes(w)) && !(t.length >= 4 && extra.includes(t))) continue;
     out.push({ p, rank: n === t ? 0 : n.startsWith(t) ? 1 : n.split(' ').some(w => w.startsWith(parts[0])) ? 2 : 3 }); }
@@ -9863,6 +9893,9 @@ const ACT = {
   pdfperson: el => { PDF_TARGET = { personId: el.dataset.p }; document.getElementById('pdfpick').click(); },
   acpick: el => { try { const ae = document.activeElement; if (ae && ae.blur && ae.dataset && ae.dataset.mbind) ae.blur(); } catch (e) { } readMbind(); const p = MP.get(el.dataset.p); if (!p || !MODAL) return; const d = MODAL.d; d.personId = p.id; d.name = p.name; for (const k of ['title', 'employer', 'location', 'email', 'linkedin', 'phone']) if (p[k]) d[k] = p[k];
     render(); if (d.roleId && hasLiveApp(p.id, d.roleId)) toast(`${p.name} is already in this role. Pick another role, or open their card`); },
+  acmode: el => { readMbind(); if (!MODAL) return; MODAL.mode = el.dataset.v; render(); if (MODAL.mode === 'db') setTimeout(() => { const i = document.getElementById('ac_q'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 20); },
+  acdbadd: el => { readMbind(); const p = MP.get(el.dataset.p); if (!p || !MODAL) return; const d = MODAL.d; d.personId = p.id; d.name = p.name; for (const k of ['title', 'employer', 'location', 'email', 'linkedin', 'phone']) d[k] = p[k] || ''; ACT.savecand(); },
+  acdbopen: el => { MODAL = null; DRAWER = { p: el.dataset.p }; JUMP = null; render(); },
   acunpick: () => { readMbind(); if (MODAL) delete MODAL.d.personId; render(); },
   savecand: () => {
     readMbind(); const d = MODAL.d, name = (d.name || '').trim();
