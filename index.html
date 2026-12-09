@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l39yPMJICK9Ea7LwHr4bHhZukM5NYsJJMSsvYbhyKXs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9EfBjsh4EemkyGfPzH9kHu8Us7hBODWDp7uS1mPt4+M=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2913,6 +2913,8 @@ main .opp-main .hn-legend{margin-top:12px}
 .opp-col .hn-hc{width:100%}
 .opp-close .opp-h{padding-top:4px}
 .opp-close{border-top:0!important;margin-top:4px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--line)!important;border-radius:12px;padding:6px!important}
+
+.opp-h1{font-size:13.5px!important;color:var(--ink)!important;font-weight:750!important;padding:4px 6px 2px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -11672,7 +11674,7 @@ function huntsHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); const
   const sumOf = ds => { const ch = H_ST.map((st, k) => [k, ds.filter(d => hStage(d) === k).length]).filter(([, n]) => n); return ch.length ? ch.map(([k, n]) => `<span class="opp-chip" style="--sc:${H_SC[k]}" title="${n} ${esc(H_ST[k])}">${H_SI[k]}${n}</span>`).join('') : '<span class="small muted">Nothing yet</span>'; };
   const ctRow = (v, label, ds) => `<button class="opp-ct ${HF.ct === v ? 'on' : ''}" data-act="hfct" data-v="${esc(v)}" ${v ? `draggable="true" data-hct="${esc(v)}"` : ''}><span class="opp-ctn">${esc(label)}</span><span class="opp-ctc">${ds.length}</span><span class="opp-cts">${sumOf(ds)}</span></button>`;
   const close = live.filter(d => hStage(d) >= 3).sort((x, y) => hStage(y) - hStage(x) || hAdded(y).localeCompare(hAdded(x))).slice(0, 8);
-  const tree = `<nav class="opp-tree"><div class="opp-sec">${ctRow('', 'Everything', live)}${hCountries(all).map(c => ctRow(c.n, c.n, live.filter(d => ctOf(d) === c.n))).join('')}
+  const tree = `<nav class="opp-tree"><div class="opp-sec"><div class="opp-h opp-h1">Countries</div>${ctRow('', 'All countries', live)}${hCountries(all).map(c => ctRow(c.n, c.n, live.filter(d => ctOf(d) === c.n))).join('')}
       ${HF.add ? `<span class="hn-ctadd opp-add"><input class="inp sm" id="hn_ctnew" data-ctry autocomplete="off" placeholder="Pick a country"><button class="btn sm primary" data-act="hctaddgo">Add</button><button class="btn sm" data-act="hctadd">Cancel</button></span>` : '<button class="opp-plus" data-act="hctadd">+ Country</button>'}</div>
     <div class="opp-sec opp-close"><div class="opp-h">Closest to a client</div>${close.map(d => `<button class="opp-it" data-act="hopen" data-id="${d.id}"><span class="opp-n">${esc(coName(d))} <span class="muted">· ${esc(ctOf(d))}</span></span><span class="opp-s s${hStage(d)}">${esc(H_ST[hStage(d)])}</span></button>`).join('') || '<div class="small muted" style="padding:4px 8px">No meetings or T&amp;Cs yet.</div>'}</div></nav>`;
   const COMPACT = new Set(), LIM = 12; HF.more = HF.more || {};
