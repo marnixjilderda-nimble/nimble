@@ -2705,6 +2705,16 @@ main .pipe .board{min-height:calc(100vh - 380px - clamp(10px,5vh,56px))}
 .board .phg{flex:0 0 auto!important}
 .board .phg-c>.col:not(.slim){flex:0 0 auto!important;width:max-content;min-width:205px!important;max-width:270px}
 .board .phg-c>.col:not(.slim) .card{max-width:100%}
+
+/* big to small in two steps: Nimble menu full height, the tree one step in (a single tall column), then the pipeline */
+main .pipe{margin-top:0}
+main .pipe>div:last-child{margin-top:clamp(10px,5vh,56px)}
+main .pipe>.tree{position:sticky;top:calc(22px + var(--tb,0px));height:calc(100vh / var(--z,1) - 44px - var(--tb,0px))!important;max-height:none!important;display:flex;flex-direction:column;gap:0;padding:6px;box-sizing:border-box;background:var(--panel);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;overflow-y:auto;scrollbar-width:thin}
+main .pipe>.tree>.tbox{flex:0 0 auto;background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;padding:6px 4px}
+main .pipe>.tree>.tbox:last-child{border-bottom:0!important}
+main .pipe>.tree>.tbox.tfoot{margin-top:auto;border-top:1px solid var(--line)!important}
+main .pipe>.tree>.tbox:nth-last-child(2){border-bottom:0!important}
+@media (max-width:900px){main .pipe>.tree{position:static;height:auto;max-height:300px}main .pipe>div:last-child{margin-top:0}}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
