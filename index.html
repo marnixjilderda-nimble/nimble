@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H5EK5HJVcf5y/4VdsX34lETjqyDCpQBbG/umeIWVjeo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nfk6dPP0J332q96PtBEsdcwFzxv3ggHNYwReWk5SPzc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2780,10 +2780,27 @@ main .tcl .tt.tg .tt-line>*{line-height:1.35}
 main .board .stgap{display:none!important}
 
 /* grades are priorities, not medals: A high, B medium, C low, in the same flat style as the grade tags in the tree */
-.mA{--g:var(--me)!important}.mB{--g:#7B8696!important}.mC{--g:#AEB6C2!important}
+.mA{--g:#C8553D!important}.mB{--g:#C08A1E!important}.mC{--g:#5F7FA6!important}
 .metal{background:color-mix(in srgb,var(--g) 30%,transparent)!important;color:color-mix(in srgb,var(--g) 70%,#000)!important;box-shadow:none!important;border-radius:5px!important;font-weight:800!important;font-size:10.5px!important;width:18px!important;height:18px!important;transform:none!important}
-.metal.mB{color:#5C6776!important}.metal.mC{color:#7E8896!important}
-:root[data-theme=glass-dark] .metal.mB,:root[data-theme=night] .metal.mB{color:#C3CAD4!important}:root[data-theme=glass-dark] .metal.mC,:root[data-theme=night] .metal.mC{color:#A3ACB8!important}
+.metal.mA{color:#A63F2A!important}.metal.mB{color:#8A6210!important}.metal.mC{color:#47668C!important}
+:root[data-theme=glass-dark] .metal.mA,:root[data-theme=night] .metal.mA{color:#F0A08E!important}:root[data-theme=glass-dark] .metal.mB,:root[data-theme=night] .metal.mB{color:#EBC46E!important}:root[data-theme=glass-dark] .metal.mC,:root[data-theme=night] .metal.mC{color:#A9C1DE!important}
+
+/* task pop-up: who does it */
+.tk-for{margin:-2px 0 12px}.tk-for>span{display:block;font-weight:650;margin-bottom:6px}
+.tk-to{font-size:14px;font-weight:650;color:var(--cl);margin-left:4px}
+/* given to the team */
+main .gvbox{margin-bottom:14px}
+main .gvbox>summary{cursor:pointer;list-style:none}main .gvbox>summary::-webkit-details-marker{display:none}
+main .gvbox .gv-list{padding:6px 18px 10px}
+.gv-r{display:grid;grid-template-columns:110px minmax(0,1fr) auto 24px;gap:12px;align-items:center;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.gv-r:first-child{border-top:0}
+.gv-who{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gv-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gv-r .tt-due2{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--muted)}
+.gv-r .tt-due2.late{background:color-mix(in srgb,#D9443A 14%,transparent);color:#C2362D}
+.gv-ok{font-size:12px;font-weight:700;color:#2E9E5E}
+.gv-r.done .gv-t{opacity:.6}
+.gv-x{opacity:.5}.gv-x:hover{opacity:1}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3085,10 +3102,11 @@ function tkSearch(q) { q = String(q || '').trim().toLowerCase(); if (!q) return 
 function tkResHTML(m) { const have = new Set((m.pick || []).map(x => x.t + x.id)); const r = tkSearch(m.q).filter(x => !have.has(x.t + x.id));
   return r.map(x => { const it = tkItem(x); return `<button class="tkr" data-act="tkpick" data-t="${x.t}" data-id="${esc(x.id)}"><i>${esc(it.k)}</i><b>${esc(it.l)}</b><span>${esc(it.sub || '')}</span></button>`; }).join('') || (m.q ? '<div class="small muted" style="padding:6px 8px">Nothing found</div>' : ''); }
 function tkReadForm() { if (!MODAL || MODAL.kind !== 'task') return; const g = id => document.getElementById(id); if (g('tk_text')) MODAL.text = g('tk_text').value; if (g('tk_due')) MODAL.due = g('tk_due').value || MODAL.due; if (g('tk_for')) MODAL.forId = g('tk_for').value; }
-function pushTaskNotice(to, text, due, about) { S.notices = S.notices || []; S.notices.push({ id: uid('nt'), to, at: new Date().toISOString(), by: S.settings.userName || '', byId: myUid(), kind: 'task', appId: '', roleId: '', home: myUid(), cand: about || '', role: '', client: '', text: `${S.settings.userName || 'A colleague'} gave you a task${about ? ' about ' + about : ''}`, task: { text: about ? `${text}: ${about}` : text, due: due || TODAY, auto: true } }); }
+function givenLog(to, text, due, about, nid) { S.given = S.given || []; S.given.unshift({ id: nid, to, text, due: due || TODAY, about: about || '', at: TODAY, done: null }); if (S.given.length > 200) S.given = S.given.slice(0, 200); }
+function pushTaskNotice(to, text, due, about) { S.notices = S.notices || []; const nid = uid('nt'); givenLog(to, text, due, about, nid); S.notices.push({ id: nid, to, at: new Date().toISOString(), by: S.settings.userName || '', byId: myUid(), kind: 'task', appId: '', roleId: '', home: myUid(), cand: about || '', role: '', client: '', text: `${S.settings.userName || 'A colleague'} gave you a task${about ? ' about ' + about : ''}`, task: { text: about ? `${text}: ${about}` : text, due: due || TODAY, auto: true } }); }
 function pushNotice(to, a, text, task, kind) { S.notices = S.notices || []; const r = MR.get(a.roleId) || {}, c = MC.get(r.clientId) || {}, p = personOf(a);
   const n = { id: uid('nt'), to, at: new Date().toISOString(), by: ACTOR ? nameOf(ACTOR) : (S.settings.userName || ''), byId: ACTOR || myUid(), kind: kind || 'update', appId: a.id, roleId: r.id, home: myUid(), cand: p.name, role: r.title || '', client: c.name || '', text, task: task || null };
-  if (to === myUid()) { S.inNotes = S.inNotes || []; S.inNotes.unshift({ ...n, got: TODAY }); if (task && task.auto) addNoticeTask(n); } else S.notices.push(n); }
+  if (to === myUid()) { S.inNotes = S.inNotes || []; S.inNotes.unshift({ ...n, got: TODAY }); if (task && task.auto) addNoticeTask(n); } else { S.notices.push(n); if (task && kind === 'task' && !ACTOR) givenLog(to, task.text, task.due, [p.name, r.title].filter(Boolean).join(', '), n.id); } }
 function teamDiff() {
   if (!S || VIEWAS) return; const now = new Map(S.apps.map(a => [a.id, appSig(a)])), rs = new Map(S.roles.map(r => [r.id, stagesFor(r.id).map(x => x.label).join('>')]));
   const lnow = new Map(S.apps.map(a => [a.id, (a.log || []).length])), tnow = new Set(S.tasks.map(t => t.id));
@@ -3109,13 +3127,13 @@ function teamDiff() {
   for (const r of S.roles) { const was = RSIG.get(r.id); if (!was || was === rs.get(r.id)) continue; const seen = new Set();
     for (const a of S.apps.filter(x => x.roleId === r.id && isLive(x))) for (const to of noticeRecipients(a)) { if (seen.has(to)) continue; seen.add(to); pushNotice(to, a, `The process for ${r.title} at ${(MC.get(r.clientId) || {}).name || ''} changed: ${rs.get(r.id).split('>').join(' → ')}`, null, 'structure'); } }
   for (const t of S.tasks) if (t.done && t.fromId && t.fromId !== myUid() && !t.toldDone) { t.toldDone = TODAY; S.shareOut = S.shareOut || []; const ex = t.ext || {}, a = t.appId && appById(t.appId);
-    S.shareOut.push({ id: uid('sh'), type: 'op', op: 'done', owner: t.fromId, roleId: '', appId: ex.appId || t.appId || '', by: S.settings.userName || '', byId: myUid(), text: t.text, cand: ex.cand || (a ? personOf(a).name : ''), role: ex.role || '', client: ex.client || '', at: new Date().toISOString() }); }
+    S.shareOut.push({ id: uid('sh'), type: 'op', op: 'done', owner: t.fromId, roleId: '', appId: ex.appId || t.appId || '', by: S.settings.userName || '', byId: myUid(), text: t.text, src: t.src || '', cand: ex.cand || (a ? personOf(a).name : ''), role: ex.role || '', client: ex.client || '', at: new Date().toISOString() }); }
   { const actId = ACTOR || myUid(), actName = ACTOR ? nameOf(ACTOR) : (S.settings.userName || 'Your colleague');
     for (const a of S.apps) { const own = candOwnerId(a), was = LOGSIG ? LOGSIG.get(a.id) : null, len = (a.log || []).length; if (was == null || len <= was || !own || own === actId || own === homeId() && !ACTOR) continue;
       for (const l of a.log.slice(0, len - was)) if (['contact', 'note'].includes(l.type)) pushNotice(own, a, `${firstName(actName)} logged on ${personOf(a).name}: ${l.text}`, null, 'update'); }
     if (TSIG) for (const t of S.tasks) { if (TSIG.has(t.id) || !t.appId || t.auto || t.done) continue; const a = appById(t.appId), own = a && candOwnerId(a); if (a && own && own !== actId && !(own === homeId() && !ACTOR)) pushNotice(own, a, `${firstName(actName)} planned for ${personOf(a).name}: ${t.text}, ${fmtDate(t.due)}`, null, 'task'); } }
   S.notices = (S.notices || []).filter(n => n.at.slice(0, 10) >= addDays(TODAY, -45)); APPSIG = now; RSIG = rs; LOGSIG = lnow; TSIG = tnow; }
-function addNoticeTask(n, text, due) { const t = { id: uid('t'), appId: null, text: text || n.task.text, due: due || n.task.due || TODAY, done: false, created: TODAY, ext: { home: n.home, appId: n.appId, roleId: n.roleId, cand: n.cand, role: n.role, client: n.client }, fromId: n.byId, fromName: n.by };
+function addNoticeTask(n, text, due) { const t = { id: uid('t'), src: n.id, appId: null, text: text || n.task.text, due: due || n.task.due || TODAY, done: false, created: TODAY, ext: { home: n.home, appId: n.appId, roleId: n.roleId, cand: n.cand, role: n.role, client: n.client }, fromId: n.byId, fromName: n.by };
   const local = n.home === myUid() && S.apps.find(a => a.id === n.appId); if (local) { t.appId = local.id; delete t.ext; } S.tasks.push(t); return t; }
 function commit() { if (VIEWAS) { try { mgrTrack(); } catch (e) { console.error(e); } } else if (S && S.roles) { try { for (const r of S.roles) teamReconcile(r); helperGoneCheck(); } catch (e) { console.error(e); } } try { teamDiff(); } catch (e) { console.error(e); } if (S && S.apps) sweepTasks(); if (S && S.people) syncTags(); if (S && S.deals) syncDealTasks(); if (S) syncRejectTask(); if (S) noWeekendTasks(); save(); if (AUTOMSG) setTimeout(() => { if (AUTOMSG) toast(''); }, 0); if (ASK && !MODAL) { MODAL = ASK.kind2 === 'cvask' ? { kind: 'cvask', a: ASK.a } : { ...ASK, kind: 'ask' }; } ASK = null; if (STAGEUPD && !MODAL) { const a = appById(STAGEUPD); if (a && a.outcome === 'active') { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; MODAL = { kind: 'donenext', a: a.id, t: stageOf(a).label, stage: true }; } STAGEUPD = null; } if (BDFIRST) { const d = dealById(BDFIRST), t = d && (S.bdTasks || []).filter(x => x.dealId === d.id && x.auto && !x.done && x.created === TODAY && String(x.auto).startsWith(d.stage)).pop(); if (t) FIRSTQ.push(t.id); BDFIRST = null; } if (FIRSTQ.length && !MODAL) { MODAL = { kind: 'firsttask', ids: FIRSTQ.slice(0, 8) }; FIRSTQ = []; } render(); }
 
@@ -5345,8 +5363,13 @@ function tasksHTML() {
     <div class="tbar">${seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']])}${seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']])}
       <span class="tbar-g">${gchip('', 'All')}${gchip('A', 'High priority')}${gchip('B', 'Medium')}${gchip('C', 'Low')}</span>
       <input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div>
-    <div class="tkc">${body}</div>${kwBoxHTML()}${rejBoxHTML()}`;
+    ${givenHTML()}<div class="tkc">${body}</div>${kwBoxHTML()}${rejBoxHTML()}`;
 }
+/* tasks you gave to colleagues: open ones, and the ones they finished this week */
+function givenHTML() { const L = (S.given || []).filter(x => !x.gone && (!x.done || x.done >= addDays(TODAY, -7))); if (!L.length) return ''; const open = L.filter(x => !x.done);
+  const row = x => `<div class="gv-r ${x.done ? 'done' : ''}"><span class="gv-who" title="${esc(nameOf(x.to))}">${esc(firstName(nameOf(x.to)))}</span><span class="gv-t">${esc(x.text)}${x.about ? ` <span class="muted">· ${esc(x.about)}</span>` : ''}</span><span class="gv-s">${x.done ? `<span class="gv-ok">✓ Done ${esc(fmtDate(x.done))}</span>` : isISO(x.due) && x.due < TODAY ? `<span class="tt-due2 late">${daysBetween(x.due, TODAY)}d late</span>` : `<span class="tt-due2">${x.due === TODAY ? 'today' : esc(fmtDate(x.due))}</span>`}</span><button class="ib gv-x" data-act="givenhide" data-id="${esc(x.id)}" title="Remove from this list" aria-label="Remove">×</button></div>`;
+  return `<details class="tcl glass gvbox" ${GVOPEN ? 'open' : ''}><summary class="tcl-h"><span class="tcl-name">Given to the team</span><span class="tcl-n">${open.length} open${L.length > open.length ? ` · ${L.length - open.length} done this week` : ''}</span></summary><div class="gv-list">${[...open, ...L.filter(x => x.done)].map(row).join('')}</div></details>`; }
+let GVOPEN = true;
 /* keep-warm messages (waiting on the client, keep-in-touch dates): ready to send, one click each */
 function kwBoxHTML() { const xs = obItems().filter(x => (x.kind === 'keepwarm' || x.kind === 'pool') && x.a); if (!xs.length) return '';
   return `<section class="tcl glass kwbox"><header class="tcl-h"><span class="tcl-name">Keep warm</span><span class="tcl-n">${xs.length} · messages ready. Click one to send it.</span></header><div class="kw-list">${xs.map(x => `<button class="kw-i" data-act="obopenmsg" data-id="${esc(x.id)}"><b>${esc(x.p.name)}</b><span class="small muted">${esc(x.why)}</span><span class="tt-go">Message →</span></button>`).join('')}</div></section>`; }
@@ -6570,7 +6593,7 @@ function hotHTML() { const L = hotList().sort((x, y) => (y.hot.on || '').localeC
 function applyOp(it) { if (it.op === 'handover') { try { handoverIn(it); } catch (e) { console.error(e); } return; }
   if (it.op === 'dupinfo') { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', home: it.byId, cand: '', role: it.title || '', client: it.client || '', text: `${it.by} added ${it.title} at ${it.client}, a client you also have. Check it's not the same role`, got: TODAY }); return; }
   if (it.op === 'mgrask') { const r = MR.get(it.roleId); if (!r) return; S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', roleId: r.id, home: myUid(), cand: '', role: r.title, client: (MC.get(r.clientId) || {}).name || '', text: `${it.by} asks to be role manager of ${r.title}`, mgrAsk: { r: r.id, id: it.byId, name: it.by }, got: TODAY }); return; }
-  if (it.op === 'done') { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'done', appId: it.appId, home: myUid(), cand: it.cand || '', role: it.role || '', client: it.client || '', text: `${it.by} did: ${it.text}`, got: TODAY }); return; }
+  if (it.op === 'done') { const gv = it.src && (S.given || []).find(x => x.id === it.src) || (S.given || []).find(x => !x.done && x.to === it.byId && x.text === it.text); if (gv) gv.done = TODAY; S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'done', appId: it.appId, home: myUid(), cand: it.cand || '', role: it.role || '', client: it.client || '', text: `${it.by} did: ${it.text}`, got: TODAY }); return; }
   const r = MR.get(it.roleId), a = r && S.apps.find(x => (x.id === it.appId || (x.shareId && x.shareId === it.appId)) && x.roleId === r.id); if (!r) return; const by = it.byId, leadId = (((TEAM.shared || {}).roster || []).find(x => x.lead) || {}).id, mgr = roleMgrId(r) === by || clientOwnerId(MC.get(r.clientId)) === by || (!!leadId && by === leadId);
   ACTOR = by; try {
     if (it.op === 'join' || it.op === 'leave') { r.openTo = r.openTo || []; const on = r.openTo.includes(by);
@@ -8297,13 +8320,14 @@ function modalHTML() {
     const a = m.a && S.apps.find(x => x.id === m.a);
     const quick = [['Today', 0], ['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7]].map(([l, n]) => [l + chipDay(n), dueIn(n)]);
     const mc = !a && (m.pick || []).find(x => x.t === 'cl'), mcl = mc && MC.get(mc.id);
-    inner = `<h3>${a ? `Task for ${esc(personOf(a).name)}` : mcl && (m.pick || []).length === 1 ? `Client task for ${esc(mcl.name)}` : 'Add task'}</h3>${mcl ? `<p class="small muted" style="margin-top:-6px">For the relationship, not one candidate: aligning on the search, sharing the market, being their advisor.</p><div class="small muted" style="margin-bottom:6px">Client tasks</div><div class="chips presets" style="margin-bottom:12px">${CLIENT_TASKS.map(t => `<span class="preset"><button data-act="tasktext" data-v="${esc(t)}">${esc(t)}</button></span>`).join('')}</div>` : ''}${a ? `<p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. It shows on Today when it's due, and on the card until then.</p>` : ''}
+    const forId = m.forId || myUid(), forRow = rosterAll().length > 1 ? `<div class="field tk-for"><span>Who does it</span><div class="chips">${rosterAll().map(x => `<button class="${x.id === forId ? 'on' : ''}" data-act="tkfor" data-v="${esc(x.id)}">${x.id === myUid() ? 'Me' : esc(firstName(x.name))}</button>`).join('')}</div>${forId !== myUid() ? `<div class="small muted">${esc(firstName(nameOf(forId)))} gets it in their Nimble with an update, and you hear when it's done.</div>` : ''}</div>` : '';
+    inner = `<h3>${a ? `Task for ${esc(personOf(a).name)}` : mcl && (m.pick || []).length === 1 ? `Client task for ${esc(mcl.name)}` : 'Add task'}${forId !== myUid() ? ` <span class="tk-to">→ ${esc(firstName(nameOf(forId)))}</span>` : ''}</h3>${forRow}${mcl ? `<p class="small muted" style="margin-top:-6px">For the relationship, not one candidate: aligning on the search, sharing the market, being their advisor.</p><div class="small muted" style="margin-bottom:6px">Client tasks</div><div class="chips presets" style="margin-bottom:12px">${CLIENT_TASKS.map(t => `<span class="preset"><button data-act="tasktext" data-v="${esc(t)}">${esc(t)}</button></span>`).join('')}</div>` : ''}${a ? `<p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. It shows on Today when it's due, and on the card until then.</p>` : ''}
       ${mcl ? '' : `<div class="small muted" style="margin-bottom:6px">Quick tasks</div>`}<div class="chips presets" style="margin-bottom:12px;${mcl ? 'display:none' : ''}">${S.settings.taskPresets.map(t => `<span class="preset"><button data-act="tasktext" data-v="${esc(t)}">${esc(t)}</button><button class="px" data-act="presetdel" data-v="${esc(t)}" title="Remove this quick task" aria-label="Remove ${esc(t)}">×</button></span>`).join('')}<button class="padd" data-act="presetadd" title="Type a task below, then click to keep it here">+ Save typed task as quick task</button></div>
       <label class="field">What<input id="tk_text" value="${esc(m.text || '')}" placeholder="e.g. Call about the offer" autofocus></label>
       <div class="field" style="margin-top:10px">When<div class="chips">${quick.map(([l, d]) => `<button class="${m.due === d ? 'on' : ''}" data-act="taskdue" data-v="${d}">${l}</button>`).join('')}<input type="date" class="inp" style="width:auto" id="tk_due" value="${m.due || ''}"></div></div>
       ${a ? '' : `<div class="field" style="margin-top:10px">About <span class="muted">(optional: pick as many candidates, contacts, companies or opportunities as you like, each gets the task)</span>
         <div class="tkp">${(m.pick || []).map((x, i) => { const it = tkItem(x); return it ? `<span class="tkchip"><i>${esc(it.k)}</i>${esc(it.l)}<button data-act="tkunpick" data-i="${i}" aria-label="Remove">×</button></span>` : ''; }).join('')}<input id="tk_q" class="inp" autocomplete="off" placeholder="${(m.pick || []).length ? 'Add more…' : 'Type a name: client, candidate, contact, company…'}" value="${esc(m.q || '')}"></div><div id="tk_res" class="tkres">${tkResHTML(m)}</div></div>`}
-      ${rosterAll().length > 1 ? `<label class="field" style="margin-top:10px">For${ownerSelect('tk_for', m.forId || myUid())}</label>` : ''}
+      <input type="hidden" id="tk_for" value="${esc(m.forId || myUid())}">
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="savetask">${(m.pick || []).length > 1 ? `Add ${m.pick.length} tasks` : 'Add task'}</button></div>`;
   } else if (m.kind === 'hok') { const ok = (HOK || {})[m.r] || {}, u = m.until || ok.until || dueIn(7);
     inner = `<h3>Mark ${esc(m.t || 'this role')} healthy</h3><p class="small muted" style="margin-top:-6px">For when there's a good reason it looks red or amber. It shows green until the check-in date, then Nimble looks at it again.</p>
@@ -9276,6 +9300,8 @@ const ACT = {
   taskdue: el => { MODAL.text = document.getElementById('tk_text').value; MODAL.due = el.dataset.v; render(); },
   tkpick: el => { tkReadForm(); MODAL.pick = [...(MODAL.pick || []), { t: el.dataset.t, id: el.dataset.id }]; MODAL.q = ''; render(); const i = document.getElementById('tk_q'); i && i.focus(); },
   tkunpick: el => { tkReadForm(); MODAL.pick.splice(+el.dataset.i, 1); render(); },
+  givenhide: el => { const x = (S.given || []).find(g => g.id === el.dataset.id); if (!x) return; x.gone = TODAY; save(); render(); },
+  tkfor: el => { if (!MODAL || MODAL.kind !== 'task') return; tkReadForm(); MODAL.forId = el.dataset.v; render(); },
   savetask: () => {
     const text = document.getElementById('tk_text').value.trim() || 'Follow up', due = document.getElementById('tk_due').value || null;
     if (!MODAL.a && (MODAL.pick || []).length) { const fr0 = document.getElementById('tk_for'), to = fr0 && fr0.value && fr0.value !== myUid() ? fr0.value : null; snapshot(); let n = 0;
