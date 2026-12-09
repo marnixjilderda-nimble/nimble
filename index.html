@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yhYLmTsvcaWHiLG7oFst3AiqCyqjdKEkfPBU+WwYtAM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-92t+BI7gc3gQi9rTPsgXLwvQyTkbuUreqDMKEz2AzjI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3034,6 +3034,13 @@ main .opp-main .hn-legend{margin-top:12px}
 .mp-frame .mp-gh{padding:4px 2px 8px;border-bottom:1px solid var(--fr-div)!important;margin-bottom:12px}
 .mp-frame .mp-hgrid,.mp-frame .mp-grid{gap:14px!important}
 .mp-frame .mp-sh{font-size:15.5px;letter-spacing:-.01em}
+.mp-frame .mp-hot{background:light-dark(rgba(255,233,214,.66),rgba(78,48,34,.55))!important;border-color:light-dark(rgba(225,128,70,.45),rgba(240,150,90,.35))!important}
+.mp-frame .mp-hot:hover{background:light-dark(rgba(255,236,220,.8),rgba(88,54,38,.65))!important}
+.mp-frame .mp-hot .mp-cnt{border-color:light-dark(rgba(180,90,40,.14),rgba(255,255,255,.08))}
+.mp-frame .mk-av{display:inline-grid!important;place-items:center;line-height:1!important;padding:0!important;box-sizing:border-box;text-align:center;letter-spacing:0}
+.mp-frame .mp-acts{flex-wrap:nowrap!important;justify-content:flex-start!important;gap:6px!important}
+.mp-frame .mp-acts .btn{padding:5px 12px!important;font-size:12px!important;white-space:nowrap}
+.mp-frame .mp-foot{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
 .mp-ust{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:13px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.mp-ust.on{background:color-mix(in srgb,#C8553D 14%,transparent);color:#A23B26}.mp-ust b{font-weight:700}.mp-ust .hoti,.mp-hb .hoti,.mp-sh .hoti,.mp-hi .hoti,.mp-nudge .hoti{width:14px;height:14px}
 .mp-nudge{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 12px;border-radius:12px;background:color-mix(in srgb,#C8553D 11%,var(--panel));border:1px solid color-mix(in srgb,#C8553D 35%,transparent);color:var(--ink);font-size:13.5px}.mp-nudge .hoti{color:#C8553D;width:18px;height:18px}
 .mp-frame{align-items:stretch}.mp-cr{display:flex!important;align-items:center;gap:8px}.mp-cr .oc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3173,7 +3180,7 @@ main .opp-main .hn-legend{margin-top:12px}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:29e5654758*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:e6e102ee92*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -7144,8 +7151,8 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
   const cnts = c => `<div class="mp-cnt"><span class="${mkNeed(c) ? 'need' : ''}"><b>${c.cnt.pre}</b> sourcing</span><span><b>${c.cnt.client}</b> client</span><span><b>${c.cnt.iv}</b> interview</span>${c.cnt.offer ? `<span><b>${c.cnt.offer}</b> offer</span>` : ''}</div>`;
   const meta = c => [c.region ? `${flagHTML(c.region)} ${esc(c.region)}` : '', (c.info || {}).salary ? esc(c.info.salary) : '', c.fee ? money(c.fee) + ' fee' : '', (c.openings || 1) > 1 ? c.openings + ' openings' : ''].filter(Boolean).join('<i class="mp-dot"></i>');
   const btns = (c, big) => { const k = c.owner + '|' + c.roleId, view = `<button class="btn sm" data-act="mkview" data-k="${esc(k)}">View role</button>`;
-    if (isMine(c)) return `${view}<button class="btn sm" data-act="selrole" data-r="${esc(c.roleId)}" data-go="1">Open pipeline</button><button class="btn sm quiet" data-act="rsopen" data-r="${esc(c.roleId)}">Team access</button>`;
-    if (helps(c)) return `<span class="mp-on">✓ You're sourcing</span>${view}<button class="btn sm quiet" data-act="view" data-v="shared">Working together</button>`;
+    if (isMine(c)) return `${view}<button class="btn sm" data-act="selrole" data-r="${esc(c.roleId)}" data-go="1">Pipeline</button><button class="btn sm" data-act="rsopen" data-r="${esc(c.roleId)}">Team access</button>`;
+    if (helps(c)) return `<span class="mp-on">✓ Sourcing</span>${view}<button class="btn sm" data-act="view" data-v="shared">Together</button>`;
     return `<button class="btn sm ${c.hot ? 'primary' : ''}" data-act="mphelp" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}" data-hot="${c.hot ? 1 : ''}">${pend.has('join|' + k) ? 'Joining…' : 'Help sourcing'}</button>${view}`; };
   const hotCard = c => `<article class="mp-hot"><div class="mp-ht"><span class="mp-hi">${HOTI}</span><div style="min-width:0"><div class="mp-t"><b>${esc(c.client)}</b> · ${esc(c.title)} ${gradeTag(c.priority || 'B')}</div><div class="mp-m">${meta(c)}</div></div></div>
     ${c.hot && c.hot.why ? `<p class="mp-why">${esc(c.hot.why)}</p>` : ''}${c.gp ? `<div class="mp-goal">${goalLine(c.gp)}</div>` : ''}${cnts(c)}
