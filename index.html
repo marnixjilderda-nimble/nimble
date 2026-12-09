@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2HLpMFC8mQ+WC9G9CldIwwV/Lr18I7hrqYGlOzFnstw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QHn6ghhu+0coTl0UWQnnh0r/MOLnz2ElJsDEQHaVJRM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2961,6 +2961,16 @@ main .opp-main .hn-legend{margin-top:12px}
 .opp-frame .opp-si{width:22px;height:22px}
 .opp-frame .hn-hc b{font-weight:600!important}
 .opp-frame .opp-col.money{background:color-mix(in srgb,#2E9E5E 7%,transparent)!important}
+
+/* countries: a flag, and each country its own row with a line between */
+.flag{display:inline-grid;place-items:center;width:20px;height:14px;border-radius:3px;margin-right:9px;vertical-align:-2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);font-size:8px;font-weight:800;color:var(--muted);background:color-mix(in srgb,var(--ink) 8%,transparent);flex:none;overflow:hidden}
+.oc-list{gap:0!important}
+.oc-list .oc-row{border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent);padding:10px 8px!important}
+.oc-list .oc-row:last-child{border-bottom:0}
+.oc-list .oc-row.on{border-radius:9px;border-bottom-color:transparent}
+.oc-row .oc-n{display:flex;align-items:center}
+.oc-list .oc-s{padding-left:29px}
+.oc-row .oc-c{padding-left:8px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -11701,6 +11711,11 @@ document.addEventListener('drop', e => { if (!HCTDRAG) return; const el = e.targ
   const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cur = hCountries(all).map(x => x.n).filter(n => n !== from), i = cur.indexOf(to), r = el.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
   cur.splice(i + (after ? 1 : 0), 0, from); S.settings.hCtOrder = cur; S.settings.hCtSort = 'mine'; save(); render(); });
 /* ---------- Hunts board ---------- */
+/* a small flag per country, drawn with CSS (emoji flags don't show on Windows) */
+const FLAG_BG = { nl: 'linear-gradient(#AE1C28 33.3%,#fff 0 66.6%,#21468B 0)', lu: 'linear-gradient(#EF3340 33.3%,#fff 0 66.6%,#00A3E0 0)', de: 'linear-gradient(#000 33.3%,#DD0000 0 66.6%,#FFCE00 0)', es: 'linear-gradient(#AA151B 25%,#F1BF00 0 75%,#AA151B 0)', fr: 'linear-gradient(90deg,#0055A4 33.3%,#fff 0 66.6%,#EF4135 0)', it: 'linear-gradient(90deg,#009246 33.3%,#fff 0 66.6%,#CE2B37 0)', be: 'linear-gradient(90deg,#000 33.3%,#FDDA24 0 66.6%,#EF3340 0)', ie: 'linear-gradient(90deg,#169B62 33.3%,#fff 0 66.6%,#FF883E 0)', pt: 'linear-gradient(90deg,#046A38 40%,#DA291C 0)', mt: 'linear-gradient(90deg,#fff 50%,#CF142B 0)', at: 'linear-gradient(#ED2939 33.3%,#fff 0 66.6%,#ED2939 0)', pl: 'linear-gradient(#fff 50%,#DC143C 0)', ch: 'linear-gradient(#fff,#fff) center/58% 22% no-repeat,linear-gradient(#fff,#fff) center/22% 58% no-repeat,#DA291C', dk: 'linear-gradient(90deg,transparent 30%,#fff 0 42%,transparent 0),linear-gradient(transparent 42%,#fff 0 58%,transparent 0),#C8102E', se: 'linear-gradient(90deg,transparent 30%,#FECC02 0 42%,transparent 0),linear-gradient(transparent 40%,#FECC02 0 60%,transparent 0),#006AA7', no: 'linear-gradient(90deg,transparent 28%,#fff 0 32%,#00205B 0 40%,#fff 0 44%,transparent 0),linear-gradient(transparent 36%,#fff 0 41%,#00205B 0 59%,#fff 0 64%,transparent 0),#BA0C2F', fi: 'linear-gradient(90deg,transparent 30%,#002F6C 0 44%,transparent 0),linear-gradient(transparent 38%,#002F6C 0 62%,transparent 0),#fff', gb: 'linear-gradient(90deg,transparent 42%,#C8102E 0 58%,transparent 0),linear-gradient(transparent 38%,#C8102E 0 62%,transparent 0),linear-gradient(90deg,transparent 36%,#fff 0 64%,transparent 0),linear-gradient(transparent 32%,#fff 0 68%,transparent 0),#012169', us: 'linear-gradient(#3C3B6E,#3C3B6E) 0 0/45% 54% no-repeat,repeating-linear-gradient(#B22234 0 7.7%,#fff 0 15.4%)', ae: 'linear-gradient(90deg,#FF0000 26%,transparent 0),linear-gradient(#00732F 33.3%,#fff 0 66.6%,#000 0)', ca: 'linear-gradient(90deg,#D52B1E 26%,#fff 0 74%,#D52B1E 0)', sg: 'linear-gradient(#EF3340 50%,#fff 0)', jp: 'radial-gradient(circle,#BC002D 30%,#fff 31%)', cz: 'linear-gradient(to bottom right,#11457E 50%,transparent 0) left/50% 100% no-repeat,linear-gradient(#fff 50%,#D7141A 0)' };
+const FLAG_NAME = { 'united kingdom': 'gb', 'united states': 'us', 'malta': 'mt', 'netherlands': 'nl', 'luxembourg': 'lu', 'germany': 'de', 'spain': 'es', 'france': 'fr', 'italy': 'it', 'belgium': 'be', 'ireland': 'ie', 'portugal': 'pt', 'austria': 'at', 'poland': 'pl', 'switzerland': 'ch', 'denmark': 'dk', 'sweden': 'se', 'norway': 'no', 'finland': 'fi', 'united arab emirates': 'ae', 'canada': 'ca', 'singapore': 'sg', 'japan': 'jp', 'czech republic': 'cz', 'czechia': 'cz' };
+const flagCode = n => { const t = String(n || '').toLowerCase(); if (FLAG_NAME[t]) return FLAG_NAME[t]; return Object.keys(CO_TLD).find(k => String(CO_TLD[k]).toLowerCase() === t) || ''; };
+const flagHTML = n => { const c = flagCode(n), bg = FLAG_BG[c]; return `<span class="flag" ${bg ? `style="background:${bg}"` : ''} aria-hidden="true">${bg ? '' : esc((c || String(n || '?').slice(0, 2)).toUpperCase())}</span>`; };
 /* one icon and one colour per stage, used on the columns and in the country list */
 const H_SI = (p => p.map(d => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`))(['<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>', '<path d="M4 12l16-7-6 16-3-6.5z"/>', '<path d="M5 18l1.5-3.5A7 7 0 1 1 9 17.5z"/>', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', '<path d="M7 3h7l4 4v14H7z"/><path d="M10 14l2 2 4-4"/>', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>']);
 const H_SC = ['#7A8BA3', '#3D8FD1', '#14A3A0', '#7B6CD9', '#C08A1E', '#2E9E5E'];
@@ -11718,7 +11733,7 @@ function huntsHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); const
   const ctOf = d => ctryCanon(d.market || (accById(d.accountId) || {}).market || ''), coName = d => (accById(d.accountId) || {}).name || hName(d), angle = d => (d.angles || []).map(a => a.t).join(', ');
   const live = all.filter(d => d.outcome !== 'parked');
   const sumOf = ds => { const ch = H_ST.map((st, k) => [k, ds.filter(d => hStage(d) === k).length]).filter(([, n]) => n); return ch.length ? ch.map(([k, n]) => `<span class="opp-chip" style="--sc:${H_SC[k]}" title="${n} ${esc(H_ST[k])}">${H_SI[k]}${n}</span>`).join('') : '<span class="small muted">Nothing yet</span>'; };
-  const ctRow = (v, label, ds, plain) => `<button class="oc-row ${HF.ct === v ? 'on' : ''}" data-act="hfct" data-v="${esc(v)}" ${v ? `draggable="true" data-hct="${esc(v)}"` : ''}><span class="oc-n">${esc(label)}</span><span class="oc-c">${ds.length}</span>${plain ? '' : `<span class="oc-s">${sumOf(ds)}</span>`}</button>`;
+  const ctRow = (v, label, ds, plain) => `<button class="oc-row ${HF.ct === v ? 'on' : ''} ${v ? '' : 'oc-all'}" data-act="hfct" data-v="${esc(v)}" ${v ? `draggable="true" data-hct="${esc(v)}"` : ''}><span class="oc-n">${v ? flagHTML(v) : ''}${esc(label)}</span><span class="oc-c">${ds.length}</span>${plain ? '' : `<span class="oc-s">${sumOf(ds)}</span>`}</button>`;
   const close = live.filter(d => hStage(d) >= 3).sort((x, y) => hStage(y) - hStage(x) || hAdded(y).localeCompare(hAdded(x))).slice(0, 8);
   const tree = `<div class="of-left"><div class="of-h">Countries</div>${ctRow('', 'All', live, true)}<div class="oc-list">${hCountries(all).map(c => ctRow(c.n, c.n, live.filter(d => ctOf(d) === c.n))).join('')}</div>
       ${HF.add ? `<span class="hn-ctadd opp-add"><input class="inp sm" id="hn_ctnew" data-ctry autocomplete="off" placeholder="Pick a country"><button class="btn sm primary" data-act="hctaddgo">Add</button><button class="btn sm" data-act="hctadd">Cancel</button></span>` : '<button class="oc-plus" data-act="hctadd">+ Country</button>'}
