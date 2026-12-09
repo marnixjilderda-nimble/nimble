@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b+Ybd8yzi17d96iZahsl9+bYRTLX4Ar20VXIrCwSU44=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RphrTXkkXY1ITA1PwGl0tCvyaYmN9qV6UwhtyoRO6xw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2763,6 +2763,9 @@ main .tcl .tt.tg .tt-due2.late{background:color-mix(in srgb,#D9443A 14%,transpar
 main .tcl .tt.tg .tt-ctx{grid-column:2;grid-row:2;margin:3px 0 0 192px!important;padding:0!important}
 main .tcl .tt.tg .ttacts{grid-column:3!important;grid-row:1!important;align-self:center;position:static!important;margin:0!important}
 main .tcl .tt.tg .tcheck{grid-column:1;grid-row:1}
+
+.hd-now{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hd-d{opacity:.65;margin-left:3px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3328,7 +3331,7 @@ function toRejectList(role) { return S.apps.filter(a => a.outcome === 'toreject'
    so nothing asks for feedback, CVs or follow-ups on candidates who are no longer in the role */
 function sweepTasks() { if (S && S.deals && !S.settings.dealName1 && !VIEWAS) { S.settings.dealName1 = TODAY; const svc = new Set([...SERVICES_OLD, ...services(), 'Opportunity', ''].map(x => x.toLowerCase())); for (const d of S.deals) { const a = accById(d.accountId); if (a && svc.has((d.title || '').trim().toLowerCase())) d.title = a.name; } }
   if (!S || !S.tasks || !S.apps) return; const byId = new Map(S.apps.map(a => [a.id, a]));
-  if (!S.settings.holdSweep1 && !VIEWAS) { S.settings.holdSweep1 = TODAY; const held = new Set(S.apps.filter(a => a.onHold && a.outcome === 'active').map(a => a.id)); S.tasks = S.tasks.filter(t => !(t.appId && !t.done && held.has(t.appId))); }
+  if (!S.settings.holdSweep1 && !VIEWAS) { S.settings.holdSweep1 = TODAY; const held = new Set(S.apps.filter(a => a.onHold && a.outcome === 'active').map(a => a.id)); S.tasks = S.tasks.filter(t => !(t.appId && !t.done && held.has(t.appId) && !t.hold)); }
   S.tasks = S.tasks.filter(t => !(t.appId && !t.done && !byId.has(t.appId)));
   if (!VIEWAS) for (const a of S.apps) if (a.outcome === 'active' && S.tasks.some(t => t.appId === a.id && !t.done)) { try { clearStaleTasks(a); } catch (e) { } }
   for (const t of S.tasks) { if (t.done || !t.appId) continue; const a = byId.get(t.appId); if (a && !t.atStage && t.created === TODAY) t.atStage = a.stage; if (a && (a.outcome === 'toreject' || a.outcome === 'closed')) { t.done = true; t.doneOn = TODAY; t.cleared = true; } } }
@@ -8230,6 +8233,14 @@ function modalHTML() {
     const c = MC.get(m.c);
     inner = `<h3>Update for ${esc(c.name)}</h3><textarea class="msg" id="msgtext">${esc(clientUpdateText(c))}</textarea>
       <div class="acts" style="margin-top:12px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="copyclient" data-c="${c.id}">Copy and mark sent</button></div>`;
+  } else if (m.kind === 'hold') {
+    const a = S.apps.find(x => x.id === m.a), p = personOf(a), ch = [['1 week', 7], ['2 weeks', 14], ['1 month', 30]].map(([l, n]) => [l, dueIn(n)]);
+    inner = `<h3>${m.end ? `${esc(firstName(p.name))}'s hold has ended` : a.onHold ? `Change the hold on ${esc(p.name)}` : `Put ${esc(p.name)} on hold`}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${a.holdWhy ? ` · ${esc(a.holdWhy)}` : ''}</p>
+      ${m.end ? `<div class="mt"><div class="mt-h"><span class="u3-n">1</span>What now?</div><div class="hd-now"><button class="btn" data-act="holdoff" data-a="${a.id}">Take off hold</button><button class="btn" data-act="holdmsg">Send a message</button><span class="small muted">or keep the hold longer below</span></div></div>` : ''}
+      <div class="mt"><div class="mt-h"><span class="u3-n">${m.end ? 2 : 1}</span>${m.end ? 'Keep on hold until' : 'Until'}</div><div class="chips">${ch.map(([l, d]) => `<button class="${m.until === d ? 'on' : ''}" data-act="holdpick" data-v="${d}">${l} <span class="hd-d">${esc(fmtDate(d))}</span></button>`).join('')}<input type="date" class="inp" style="width:auto" id="hd_date" value="${esc(m.until || '')}"></div>
+        <div class="small muted" style="margin-top:6px">On that day you get a task: keep the hold longer, or send a message.</div></div>
+      <div class="mt"><div class="mt-h"><span class="u3-n">${m.end ? 3 : 2}</span>Why <span class="muted" style="font-weight:500">(optional)</span></div><input class="inp" id="hd_why" value="${esc(m.why || '')}" placeholder="e.g. Waits for his bonus in March"></div>
+      <div class="acts"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="holdsave">${m.end ? 'Keep on hold' : a.onHold ? 'Save' : 'Put on hold'}</button></div>`;
   } else if (m.kind === 'close') {
     const a = S.apps.find(x => x.id === m.a);
     inner = `<h3>Close ${esc(personOf(a).name)}'s process</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. They move to the talent pool with this reason.</p>
@@ -8558,11 +8569,12 @@ function ctxItems(type, id) {
     return `<div class="ph">${esc(a.n)}</div>` + B('Open', 'xopen', `data-k="${esc(k)}" data-a="${esc(a.id)}"`) + `<hr><div class="ph">Move to</div>` + c.stages.filter(x => x.id !== cur && (mgr || PRE.has(x.kind))).map(x => B(esc(x.label), 'xmove', `data-k="${esc(k)}" data-a="${esc(a.id)}" data-s="${esc(x.id)}"`)).join(''); }
   if (type === 'rolemore') { const r = MR.get(id); if (!r) return ''; return `<div class="ph">${esc(r.title)}</div>` + B(ICO_AI + ' Ask AI', 'aiopen', `data-k="role" data-id="${r.id}"`) + B('Numbers', 'rolenum', `data-r="${r.id}"`) + B('Find matches', 'matches', `data-r="${r.id}"`) + B(r.pub ? '● On careers page (take off)' : 'Show on careers page', 'rolepub', `data-r="${r.id}"`) + '<hr>' + B('Edit role', 'editrole', `data-r="${r.id}"`) + B('Stages', 'stages', `data-r="${r.id}"`) + B('Team access and goal…', 'rsopen', `data-r="${r.id}"`); }
   if (type === 'card') {
-    const a = S.apps.find(x => x.id === id); if (!a) return '';
-    return `<div class="ph">${esc(personOf(a).name)}</div>` + B('Open', 'open', `data-p="${a.personId}" data-a="${a.id}"`) + B('Add task', 'addtask', `data-a="${a.id}"`) + B('Log contact', 'done', `data-a="${a.id}"`) + B('Message', 'msg', `data-a="${a.id}"`) + (isLive(a) ? B('Move or add to another role…', 'approle', `data-a="${a.id}"`) + B('Introduce to the client…', 'introopen', `data-a="${a.id}"`) : '') + (a.outcome === 'active' ? B(isISO(a.nextInterview) ? `Change date of ${esc((a.nextLabel || stageOf(a).label).toLowerCase())}` : 'Plan a call or interview date', 'askdate', `data-a="${a.id}"`) : '')
-      + `<hr><div class="ph">Move to</div>` + stagesFor(a.roleId).filter(s => s.id !== a.stage).map(s => B(esc(s.label), 'moveto', `data-a="${a.id}" data-s="${s.id}"`)).join('')
-      + `<hr>` + B(a.onHold ? 'Take off hold' : 'Put on hold', 'togglehold', `data-a="${a.id}"`) + B('Park for a week', 'snooze', `data-a="${a.id}" data-d="7"`) + (a.outcome === 'active' ? B('Reject (to To be rejected)', 'torej', `data-a="${a.id}"`) : '') + (a.outcome !== 'closed' ? B('Close process', 'close', `data-a="${a.id}"`) : '')
-      + `<hr>` + (roleOf(a) ? B('Go to the role', 'gorole', `data-r="${a.roleId}"`) : '') + B(`<span style="color:var(--hot)">Remove from ${esc(roleOf(a) ? roleOf(a).title : 'this role')}…</span>`, 'delapp', `data-a="${a.id}"`);
+    const a = S.apps.find(x => x.id === id); if (!a) return ''; const p = personOf(a), live = isLive(a), prev = a.outcome === 'active' && a.prevStage && a.prevStage !== a.stage && stagesFor(a.roleId).find(x => x.id === a.prevStage);
+    return `<div class="ph">${esc(p.name)}</div>` + B('Message', 'msg', `data-a="${a.id}"`) + (live ? B('Move or add to another role…', 'approle', `data-a="${a.id}"`) : '')
+      + (a.outcome === 'active' ? `<hr>` + (a.onHold ? B(`Change hold${isISO(a.holdUntil) ? ` <span class="small muted">(until ${esc(fmtDate(a.holdUntil))})</span>` : ''}…`, 'holdopen', `data-a="${a.id}"`) + B('Take off hold', 'holdoff', `data-a="${a.id}"`) : B('Put on hold…', 'holdopen', `data-a="${a.id}"`)) : '')
+      + (prev ? B(`Undo last move <span class="small muted">(back to ${esc(prev.label)})</span>`, 'undomove', `data-a="${a.id}"`) : '')
+      + (a.outcome === 'active' || a.outcome === 'toreject' ? `<hr>` + (a.outcome === 'active' ? B('Reject (to To be rejected)', 'torej', `data-a="${a.id}"`) : '') + B('Close process…', 'close', `data-a="${a.id}"`) + B(`Take out of ${esc(roleOf(a) ? roleOf(a).title : 'this role')}`, 'takeout', `data-a="${a.id}"`) : '')
+      + (p.email || p.phone || p.cv ? `<hr>` + (p.email ? B('Copy email', 'copyco', `data-v="${esc(p.email)}"`) : '') + (p.phone ? B('Copy phone', 'copyco', `data-v="${esc(p.phone)}"`) : '') + (p.cv ? B('Open CV', 'cvopen', `data-p="${p.id}"`) : '') : '');
   }
   if (type === 'person') { const p = MP.get(id); if (!p) return ''; return `<div class="ph">${esc(p.name)}</div>` + B('Open', 'open', `data-p="${p.id}"`) + B('Add to role…', 'addtorole', `data-p="${p.id}"`) + (p.email ? B('Copy email', 'copyco', `data-v="${esc(p.email)}"`) : '') + (p.phone ? B('Copy phone', 'copyco', `data-v="${esc(p.phone)}"`) : '') + (p.cv ? B('Open CV', 'cvopen', `data-p="${p.id}"`) : ''); }
   if (type === 'role') {
@@ -9227,6 +9239,18 @@ const ACT = {
   aftercare: el => { const a = appById(el.dataset.a); snapshot(); aftercareDue(a).forEach(c => a.aftercareDone.push(c.key)); addLog(a, 'contact', 'Check-in after placement'); commit(); toast('Check-in logged', true); },
   advance: el => { const a = appById(el.dataset.a); const n = nextStageId(a); if (!n) return; snapshot(); setStage(a, n); commit(); toast(`${personOf(a).name} moved to ${stageOf(a).label}`, true); },
   moveto: el => { const a = appById(el.dataset.a); snapshot(); setStage(a, el.dataset.s); CTX = null; commit(); toast(`${personOf(a).name} moved to ${stageOf(a).label}`, true); },
+  holdopen: el => { CTX = null; const a = appById(el.dataset.a); if (!a) return; MODAL = { kind: 'hold', a: a.id, until: isISO(a.holdUntil) ? a.holdUntil : dueIn(7), why: a.holdWhy || '' }; render(); },
+  holdpick: el => { if (!MODAL || MODAL.kind !== 'hold') return; const w = document.getElementById('hd_why'); if (w) MODAL.why = w.value; MODAL.until = el.dataset.v; render(); },
+  holdsave: () => { const m = MODAL; if (!m || m.kind !== 'hold') return; const a = appById(m.a); if (!a) return; const d = (document.getElementById('hd_date') || {}).value || m.until, why = ((document.getElementById('hd_why') || {}).value || '').trim(); if (!isISO(d)) { toast('Pick an end date'); return; } snapshot();
+    const was = a.onHold; a.onHold = true; a.holdUntil = d; a.holdWhy = why; const n = was ? 0 : holdClear(a);
+    S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && t.hold));
+    S.tasks.push({ id: uid('t'), appId: a.id, text: 'On hold ends: keep on hold longer or send a message', due: d, done: false, created: TODAY, hold: d, fixed: true, keep: true });
+    addLog(a, 'system', `${was ? 'Hold changed' : 'Put on hold'} until ${fmtDate(d)}${why ? ': ' + why : ''}`); MODAL = null; commit(); toast(`${personOf(a).name} is on hold until ${fmtDate(d)}${n ? `. ${n} open task${n > 1 ? 's' : ''} removed` : ''}`, true); },
+  holdoff: el => { CTX = null; const a = appById(el.dataset.a || (MODAL && MODAL.a)); if (!a) return; snapshot(); a.onHold = false; delete a.holdUntil; delete a.holdWhy; S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && t.hold)); addLog(a, 'system', 'Back from hold'); MODAL = null; commit(); toast(`${personOf(a).name} is off hold`, true); },
+  holdmsg: () => { const a = appById(MODAL && MODAL.a); if (!a) return; MODAL = { kind: 'msg', a: a.id, tpl: defaultTpl(a) }; render(); },
+  undomove: el => { CTX = null; const a = appById(el.dataset.a); if (!a || !a.prevStage) return; const to = stagesFor(a.roleId).find(x => x.id === a.prevStage); if (!to) return; snapshot(); const from = stageOf(a).label; setStage(a, to.id); addLog(a, 'system', `Move undone: back from ${from} to ${to.label}`); ASK = null; commit(); toast(`${personOf(a).name} is back in ${to.label}`, true); },
+  takeout: el => { CTX = null; const a = appById(el.dataset.a); if (!a) return; snapshot(); a.outcome = 'closed'; a.closeReason = 'Taken out of the process'; a.closeNote = ''; a.closedOn = TODAY; a.recontactOn = null; delete a.toRejectOn; a.onHold = false;
+    S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done)); addLog(a, 'system', 'Taken out of the process (no rejection sent)'); commit(); toast(`${personOf(a).name} is out of ${roleName(a)}. No rejection, they stay in the talent pool`, true); },
   togglehold: el => { const a = appById(el.dataset.a); snapshot(); a.onHold = !a.onHold; addLog(a, 'system', a.onHold ? 'Put on hold' : 'Back from hold'); const n = a.onHold ? holdClear(a) : 0; CTX = null; commit(); if (n) toast(`${personOf(a).name} is on hold. ${n} open task${n > 1 ? 's' : ''} removed`); },
   snooze: el => { const a = appById(el.dataset.a); snapshot(); a.snoozeUntil = addDays(TODAY, +el.dataset.d); addLog(a, 'system', `Parked until ${fmtDate(a.snoozeUntil)}`); CTX = null; commit(); toast(`${personOf(a).name} parked until ${fmtDate(a.snoozeUntil)}`, true); },
   addtask: el => { CTX = null; MODAL = { kind: 'task', a: el.dataset.a || null, text: '', due: addDays(TODAY, 1) }; render(); setTimeout(() => { const i = document.getElementById('tk_text'); i && i.focus(); }); },
@@ -9362,6 +9386,7 @@ const ACT = {
   oppqclear: () => { OPPQ = ''; render(); },
   taskdone: el => { const rt = S.tasks.find(x => x.id === el.dataset.t);
     if (rt && !rt.done && isRejNR(rt) && appById(rt.appId) && (() => { const a = appById(rt.appId); return !(isISO(a.since) && isISO(rt.created) && a.since > rt.created); })()) { const a = appById(rt.appId); snapshot(); rt.done = true; rt.doneOn = TODAY; addLog(a, 'contact', 'No response'); if (a.outcome === 'active') markToReject(a); commit(); toast(`No response from ${personOf(a).name}: added to To be rejected`, true); return; } if (rt && String(rt.auto || '').startsWith('reject@')) { const list = allToReject(); confirmBox(`Reject ${list.length} candidate${list.length > 1 ? 's' : ''}?`, `${list.map(a => personOf(a).name + ' (' + roleName(a) + ')').join(', ')}. Their processes close and they stay in the talent pool.`, 'Reject all', () => { snapshot(); list.forEach(rejectNow); rt.done = true; rt.doneOn = TODAY; commit(); toast(`${list.length} rejected. Next round comes up when someone lands in To be rejected.`, true); }, true); return; }
+    if (rt && !rt.done && rt.hold && appById(rt.appId)) { const a = appById(rt.appId); snapshot(); rt.done = true; rt.doneOn = TODAY; commit(); MODAL = { kind: 'hold', a: a.id, until: dueIn(14), why: a.holdWhy || '', end: true }; render(); return; }
     snapshot(); const next = doneTask(S.tasks.find(x => x.id === el.dataset.t)), ta = rt && appById(rt.appId), left = ta && S.tasks.some(t => t.appId === ta.id && !t.done);
     const quick = rt && (rt.prep || /^(schedule|plan|book|send (the )?invoice|send (the )?calendar)/i.test(rt.text || ''));
     if (ta && ta.outcome === 'active' && !next && !quick && !left) { delete FLOWU['rm' + ta.id]; delete FLOWN['rm' + ta.id]; delete RUDUE[ta.id]; MODAL = { kind: 'donenext', a: ta.id, t: rt.text }; commit(); afterTaskDone(el.dataset.t); return; }
