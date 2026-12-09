@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nfk6dPP0J332q96PtBEsdcwFzxv3ggHNYwReWk5SPzc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0TPqzxoCp5yQyPDoOOyQrSRM+QBoTjMVper1wzD2erA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2801,6 +2801,8 @@ main .gvbox .gv-list{padding:6px 18px 10px}
 .gv-ok{font-size:12px;font-weight:700;color:#2E9E5E}
 .gv-r.done .gv-t{opacity:.6}
 .gv-x{opacity:.5}.gv-x:hover{opacity:1}
+
+.u3-who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.u3-who>.small:first-child{margin-right:2px;font-weight:650}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -9027,13 +9029,18 @@ function recFlowNext0(v, a) { const t = String(v || '').trim(); if (!a) return {
 const u3Step = (n, title, body, side, tag) => `<div class="u3-s"><span class="u3-n">${n}</span><div class="u3-b"><div class="u3-h">${title}${tag ? `<span class="ph-tag">${tag}</span>` : ''}</div>${side ? `<div class="u3-who"><span class="u3-wl">With whom</span>${side}</div>` : ''}<div class="u3-c"><div class="u3-main">${body}</div></div></div></div>`;
 const u3Other = (id, ph) => `<div class="u3-tail"><input class="inp" id="${id}" placeholder="${ph}"></div>`;
 const u3More = (groups, ch, open) => `<details class="u3-more fmore" ${open ? 'open' : ''}><summary>More options…</summary><div class="u3-mg">${groups.map(([g, xs]) => `<div class="fg"><span class="fg-h">${g}</span><div class="chips">${xs.map(ch).join('')}</div></div>`).join('')}</div></details>`;
+/* who does the next step: by default the candidate's owner, switchable */
+const RUFOR = {};
+const taskForDefault = a => { const o = a ? candOwnerId(a) : myUid(); return rosterAll().some(x => x.id === o) ? o : myUid(); };
+const ruForOf = a => RUFOR[a.id] || taskForDefault(a);
+function ruWhoHTML(p, a) { if (rosterAll().length < 2) return ''; const cur = ruForOf(a); return `<div class="u3-who" id="${p}_who_${a.id}"><span class="small muted">For</span>${rosterAll().map(x => `<button class="qchip ${x.id === cur ? 'on' : ''}" data-act="rufor" data-a="${a.id}" data-v="${esc(x.id)}">${x.id === myUid() ? 'Me' : esc(firstName(x.name))}</button>`).join('')}${cur !== myUid() ? `<span class="small muted">${esc(firstName(nameOf(cur)))} gets the task in their Nimble</span>` : ''}</div>`; }
 function recUpdHTML(a, p) { p = p || 'ru'; const dn = RUDUE[a.id] ?? 2, cur = FLOWU[p + a.id] || '', fl = recFlowNext(cur, a), nx = nextStageId(a), nxs = nx && stagesFor(a.roleId).find(x => x.id === nx);
   const when = `<div class="chips u3-due">${CO_DUE_S.map(([n, l]) => `<button class="qchip ${dn === n ? 'on' : ''}" data-act="rcdue" data-p="${p}" data-a="${a.id}" data-n="${n}">${l}${chipDay(n)}</button>`).join('')}<input type="date" class="inp cu-date" id="${p}_dt_${a.id}" data-act-change="rcdate" data-p="${p}" data-a="${a.id}" min="${TODAY}" value="${isISO(dn) ? dn : ''}" title="Pick a date"></div><span class="u3-dl" id="${p}_dl_${a.id}">${dueLabel(dueOf(dn))}</span>`;
   return `<div class="coupd rcupd ux u3 ${(() => { const L = REC_FLOW[recKey(a)] || []; return (cur && !L.some(x => x[1] === cur)) || !L.length ? 'u3-all' : ''; })()}">
     <div class="u3-pair">${u3Step(1, 'What happened', recChipsHTML(p, a.id, cur, `${p}_u_${a.id}`))}
     ${u3Step(2, "What's next", `<div class="chips nxopts" id="${p}_nxo_${a.id}">${flowNxHTML(p, a.id, fl, FLOWN[p + a.id] || '')}</div><div class="small cu-hint" id="${p}_hint_${a.id}">${esc(fl.hint || '')}</div>${flowNdetHTML(p, a.id, FLOWN[p + a.id] || '')}${u3Other(`${p}_n_${a.id}`, 'Type your own next step')}<label class="cu-alt" id="${p}_xw_${a.id}" ${fl.x ? '' : 'hidden'}><input type="checkbox" id="${p}_x_${a.id}" ${fl.x && fl.x.on ? 'checked' : ''} data-x="${esc(JSON.stringify(fl.x || null))}"> <span>${esc((fl.x || {}).label || '')}</span></label>`)}</div>
     ${recChipsHTML(p, a.id, cur, 'more')}
-    ${u3Step(3, 'When', when)}
+    ${u3Step(3, 'When', when + ruWhoHTML(p, a))}
     <div class="u3-foot"><button class="btn primary" data-act="recsave" data-p="${p}" data-a="${a.id}">Save</button>${p === 'ru' ? `<button class="ux-link" data-act="addtask" data-a="${a.id}">+ Task</button><button class="ux-link" data-act="u3note">+ Note</button>` : ''}${p === 'ru' ? `<span class="ux-move">${nxs ? `<button class="btn sm" data-act="advance" data-a="${a.id}">To ${esc(nxs.label)}</button>` : ''}<button class="btn sm quiet ux-rej" data-act="close" data-a="${a.id}">Reject</button></span>` : ''}</div>
     ${p === 'ru' ? `<div class="u3-noterow" hidden><div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note, e.g. Wants hybrid, 80k base" data-enter="addnote" data-a="${a.id}"><button class="btn sm" data-act="addnote" data-a="${a.id}">Save note</button></div></div>` : ''}</div>`; }
 function recUpdHTML_old(a) { const dn = RUDUE[a.id] ?? 2;
@@ -9295,7 +9302,8 @@ const ACT = {
     S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done)); addLog(a, 'system', 'Taken out of the process (no rejection sent)'); commit(); toast(`${personOf(a).name} is out of ${roleName(a)}. No rejection, they stay in the talent pool`, true); },
   togglehold: el => { const a = appById(el.dataset.a); snapshot(); a.onHold = !a.onHold; addLog(a, 'system', a.onHold ? 'Put on hold' : 'Back from hold'); const n = a.onHold ? holdClear(a) : 0; CTX = null; commit(); if (n) toast(`${personOf(a).name} is on hold. ${n} open task${n > 1 ? 's' : ''} removed`); },
   snooze: el => { const a = appById(el.dataset.a); snapshot(); a.snoozeUntil = addDays(TODAY, +el.dataset.d); addLog(a, 'system', `Parked until ${fmtDate(a.snoozeUntil)}`); CTX = null; commit(); toast(`${personOf(a).name} parked until ${fmtDate(a.snoozeUntil)}`, true); },
-  addtask: el => { CTX = null; MODAL = { kind: 'task', a: el.dataset.a || null, text: '', due: addDays(TODAY, 1) }; render(); setTimeout(() => { const i = document.getElementById('tk_text'); i && i.focus(); }); },
+  rufor: el => { const a = appById(el.dataset.a); if (!a) return; RUFOR[a.id] = el.dataset.v; const box = el.closest('.u3-who'); if (box) { const P = box.id.split('_who_')[0]; box.outerHTML = ruWhoHTML(P, a); } },
+  addtask: el => { CTX = null; const ta = el.dataset.a && appById(el.dataset.a); MODAL = { kind: 'task', a: el.dataset.a || null, text: '', due: addDays(TODAY, 1), forId: ta ? taskForDefault(ta) : myUid() }; render(); setTimeout(() => { const i = document.getElementById('tk_text'); i && i.focus(); }); },
   tasktext: el => { MODAL.text = el.dataset.v; MODAL.due = document.getElementById('tk_due').value || MODAL.due; render(); },
   taskdue: el => { MODAL.text = document.getElementById('tk_text').value; MODAL.due = el.dataset.v; render(); },
   tkpick: el => { tkReadForm(); MODAL.pick = [...(MODAL.pick || []), { t: el.dataset.t, id: el.dataset.id }]; MODAL.q = ''; render(); const i = document.getElementById('tk_q'); i && i.focus(); },
@@ -9336,7 +9344,7 @@ const ACT = {
     if (xo && xo.k === 'stage' && xo.sid) { setStage(a, xo.sid); syncAutoTasks(a); xmsg = `. Moved to ${stageOf(a).label}`; }
     if (fl.cancel) { const gone = S.tasks.filter(t => t.appId === a.id && !t.done && fl.cancel.test(t.text)); if (gone.length) { S.tasks = S.tasks.filter(t => !gone.includes(t)); gone.filter(t => t.auto).forEach(t => { a.autoSkip = [...new Set([...(a.autoSkip || []), String(t.auto).split('#')[0]])]; }); } }
     if (up) { logContact(a, up); if (det && a.log[0]) a.log[0].note = det; for (const t of S.tasks.filter(t => t.appId === a.id && !t.done)) { t.done = true; t.doneOn = TODAY; if (t.auto) a.autoSkip = [...new Set([...(a.autoSkip || []), String(t.auto).split('#')[0]])]; } }
-    if (nx) { if (!up) S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && !t.auto)); const nn = ((document.getElementById(P + '_ndet_' + a.id) || {}).value || '').trim(); S.tasks.push({ id: uid('t'), appId: a.id, text: nx, ...(nn ? { note: nn } : {}), due, done: false, created: TODAY }); addLog(a, 'system', `Next step: ${nx}${nn ? ' — ' + nn : ''}, ${fmtDate(due)}`); delete FLOWD[P + '_ndet_' + a.id]; }
+    if (nx) { if (!up) S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && !t.auto)); const nn = ((document.getElementById(P + '_ndet_' + a.id) || {}).value || '').trim(), fo = ruForOf(a); if (fo !== myUid()) { const kA = ACTOR; ACTOR = null; pushNotice(fo, a, `${S.settings.userName || 'Your colleague'} gave you a task for ${personOf(a).name}`, { text: nx + (nn ? ' — ' + nn : ''), due, auto: true }, 'task'); ACTOR = kA; addLog(a, 'system', `Next step for ${nameOf(fo)}: ${nx}${nn ? ' — ' + nn : ''}, ${fmtDate(due)}`); } else { S.tasks.push({ id: uid('t'), appId: a.id, text: nx, ...(nn ? { note: nn } : {}), due, done: false, created: TODAY }); addLog(a, 'system', `Next step: ${nx}${nn ? ' — ' + nn : ''}, ${fmtDate(due)}`); } delete RUFOR[a.id]; delete FLOWD[P + '_ndet_' + a.id]; }
     if (xo && xo.k === 'rej') { markToReject(a); xmsg = '. In To be rejected'; }
     delete RUDUE[a.id]; delete FLOWU[P + a.id]; delete FLOWN[P + a.id]; delete FLOWD[P + a.id];
     if (P === 'rm') MODAL = null;
