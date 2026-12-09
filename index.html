@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1lW9SUCWFXpNorT+6vYKu7fPW5tyc0j/8fNHmyYMT4o=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b+Ybd8yzi17d96iZahsl9+bYRTLX4Ar20VXIrCwSU44=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2741,6 +2741,28 @@ main .pipe>.tree>.tbox:nth-last-child(2){border-bottom:0!important}
 .acdb-r.in{opacity:.6}
 .acdb-t{display:grid;gap:2px;min-width:0}.acdb-t>.small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .acdb-k{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.acdb-k .tag{margin:0;font-size:11px}
+
+/* Tasks by client: the client is a clear header, the role a sub-header, tasks as aligned rows beneath (no repeated client · role line) */
+main .tcl{padding:0!important;overflow:hidden}
+main .tcl>.tcl-h{display:flex;align-items:center;gap:10px;margin:0!important;padding:14px 18px 12px!important;background:color-mix(in srgb,var(--ink) 5%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+main .tcl>.tcl-h .tcl-name{font-size:18px!important;font-weight:780!important;letter-spacing:-.01em}
+main .tcl>.tcl-h .tcl-n{font-size:12.5px}
+main .tcl>.tcl-h .btn{margin-left:auto}
+main .tcl .tro{padding:10px 18px 6px}
+main .tcl .tro+.tro{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+main .tcl .tro-h{margin:0 0 4px!important;font-size:13px!important;font-weight:650!important;color:var(--muted)}
+main .tcl .tro-h button{color:var(--ink);font-weight:700}
+main .tcl .tt.tg{display:grid!important;grid-template-columns:22px minmax(0,1fr) 30px;align-items:center;column-gap:10px;padding:7px 0!important;min-height:0}
+main .tcl .tt.tg .tt-line{display:grid;grid-template-columns:180px minmax(0,1fr) auto;align-items:baseline;column-gap:12px;min-width:0}
+main .tcl .tt.tg .tt-line>.tt-who{display:contents}
+main .tcl .tt.tg .tname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;font-weight:700}
+main .tcl .tt.tg .tt-dot{display:none}
+main .tcl .tt.tg .tt-task{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main .tcl .tt.tg .tt-due2{justify-self:end;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--muted)}
+main .tcl .tt.tg .tt-due2.late{background:color-mix(in srgb,#D9443A 14%,transparent);color:#C2362D}
+main .tcl .tt.tg .tt-ctx{grid-column:2;grid-row:2;margin:3px 0 0 192px!important;padding:0!important}
+main .tcl .tt.tg .ttacts{grid-column:3!important;grid-row:1!important;align-self:center;position:static!important;margin:0!important}
+main .tcl .tt.tg .tcheck{grid-column:1;grid-row:1}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -5241,12 +5263,12 @@ function dueChip(t) {
   return `<span class="dchip ${d === 1 ? 'tom' : 'later'}">${d === 1 ? 'tomorrow' : DOW[new Date(t.due + 'T12:00:00').getDay()] + ' ' + fmtDate(t.due)}</span>`;
 }
 function lastNote(a) { const n = (a.log || []).find(l => l.type === 'note'); return n ? n.text : ''; }
-function taskTile(t, showTrail) {
+function taskTile(t, showTrail, grouped) {
   const a = S.apps.find(x => x.id === t.appId), g = taskGrade(t), note = a ? lastNote(a) : '';
-  return `<div class="tt ${g ? 'm' + g : ''} ${isISO(t.due) && t.due < TODAY ? 'late' : ''}" data-ctx="${a ? 'card' : ''}" data-id="${a ? a.id : ''}">
+  return `<div class="tt ${grouped ? 'tg' : ''} ${g ? 'm' + g : ''} ${isISO(t.due) && t.due < TODAY ? 'late' : ''}" data-ctx="${a ? 'card' : ''}" data-id="${a ? a.id : ''}">
     <button class="tcheck" data-act="taskdone" data-t="${t.id}" title="${isRejNR(t) ? 'Tick when they did not respond: they go to To be rejected' : 'Done'}${t.auto && +(S.settings.autoRepeat ?? 0) > 0 ? ': it comes back in ' + (S.settings.autoRepeat ?? 0) + ' working days until the candidate moves on' : ''}" aria-label="Mark done"></button>
     <div class="tt-line"><span class="tt-who">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}'s card">${esc(personOf(a).name)}</button>` : (t.clientId && MC.get(t.clientId) ? `<button class="tname" data-act="goclient" data-c="${t.clientId}">${esc(MC.get(t.clientId).name)}</button><span class="tt-cl">Client</span>` : '<span class="tname">General</span>')}</span><span class="tt-dot">·</span><span class="tt-task">${esc(ttx(t))}</span>${isISO(t.due) && t.due !== TODAY ? `<span class="tt-due2 ${t.due < TODAY ? 'late' : ''}">${t.due < TODAY ? daysBetween(t.due, TODAY) + 'd late' : esc(fmtDate(t.due))}</span>` : ''}</span></div>
-    ${a ? `<div class="tt-ctx"><button data-act="goclient" data-c="${(clientOf(a) || {}).id || ''}" title="Open the client">${esc((clientOf(a) || {}).name || '')}</button><span>·</span><button data-act="gorole" data-r="${a.roleId}" title="Open the role in the pipeline">${esc((roleOf(a) || {}).title || '')}</button>${a && isSchedTask(t) ? `<span>·</span>${schedBtn(t, a, 'tt-sch')}` : ''}</div>` : ''}
+    ${a && grouped ? (isSchedTask(t) ? `<div class="tt-ctx">${schedBtn(t, a, 'tt-sch')}</div>` : '') : a ? `<div class="tt-ctx"><button data-act="goclient" data-c="${(clientOf(a) || {}).id || ''}" title="Open the client">${esc((clientOf(a) || {}).name || '')}</button><span>·</span><button data-act="gorole" data-r="${a.roleId}" title="Open the role in the pipeline">${esc((roleOf(a) || {}).title || '')}</button>${a && isSchedTask(t) ? `<span>·</span>${schedBtn(t, a, 'tt-sch')}` : ''}</div>` : ''}
     <div class="ttacts">
       <details class="menu"><summary class="ib" title="Edit, move or remove">⋯</summary><div class="pop tpop">
         <label class="small muted">Task<input class="inp" value="${esc(t.text)}" data-bind="task|${t.id}|text|text"></label>
@@ -5269,7 +5291,7 @@ function byClientHTML(list) {
         <header class="tcl-h">${head}<span class="tcl-n">${all.length} task${all.length === 1 ? '' : 's'}${late ? ` · <b class="hotn">${late} late</b>` : ''}</span><button class="btn quiet sm" data-act="taskdoneall" data-ids="${all.map(t => t.id).join(',')}" title="Tick off every task for this client at once">All done</button></header>
         ${roles.sort((x, y) => best(x[1]) - best(y[1])).map(([rid, ts]) => { const r = rid !== '_gen' && MR.get(rid), g = ts[0] ? taskGrade(ts[0]) : '';
           return `<div class="tro ${g ? 'm' + g : ''}"><div class="tro-h">${g ? `<span class="metal m${g}" title="Grade ${g}">${g}</span>` : ''}${r ? `<button data-act="gorole" data-r="${rid}" title="Open this role in the pipeline">${esc(r.title)}</button>` : rid === '_rel' ? '<span class="tro-rel">Relationship</span>' : '<span>Other</span>'}<span class="tro-n">${ts.length}</span></div>
-          <div class="ttgrid">${ts.sort(taskSort).map(t => taskTile(t, false)).join('')}</div></div>`; }).join('')}
+          <div class="ttgrid">${ts.sort(taskSort).map(t => taskTile(t, false, true)).join('')}</div></div>`; }).join('')}
       </section>`; }).join('');
 }
 function byKindHTML(list) {
