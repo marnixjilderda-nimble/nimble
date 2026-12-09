@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+A4ZRlAGf5iODnbvGZlq8wT5RCtjq6gDnHVOMmzJ2jo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fBg0uxATd8wIAIuDE5cI1UzzSxN+ZnzmFHWg+k5WOm0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2979,6 +2979,7 @@ main .opp-main .hn-legend{margin-top:12px}
 .mp-t,.mp-ct{font-size:14.5px!important}
 .mp-sec.hot .mp-sh{color:var(--ink)!important}.mp-sec.hot .mp-sh .hoti{color:#C8553D}
 .opp-frame .opp-ch{align-items:center!important}.opp-frame .opp-ch .num{display:inline-grid;place-items:center;min-width:20px;height:19px;padding:0 6px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent);font-size:11.5px;color:var(--ink)}.opp-frame .opp-ch .num:empty{display:none}
+.mp-frame{grid-template-columns:236px minmax(0,1fr)!important}.mp-cr{gap:6px!important;padding:9px 6px 9px 8px!important}.mp-cr .oc-c,.mp-hb{flex:none}
 .mp-ust{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:13px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.mp-ust.on{background:color-mix(in srgb,#C8553D 14%,transparent);color:#A23B26}.mp-ust b{font-weight:700}.mp-ust .hoti,.mp-hb .hoti,.mp-sh .hoti,.mp-hi .hoti,.mp-nudge .hoti{width:14px;height:14px}
 .mp-nudge{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 12px;border-radius:12px;background:color-mix(in srgb,#C8553D 11%,var(--panel));border:1px solid color-mix(in srgb,#C8553D 35%,transparent);color:var(--ink);font-size:13.5px}.mp-nudge .hoti{color:#C8553D;width:18px;height:18px}
 .mp-frame{align-items:stretch}.mp-cr{display:flex!important;align-items:center;gap:8px}.mp-cr .oc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3118,7 +3119,7 @@ main .opp-main .hn-legend{margin-top:12px}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:98ba1964b3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:54c94febe3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
