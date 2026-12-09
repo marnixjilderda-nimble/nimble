@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9k76XlAUJEkHddyQafEyvGoOt+bBIFn5z4a5SFI0TdM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ksjBcNSbK0lAVSYR8E8oy+vi5mpx33Kr2M9o0m0SA0g=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2822,6 +2822,16 @@ main .hn-board .hn-colh{background:var(--panel);-webkit-backdrop-filter:var(--bl
 main .hn-board .hn-colh span{color:var(--muted);font-weight:700}
 main .hn-legend{display:inline-flex!important;flex-wrap:wrap;gap:14px;padding:7px 14px;margin-top:12px;background:var(--panel);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);border-radius:99px;color:var(--ink)!important;text-shadow:none!important}
 main .hn-legend span{color:var(--ink)!important;text-shadow:none!important}
+
+main .hn-tbar .hn-stats{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+main .hn-tbar .hn-stats button{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:5px 9px;border-radius:9px;cursor:pointer}
+main .hn-tbar .hn-stats button b{color:var(--ink);font-weight:800;font-size:14px;margin-right:2px}
+main .hn-tbar .hn-stats button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+main .hn-tbar .hn-stats button.on{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+main .hn-tbar .hn-stats button.warn b{color:#C2362D}
+:root[data-theme=glass-dark] main .hn-tbar .hn-stats button.warn b,:root[data-theme=night] main .hn-tbar .hn-stats button.warn b{color:#F08A7E}
+main .hn-tbar .hn-stats button+button{position:relative}
+main .hn-tbar .hn-stats button+button::before{content:'';position:absolute;left:-3px;top:25%;height:50%;width:1px;background:var(--line)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -11405,7 +11415,7 @@ function xlApply() { const pl = xlPlan(); if (!pl || pl.wait) return null; let a
 const H_ST = ['Target', 'Approaching', 'Talking', 'Meeting', 'T&Cs agreed', 'Roles coming in'];
 const H_LANE = { li: ['Not started', 'Request sent', 'Accepted', 'Message sent', 'Replied', 'Meeting'], em: ['Not started', 'Email sent', 'Email sent', 'Email sent', 'Replied', 'Meeting'] };
 const H_LANGS = [['en', 'English'], ['nl', 'Dutch'], ['es', 'Spanish']];
-let HUNT = null, HSEL = new Set(), HUPD = { hap: '', nx: '', due: null, lang: '' }, HADD = null, HW = null, HF = { ct: '', q: '' };
+let HUNT = null, HSEL = new Set(), HUPD = { hap: '', nx: '', due: null, lang: '' }, HADD = null, HW = null, HF = { ct: '', q: '', st: '' };
 const isHunt = d => d && d.hunt;
 /* dates on hunts are always YYYY-MM-DD strings: anything else (a number of days, an empty value) is repaired, never sorted as-is */
 const hISO = v => typeof v === 'string' && isISO(v) ? v : typeof v === 'number' && isFinite(v) ? dueOf(v) : '';
@@ -11562,14 +11572,18 @@ document.addEventListener('drop', e => { if (!HCTDRAG) return; const el = e.targ
   const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cur = hCountries(all).map(x => x.n).filter(n => n !== from), i = cur.indexOf(to), r = el.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
   cur.splice(i + (after ? 1 : 0), 0, from); S.settings.hCtOrder = cur; S.settings.hCtSort = 'mine'; save(); render(); });
 /* ---------- Hunts board ---------- */
+/* the state of an opportunity, for the counts in the menu: moving (something happened in 14 days), no next step planned */
+const hMoving = d => { const since = addDays(TODAY, -14); return hPeople(d).some(p => (p.c.log || []).some(l => l.date >= since)) || (d.log || []).some(l => l.date >= since && l.type !== 'system'); };
+const hNoNext = d => !hPeople(d).some(p => hActive(p) && p.next);
 function huntsHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); const all = S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome)), cts = [...new Set(all.map(d => ctryCanon(d.market || (accById(d.accountId) || {}).market || '')).filter(Boolean))].sort();
   const q = HF.q.toLowerCase(), L = all.filter(d => (!HF.ct || ctryCanon(d.market || (accById(d.accountId) || {}).market || '') === HF.ct) && (!q || hName(d).toLowerCase().includes(q) || (d.angles || []).some(a => a.t.toLowerCase().includes(q)) || hPeople(d).some(p => (p.c.name || '').toLowerCase().includes(q))));
-  const open = L.filter(d => d.outcome !== 'parked'), parked = L.filter(d => d.outcome === 'parked');
+  const open0 = L.filter(d => d.outcome !== 'parked'), parked = L.filter(d => d.outcome === 'parked'), nMov = open0.filter(hMoving).length, nNo = open0.filter(hNoNext).length;
+  const open = HF.st === 'moving' ? open0.filter(hMoving) : HF.st === 'quiet' ? open0.filter(d => !hMoving(d)) : HF.st === 'nonext' ? open0.filter(hNoNext) : open0;
   const dot = p => !hActive(p) ? (p.stop ? 'stop' : '') : hQuiet(null, p) ? 'quiet' : p.s >= 4 ? 'rep' : p.s >= 1 ? 'go' : '';
   const card = d => { const ps = hPeople(d), nx = ps.filter(p => hActive(p) && p.next && p.due).sort((x, y) => String(x.due).localeCompare(String(y.due)))[0];
     return `<button class="hn-hc" data-act="hopen" data-id="${d.id}"><b>${esc(hName(d))}</b><span class="hn-m">${(d.angles || []).length ? esc(d.angles.map(a => a.t).join(', ')) : 'No angle yet'}</span><span class="hn-dots">${ps.map(p => `<i class="hn-dot ${dot(p)}" title="${esc(p.c.name || '')}"></i>`).join('') || '<span class="hn-m">No people yet</span>'}</span>${nx ? `<span class="hn-nx">${esc(nx.next)} ${duePill(nx.due)}</span>` : ''}</button>`; };
-  return `<div class="thead"><div class="thead-l"><h1>Opportunities</h1><div class="sub">${open.length} running. Each card is one company in one country.</div></div><button class="btn primary" data-act="hnew">+ New opportunity</button></div>
-    <div class="tbar hn-tbar"><input class="inp" id="hn_q" placeholder="Search company, country, angle or person" value="${esc(HF.q)}"><div class="segc hn-ctseg"><button class="${!HF.ct ? 'on' : ''}" data-act="hfct" data-v="">All countries <span>${all.filter(d => d.outcome !== 'parked').length}</span></button>${hCountries(all).map(c => `<button class="hn-drag ${HF.ct === c.n ? 'on' : ''}" draggable="true" data-hct="${esc(c.n)}" data-act="hfct" data-v="${esc(c.n)}" title="Drag to change the order">${esc(c.n)} <span>${c.v}</span></button>`).join('')}${HF.add ? '' : '<button class="hn-plus" data-act="hctadd" title="Add a country">+ Country</button>'}</div>
+  return `<div class="thead"><div class="thead-l"><h1>Opportunities</h1></div><button class="btn primary" data-act="hnew">+ New opportunity</button></div>
+    <div class="tbar hn-tbar"><input class="inp" id="hn_q" placeholder="Search company, country, angle or person" value="${esc(HF.q)}"><div class="hn-stats">${[['', open0.length, 'running'], ['moving', nMov, 'moving'], ['quiet', open0.length - nMov, 'quiet 2+ weeks'], ['nonext', nNo, 'no next step']].map(([k, n, l]) => `<button class="${HF.st === k ? 'on' : ''} ${k === 'nonext' && n ? 'warn' : ''}" data-act="hfst" data-v="${k}" title="${k ? 'Show only these' : 'Show all running opportunities'}"><b>${n}</b> ${l}</button>`).join('')}</div><div class="segc hn-ctseg"><button class="${!HF.ct ? 'on' : ''}" data-act="hfct" data-v="">All countries <span>${all.filter(d => d.outcome !== 'parked').length}</span></button>${hCountries(all).map(c => `<button class="hn-drag ${HF.ct === c.n ? 'on' : ''}" draggable="true" data-hct="${esc(c.n)}" data-act="hfct" data-v="${esc(c.n)}" title="Drag to change the order">${esc(c.n)} <span>${c.v}</span></button>`).join('')}${HF.add ? '' : '<button class="hn-plus" data-act="hctadd" title="Add a country">+ Country</button>'}</div>
       ${HF.add ? `<span class="hn-ctadd"><input class="inp sm" id="hn_ctnew" data-ctry autocomplete="off" placeholder="Pick a country" style="width:180px"><button class="btn sm primary" data-act="hctaddgo">Add</button><button class="btn sm" data-act="hctadd">Cancel</button></span>` : ''}
       <div class="segc hn-sortseg"><span>Order</span><select data-act-change="hctsort" aria-label="Order of the opportunities and countries">${H_CTSORT.map(([v, l]) => `<option value="${v}" ${hSortKey() === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       </div>
@@ -11869,6 +11883,7 @@ const HUNT_ACT = {
   hfct: el => { HF.ct = el.dataset.v; render(); },
   hctadd: () => { HF.add = !HF.add; render(); if (HF.add) setTimeout(() => { const i = document.getElementById('hn_ctnew'); i && i.focus(); }, 30); },
   hctaddgo: () => { const v = ctryCanon(((document.getElementById('hn_ctnew') || {}).value || '').trim()); if (!v) { toast('Pick a country from the list'); return; } snapshot(); if (!bdMarkets().includes(v)) S.settings.bdMarkets = [...(S.settings.bdMarkets || []), v]; const o = S.settings.hCtOrder || []; if (!o.includes(v)) S.settings.hCtOrder = [...o, v]; HF.add = false; commit(); toast(`${v} added. Drag it where you want it`, true); },
+  hfst: el => { HF.st = HF.st === el.dataset.v ? '' : el.dataset.v; render(); },
   hctsort: el => { S.settings.hCtSort = el.value; save(); render(); },
   hpsort: el => { S.settings.hPplSort = el.value; save(); render(); },
   hwread: async () => { hwRead(); const u = HW.link; if (!u) { toast('Paste a link, or type the company and country'); return; } HW.busy = 1; render();
