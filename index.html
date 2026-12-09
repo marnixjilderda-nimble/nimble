@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ID41bx5twQ/DQ216qTiKUcPc1jJ8Jz65mHniGsffTzk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HwMOb7Od/SgcZJoXSRqJySMnCK8iYIpo0tKcNCCLRoQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3002,6 +3002,30 @@ main .opp-main .hn-legend{margin-top:12px}
 .hn-tcrow{display:grid;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:6px 7px;border-radius:7px;cursor:pointer}.hn-tcrow:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.hn-tcrow b{font-size:13px;font-weight:600}
 
 .tree-title{font-size:14px;font-weight:700;color:var(--ink);padding:4px 6px 8px}
+
+/* angles as a tidy list: one row per angle, the links and candidates quietly underneath */
+.t-ang .hn-angl{display:grid;gap:0}
+.t-ang .hn-ang{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:10px 6px 11px!important;margin:0!important;display:grid!important;gap:3px}
+.t-ang .hn-ang:last-child{border-bottom:0!important}
+.t-ang .hn-ang>b{font-size:13.5px;font-weight:650;line-height:1.3;padding-right:18px}
+.t-ang .hn-ang>span:nth-of-type(1){font-size:11.5px;color:var(--muted)}
+.hn-angn{font-size:12px;color:var(--ink);opacity:.8;font-style:italic}
+.t-ang .hn-lk{margin-top:2px;gap:4px}
+.t-ang .hn-lkl{font-size:11px;font-weight:600;min-width:58px}
+.t-ang .hn-lkc,.t-ang .hn-tc{font-size:11px}
+.t-ang .hn-tcn{font-size:11px}
+.t-ang .hn-lk .small.muted{font-size:11px}
+.t-ang .hn-lkm>summary{font-size:11px;opacity:.8}
+
+/* opportunities colours: the countries side has its own tint; cards are softer with clearer edges */
+.opp-frame .of-left{background:color-mix(in srgb,var(--cl,#14ADB8) 7%,transparent);border-radius:18px 0 0 18px}
+.opp-frame .opp-col{background:color-mix(in srgb,var(--ink) 2.5%,transparent)!important}
+.opp-frame .hn-hc{background:color-mix(in srgb,var(--card) 62%,transparent)!important;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent)!important;box-shadow:none!important}
+.opp-frame .hn-hc:hover{background:color-mix(in srgb,var(--card) 85%,transparent)!important;border-color:color-mix(in srgb,var(--ink) 28%,transparent)!important}
+
+.opp-top .opp-stats button.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}.opp-top .opp-stats button.on b{color:#fff!important}
+:root[data-theme=glass-dark] .opp-top .opp-stats button.on,:root[data-theme=night] .opp-top .opp-stats button.on,:root[data-theme=glass-dark] .opp-top .opp-stats button.on b,:root[data-theme=night] .opp-top .opp-stats button.on b{color:#141a24!important}
+.oc-s .opp-chip{padding:1px 5px 1px 3px;font-size:10.5px}.oc-s{gap:3px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3024,7 +3048,7 @@ main .opp-main .hn-legend{margin-top:12px}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:3d168ee8e2*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:c5c3ebb018*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6200,9 +6224,12 @@ async function readSyncFile() {
   try { const fh = await BK.handle.getFileHandle('pipetree-latest.json'); const f = await fh.getFile(); const o = JSON.parse(await f.text()); return o && (o.schema === 3 || o.schema === 4) ? o : null; } catch (e) { return null; }
 }
 const dataTime = o => (o && o.settings && (o.settings.dataAt || o.settings.savedAt)) || '';
+/* never take over (or overwrite) a sync file that belongs to someone else */
+const foreignSync = r => !!(r && S && r.settings && S.settings && r.settings.userId && S.settings.userId && r.settings.userId !== S.settings.userId);
 function syncDecide(r) {
   if (!r) return 'push';
   if (!S) return 'adopt';
+  if (foreignSync(r)) return 'foreign';
   const rs = dataSig(r), ls = dataSig(S);
   if (rs === ls) return 'same';
   if (SYNC.base === rs) return 'push';            /* only this computer changed */
@@ -6219,10 +6246,12 @@ function adoptRemote(remote) {
 async function writeCopy(obj, label) {
   try { const fh = await BK.handle.getFileHandle(`pipetree-${label}-${TODAY}-${String(Date.now()).slice(-6)}.json`, { create: true }); const w = await fh.createWritable(); await w.write(JSON.stringify(obj, null, 1)); await w.close(); } catch (e) { }
 }
+function foreignWarn(r) { const who = (r.settings && r.settings.userName) || 'someone else'; BK.err = `This backup folder holds ${who}'s Nimble`; if (foreignWarn.shown) return; foreignWarn.shown = 1;
+  setTimeout(() => toast(`Your backup folder holds ${who}'s Nimble, not yours. Nimble did not load it and did not overwrite it. Pick your own folder in Settings › Data.`), 600); }
 async function pullSync() {
   if (!BK.handle || BK.state !== 'on' || bkBusy || MODAL) return;
   bkBusy = true; let d = null, r = null;
-  try { r = await readSyncFile(); d = syncDecide(r); if (d === 'adopt-keep') { if (S && S.apps.length) await writeCopy(S, 'replaced'); adoptRemote(r); } else if (d === 'adopt') adoptRemote(r); else if (d === 'same') SYNC.base = dataSig(r); } catch (e) { }
+  try { r = await readSyncFile(); d = syncDecide(r); if (d === 'foreign') foreignWarn(r); else if (d === 'adopt-keep') { if (S && S.apps.length) await writeCopy(S, 'replaced'); adoptRemote(r); } else if (d === 'adopt') adoptRemote(r); else if (d === 'same') SYNC.base = dataSig(r); } catch (e) { }
   bkBusy = false; if (d === 'push' || d === 'conflict') scheduleBackup();
 }
 window.addEventListener('focus', () => pullSync());
@@ -6233,6 +6262,7 @@ async function runBackup() {
   try {
     persistNow();
     const remote = await readSyncFile(); let d = syncDecide(remote);
+    if (d === 'foreign') { foreignWarn(remote); bkBusy = false; updateBackupBadge(); return; }
     if (remote && (d === 'push' || d === 'conflict') && shrinks(remote, S) && S.settings.shrinkOk !== TODAY) { await writeCopy(remote, 'kept'); bkBusy = false; if (!MODAL) openRestore(`This Nimble has ${recCount(S)} records, but your backup folder has ${recCount(remote)}. Nimble did <b>not</b> overwrite it. Restore below, or if you removed things on purpose, keep working: the folder copy is saved.`); S.settings.shrinkOk = TODAY; return; }
     if (d === 'adopt' || d === 'adopt-keep') { if (d === 'adopt-keep' && S.apps.length) await writeCopy(S, 'replaced'); adoptRemote(remote); bkBusy = false; updateBackupBadge(); return; }
     if (d === 'conflict' && SYNC.base !== null) { await writeCopy(remote, 'conflict'); toast('Both computers changed Nimble since the last sync. This version is kept; the other one is saved as a conflict file in the sync folder.'); }
@@ -11794,7 +11824,7 @@ function huntCardHTML() { const d = dealById(HUNT); if (!d || !isHunt(d)) { HUNT
   const track = p => `<div class="hn-track">${[1, 2, 3, 4, 5].map(i => `<i class="${p.s >= i ? (i >= 4 ? 'rep' : 'on') : ''}"></i>`).join('')}</div><div class="hn-tl">${p.stop ? 'stopped' : p.when === 'later' ? 'later' : p.when === 'skip' ? 'skipped' : p.paused ? 'paused' : p.leftNow ? 'left for now' : p.parked && p.parked > TODAY ? 'parked until ' + fmtDate(p.parked) : esc((H_LANE[p.ch] || H_LANE.li)[p.s] || '')}</div>`;
   const angName = id => ((d.angles || []).find(x => x.id === id) || {}).t || '';
   const people = ps.length ? `<div class="hn-scroll"><table class="hn-pt"><thead><tr><th></th><th>Who</th><th>Progress</th><th>Next</th></tr></thead><tbody>${ps.map(p => `<tr class="${HSEL.has(p.co) ? 'sel' : ''} ${p.when !== 'now' || p.stop ? 'dim' : ''}"><td><input type="checkbox" data-act-change="htick" data-c="${p.co}" ${HSEL.has(p.co) ? 'checked' : ''} aria-label="Select ${esc(p.c.name || '')}"></td><td><button class="hn-link" data-act="hcon" data-k="${d.accountId}:${p.co}">${esc(p.c.name || '?')}</button><div class="hn-tl">${esc(p.c.title || '')}</div><div class="hn-tl"><span class="hn-ch">${p.ch === 'em' ? 'Email' : 'LinkedIn'}</span> ${esc(angName(p.ang))}${p.refBy ? ' · via ' + esc(p.refBy) : ''}</div>${(p.links || []).length ? `<div class="hn-plk">${(d.angles || []).filter(x => (p.links || []).includes(x.id)).map(x => `<span class="hn-lkc ${(p.angHist || []).some(h => h.ang === x.id) ? 'done' : ''}">${esc(x.t)}</span>`).join('')}</div>` : ''}</td><td>${track(p)}</td><td>${esc(p.next || '–')}${p.due ? '<br>' + duePill(p.due) : ''}${hQuiet(d, p) ? '<br><span class="hn-q">' + esc(hQuiet(d, p)) + '</span>' : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="hn-empty">No people yet. Find them on LinkedIn: an exec, the business owner of the vacancy, a senior sales leader.</div>';
-  const angles = (d.angles || []).map(x => { const to = ps.filter(p => (p.angHist || []).some(h => h.ang === x.id)); const url = x.link ? (/^https?:/.test(x.link) ? x.link : 'https://' + x.link) : ''; return `<div class="hn-ang"><b>${url ? `<a class="hn-angt" href="${esc(url)}" target="_blank" rel="noopener" title="Open the vacancy">${esc(x.t)} <span aria-hidden="true">↗</span></a>` : esc(x.t)}</b><span>${{ vac: 'Vacancy', cand: 'Candidate to market', ref: 'Referral', scope: 'Scope' }[x.k] || ''}${x.on ? ' · added ' + esc(fmtDate(x.on)) : ''}${x.cand ? ' · candidate in mind: ' + esc(x.cand) : ''}</span><span class="hn-lk">${(() => { const lk = ps.filter(p => (p.links || []).includes(x.id)); return `<span class="hn-lkl">Linked</span>${lk.map(p => { const h = (p.angHist || []).filter(z => z.ang === x.id).pop(); return `<span class="hn-lkc ${h ? 'done' : ''}" title="${h ? 'Pitched ' + esc(fmtDate(h.on)) : 'Not pitched yet'}">${h ? '✓ ' : ''}${esc(p.c.name || '?')}</span>`; }).join('') || '<span class="small muted">nobody yet</span>'}${ps.length ? `<details class="menu hn-lkm"><summary class="ux-link">${lk.length ? 'Change' : '+ Link a stakeholder'}</summary><div class="pop">${ps.map(p => `<label class="hn-lkr"><input type="checkbox" data-act-change="hlink" data-a="${x.id}" data-c="${p.co}" ${(p.links || []).includes(x.id) ? 'checked' : ''}> ${esc(p.c.name || '?')} <span class="small muted">${esc(p.c.title || '')}</span></label>`).join('')}</div></details>` : ''}`; })()}</span><span class="hn-lk"><span class="hn-lkl">Target candidates</span>${(x.cands || []).map(id => MP.get(id)).filter(Boolean).map(p => `<span class="hn-tc"><button class="hn-tcn" data-act="open" data-p="${p.id}" title="${esc([p.title, p.employer].filter(Boolean).join(' at '))}">${esc(p.name)}</button><button class="hn-tcx" data-act="hcdel" data-a="${x.id}" data-p="${p.id}" title="Remove" aria-label="Remove">×</button></span>`).join('')}<details class="menu hn-lkm hn-tcm"><summary class="ux-link">+ Add a candidate</summary><div class="pop"><input class="inp sm" data-hcq="${x.id}" placeholder="Name or keywords, e.g. insurance" autocomplete="off"><div class="hn-tcr" id="hcr_${x.id}"><div class="small muted">Type to search ${S.people.length} people.</div></div></div></details></span><span class="to">${to.length ? 'Pitched to ' + esc(to.map(p => { const h = (p.angHist || []).filter(z => z.ang === x.id).pop(); return firstName(p.c.name || '') + (h ? ' (' + fmtDate(h.on) + ')' : ''); }).join(', ')) : 'Not pitched to anyone yet'}</span><button class="hn-x" data-act="hangdel" data-a="${x.id}" title="Remove angle" aria-label="Remove angle">×</button></div>`; }).join('') || '<div class="hn-empty">No angle yet.</div>';
+  const angles = (d.angles || []).map(x => { const to = ps.filter(p => (p.angHist || []).some(h => h.ang === x.id)); const url = x.link ? (/^https?:/.test(x.link) ? x.link : 'https://' + x.link) : ''; return `<div class="hn-ang"><b>${url ? `<a class="hn-angt" href="${esc(url)}" target="_blank" rel="noopener" title="Open the link">${esc(x.t)} <span aria-hidden="true">↗</span></a>` : esc(x.t)}</b><span>${{ vac: 'Vacancy', cand: 'Candidate to market', ref: 'Referral', scope: 'Scope', news: 'News', placed: 'Past placement', know: 'Someone I know', intel: 'Intel' }[x.k] || ''}${x.on ? ' · added ' + esc(fmtDate(x.on)) : ''}${x.cand ? ' · candidate in mind: ' + esc(x.cand) : ''}</span>${x.note ? `<span class="hn-angn">${esc(x.note)}</span>` : ''}<span class="hn-lk">${(() => { const lk = ps.filter(p => (p.links || []).includes(x.id)); return `<span class="hn-lkl">Linked</span>${lk.map(p => { const h = (p.angHist || []).filter(z => z.ang === x.id).pop(); return `<span class="hn-lkc ${h ? 'done' : ''}" title="${h ? 'Pitched ' + esc(fmtDate(h.on)) : 'Not pitched yet'}">${h ? '✓ ' : ''}${esc(p.c.name || '?')}</span>`; }).join('') || '<span class="small muted">nobody yet</span>'}${ps.length ? `<details class="menu hn-lkm"><summary class="ux-link">${lk.length ? 'Change' : '+ Link a stakeholder'}</summary><div class="pop">${ps.map(p => `<label class="hn-lkr"><input type="checkbox" data-act-change="hlink" data-a="${x.id}" data-c="${p.co}" ${(p.links || []).includes(x.id) ? 'checked' : ''}> ${esc(p.c.name || '?')} <span class="small muted">${esc(p.c.title || '')}</span></label>`).join('')}</div></details>` : ''}`; })()}</span><span class="hn-lk"><span class="hn-lkl">Target candidates</span>${(x.cands || []).map(id => MP.get(id)).filter(Boolean).map(p => `<span class="hn-tc"><button class="hn-tcn" data-act="open" data-p="${p.id}" title="${esc([p.title, p.employer].filter(Boolean).join(' at '))}">${esc(p.name)}</button><button class="hn-tcx" data-act="hcdel" data-a="${x.id}" data-p="${p.id}" title="Remove" aria-label="Remove">×</button></span>`).join('')}<details class="menu hn-lkm hn-tcm"><summary class="ux-link">+ Add a candidate</summary><div class="pop"><input class="inp sm" data-hcq="${x.id}" placeholder="Name or keywords, e.g. insurance" autocomplete="off"><div class="hn-tcr" id="hcr_${x.id}"><div class="small muted">Type to search ${S.people.length} people.</div></div></div></details></span><button class="hn-x" data-act="hangdel" data-a="${x.id}" title="Remove angle" aria-label="Remove angle">×</button></div>`; }).join('') || '<div class="hn-empty">No angle yet.</div>';
   const haps = sel.length ? H_HAP.map(([g, xs]) => [g, xs.filter(([l, ch]) => !ch || sel.some(p => p.ch === ch))]) : [];
   const nx = HUPD.hap ? [...(H_NEXT[HUPD.hap] || []).filter(x => x[0] !== 'Leave for now'), ['Leave for now', null]] : [], dk = hDraftKind(HUPD.nx), p0 = sel[0], lang = HUPD.lang || (p0 ? p0.lang || hLangGuess(d, p0.c) : 'en');
   const upd = sel.length ? `<div class="hn-for">For <b>${esc(sel.map(p => firstName(p.c.name || '')).join(', '))}</b></div>
@@ -11856,11 +11886,11 @@ function hRowsHTML(rows, angs) { const ini = n => esc(String(n || '?').split(/\s
         <label class="hp-f"><span>Angle</span><select class="inp sm" data-hr="${i}" data-k="ang"><option value="">No specific angle</option>${angs.map(x => `<option value="${x.id}" ${r.ang === x.id ? 'selected' : ''}>${esc(x.t)}</option>`).join('')}</select></label>
         <label class="hp-f"><span>Language</span><select class="inp sm" data-hr="${i}" data-k="lang">${H_LANGS.map(([v, l]) => `<option value="${v}" ${r.lang === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></div>
     <button class="hn-x hp-del" data-act="hrowdel" data-i="${i}" title="Remove" aria-label="Remove">×</button></div>`).join('')}</div>`; }
-function hAngAddHTML() { return `<div class="hn-find"><div class="hn-chips">${[['vac', 'Vacancies'], ['car', 'Careers page'], ['scope', 'Scope'], ['cand', 'Candidate to market']].map(([k, l]) => `<button class="hn-chip ${HADD.k === k ? 'on' : ''}" data-act="hangk" data-v="${k}">${l}</button>`).join('')}</div>
+function hAngAddHTML() { return `<div class="hn-find"><div class="hn-chips">${[['vac', 'Vacancies'], ['car', 'Careers page'], ['news', 'News'], ['placed', 'Past placement'], ['know', 'Someone I know'], ['intel', 'Intel'], ['scope', 'Scope'], ['cand', 'Candidate to market']].map(([k, l]) => `<button class="hn-chip ${HADD.k === k ? 'on' : ''}" data-act="hangk" data-v="${k}">${l}</button>`).join('')}</div>
   ${HADD.k === 'car' ? `<input class="inp" id="hn_car" placeholder="Careers page link" value="${esc(HADD.car || '')}"><div class="hn-chips"><button class="btn sm primary" data-act="hcarread">Read jobs</button>${HADD.busy ? '<span class="hn-ctx">Reading…</span>' : ''}</div>
   <div class="hn-ctx" style="margin-top:6px">Page doesn't load? Open their careers page, press Ctrl+A and Ctrl+C, then click in the box below and press Ctrl+V.</div><textarea class="inp" id="hn_carpaste" rows="2" placeholder="Paste the careers page here"></textarea>${(HADD.jobs || []).length ? `<div class="hn-jobs">${HADD.jobs.map((j, i) => `<label><input type="checkbox" data-hj="${i}" ${j.on ? 'checked' : ''}> ${esc(j.t)}</label>`).join('')}</div><button class="btn sm primary" data-act="hcaradd">Add ticked jobs as angles</button>` : ''}`
     : HADD.k === 'vac' ? `<textarea class="inp" id="hn_vacs" rows="4" placeholder="Paste vacancy links or job titles, one per line. Several at once is fine.">${esc(HADD.vacs || '')}</textarea><div class="hn-chips"><button class="btn sm primary" data-act="hvacsave">Add vacancies</button><button class="btn sm" data-act="hangadd">Cancel</button>${HADD.busy ? '<span class="hn-ctx">Reading the vacancies…</span>' : ''}</div>`
-    : `<input class="inp" id="hn_angt" placeholder="${HADD.k === 'cand' ? 'Candidate name' : 'e.g. Wide scope, Finance team'}"><div class="hn-chips"><button class="btn sm primary" data-act="hangsave">Add angle</button><button class="btn sm" data-act="hangadd">Cancel</button></div>`}</div>`; }
+    : `<input class="inp" id="hn_angt" placeholder="${({ cand: 'Candidate name', news: 'The headline, e.g. Opening a new office in Rotterdam', placed: 'Who and when, e.g. Placed a Sales Director in 2020', know: 'Who, e.g. Jan de Boer, Head of Sales, worked together at TMF', intel: 'What you know, e.g. They work with Hays for IT roles' })[HADD.k] || 'e.g. Wide scope, Finance team'}">${['news', 'placed', 'know', 'intel'].includes(HADD.k) ? `<textarea class="inp" id="hn_angn" rows="2" placeholder="How you'd use it when reaching out (optional)"></textarea>${HADD.k === 'news' ? '<input class="inp" id="hn_angl" placeholder="Link to the article (optional)">' : ''}` : ''}<div class="hn-chips"><button class="btn sm primary" data-act="hangsave">Add angle</button><button class="btn sm" data-act="hangadd">Cancel</button></div>`}</div>`; }
 /* ---------- reading a LinkedIn person or company, with fallbacks ----------
    LinkedIn often hides a page from a reader that isn't signed in. So Nimble tries, in order:
    1. the page itself, 2. how search engines list it ("Jan Jansen - CEO - Tempu | LinkedIn"),
@@ -12065,7 +12095,7 @@ const HUNT_ACT = {
   haddgo: () => { const d = dealById(HUNT); if (!d) return; hRowsRead(HADD.rows); snapshot(); const n = hAddPeople(d, HADD.rows); HADD = null; commit(); toast(n ? `${n} added. Their first step is on BD Today` : 'Nobody added'); },
   hangadd: () => { HADD = HADD && HADD.ang ? null : { ang: 1, k: 'vac' }; render(); },
   hangk: el => { HADD.k = el.dataset.v; render(); },
-  hangsave: async () => { const d = dealById(HUNT), v = ((document.getElementById('hn_angt') || {}).value || '').trim(); if (!v) return; let ang = { id: uid('ag'), k: HADD.k, t: v, link: '', on: TODAY };
+  hangsave: async () => { const d = dealById(HUNT), v = ((document.getElementById('hn_angt') || {}).value || '').trim(); if (!v) return; const nt = ((document.getElementById('hn_angn') || {}).value || '').trim(), lk = ((document.getElementById('hn_angl') || {}).value || '').trim(); let ang = { id: uid('ag'), k: HADD.k, t: v, link: lk, on: TODAY, ...(nt ? { note: nt } : {}) };
     if (HADD.k === 'vac' && /^(https?:\/\/|www\.)|\.[a-z]{2,}\//i.test(v)) { toast('Reading the vacancy…'); try { const r = await readVacancy(v); ang = { ...ang, t: r.title || v, link: v }; } catch (e) { ang.link = v; } }
     if (HADD.k === 'cand') { ang.cand = v; ang.t = 'Candidate: ' + v; } snapshot(); d.angles = [...(d.angles || []), ang]; bdLog(d, 'system', `Angle added: ${ang.t}`); HADD = null; commit(); },
   hangdel: el => { const d = dealById(HUNT); snapshot(); d.angles = (d.angles || []).filter(x => x.id !== el.dataset.a); for (const p of d.ppl || []) { if (p.ang === el.dataset.a) p.ang = ''; if (p.links) p.links = p.links.filter(a => a !== el.dataset.a); } commit(); },
@@ -13122,7 +13152,8 @@ function fillAutoTasks() {
 function importText(text) {
   let obj; try { obj = JSON.parse(text); } catch (e) { toast('That file is not valid JSON. Pick an export from the dashboard.'); return; }
   if (obj && obj.kind === 'nimble-encrypted') { MODAL = { kind: 'encimp', obj }; render(); setTimeout(() => { const i = document.getElementById('dec_pw'); i && i.focus(); }, 30); return; }
-  const apply = () => {
+  const apply = (ok) => {
+    if (!ok && obj && obj.settings && S && S.settings && obj.settings.userId && S.settings.userId && obj.settings.userId !== S.settings.userId && recCount(S) > 0) { confirmBox(`This is ${esc(obj.settings.userName || 'someone else')}'s Nimble, not yours`, `You are ${esc(S.settings.userName || 'signed in as someone else')} in this browser. Importing it replaces your own data with theirs. Only do this if you really mean to. A safety copy of yours is made first.`, 'Replace mine anyway', async () => { try { await safetyCopy('before-foreign-import'); } catch (e) { } apply(true); }); return; }
     if (obj && (obj.schema === 3 || obj.schema === 4)) { const TK = ['teamRole', 'reportsTo', 'reportsToId', 'orgName', 'memberRole', 'joinedAt', 'inviteId', 'myInvite', 'myFolder', 'freshStart', 'userId'], OLD = ['invites', 'mgrOut', 'shareOut', 'sharedBack', 'teamSetFrom', 'removedMembers', 'pushedV', 'goneSeen'];
       /* a team member restoring their own backup keeps today's team connection, so an old, broken one never comes back */
       const keep = S && S.settings.joinedAt && S.settings.teamRole === 'member' ? Object.fromEntries(TK.filter(k => S.settings[k] !== undefined).map(k => [k, S.settings[k]])) : null;
@@ -13132,7 +13163,7 @@ function importText(text) {
     else { toast('This file does not look like a pipeline export.'); return; }
     const nf = fillAutoTasks(); VIEW = 'today'; DRAWER = null; save(); render(); if (nf) setTimeout(() => toast(`${nf} automatic tasks added for candidates without one`, true), 900);
   };
-  if (S && S.apps.length) confirmBox('Replace your current data?', 'Importing replaces everything here with the file. Download a backup first if you want to keep the current state.', 'Replace with file', apply);
+  if (S && S.apps.length) confirmBox('Replace your current data?', 'Importing replaces everything here with the file. Download a backup first if you want to keep the current state.', 'Replace with file', () => apply());
   else apply();
 }
 document.getElementById('filepick').addEventListener('change', e => { const f = e.target.files[0]; if (f) f.text().then(importText); e.target.value = ''; });
