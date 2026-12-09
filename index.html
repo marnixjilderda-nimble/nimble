@@ -2766,6 +2766,18 @@ main .tcl .tt.tg .tcheck{grid-column:1;grid-row:1}
 
 .hd-now{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .hd-d{opacity:.65;margin-left:3px}
+
+/* tasks by client: candidates sit indented under their role, on a guide line; everything centred on one line */
+main .tcl .tro-h{font-size:13.5px!important}
+main .tcl .tro-h button{font-weight:750!important}
+main .tcl .ttgrid{margin:2px 0 4px 9px;padding-left:14px;border-left:2px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+main .tcl .tt.tg{align-items:center!important}
+main .tcl .tt.tg .tt-line{align-items:center!important}
+main .tcl .tt.tg .tname{font-weight:600!important}
+main .tcl .tt.tg .tcheck{align-self:center;margin:0!important}
+main .tcl .tt.tg .tt-line>*{line-height:1.35}
+/* no + between stages on the board; use + Stage at the top */
+main .board .stgap{display:none!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
