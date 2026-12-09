@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g3tVmvivgNMJTIJyXpCvGBfeAyh2xdAiFNYVl6T3+48=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2rMeqPnxpm1MUXVO5Lt4hzHWeIjsL3rlXrk9KAsZ1po=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -370,7 +370,26 @@ html.pdragging.pdno,html.pdragging.pdno *{cursor:no-drop!important}
 .modal{position:fixed;left:50%;top:calc(6vh / var(--z,1));transform:translateX(-50%);width:min(640px,94vw);max-height:calc(88vh / var(--z,1));overflow:auto;z-index:51;padding:22px 24px;background:var(--panel);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.4)}
 [data-theme=night] .modal,[data-theme=signal] .modal,[data-theme=grove] .modal{background:var(--panel)}
 .hn-edit{margin-left:10px;vertical-align:middle;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.7);border-radius:7px;padding:2px 9px;font:inherit;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;letter-spacing:0}.hn-edit:hover{color:var(--ink);border-color:var(--ink)}.ae-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
-.modal.hw-modal{width:min(760px,96vw)}.hw-m{position:relative}.hw-m .hw-x{position:absolute;right:-6px;top:-8px;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px;border-radius:8px}.hw-m .hw-x:hover{background:rgba(0,0,0,.06)}.hw-m h3 .hw-co{font-family:var(--body,inherit);font-size:13px;font-weight:600;color:var(--muted);margin-left:10px;letter-spacing:0}.hw-m .hn-wsteps{margin:0 0 16px}.hw-m .hn-wsteps span.done{opacity:.75}.hw-m .hn-wsteps i{font-style:normal;font-weight:500;opacity:.6;font-size:.9em}.hw-m .hn-sec{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;backdrop-filter:none!important}.hw-m .hn-sec>h2{font-size:16px;margin:0 0 4px}.hw-m .hn-chips:last-child{margin-top:18px!important;justify-content:flex-end;border-top:1px solid rgba(0,0,0,.08);padding-top:14px}.hw-dup{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45}.hw-dup.warn{background:rgba(200,85,61,.10);border:1px solid rgba(200,85,61,.35)}.hw-dup.info{background:rgba(95,127,166,.10);border:1px solid rgba(95,127,166,.3)}.hw-dup.sim{background:rgba(192,138,30,.09);border:1px solid rgba(192,138,30,.3)}.hw-dcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hw-dc{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(0,0,0,.14);background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.hw-dc:hover{border-color:var(--ink)}.hw-dc span{font-weight:500;color:var(--muted);font-size:12px}.hw-dc .flag{width:16px;height:12px}
+.modal.hw-modal{width:min(720px,94vw);padding:0!important;overflow:auto;background:light-dark(rgba(250,251,253,.97),rgba(22,33,52,.96))!important;border:1px solid light-dark(rgba(20,30,50,.12),rgba(255,255,255,.10))!important;border-radius:16px!important;box-shadow:0 2px 8px rgba(10,20,40,.12),0 30px 90px rgba(10,20,40,.45)!important}
+.hw-m{--hwp:26px;display:flex;flex-direction:column;min-height:0;background:inherit}
+.hw-head{position:sticky;top:0;z-index:2;background:inherit;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);padding:20px var(--hwp) 14px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.hw-tl{display:flex;align-items:center;gap:12px;min-width:0}.hw-tl h3{margin:0;font-size:20px}
+.hw-co{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hw-co .flag{width:16px;height:12px;border-radius:2px}.hw-sep{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5;margin:0 2px}
+.hw-x{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;width:32px;height:32px;border-radius:8px;flex:none}.hw-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.hw-steps{list-style:none;display:flex;margin:14px 0 0;padding:0;gap:0}
+.hw-steps li{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);position:relative;min-width:0}
+.hw-steps li:not(:last-child)::after{content:'';flex:1;height:1px;background:color-mix(in srgb,var(--ink) 18%,transparent);margin:0 10px 0 2px}
+.hw-steps li.done:not(:last-child)::after{background:var(--ink);opacity:.45}
+.hw-n{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent);color:var(--muted);background:transparent}
+.hw-steps li.on{color:var(--ink)}.hw-steps li.on .hw-n{background:var(--ink);border-color:var(--ink);color:var(--panel)}
+.hw-steps li.done .hw-n{border-color:var(--ink);color:var(--ink)}
+.hw-l{white-space:nowrap}.hw-l i{font-style:normal;font-weight:500;opacity:.6;font-size:11.5px;margin-left:5px}
+.hw-body{padding:18px var(--hwp) 0}
+.hw-m .hn-sec{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.hw-m .hn-sec>h2{font-size:16px;margin:0 0 4px}.hw-m .hn-sub{margin-bottom:12px}
+.hw-m .hn-chips:last-child{position:sticky;bottom:0;z-index:2;display:flex;justify-content:flex-end;gap:8px;margin:20px calc(-1 * var(--hwp)) 0!important;padding:14px var(--hwp) 18px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:inherit;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.hw-body{background:inherit}.hw-m .hn-sec{background:inherit!important}.modal-scrim:has(+ .modal.hw-modal),.modal-scrim:has(+ .modal.accedit){background:rgba(8,14,28,.48)!important}.hw-m .inp{background:light-dark(#fff,var(--input,#101B2E))}
+.hw-dup{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.45}.hw-dup.warn{background:rgba(200,85,61,.10);border:1px solid rgba(200,85,61,.35)}.hw-dup.info{background:rgba(95,127,166,.10);border:1px solid rgba(95,127,166,.3)}.hw-dup.sim{background:rgba(192,138,30,.09);border:1px solid rgba(192,138,30,.3)}.hw-dcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.hw-dc{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(0,0,0,.14);background:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}.hw-dc:hover{border-color:var(--ink)}.hw-dc span{font-weight:500;color:var(--muted);font-size:12px}.hw-dc .flag{width:16px;height:12px}
 .modal.wide{width:min(860px,96vw)}
 .modal h3{margin:0 0 12px;font-size:21px;letter-spacing:-.02em;font-family:var(--display);font-weight:var(--dw)}
 .modal textarea.msg{width:100%;min-height:240px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--input);line-height:1.5}
@@ -3050,7 +3069,7 @@ main .opp-main .hn-legend{margin-top:12px}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:c9254dc722*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6b5b6eaaf7*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3157,13 +3176,17 @@ function blank() {
     nav: 'both', sourcingTarget: 5, defaultStages: cloneStages(DEFAULT_STAGES), collapsed: {}, pins: [], ui: {} },
     clients: [], roles: [], people: [], apps: [], tasks: [], projects: [], migration: null };
 }
+let LOADFAIL = null;
 async function load() {
   let raw = null, ls = null;
   try { ls = localStorage.getItem(KEY) || localStorage.getItem(OLDKEY); } catch (e) { }
   try { raw = await kvGet('state'); } catch (e) { }
   const stamp = r => { try { return (r && JSON.parse(r).settings.savedAt) || ''; } catch (e) { return ''; } };
   const pick = raw && (!ls || stamp(raw) >= stamp(ls)) ? raw : ls;
-  try { if (pick) S = upgrade(JSON.parse(pick)); } catch (e) { S = null; }
+  /* never start empty when there is saved data we could not open: try the other copy, and keep the unreadable one safe */
+  try { if (pick) S = upgrade(JSON.parse(pick)); } catch (e) { S = null; LOADFAIL = { raw: pick, err: String(e && e.message || e) };
+    const other = pick === raw ? ls : raw; try { if (other) { S = upgrade(JSON.parse(other)); LOADFAIL.used = 1; } } catch (e2) { S = null; }
+    try { await kvSet('rescue-' + Date.now(), pick); } catch (e3) { } try { console.error('Nimble could not open the saved data', e); } catch (e4) { } }
   if (S && S.settings.ui) { VIEW = params.get('view') || S.settings.ui.view || 'today'; SEL = { ...SEL, ...(S.settings.ui.sel || {}), sub: null }; }
   if (params.get('view')) VIEW = params.get('view');
   if (S && S.settings.lock && S.settings.lock.hash) { let keep = false; try { keep = +sessionStorage.getItem('ptUpd') > Date.now(); sessionStorage.removeItem('ptUpd'); } catch (e) { } LOCKED = !keep; }
@@ -8905,19 +8928,25 @@ function ctxHTML() {
 }
 
 function welcomeHTML() {
+  if (LOADFAIL && !LOADFAIL.used) return `<div class="welcome glass"><div class="logo" style="margin:0;font-size:34px">${LOGO}</div>
+    <h1 style="margin-top:24px">Your data is safe.</h1>
+    <p class="sub">Nimble found your data in this browser but could not open it after an update. It has not been deleted.</p>
+    <div class="hw-dup warn" style="text-align:left"><b>Please don't start empty.</b> Download your data with the button below and send the file to Marnix. He will get you back in, with nothing lost.</div>
+    <button class="btn primary big" data-act="rescuedl" style="margin:16px 0 10px">Download my data</button>
+    <button class="btn quiet" data-act="freshask">Start empty anyway</button></div>`;
   if (WEB && FS_OK) return `<div class="welcome glass"><div class="logo" style="margin:0;font-size:34px">${LOGO}</div>
     <h1 style="margin-top:24px">Welcome to Nimble.</h1>
     <p class="sub">Already using Nimble? Bring everything over from your Nimble folder in OneDrive, in one go.</p>
     <button class="btn primary big" data-act="moveinstart" style="margin:16px 0 10px">Bring my data from my Nimble folder</button>
     <p class="small muted">New to Nimble? Open the link from your welcome email instead. Everything stays on your computer and in your own OneDrive.</p>
-    <button class="btn quiet" data-act="fresh">Start empty instead</button></div>`;
+    <button class="btn quiet" data-act="freshask">Start empty instead</button></div>`;
   return `<div class="welcome glass"><div class="logo" style="margin:0;font-size:34px">${LOGO}</div>
     <h1 style="margin-top:24px">Who needs you today.</h1>
     <p class="sub">Load your pipeline file. Exports from the old Copilot dashboard work too, and get cleaned up on the way in.</p>
     <div class="dz" id="dz" data-act="import" style="padding:40px 20px;margin-top:20px"><b>Drop your .json file here</b><div class="small" style="margin-top:6px">or click to choose it</div></div>
     <p class="small muted">Everything stays in this browser. Nothing is uploaded anywhere.</p>
     ${FS_OK ? (BK.state === 'needs-permission' ? `<button class="btn primary big" data-act="bkresume" style="margin-bottom:10px">Reconnect to the sync folder "${esc(BK.handle.name)}"</button>` : `<button class="btn big" data-act="bkchoose" style="margin-bottom:10px">Using Nimble on another computer too? Connect your sync folder</button>`) : ''}
-    <button class="btn quiet" data-act="fresh">Start empty instead</button></div>`;
+    <button class="btn quiet" data-act="freshask">Start empty instead</button></div>`;
 }
 
 /* ================= reports: weekly team update and client pipeline ================= */
@@ -10322,6 +10351,8 @@ const ACT = {
   import: () => document.getElementById('filepick').click(),
   restoreopen: () => openRestore(),
   restorepick: el => { const x = MODAL && MODAL.list && MODAL.list[+el.dataset.i]; if (!x) return; confirmBox(`Restore the copy from ${new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}?`, `It has ${x.n} records; you have ${recCount(S)} now. What you have now is kept as a safety copy first.`, 'Restore', () => restoreData(x.data, x.where)); },
+  rescuedl: () => { if (LOADFAIL) downloadFile(`nimble-rescue-${TODAY}.json`, LOADFAIL.raw, 'application/json'); },
+  freshask: () => confirmBox('Start an empty Nimble?', 'Only do this if you are new to Nimble. If you used Nimble before, bring your data back first: from your Nimble folder, or with a backup file from Marnix. Starting empty does not delete your old backups, but you will not see your data here.', 'Start empty', () => { LOADFAIL = null; ACT.fresh(); }),
   fresh: () => { S = upgrade(blank()); if (WEB) S.settings.movedIn = TODAY; commit(); },
   wipe: () => confirmBox('Delete all data?', 'This removes everything from this browser. A safety copy is kept in your connected folders, and you can download a backup first.', 'Delete everything', async () => { await safetyCopy('before-delete-all'); clearTimeout(saveTimer); saveTimer = null; localStorage.removeItem(KEY); localStorage.removeItem(OLDKEY); kvSet('state', null).catch(() => { }); S = null; DRAWER = null; VIEW = 'today'; }, true)
 };
@@ -12032,7 +12063,7 @@ function huntNewHTML() { const w = HW || (HW = { step: 0, link: '', name: '', ct
     body = `<div class="hn-sec"><h2>Contacts at ${esc(w.name)} <span class="hn-c">optional</span></h2><p class="hn-sub">Who will you approach? Usually the decision maker, the business owner of the vacancy and a senior sales leader. No one yet? Skip: the opportunity starts as a lead and you add people later.</p>
       <div class="hn-find hn-addp">${rows.length ? `<b class="hp-h">${rows.length === 1 ? '1 person' : rows.length + ' people'}</b>${hRowsHTML(rows, w.allAngs || [])}` : ''}${hEntryHTML(w)}</div>
       <div class="hn-chips" style="margin-top:12px"><button class="btn" data-act="hwback">Back</button><button class="btn primary" data-act="hwnext">${rows.length ? 'Next: angle' : 'Skip: no one yet'}</button></div></div>`; }
-  return `<div class="hw-m"><button class="hw-x" data-act="modalclose" aria-label="Close">×</button><h3>New opportunity${w.step && w.name ? `<span class="hw-co">${esc(w.name)}${w.ct ? ` · ${flagHTML(w.ct)} ${esc(w.ct)}` : ''}</span>` : ''}</h3><div class="hn-wsteps">${steps.map((s, i) => `<span class="${w.step === i ? 'on' : w.step > i ? 'done' : ''}">${i + 1} · ${s}${i === 3 ? ' <i>optional</i>' : ''}</span>`).join('')}</div>${body}</div>`; }
+  return `<div class="hw-m"><div class="hw-head"><div class="hw-tl"><h3>New opportunity</h3>${w.step && w.name ? `<span class="hw-co">${esc(w.name)}${w.ct ? ` <span class="hw-sep"></span>${flagHTML(w.ct)} ${esc(w.ct)}` : ''}</span>` : ''}<button class="hw-x" data-act="modalclose" aria-label="Close">×</button></div><ol class="hw-steps">${steps.map((s, i) => `<li class="${w.step === i ? 'on' : w.step > i ? 'done' : ''}"><span class="hw-n">${w.step > i ? '✓' : i + 1}</span><span class="hw-l">${s}${i === 3 ? '<i>optional</i>' : ''}</span></li>`).join('')}</ol></div><div class="hw-body">${body}</div></div>`; }
 /* duplicate check while typing the company */
 function hwLev(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; }
 function hwDupHTML(w) { const k = accKey(w.name || ''); if (k.length < 2) return '';
