@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EzGnot9uPM2l4zObaP28cMAY3vASkd4nEcwHvl+/MSU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ajVMHE57PbKzO4czauBTC6tBbEu+7XJ9F1Ud9a8pctI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3443,6 +3443,21 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .bt-ct{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid color-mix(in srgb,var(--line) 90%,transparent)}.bt-ct:first-of-type{margin-top:6px}.bt-ctn{font-size:16px;font-weight:750;display:inline-flex;gap:7px;align-items:center}
 .bto-st{display:inline-flex;gap:4px;align-items:center}
 .bt-frame .btgrid{grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}.bt-frame .oc-s{grid-column:1/-1}.bt-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);margin:-4px 0 4px}.bt-leg span{display:inline-flex;gap:6px;align-items:center}.bt-leg i{width:10px;height:10px;border-radius:3px;background:var(--oc)}
+.btm{padding:10px 14px!important;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--panel) 88%,transparent)!important}
+.btm-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btm-l{font-size:11.5px;font-weight:700;color:var(--muted);min-width:56px}
+.btm-g{display:flex;flex-wrap:wrap;gap:6px}
+.btm-b{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--panel) 70%,transparent);color:var(--ink);cursor:pointer}
+.btm-b:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.btm-b.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btm-b.zero{opacity:.55}
+.btm-n{font-size:11.5px;font-weight:700;opacity:.7}
+.btm-late{font-size:10.5px;font-weight:800;color:#fff;background:var(--hot);border-radius:999px;padding:0 6px;line-height:16px}
+.btm-s i{display:inline-flex;color:var(--oc)}.btm-s{border-color:color-mix(in srgb,var(--oc) 45%,transparent);background:color-mix(in srgb,var(--oc) 12%,var(--panel))}
+.btm-s.on{background:var(--oc);border-color:var(--oc);color:#fff}.btm-s.on i{color:#fff}
+.btm-sum{font-size:12px;color:var(--muted)}
+.btm .flag,.btm-b img{width:16px;height:auto}
+.bt-ct{background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:12px;padding:7px 12px!important;border-bottom:1px solid var(--line)!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3465,7 +3480,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0e105677f9*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:9d0f9d42be*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -12085,23 +12100,26 @@ function btByCountry(ts) { const ctOf = t => { const d = dealById(t.dealId) || {
   const rank = c => { const i = order.indexOf(c); return c ? (i < 0 ? 900 : i) : 999; };
   return [...g.entries()].sort((x, y) => rank(x[0]) - rank(y[0]) || x[0].localeCompare(y[0])).map(([c, l]) => { const late = l.filter(t => t.due && t.due < TODAY).length, n = new Set(l.map(t => t.dealId)).size;
     return `<div class="bt-ct"><span class="bt-ctn">${c ? flagHTML(c) : ''}${esc(c || 'No country')}</span><span class="muted small">${n} ${n === 1 ? 'opportunity' : 'opportunities'} · ${l.length} task${l.length === 1 ? '' : 's'}${late ? ` · <b style="color:var(--hot)">${late} late</b>` : ''}</span></div><div class="btgrid">${btOppCards(l)}</div>`; }).join(''); }
-let BTCT = '';
+let BTCT = '', BTSTG = -1;
 function bdTasksHTML() {
   const all = (S.bdTasks || []).filter(t => !t.done && (dealById(t.dealId) || {}).outcome === 'open');
-  const ctOf = t => { const d = dealById(t.dealId) || {}; return ctryCanon(d.market || (accById(d.accountId) || {}).market || '') || ''; };
-  const per = BTF === 'week' ? t => t.due && t.due <= addDays(TODAY, 7) : BTF === 'all' ? () => true : t => t.due && t.due <= TODAY;
+  const ctOf = t => { const d = dealById(t.dealId) || {}; return ctryCanon(d.market || (accById(d.accountId) || {}).market || '') || ''; }, stOf = t => btStage(dealById(t.dealId) || {});
+  const P = { '': t => t.due && t.due <= TODAY, week: t => t.due && t.due <= addDays(TODAY, 7), all: () => true }, per = P[BTF] || P[''];
   const order = hCountries(S.deals.filter(d => isHunt(d) && ['open', 'won', 'parked'].includes(d.outcome))).map(c => c.n), rank = c => { const i = order.indexOf(c); return c ? (i < 0 ? 900 : i) : 999; };
   const cts = [...new Set(all.map(ctOf))].sort((x, y) => rank(x) - rank(y) || x.localeCompare(y));
   if (BTCT && !cts.includes(BTCT)) BTCT = '';
-  const inP = all.filter(per), shown = inP.filter(t => !BTCT || ctOf(t) === BTCT), opps = new Set(shown.map(t => t.dealId)).size;
-  const seg = (v, l) => `<button class="${(BTF || '') === v ? 'on' : ''}" data-act="btf" data-v="${v}">${l} <span class="muted">${all.filter(t => (!BTCT || ctOf(t) === BTCT) && (v === 'week' ? t.due && t.due <= addDays(TODAY, 7) : v === 'all' ? true : t.due && t.due <= TODAY)).length}</span></button>`;
-  const ctRow = (v, label) => { const l = inP.filter(t => !v || ctOf(t) === v), late = l.filter(t => t.due && t.due < TODAY).length, n = new Set(l.map(t => t.dealId)).size;
-    return `<button class="oc-row ${BTCT === v ? 'on' : ''} ${v ? '' : 'oc-all'}" data-act="btct" data-v="${esc(v)}"><span class="oc-n">${v ? flagHTML(v) : ''}${esc(label)}</span><span class="oc-c">${l.length}</span><span class="oc-s small muted">${l.length ? `${n} ${n === 1 ? 'opportunity' : 'opportunities'}${late ? ` · <b style="color:var(--hot)">${late} late</b>` : ''}` : 'Nothing in this period'}</span></button>`; };
-  const ks = new Set(shown.map(t => btStage(dealById(t.dealId) || {})));
-  return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">Pick a country on the left; per opportunity you see the people and what to do.</div></div><button class="btn primary big" data-act="addtask">Add task</button></div>
-    <div class="opp-frame bt-frame"><div class="of-left"><div class="of-h">Countries</div>${ctRow('', 'All countries')}<div class="oc-list">${cts.map(c => ctRow(c, c || 'No country')).join('')}</div></div>
-    <div class="of-right"><div class="bt-h"><div class="segc">${seg('', 'Today')}${seg('week', 'This week')}${seg('all', 'Everything')}</div><span class="muted small">${shown.length ? `${shown.length} task${shown.length === 1 ? '' : 's'} across ${opps} ${opps === 1 ? 'opportunity' : 'opportunities'}${BTF ? '' : ', late included'}` : ''}</span></div>
-    ${shown.length ? `<div class="bt-leg">${H_ST.map((l, k) => ks.has(k) ? `<span style="--oc:${H_SC[k]}"><i></i>${esc(l)}</span>` : '').join('')}</div>` + (BTCT ? `<div class="btgrid" style="margin-top:10px">${btOppCards(shown)}</div>` : btByCountry(shown)) : `<div class="muted" style="padding:24px 4px">${all.length ? (BTF ? 'Nothing in this period.' : 'Nothing due today. Nice.') : 'No open BD tasks. Log an update on an opportunity and set the next step.'}</div>`}</div></div>`;
+  const fCt = t => !BTCT || ctOf(t) === BTCT, fSt = t => BTSTG < 0 || stOf(t) === BTSTG;
+  const shown = all.filter(t => per(t) && fCt(t) && fSt(t)), opps = new Set(shown.map(t => t.dealId)).size;
+  const n = f => all.filter(f).length;
+  const ctB = (v, label) => { const k = n(t => per(t) && fSt(t) && (!v || ctOf(t) === v)), late = n(t => per(t) && fSt(t) && (!v || ctOf(t) === v) && t.due && t.due < TODAY);
+    return `<button class="btm-b ${BTCT === v ? 'on' : ''} ${k ? '' : 'zero'}" data-act="btct" data-v="${esc(v)}">${v ? flagHTML(v) : ''}${esc(label)}<span class="btm-n">${k}</span>${late ? `<span class="btm-late" title="${late} late">${late}</span>` : ''}</button>`; };
+  const pB = (v, l) => `<button class="btm-b ${(BTF || '') === v ? 'on' : ''}" data-act="btf" data-v="${v}">${l}<span class="btm-n">${n(t => P[v](t) && fCt(t) && fSt(t))}</span></button>`;
+  const sB = k => { const c = n(t => per(t) && fCt(t) && stOf(t) === k); return c || BTSTG === k ? `<button class="btm-b btm-s ${BTSTG === k ? 'on' : ''}" style="--oc:${H_SC[k]}" data-act="btstg" data-v="${k}" title="${BTSTG === k ? 'Click again for all stages' : 'Only this stage'}"><i>${H_SI[k]}</i>${esc(H_ST[k])}<span class="btm-n">${c}</span></button>` : ''; };
+  return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">Pick a country, a period or a stage; per opportunity you see the people and what to do.</div></div><button class="btn primary big" data-act="addtask">Add task</button></div>
+    <div class="glass btm"><div class="btm-r"><span class="btm-l">Country</span><div class="btm-g">${ctB('', 'All')}${cts.map(c => ctB(c, c || 'No country')).join('')}</div></div>
+      <div class="btm-r"><span class="btm-l">When</span><div class="btm-g">${pB('', 'Today')}${pB('week', 'This week')}${pB('all', 'Everything')}</div><span class="btm-l" style="margin-left:14px">Stage</span><div class="btm-g">${H_ST.map((x, k) => sB(k)).join('')}</div></div>
+      <div class="btm-sum">${shown.length ? `${shown.length} task${shown.length === 1 ? '' : 's'} across ${opps} ${opps === 1 ? 'opportunity' : 'opportunities'}${BTF ? '' : ', late included'}` : ''}</div></div>
+    ${shown.length ? (BTCT ? `<div class="btgrid" style="margin-top:4px">${btOppCards(shown)}</div>` : btByCountry(shown)) : `<div class="glass empty">${all.length ? (BTF ? 'Nothing in this selection.' : 'Nothing due today in this selection. Nice.') : 'No open BD tasks. Log an update on an opportunity and set the next step.'}</div>`}`;
 }
 
 /* ---------- Contacts database ---------- */
@@ -13809,6 +13827,7 @@ const BD_ACT = {
   bdactk: el => { BDACT = el.dataset.v; render(); },
   bdactcopy: () => { copyText(actReport(bdActivity(BDACT), S.settings.userName || '')); toast('Activity report copied. Paste it in an email or Teams.'); },
   btf: el => { BTF = el.dataset.v; render(); },
+  btstg: el => { const k = +el.dataset.v; BTSTG = BTSTG === k ? -1 : k; render(); },
   btct: el => { BTCT = el.dataset.v; render(); },
   btshut: el => { const k = el.dataset.id; BTSHUT.has(k) ? BTSHUT.delete(k) : BTSHUT.add(k); render(); },
   cosave: el => { const d = dealById(el.dataset.d); if (!d) return; const a = accById(d.accountId), ids = coSel(d), g = k => ((document.getElementById(`cu_${k}_${d.id}`) || {}).value || '').trim(), up = g('u') || FLOWU['cu' + d.id] || '', det = g('det'), nx = g('n') || FLOWN['cu' + d.id] || '', altOn = isNegUpd(up) && (document.getElementById('cu_alt_' + d.id) || {}).checked, refOn = /referred/i.test(up);
