@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LefzHZ4cX4TRPbsjNULw5I95bXmrWRHcNWsk0/GZzhU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x0bWV+oh0TVKLKfKt4+t5xVYNxyih/f70d4wIGNFssA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3408,6 +3408,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .opp-top .opp-stats button.on{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}.opp-top .opp-stats button.on b{color:#fff!important}
 :root[data-theme=glass-dark] .opp-top .opp-stats button.on,:root[data-theme=night] .opp-top .opp-stats button.on,:root[data-theme=glass-dark] .opp-top .opp-stats button.on b,:root[data-theme=night] .opp-top .opp-stats button.on b{color:#141a24!important}
 .oc-s .opp-chip{padding:1px 5px 1px 3px;font-size:10.5px}.oc-s{gap:3px!important}
+.dcx-g{display:grid;gap:6px;margin-top:6px}.dcx-r{display:grid;grid-template-columns:72px 1fr 56px 26px;gap:8px;align-items:center}.dcx-l{font-size:12.5px;color:var(--muted);font-weight:600}.dcx-i{min-width:0}.dcx-go{justify-content:center;text-decoration:none}.dcx-cp{font-size:13px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3430,7 +3431,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:f6cffab2fb*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:05025fe888*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8882,6 +8883,9 @@ const ICO_ANG = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" str
 const ICO_KP = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h6"/></svg>';
 const ICO_TAG = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 2.5h5.5L14 9l-5 5-6.5-6.5z"/><circle cx="5.2" cy="5.6" r="1" fill="currentColor"/></svg>';
 const ICO_PROF = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="1.8" y="3" width="12.4" height="10" rx="2"/><circle cx="6" cy="7.3" r="1.6"/><path d="M3.8 11c.4-1.1 1.2-1.7 2.2-1.7s1.8.6 2.2 1.7M10 6.5h2.4M10 9h2.4"/></svg>';
+const ICO_DCON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3" width="11" height="10" rx="2"/><circle cx="6.5" cy="7" r="1.6"/><path d="M4.3 11c.4-1.2 1.2-1.8 2.2-1.8s1.8.6 2.2 1.8M10 6.5h2M10 9h2"/></svg>';
+function conRow(p, f, lbl, ph, href, go) { const v = (p[f] || '').trim();
+  return `<div class="dcx-r"><span class="dcx-l">${lbl}</span><input class="inp sm dcx-i" value="${esc(v)}" placeholder="${esc(ph)}" data-bind="person|${p.id}|${f}|text">${v && href ? `<a class="btn sm quiet dcx-go" href="${esc(href(v))}" ${f === 'linkedin' ? 'target="_blank" rel="noopener"' : ''} title="${esc(go + ': ' + v)}">${go}</a>` : '<span></span>'}${v ? `<button class="ib dcx-cp" data-act="copytxt" data-v="${esc(v)}" title="Copy">⧉</button>` : '<span></span>'}</div>`; }
 function drawerHTML() {
   const p = MP.get(DRAWER.p); if (!p) { DRAWER = null; return ''; }
   const apps = S.apps.filter(a => a.personId === p.id).sort((x, y) => (x.id === DRAWER.a ? -1 : y.id === DRAWER.a ? 1 : 0) || (x.outcome === 'closed') - (y.outcome === 'closed'));
@@ -8923,9 +8927,10 @@ function drawerHTML() {
         ${tasks.map(taskRow).join('') || `<div class="dt-empty">${live ? 'Nothing planned. Log what happened above and pick the next step.' : 'Nothing open for this process.'}</div>`}
         </section>
       ${ai === 0 ? cvSec : ''}
-      <section class="dpart2 dact"><div class="dbh"><span class="dico">${ICO_DACT}</span>Activity <span class="dbh-h">What has happened so far</span></div>${a.outcome === 'active' ? '' : `<div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note" data-enter="addnote" data-a="${a.id}"><button class="btn" data-act="addnote" data-a="${a.id}">Save note</button></div>`}
+      <section class="dpart2 dcx"><div class="dbh"><span class="dico">${ICO_DCON}</span>Contact details <span class="dbh-h">Click to email, call or open LinkedIn</span></div><div class="dcx-g">${conRow(p, 'email', 'Email', 'name@company.com', v => 'mailto:' + v, 'Email')}${conRow(p, 'phone', 'Phone', '+31 6 …', v => 'tel:' + v.replace(/[^+\d]/g, ''), 'Call')}${conRow(p, 'location', 'Location', 'City, country', null, '')}${conRow(p, 'linkedin', 'LinkedIn', 'linkedin.com/in/…', v => /^https?:/i.test(v) ? v : 'https://' + v.replace(/^\/+/, ''), 'Open')}</div></section>
+      <details class="dpart2 dact dmore" data-k="da_${a.id}" ${EXPANDED.has('da_' + a.id) ? 'open' : ''}><summary><span class="dbh"><span class="dico">${ICO_DACT}</span>Activity</span><span class="small muted">What has happened so far · ${a.log.length}</span></summary>${a.outcome === 'active' ? '' : `<div class="dnote"><input class="inp" id="ln_${a.id}" placeholder="Add a note" data-enter="addnote" data-a="${a.id}"><button class="btn" data-act="addnote" data-a="${a.id}">Save note</button></div>`}
         <div class="dlog">${a.log.slice(0, 6).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div>
-        ${a.log.length > 6 ? `<details class="dmorelog" data-k="dl_${a.id}" ${EXPANDED.has('dl_' + a.id) ? 'open' : ''}><summary class="small">Show ${a.log.length - 6} earlier</summary><div class="dlog">${a.log.slice(6, 60).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div></details>` : ''}</section></div></div>
+        ${a.log.length > 6 ? `<details class="dmorelog" data-k="dl_${a.id}" ${EXPANDED.has('dl_' + a.id) ? 'open' : ''}><summary class="small">Show ${a.log.length - 6} earlier</summary><div class="dlog">${a.log.slice(6, 60).map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${esc(ltx(l))}</span></div>`).join('')}</div></details>` : ''}</details></div></div>
       <details class="dpart2 dmore" data-k="dm_${a.id}" ${EXPANDED.has('dm_' + a.id) ? 'open' : ''}><summary><span class="dbh">Process details</span><span class="small muted">Fee, notice, salary, park, reject or close</span><span class="du-go">Open ▾</span></summary>
         <div class="fgrid" style="margin-top:8px">${rosterAll().length > 1 ? (roleMgrId(roleOf(a) || {}) === myUid() || clientOwnerId(clientOf(a)) === myUid() ? `<label class="field">Candidate owner <span class="muted">(moves them up to CV received)</span>${ownerSelect('cow_' + a.id, candOwnerId(a), `data-act-change="setcowner" data-a="${a.id}"`)}</label>` : `<div class="field small">Candidate owner<div><b>${esc(candOwnerName(a))}</b></div></div>`) : ''}${a.outcome !== 'closed' ? `<label class="field">Stage<select data-bind="app|${a.id}|stage|text">${list.map(s => `<option value="${s.id}" ${a.stage === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>
           <label class="field">Fee<input type="number" min="0" step="500" value="${a.fee ?? ''}" placeholder="${roleOf(a) && roleOf(a).fee ? 'role: ' + roleOf(a).fee : '0'}" data-bind="app|${a.id}|fee|num"></label>
@@ -10010,6 +10015,7 @@ function updateExisting() {
 function readMbind() { if (!MODAL || !MODAL.d) return; document.querySelectorAll('[data-mbind]').forEach(el => MODAL.d[el.dataset.mbind] = el.value); }
 
 const ACT = {
+  copytxt: el => { const v = el.dataset.v || ''; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Copied: ' + v), () => toast('Could not copy')); },
   view: el => { RFPP = null; VIEW = el.dataset.v; if (['bdtoday', 'deals', 'accounts', 'contacts', 'bdtasks', 'bdactivity', 'rfps', 'rfptasks'].includes(VIEW) || (VIEW === 'review' && S.settings.space === 'bd')) S.settings.lastBdView = VIEW; else if (VIEW !== 'personal' && VIEW !== 'settings') S.settings.lastRecView = VIEW; DRAWER = null; save(); render(); window.scrollTo(0, 0); },
   open: el => { DRAWER = { p: el.dataset.p, a: el.dataset.a }; JUMP = null; render(); },
   closedrawer: () => { DRAWER = null; render(); },
