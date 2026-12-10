@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IXhhM+mh8KFbQlTCakBd0vfXSXSdKcOnFfqQH+KB5UI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q97iBf10YpQVLaA/bkbmBKi6Lbdaxy5i36dDnpGh2IM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3161,6 +3161,21 @@ main .opp-main .hn-legend{margin-top:12px}
 .rw-t{padding:10px 12px;border-radius:12px;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);display:grid;gap:2px}.rw-t>span{font-size:11.5px;color:var(--muted)}.rw-t b{font-size:15px}.rw-t small{font-size:11.5px;color:var(--muted);line-height:1.35}
 .rw-light{color:light-dark(#2E7D4F,#7FD9A4)}.rw-medium{color:light-dark(#9A6A00,#F2C86B)}.rw-heavy{color:light-dark(#B23A3A,#F09595)}
 .rs-about{font-size:13px;line-height:1.55;margin:4px 0 10px;color:var(--ink)}
+.ac-wrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start}
+.ac-tree{position:sticky;top:12px;display:grid;gap:1px;padding:8px;border-radius:14px;max-height:calc(100vh - 140px);overflow:auto}
+.ac-c{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 9px;border-radius:9px;font-size:13px}.ac-c span{display:inline-flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ac-c b{font-weight:600;font-size:12px;color:var(--muted)}.ac-c .flag{width:16px;height:12px;border-radius:2px}
+.ac-c:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}.ac-c.on{background:var(--ink);color:light-dark(#fff,#111)}.ac-c.on b{color:inherit;opacity:.75}
+.ac-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ac-bar #accq{flex:1;min-width:220px}.ac-sel{width:auto!important}.ac-sel.on{border-color:var(--ink)}
+.ac-phs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.ac-phs button{border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--panel) 75%,transparent);border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--ink)}.ac-phs b{font-weight:650;margin-left:3px;color:var(--muted)}.ac-phs button.on{background:var(--ink);color:light-dark(#fff,#111);border-color:var(--ink)}.ac-phs button.on b{color:inherit;opacity:.75}
+.ac-head,.ac-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:center}
+.ac-head{font-size:11.5px;color:var(--muted);font-weight:650;padding:0 14px 6px}
+.ac-list{display:grid;gap:6px}.ac-row{padding:10px 14px;border-radius:12px;cursor:pointer;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}.ac-row:hover{border-color:color-mix(in srgb,var(--ink) 22%,transparent)}
+.ac-row>div{display:grid;gap:2px;min-width:0}.ac-nm{display:flex;align-items:center;gap:7px;min-width:0}.ac-nm b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-m{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ac-k{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ac-g{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);flex:none}.ac-g.gA{background:color-mix(in srgb,#2E9E5B 18%,transparent);color:light-dark(#2E7D4F,#7FD9A4)}
+.ac-ph{justify-self:start;font-size:11.5px;font-weight:650;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.ac-ph.p-research{background:color-mix(in srgb,#C9A227 20%,transparent)}.ac-ph.p-contact{background:color-mix(in srgb,#5F8FD6 20%,transparent)}.ac-ph.p-opp{background:color-mix(in srgb,#8B6FD6 22%,transparent)}.ac-ph.p-client{background:color-mix(in srgb,#2E9E5B 20%,transparent)}
+.ac-more{display:block;margin:12px auto 0}
+@media (max-width:1000px){.ac-wrap{grid-template-columns:1fr}.ac-tree{position:static;max-height:none;display:flex;flex-wrap:wrap}.ac-head{display:none}.ac-row{grid-template-columns:1fr 1fr}}
 .cardback{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:6px;padding:3px 10px 3px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.cardback:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
 .cl-card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}.cl-card.off{opacity:.6}
@@ -3395,7 +3410,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:7ecd58a981*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:964047c0f9*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -11065,7 +11080,7 @@ const SECTORS = [
 function guessSector(...texts) { const order = [texts.slice(0, 1).join(' '), texts.join(' ')]; for (const t of order) { if (!t.trim()) continue; for (const [n, re] of SECTORS) if (re.test(t)) return n; } return ''; }
 const sectorOf = a => a.sector || guessSector(a.industry || '', a.about || '', a.specialties || '', a.services || '', a.name || '');
 const sectorList = () => [...new Set([...SECTORS.map(x => x[0]), ...S.accounts.map(a => a.sector).filter(Boolean)])];
-let ACCF = { status: '', q: '', market: '' }; let COF = { q: '', market: '', who: '', st: [], sel: false, ids: [] };
+let ACCF = { status: '', q: '', market: '', phase: '', grade: '', sector: '', opp: '', limit: 50 }; let COF = { q: '', market: '', who: '', st: [], sel: false, ids: [] };
 const bdStages = () => (S.settings.bdStages && S.settings.bdStages.length ? S.settings.bdStages : BD_STAGES_DEFAULT);
 const services = () => { if (S.settings.services && S.settings.services.join('|') === SERVICES_OLD.join('|')) S.settings.services = SERVICES_DEFAULT.slice(); return S.settings.services && S.settings.services.length ? S.settings.services : SERVICES_DEFAULT; };
 const oneService = () => services().length < 2 && !S.deals.some(d => d.service && d.service !== services()[0]);
@@ -11158,7 +11173,7 @@ function bdTreeHTML() {
 function bdCtxItems(type, id, B) {
   const moveTo = a => { const ms = bdMarkets().filter(m => m !== a.market); return `<hr><div class="ph">Move company to</div>` + ms.map(m => B(esc(m), 'accmove', `data-id="${a.id}" data-m="${esc(m)}"`)).join('') + B('Move to a new country…', 'accmovenew', `data-id="${a.id}"`); };
   if (type === 'bdacc') { const a = accById(id); if (!a) return '';
-    return `<div class="ph">${esc(a.name)}</div>` + B('Open company', 'bdacc', `data-id="${a.id}"`) + B('Add opportunity', 'bdadddeal', `data-acc="${a.id}"`) + B('Add contact', 'bdacc', `data-id="${a.id}" data-focus="contact"`) + B('Log a note', 'bdacc', `data-id="${a.id}" data-focus="note"`)
+    return `<div class="ph">${esc(a.name)}</div>` + B('Open company', 'bdacc', `data-id="${a.id}"`) + B('Add opportunity', 'bdadddeal', `data-acc="${a.id}"`) + B(a.phase === 'research' ? 'Not researching anymore' : 'Mark as researching', 'accresearch', `data-id="${a.id}"`) + B('Add contact', 'bdacc', `data-id="${a.id}" data-focus="contact"`) + B('Log a note', 'bdacc', `data-id="${a.id}" data-focus="note"`)
       + `<hr><div class="ph">Grade</div>` + ['A', 'B', 'C'].map(g => B(`Grade ${g}${(a.grade || 'B') === g ? ' ✓' : ''}`, 'accgrade', `data-id="${a.id}" data-v="${g}"`)).join('')
       + moveTo(a) + `<hr>` + B('Archive company', 'accarchive', `data-id="${a.id}"`); }
   if (type === 'bdopp') { const d = dealById(id); if (!d) return ''; const a = accById(d.accountId) || {}, co = dealCo(d);
@@ -12302,9 +12317,9 @@ function xlHTML(m) {
 
 function xlApply() { const pl = xlPlan(); if (!pl || pl.wait) return null; let a0 = 0, a1 = 0, c0 = 0, c1 = 0; const mk = new Set(bdMarkets());
   for (const A of pl.accs) { if (A.wait) continue; let a = A.exist, isNew = !a; const about = A.about.map(([h, v]) => `${h}: ${v}`).join('\n');
-    if (!a) { a = { id: uid('ac'), name: A.name, market: A.countries[0] || '', sector: '', industry: '', website: A.website || '', status: /client/i.test(A.rel) && !/former|ex-?client/i.test(A.rel) ? 'client' : 'prospect', grade: A.grade || 'B', notes: about, contacts: [], log: [], created: TODAY, src: 'import' };
+    if (!a) { a = { id: uid('ac'), name: A.name, market: A.countries[0] || '', markets: A.countries.slice(1), sector: '', industry: '', website: A.website || '', status: /client/i.test(A.rel) && !/former|ex-?client/i.test(A.rel) ? 'client' : 'prospect', grade: A.grade || 'B', notes: about, contacts: [], log: [], created: TODAY, src: 'import' };
       a.sector = A.sector && sectorList().includes(A.sector) ? A.sector : ''; if (!a.sector) a.industry = A.sector || ''; if (!a.sector) a.sector = guessSector(a.name, A.sector || '', a.website) || ''; S.accounts.push(a); a0++; }
-    else { if (!a.market && A.countries[0]) a.market = A.countries[0]; if (!a.website && A.website) a.website = A.website; if (!a.notes && about) a.notes = about; if (!a.industry && A.sector && !a.sector) a.industry = A.sector; a1++; }
+    else { if (!a.market && A.countries[0]) a.market = A.countries[0]; for (const ct of A.countries) if (ct && ct !== a.market && !(a.markets || []).includes(ct)) a.markets = [...(a.markets || []), ct]; if (!a.website && A.website) a.website = A.website; if (!a.notes && about) a.notes = about; if (!a.industry && A.sector && !a.sector) a.industry = A.sector; a1++; }
     for (const ct of A.countries) if (ct && !mk.has(ct)) { mk.add(ct); S.settings.bdMarkets = [...(S.settings.bdMarkets || []), ct]; }
     a.contacts = a.contacts || [];
     for (const C of A.cos.values()) { if (C.clash) continue; const ex = !isNew && C.ex;
@@ -12913,28 +12928,35 @@ function contactPanelHTML(k) {
       <div class="dlog">${log.map(l => `<div class="dl ${l.type}"><span class="dl-d">${fmtDate(l.date)}</span><span class="dl-t">${l.src ? `<b class="muted">${esc(l.src)}:</b> ` : ''}${esc(ltx(l))}${!l.src && l.id ? ` <button class="cr-ed" data-act="editlog" data-k="${k}" data-l="${l.id}" title="Edit">✎</button>` : ''}</span></div>`).join('') || '<div class="small muted">Nothing logged yet.</div>'}</div></div></div></aside>`;
 }
 /* ---------- Accounts (client CRM) ---------- */
-function accountsHTML() {
-  ensureAccounts();
-  const q = ACCF.q.trim().toLowerCase();
-  const list = S.accounts.filter(a => isBD(a) && (!ACCF.market || a.market === ACCF.market) && (!q || (a.name + ' ' + a.market + ' ' + a.industry + ' ' + (a.contacts || []).map(c => c.name).join(' ')).toLowerCase().includes(q)))
-    .map(a => ({ a, r: accRec(a), od: openDeals(a), t: accTouch(a) }))
-    .sort((x, y) => (PRI[x.a.grade] ?? 1) - (PRI[y.a.grade] ?? 1) || y.od.length - x.od.length || x.a.name.localeCompare(y.a.name));
-  const cnt = s => S.accounts.filter(a => !s || a.status === s).length;
-  const tab = (s, l) => `<button class="${ACCF.status === s ? 'on' : ''}" data-act="accf" data-k="status" data-v="${s}">${l} <span class="muted">${cnt(s)}</span></button>`;
-  return `<div class="thead"><div class="thead-l"><h1>Accounts</h1><div class="sub">Prospects you are working on. Existing clients live in Recruitment.</div></div><span style="display:flex;gap:8px"><button class="btn big" data-act="bdbulk" data-w="acc">Add in bulk</button><button class="btn big" data-act="xlopen" title="Upload an Excel or CSV file with companies and contacts">Import Excel</button><button class="btn primary big" data-act="bdaddacc">Add company</button></span></div>
-    <div class="tbar">
-      <select class="inp" style="width:auto" data-act-change="accmarket"><option value="">All markets</option>${bdMarkets().map(m => `<option ${ACCF.market === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>
-      <input id="accq" class="inp" placeholder="Search company, market or contact" value="${esc(ACCF.q)}"></div>
-    ${list.length ? `<table class="tbl glass acctbl"><thead><tr><th>Account</th><th>Status</th><th>Open opportunities</th><th>Recruitment</th><th>Fees to date</th><th>Last touch</th><th>Next step</th></tr></thead><tbody>
-      ${list.map(({ a, r, od, t }) => { const nx = od.filter(d => d.nextDate).sort((x, y) => x.nextDate.localeCompare(y.nextDate))[0];
-        return `<tr data-act="bdacc" data-id="${a.id}" class="clickrow" data-ctx="bdacc"><td><span class="metal m${a.grade || 'B'}" title="Grade ${a.grade || 'B'}">${a.grade || 'B'}</span> <b>${esc(a.name)}</b><div class="ctx">${esc([a.market, sectorOf(a) || a.industry].filter(Boolean).join(' · '))}${(a.contacts || []).length ? ' · ' + a.contacts.length + ' contact' + (a.contacts.length === 1 ? '' : 's') : ''}</div></td>
-        <td>${(st => `<span class="ast ${st}">${{ prospect: 'Prospect', client: 'Client', former: 'Former' }[st]}</span>`)(['client', 'former'].includes(a.status) ? a.status : 'prospect')}</td>
-        <td>${od.length ? `${od.length}<div class="ctx">${[...new Set(od.map(d => d.service))].map(esc).join(', ')}</div>` : '<span class="muted">none</span>'}</td>
-        <td>${a.clientId ? `${r.liveRoles} live role${r.liveRoles === 1 ? '' : 's'} · ${r.live} in process<div class="ctx">${r.placed.length} placed</div>` : '<span class="muted">not a client yet</span>'}</td>
-        <td class="num">${r.fees ? money(r.fees) : '<span class="muted">–</span>'}</td>
-        <td class="num">${t ? (daysBetween(t, TODAY) > 30 ? `<span class="tag" style="margin:0">${rel(t)}</span>` : rel(t)) : '<span class="muted">–</span>'}</td>
-        <td>${nx ? `${nextChip(nx)}<div class="ctx">${esc(nx.nextStep || '')}</div>` : od.length ? '<span class="small muted">No next step</span>' : ''}</td></tr>`; }).join('')}</tbody></table>` : '<div class="glass empty">No accounts match.</div>'}`;
-}
+/* ===== Accounts: country tree, phases, filters; stays quick with thousands of accounts ===== */
+const ACC_PH = [['new', 'Not started'], ['research', 'Researching'], ['contact', 'In contact'], ['opp', 'Opportunity'], ['client', 'Client']];
+function accCountries(a, od) { return [...new Set([a.market, ...(a.markets || []), ...(od || []).map(d => d.market || d.country).filter(Boolean)].filter(Boolean))]; }
+function accRows() { const by = new Map(); for (const d of S.deals) { if (!d.accountId) continue; (by.get(d.accountId) || by.set(d.accountId, []).get(d.accountId)).push(d); }
+  return S.accounts.map(a => { const ds = by.get(a.id) || [], od = ds.filter(d => d.outcome === 'open'); let t = ''; for (const l of a.log || []) if (l.date > t) t = l.date; for (const d of ds) for (const l of d.log || []) if (l.date > t) t = l.date;
+    const ph = a.status === 'client' || a.status === 'former' ? 'client' : od.length ? 'opp' : t && t > (a.created || '') && (a.log || []).some(l => l.type !== 'system') || ds.length ? 'contact' : a.phase === 'research' ? 'research' : 'new';
+    const cos = (a.contacts || []).filter(c => c && c.name), key = cos.find(c => c.main || c.primary || c.key) || cos[0];
+    const nx = od.filter(d => d.nextDate).sort((x, y) => x.nextDate.localeCompare(y.nextDate))[0];
+    return { a, od, t, ph, cts: accCountries(a, od), cos, key, nx, sec: sectorOf(a) || a.industry || '' }; }); }
+function accountsHTML() { ensureAccounts(); const F = ACCF, q = (F.q || '').trim().toLowerCase(), all = accRows();
+  const byC = new Map(); for (const x of all) for (const c of (x.cts.length ? x.cts : ['No country'])) byC.set(c, (byC.get(c) || 0) + 1);
+  const ctys = [...byC.entries()].sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+  const inC = all.filter(x => !F.market || (F.market === 'No country' ? !x.cts.length : x.cts.includes(F.market)));
+  const base = inC.filter(x => (!F.grade || (x.a.grade || 'B') === F.grade) && (!F.sector || x.sec === F.sector) && (!F.opp || (F.opp === 'yes' ? x.od.length : !x.od.length))
+    && (!q || (x.a.name + ' ' + x.sec + ' ' + x.cts.join(' ') + ' ' + x.cos.map(c => c.name + ' ' + (c.title || '')).join(' ')).toLowerCase().includes(q)));
+  const list = base.filter(x => !F.phase || x.ph === F.phase).sort((x, y) => (PRI[x.a.grade] ?? 1) - (PRI[y.a.grade] ?? 1) || ACC_PH.findIndex(p => p[0] === y.ph) - ACC_PH.findIndex(p => p[0] === x.ph) || (y.t || '').localeCompare(x.t || '') || x.a.name.localeCompare(y.a.name));
+  const lim = F.limit || 50, shown = list.slice(0, lim), secs = [...new Set(all.map(x => x.sec).filter(Boolean))].sort();
+  const sel = (k, l, opts) => `<select class="inp ac-sel ${F[k] ? 'on' : ''}" data-act-change="accfs" data-k="${k}"><option value="">${l}</option>${opts.map(([v, t]) => `<option value="${esc(v)}" ${F[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+  const row = x => { const a = x.a, more = x.cos.length - (x.key ? 1 : 0);
+    return `<div class="ac-row" data-act="bdacc" data-id="${a.id}" data-ctx="bdacc">
+      <div class="ac-n"><span class="ac-nm"><b>${esc(a.name)}</b><span class="ac-g g${a.grade || 'B'}">${a.grade || 'B'}</span></span><span class="ac-m">${esc([x.sec, x.cts.join(', ')].filter(Boolean).join(' · ') || 'No country or sector yet')}</span></div>
+      <div><span class="ac-ph p-${x.ph}">${ACC_PH.find(p => p[0] === x.ph)[1]}</span><span class="ac-m">${x.t ? 'Last touch ' + esc(rel(x.t)) : a.created ? 'Added ' + esc(fmtDate(a.created)) : ''}</span></div>
+      <div>${x.key ? `<span class="ac-k">${esc(x.key.name)}</span><span class="ac-m">${esc(x.key.title || '')}${more > 0 ? ` · +${more} contact${more === 1 ? '' : 's'}` : ''}</span>` : '<span class="ac-m">No stakeholders yet</span>'}</div>
+      <div>${x.od.length ? `<span class="ac-k">${x.od.length} opportunit${x.od.length === 1 ? 'y' : 'ies'}</span><span class="ac-m">${x.nx ? esc(x.nx.nextStep || 'Next step') + ' · ' + esc(dueLabel ? dueLabel(x.nx.nextDate) : x.nx.nextDate) : 'No next step'}</span>` : x.ph === 'client' ? '<span class="ac-m">Client</span>' : `<button class="ux-link" data-act="bdadddeal" data-acc="${a.id}">+ Start opportunity</button>`}</div></div>`; };
+  return `<div class="thead"><div class="thead-l"><h1>Accounts</h1><div class="sub">${all.length.toLocaleString('en')} account${all.length === 1 ? '' : 's'} · ${all.reduce((n, x) => n + x.cos.length, 0).toLocaleString('en')} contacts</div></div><span style="display:flex;gap:8px"><button class="btn big" data-act="bdbulk" data-w="acc">Add in bulk</button><button class="btn big" data-act="xlopen" title="Upload an Excel or CSV file with companies and contacts">Import Excel</button><button class="btn primary big" data-act="bdaddacc">Add company</button></span></div>
+    <div class="ac-wrap"><aside class="ac-tree glass"><button class="ac-c ${F.market ? '' : 'on'}" data-act="accf" data-k="market" data-v=""><span>All countries</span><b>${all.length}</b></button>${ctys.map(([c, n]) => `<button class="ac-c ${F.market === c ? 'on' : ''}" data-act="accf" data-k="market" data-v="${esc(c)}"><span>${c === 'No country' ? '' : flagHTML(c)}${esc(c)}</span><b>${n}</b></button>`).join('')}</aside>
+    <section class="ac-main"><div class="ac-bar"><input id="accq" class="inp" placeholder="Search company, contact, title or sector" value="${esc(F.q || '')}">${sel('grade', 'Grade', [['A', 'A'], ['B', 'B'], ['C', 'C']])}${secs.length ? sel('sector', 'Sector', secs.map(x => [x, x])) : ''}${sel('opp', 'Opportunity', [['yes', 'Has an opportunity'], ['no', 'No opportunity yet']])}${F.phase || F.grade || F.sector || F.opp || F.q ? `<button class="ux-link" data-act="accclear">Clear filters</button>` : ''}</div>
+      <div class="ac-phs"><button class="${F.phase ? '' : 'on'}" data-act="accf" data-k="phase" data-v="">All <b>${base.length.toLocaleString('en')}</b></button>${ACC_PH.map(([k, l]) => `<button class="${F.phase === k ? 'on' : ''}" data-act="accf" data-k="phase" data-v="${k}">${l} <b>${base.filter(x => x.ph === k).length.toLocaleString('en')}</b></button>`).join('')}</div>
+      ${shown.length ? `<div class="ac-head"><span>Account</span><span>Phase</span><span>Key stakeholder</span><span>Opportunities</span></div><div class="ac-list">${shown.map(row).join('')}</div>${list.length > lim ? `<button class="btn ac-more" data-act="accmore">Show more <span class="muted">${shown.length} of ${list.length.toLocaleString('en')}</span></button>` : ''}` : `<div class="glass empty">${all.length ? 'No accounts match these filters.' : 'No accounts yet. Import an Excel list or add a company.'}</div>`}</section></div>`; }
 
 /* ---------- account and deal panel ---------- */
 let BDSTACK = [];
@@ -13186,7 +13208,10 @@ const BD_ACT = {
   bdovmore: () => { BDOVN += 50; render(); },
   bdsel: el => { BDSEL.market = el.dataset.m; BDSEL.acc = el.dataset.a; BDSEL.sector = ''; render(); },
   bdsvc: el => { BDSEL.service = el.dataset.v; render(); },
-  accf: el => { ACCF[el.dataset.k] = el.dataset.v; render(); },
+  accf: el => { ACCF[el.dataset.k] = el.dataset.v; ACCF.limit = 50; render(); },
+  accmore: () => { ACCF.limit = (ACCF.limit || 50) + 100; render(); },
+  accclear: () => { Object.assign(ACCF, { q: '', phase: '', grade: '', sector: '', opp: '', limit: 50 }); render(); },
+  accresearch: el => { const a = accById(el.dataset.id); if (!a) return; snapshot(); a.phase = a.phase === 'research' ? '' : 'research'; CTX = null; commit(); },
   bdacc: el => { bdOpenPanel({ acc: el.dataset.id }); CTX = null; render(); bdFocus(el.dataset.focus, el.dataset.id); },
   bddeal: el => { bdOpenPanel({ deal: el.dataset.id }); CTX = null; render(); bdFocus(el.dataset.focus, el.dataset.id); },
   bdclose: () => { BDD = null; BDSTACK = []; render(); },
@@ -13577,6 +13602,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'nd_acc') { const w = document.getElementById('nd_newwrap'); if (w) w.style.display = el.value === '_new' ? '' : 'none'; }
   if (el.dataset && el.dataset.actChange === 'accmarket') { ACCF.market = el.value; render(); }
+  if (el.dataset && el.dataset.actChange === 'accfs') { ACCF[el.dataset.k] = el.value; ACCF.limit = 50; render(); }
   if (el.dataset && /^(bdwiz|bdca|xl)/.test(el.dataset.actChange || '') && ACT[el.dataset.actChange]) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'cudate') { ACT.cudate(el); return; }
   if (el.dataset && el.dataset.actChange === 'aisel' && AIX) { const id = el.dataset.a; AIX.sel = el.checked ? [...new Set([...AIX.sel, id])] : AIX.sel.filter(x => x !== id); render(); return; }
