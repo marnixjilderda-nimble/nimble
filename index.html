@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GKEe0sKce9qfKAsWZ9QIl/S58HoMo/X072h4JoTeYXM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bSA5T2uraFz1iTOJPeysPpkou01RU1B4LHQnYCsNoOQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3662,6 +3662,11 @@ function save() {
   if (typeof scheduleBackup === 'function') scheduleBackup();
   if (typeof scheduleTeam === 'function') scheduleTeam();
 }
+/* a contact's title is one line, e.g. "Head of Marketing Strategy and GTM". A pasted LinkedIn profile (about text, every employer, schools)
+   sometimes lands in it from a list or a profile read: keep the headline, drop the rest */
+function cleanTitle(t) { t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= 90) return t; const at = t.search(/\s(at|@|bij|en|chez)\s/i);
+  let h = at > 3 && at < 110 ? t.slice(0, at) : t.split(/\s[|·•–-]\s|[.!?]\s/)[0]; if (h.length > 90) h = h.slice(0, 90).replace(/\s+\S*$/, '') + '…'; return h.trim(); }
+function contactsTidy(st) { let n = 0; for (const a of (st.accounts || [])) for (const c of (a.contacts || [])) { if (c && typeof c.title === 'string' && c.title.length > 90) { const full = c.title.replace(/\s+/g, ' ').trim(); c.title = cleanTitle(full); n++; } } return n; }
 function upgrade(s) {
   const b = blank();
   try { for (const r of s.roles || []) { const L = r.stages || [], pend = L.filter(x => /^pending to be sent/i.test(x.label || '')), cv = L.find(x => x.kind === 'cv' && !/^pending/i.test(x.label || '')); if (!pend.length || !cv) continue; const ids = new Set(pend.map(x => x.id));
@@ -3692,6 +3697,7 @@ function upgrade(s) {
     if (r.subregion === undefined) r.subregion = '';
   }
   s.schema = 4;
+  try { contactsTidy(s); } catch (e) { }
   return s;
 }
 function ensureStage(role, sid) {
@@ -12525,6 +12531,7 @@ function xlApply() { const pl = xlPlan(); if (!pl || pl.wait) return null; let a
     for (const C of A.cos.values()) { if (C.clash) continue; const ex = !isNew && C.ex;
       if (ex) { if (!imp.prev[a.id].cos[ex.id]) imp.prev[a.id].cos[ex.id] = JSON.parse(JSON.stringify(ex)); for (const k of ['title', 'email', 'phone', 'linkedin']) if (!ex[k] && C[k]) ex[k] = C[k]; for (const [k, v] of Object.entries(C.x || {})) if (v && !ex[k]) ex[k] = v; if (C.markets && !ex.markets) ex.markets = C.markets; if (xlNewer(C, ex)) { const X = C.x; for (const k of ['roleCheck', 'checkedOn', 'holdWhy', 'nextAction', 'channel', 'title']) if (k in X) ex[k] = X[k] || ''; ex.hold = !!X.hold; if (!X.hold) ex.holdWhy = ''; if (/^verified/i.test(X.emConf || '') && X.email) { ex.email = X.email; ex.emConf = X.emConf; } } if (!ex.market && C.market && C.market !== a.market) ex.market = C.market; c1++; continue; }
       a.contacts.push({ id: uid('co'), created: TODAY, name: C.name, title: C.title, email: C.email, phone: C.phone, linkedin: C.linkedin, ...(C.market ? { market: C.market } : {}), ...(C.markets ? { markets: C.markets } : {}), ...(C.x || {}), ...(C.notes.length ? { notes: C.notes.join('\n') } : {}), src: 'import', imp: imp.id }); c0++; } }
+  try { contactsTidy(S); } catch (e) { }
   Object.assign(imp, { a0, a1, c0, c1 }); S.imports = [imp, ...(S.imports || [])].slice(0, 30); return { a0, a1, c0, c1, id: imp.id }; }
 function impUndo(id) { const im = (S.imports || []).find(x => x.id === id); if (!im || im.undone) return null; let ra = 0, ka = 0, rc = 0;
   const busy = a => S.deals.some(d => d.accountId === a.id) || (a.log || []).some(l => l.type !== 'system') || a.clientId;
