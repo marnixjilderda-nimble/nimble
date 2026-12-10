@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-L15SPxxYLVLU+kDEFX3UeaHiY8AzIGnSbyY9YYyLrAg=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gi1HIdP9uKODNZOVfk15BvAhdOWKNu/n8BB8xTmUSvM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3421,6 +3421,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .how-i{vertical-align:-2px;margin-right:4px;flex:none}.evc .how-i{margin-right:4px}.how-p{margin-top:10px}.how-p>span{display:block;margin-bottom:6px}.how-o{display:flex;gap:6px;flex-wrap:wrap}.how-c{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);cursor:pointer;font-size:13px;font-weight:600}.how-c input{position:absolute;opacity:0;pointer-events:none}.how-c:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}:root[data-theme=glass-dark] .how-c:has(input:checked),:root[data-theme=night] .how-c:has(input:checked){background:#fff;color:#111;border-color:#fff}
 .modal:has(.calhow) .how-p{display:none}
 .tk-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;margin-top:14px;align-items:start}:root main .tk-duo>.rjbox.tdcx{margin:0!important;max-height:420px}
+.td-rjl{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;padding:0;background:none;border:0;cursor:pointer}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3443,7 +3444,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:dd280a6baf*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d8ca1f1ecb*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5174,14 +5175,14 @@ function todayHTML(tm) {
   const rem = (tm.back || []).length + (tm.recontact || []).length + (tm.aftercare || []).length, dueT = (tm.tasks || []).length;
   const card = (title, sub, body, n, extra = '') => `<section class="glass tdcard"><div class="td-h"><h2>${title}${n != null ? ` <span class="count">${n}</span>` : ''}</h2><span class="small muted">${sub}</span>${extra}</div>${body}</section>`;
   const rjN = allToReject().length;
-  const summary = [...(rjN ? [`${rjN} to reject`] : []), today.length + todayBd.length ? `${today.length + todayBd.length} call${today.length + todayBd.length > 1 ? 's' : ''} or interview${today.length + todayBd.length > 1 ? 's' : ''} today` : 'no calls or interviews today', ready.length ? `${ready.length} ready to introduce` : '', src.length ? `${src.length} role${src.length > 1 ? 's' : ''} need sourcing` : ''].filter(Boolean).join(' · ');
+  const summary = [...(rjN ? [`<button class="ux-link td-rjl" data-act="view" data-v="tasks" title="To be rejected is on Tasks">${rjN} to reject</button>`] : []), today.length + todayBd.length ? `${today.length + todayBd.length} call${today.length + todayBd.length > 1 ? 's' : ''} or interview${today.length + todayBd.length > 1 ? 's' : ''} today` : 'no calls or interviews today', ready.length ? `${ready.length} ready to introduce` : '', src.length ? `${src.length} role${src.length > 1 ? 's' : ''} need sourcing` : ''].filter(Boolean).join(' · ');
   return `<div class="head"><div><h1>${longDate(TODAY)}</h1><div class="sub">${hello} ${summary.charAt(0).toUpperCase() + summary.slice(1)}.</div></div>
     <div class="acts"><button class="btn" data-act="addtask">Add task</button><button class="btn primary big" data-act="addcand">Add candidate</button></div></div>
     <div class="stats"><span><b class="num">${live.length}</b> live processes</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'interview').length}</b> in interviews</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'offer').length}</b> at offer</span>${dueT ? `<button class="tlink" data-act="view" data-v="tasks"><b class="num">${dueT}</b> tasks due → Tasks</button>` : ''}${rem ? `<span><b class="num">${rem}</b> reconnects and check-ins</span>` : ''}</div>
     ${perfCardHTML()}${teamUpdatesHTML()}<div class="td-main">${planHTML(tm)}<section class="glass plan tdc td-ag"><div class="cardh"><h2 title="Calls, phone screens and interviews">Agenda <span class="hcount">(${today.length + todayBd.length})</span></h2></div>
       <div class="ag-sec"><div class="ag-sh">Today</div>${(today.map(agendaRow).join('') + todayBd.map(bdRow).join('')) || '<div class="td-empty">Nothing planned today.</div>'}</div>
       <div class="ag-sec"><div class="ag-sh">Next 7 days <span class="muted">${later.length + bdMeet.filter(d => d.meetOn > TODAY).length}</span></div>${week || '<div class="td-empty">Nothing planned yet.</div>'}</div></section></div>
-    ${rejBoxHTML()}`;
+    `;
 }
 
 /* ---------- Pipeline: tree, path, board ---------- */
