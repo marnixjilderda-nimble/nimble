@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ix0kmYiSeZ9DV1oX1wVnwIL7+7kwlXahGjmnkPATFtk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-swAVfu8w6+nS2hQhLVWbZO8bgFFmocT9pnEuARFad8E=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3187,6 +3187,7 @@ main .opp-main .hn-legend{margin-top:12px}
 .imp-l{display:grid;gap:6px}.imp-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.imp-r.off{opacity:.55}
 .cc-type{font-size:11.5px;font-weight:650;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,#5F8FD6 16%,transparent)}
 .cc-unv{font-size:10.5px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,#C9A227 22%,transparent);color:light-dark(#8A6400,#F2C86B)}
+.cc-ver{font-size:10.5px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,#2E9E5B 18%,transparent);color:light-dark(#2E7D4F,#7FD9A4)}
 .cc-hold{font-size:12px;margin:6px 0;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,#E24B4A 12%,transparent);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.cc-hold .ux-link{margin-left:auto;font-size:12px}
 .cc-msg{margin:6px 0;font-size:12.5px}.cc-msg summary{cursor:pointer;font-weight:650}.cc-msg p{margin:6px 0;line-height:1.5;white-space:pre-wrap}
 .rc-key{display:grid;gap:2px;padding:10px 12px;border-radius:12px;margin-bottom:10px;background:color-mix(in srgb,#C9A227 14%,transparent);border:1px solid color-mix(in srgb,#C9A227 35%,transparent)}.rc-key .inp{flex:1}
@@ -3429,7 +3430,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:cec3be2fa5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:2e06504aec*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -11240,7 +11241,7 @@ function contactCardHTML(a, c, canDelete) {
   const tel = (c.phone || '').replace(/[^\d+]/g, ''), b = f => `contact|${a.id}:${c.id}|${f}|text`;
   return `<div class="cocard"><div class="cc-h">${BDD && BDD.contact === a.id + ':' + c.id ? `<b>${esc(c.name || 'No name yet')}</b>` : `<button class="tname" style="font-weight:700" data-act="bdco" data-k="${a.id}:${c.id}" title="Open ${esc(c.name || '')}'s card">${esc(c.name || 'No name yet')} ›</button>`}${c.title ? `<span class="muted"> · ${esc(c.title)}</span>` : ''}${canDelete ? `<button class="ib" style="margin-left:auto" data-act="codel" data-acc="${a.id}" data-id="${c.id}" title="Remove contact">×</button>` : ''}</div>
     <div class="cc-l"><span class="cc-k">Country</span><input class="inp sm cc-ctry" data-ctry autocomplete="off" value="${esc(c.market || '')}" placeholder="${esc(a.market || 'Pick a country')}" data-bind="${b('market')}"></div>
-    <div class="cc-l"><span class="cc-k">Email</span>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.emConf ? `<span class="cc-unv" title="${esc(c.emConf)}">unverified</span>` : ''}<button class="ib" data-act="copyco" data-v="${esc(c.email)}" title="Copy email">${ICO_COPY}</button>` : '<span class="muted">not added</span>'}</div>
+    <div class="cc-l"><span class="cc-k">Email</span>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.emConf ? (/^verified/i.test(c.emConf) ? `<span class="cc-ver" title="${esc(c.emConf)}">verified</span>` : `<span class="cc-unv" title="${esc(c.emConf)}">unverified</span>`) : ''}<button class="ib" data-act="copyco" data-v="${esc(c.email)}" title="Copy email">${ICO_COPY}</button>` : '<span class="muted">not added</span>'}</div>
     <div class="cc-l"><span class="cc-k">Phone</span>${c.phone ? `<a href="tel:${esc(tel)}">${esc(c.phone)}</a><button class="ib" data-act="copyco" data-v="${esc(c.phone)}" title="Copy phone">${ICO_COPY}</button>` : '<span class="muted">not added</span>'}</div>
     <div class="cc-l"><span class="cc-k">LinkedIn</span>${c.linkedin ? `<a href="${esc(/^https?:/.test(c.linkedin) ? c.linkedin : 'https://' + c.linkedin)}" target="_blank" rel="noopener">Open profile</a><button class="ib" data-act="copyco" data-v="${esc(c.linkedin)}" title="Copy link">${ICO_COPY}</button>${c.profile ? '' : `<button class="btn sm" style="margin-left:6px" data-act="coliread" data-k="${a.id}:${c.id}">Read profile</button>`}` : `<span style="display:flex;gap:6px;flex:1"><input class="inp sm" id="coli_${c.id}" placeholder="Paste LinkedIn link"><button class="btn sm" data-act="coliread" data-k="${a.id}:${c.id}">Read</button></span>`}</div>
     ${c.type ? `<div class="cc-l"><span class="cc-k">Type</span><span class="cc-type">${esc(c.type)}</span></div>` : ''}${(c.markets || []).length > 1 ? `<div class="cc-l"><span class="cc-k">Covers</span><span>${c.markets.map(esc).join(', ')}</span></div>` : ''}
@@ -12342,7 +12343,7 @@ function xlPlan() { if (!XL) return null; const P = new Map(), skip = { noCo: 0,
       for (const k of ['title', 'email', 'phone', 'linkedin']) if (!C[k] && g(r, k)) C[k] = g(r, k); if (!C.market && ct) C.market = ct; if (cts.length > 1) C.markets = cts;
       C.x = C.x || {}; const X = C.x, put = (k, v) => { if (v && !X[k]) X[k] = v; };
       put('type', g(r, 'type')); put('emConf', g(r, 'emconf') || (unv && g(r, 'email') ? 'Unverified' : '')); put('roleCheck', g(r, 'rcheck')); put('checkedOn', (v => /^\d{5}$/.test(v) ? new Date(Date.UTC(1899, 11, 30) + v * 864e5).toISOString().slice(0, 10) : isISO(v) ? v : '')(g(r, 'checked')));
-      if (/^(yes|y|true|1|ja)$/i.test(g(r, 'hold'))) X.hold = true; put('holdWhy', g(r, 'holdwhy')); put('nextAction', g(r, 'next')); put('channel', g(r, 'channel')); put('liMsg', g(r, 'msg')); put('extId', g(r, 'cid'));
+      if (/^(yes|y|true|1|ja)$/i.test(g(r, 'hold'))) X.hold = true; else if (/^(no|n|false|0|nee)$/i.test(g(r, 'hold')) && X.hold === undefined) X.hold = false; if (g(r, 'title')) X.title = g(r, 'title'); if (g(r, 'email')) X.email = g(r, 'email'); put('holdWhy', g(r, 'holdwhy')); put('nextAction', g(r, 'next')); put('channel', g(r, 'channel')); put('liMsg', g(r, 'msg')); put('extId', g(r, 'cid'));
       if (g(r, 'target') && accKey(g(r, 'target')) !== key) put('target', g(r, 'target'));
       if (g(r, 'status') && !/^(not contacted|target|new|-|n\/a)$/i.test(g(r, 'status')) && !C.notes.some(x => /^Status/.test(x))) C.notes.push('Status in ' + XL.file.replace(/\.\w+$/, '') + ': ' + g(r, 'status')); if (g(r, 'notes') && !C.notes.includes(g(r, 'notes'))) C.notes.push(g(r, 'notes')); } }
   /* match against what is already in Nimble, and what colleagues have */
@@ -12384,8 +12385,9 @@ function xlHTML(m) {
     <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="xlreset" style="margin-right:auto">Other file</button><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="xlgo" ${ready ? '' : 'disabled'}>${pl.wait ? `Answer the ${pl.wait} question${pl.wait === 1 ? '' : 's'} first` : `Import ${pl.nNew + pl.nUpd} compan${pl.nNew + pl.nUpd === 1 ? 'y' : 'ies'} and ${pl.cNew} contact${pl.cNew === 1 ? '' : 's'}`}</button></div>`; }
 
 /* an account that is already in Nimble: what the list would add to it */
+const xlNewer = (C, ex) => !!(C && ex && C.x && C.x.checkedOn && (!ex.checkedOn || C.x.checkedOn > ex.checkedOn));
 function xlDiff(A) { const a = A.exist; if (!a) return null; const have = new Set([a.market, ...(a.markets || [])].filter(Boolean)), cts = A.countries.filter(c => c && !have.has(c));
-  const cos = [...A.cos.values()].filter(C => !C.clash && !C.ex), upd = [...A.cos.values()].filter(C => !C.clash && C.ex && (['title', 'email', 'phone', 'linkedin'].some(k => C[k] && !C.ex[k]) || Object.entries(C.x || {}).some(([k, v]) => v && !C.ex[k])));
+  const cos = [...A.cos.values()].filter(C => !C.clash && !C.ex), upd = [...A.cos.values()].filter(C => !C.clash && C.ex && (['title', 'email', 'phone', 'linkedin'].some(k => C[k] && !C.ex[k]) || Object.entries(C.x || {}).some(([k, v]) => v && !C.ex[k]) || xlNewer(C, C.ex)));
   const info = [!a.website && A.website ? 'website' : '', !a.sector && !a.industry && A.sector ? 'sector' : ''].filter(Boolean); return { cts, cos, upd, info, n: cts.length + cos.length + upd.length + info.length }; }
 function xlExistHTML(pl) { const ex = pl.accs.filter(A => A.exist && !A.wait).map(A => ({ A, d: xlDiff(A) })).sort((x, y) => y.d.n - x.d.n || x.A.name.localeCompare(y.A.name)); if (!ex.length) return '';
   const withAdds = ex.filter(x => x.d.n), show = XL.allEx ? ex : ex.slice(0, 25), sk = XL.skip || {};
@@ -12421,7 +12423,7 @@ function xlApply() { const pl = xlPlan(); if (!pl || pl.wait) return null; let a
     for (const ct of A.countries) if (ct && !mk.has(ct)) { mk.add(ct); S.settings.bdMarkets = [...(S.settings.bdMarkets || []), ct]; }
     a.contacts = a.contacts || [];
     for (const C of A.cos.values()) { if (C.clash) continue; const ex = !isNew && C.ex;
-      if (ex) { if (!imp.prev[a.id].cos[ex.id]) imp.prev[a.id].cos[ex.id] = JSON.parse(JSON.stringify(ex)); for (const k of ['title', 'email', 'phone', 'linkedin']) if (!ex[k] && C[k]) ex[k] = C[k]; for (const [k, v] of Object.entries(C.x || {})) if (v && !ex[k]) ex[k] = v; if (C.markets && !ex.markets) ex.markets = C.markets; if (!ex.market && C.market && C.market !== a.market) ex.market = C.market; c1++; continue; }
+      if (ex) { if (!imp.prev[a.id].cos[ex.id]) imp.prev[a.id].cos[ex.id] = JSON.parse(JSON.stringify(ex)); for (const k of ['title', 'email', 'phone', 'linkedin']) if (!ex[k] && C[k]) ex[k] = C[k]; for (const [k, v] of Object.entries(C.x || {})) if (v && !ex[k]) ex[k] = v; if (C.markets && !ex.markets) ex.markets = C.markets; if (xlNewer(C, ex)) { const X = C.x; for (const k of ['roleCheck', 'checkedOn', 'holdWhy', 'nextAction', 'channel', 'title']) if (k in X) ex[k] = X[k] || ''; ex.hold = !!X.hold; if (!X.hold) ex.holdWhy = ''; if (/^verified/i.test(X.emConf || '') && X.email) { ex.email = X.email; ex.emConf = X.emConf; } } if (!ex.market && C.market && C.market !== a.market) ex.market = C.market; c1++; continue; }
       a.contacts.push({ id: uid('co'), created: TODAY, name: C.name, title: C.title, email: C.email, phone: C.phone, linkedin: C.linkedin, ...(C.market ? { market: C.market } : {}), ...(C.markets ? { markets: C.markets } : {}), ...(C.x || {}), ...(C.notes.length ? { notes: C.notes.join('\n') } : {}), src: 'import', imp: imp.id }); c0++; } }
   Object.assign(imp, { a0, a1, c0, c1 }); S.imports = [imp, ...(S.imports || [])].slice(0, 30); return { a0, a1, c0, c1, id: imp.id }; }
 function impUndo(id) { const im = (S.imports || []).find(x => x.id === id); if (!im || im.undone) return null; let ra = 0, ka = 0, rc = 0;
