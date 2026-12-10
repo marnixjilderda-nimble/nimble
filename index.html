@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IqNps8NYG/AbG9DSdFOqfQYUYX6roE0MOwTM8cRvVpQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yG7wXrWRn67k0nadNTEDifvEPR2jk00udQ2PbhHpmew=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3422,6 +3422,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .modal:has(.calhow) .how-p{display:none}
 .tk-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;margin-top:14px;align-items:start}:root main .tk-duo>.rjbox.tdcx{margin:0!important;max-height:420px}
 .td-rjl{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;padding:0;background:none;border:0;cursor:pointer}
+.xtk{margin-top:14px}.xtk-r{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}.xtk-r .lx-n{font-weight:600}.xtk-r .lx-s .name{display:inline;background:none;border:0;padding:0;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3444,7 +3445,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:b36c7ca9f9*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:c9e1693c7e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4171,7 +4172,7 @@ function aftercareDue(a) {
 }
 function todayModel() {
   const live = S.apps.filter(isLive), used = new Set();
-  const tasks = S.tasks.filter(t => !t.done && isISO(t.due) && t.due <= TODAY).filter(t => { if (!t.appId) return true; const a = S.apps.find(x => x.id === t.appId); return a && a.outcome !== 'closed' && rOn(roleOf(a)); }).sort((x, y) => x.due.localeCompare(y.due));
+  const tasks = S.tasks.filter(t => !t.done && isISO(t.due) && t.due <= TODAY && taskForMe(t)).filter(t => { if (!t.appId) return true; const a = S.apps.find(x => x.id === t.appId); return a && a.outcome !== 'closed' && rOn(roleOf(a)); }).sort((x, y) => x.due.localeCompare(y.due));
   tasks.forEach(t => t.appId && used.add(t.appId));
   const isIv = a => stageOf(a).kind === 'interview';
   const ivToday = live.filter(a => a.nextInterview === TODAY || (isIv(a) && a.dates[a.stage] === TODAY && !a.nextInterview));
@@ -5389,7 +5390,7 @@ function obItems0() {
   const out = [], seen = new Set(), push = x => { if (seen.has(x.id) || (x.until && x.until > TODAY)) return; seen.add(x.id); out.push(x); };
   const skip = S.settings.obSkip || {};
   for (const a of allToReject()) push({ id: 'rj:' + a.id, kind: 'reject', tpl: 'reject', a, p: personOf(a), why: roleName(a) });
-  for (const t of S.tasks.filter(t => !t.done && isISO(t.due) && t.due <= TODAY && t.appId)) { const a = appById(t.appId); if (!a || a.outcome !== 'active') continue; const k = taskTpl(t, a); push({ id: 'tk:' + t.id, kind: 'task', tpl: k, a, t, p: personOf(a), why: `${ttx(t)} · ${roleName(a)}`, toClient: TPL[k] && TPL[k].to === 'client' }); }
+  for (const t of S.tasks.filter(t => !t.done && isISO(t.due) && t.due <= TODAY && t.appId && taskForMe(t))) { const a = appById(t.appId); if (!a || a.outcome !== 'active') continue; const k = taskTpl(t, a); push({ id: 'tk:' + t.id, kind: 'task', tpl: k, a, t, p: personOf(a), why: `${ttx(t)} · ${roleName(a)}`, toClient: TPL[k] && TPL[k].to === 'client' }); }
   for (const a of S.apps.filter(a => isLive(a) && ballOf(a) === 'client' && idleDays(a) >= OB_KEEP)) push({ id: 'kw:' + a.id, kind: 'keepwarm', tpl: 'keepwarm', a, p: personOf(a), why: `Waiting on ${clientOf(a) ? clientOf(a).name : 'the client'}, no contact for ${idleDays(a)} days · ${roleName(a)}` });
   for (const p of S.people.filter(p => isISO(p.keepWarm) && p.keepWarm <= TODAY)) { if (out.some(x => x.p && x.p.id === p.id)) continue; const a = S.apps.filter(x => x.personId === p.id).sort((x, y) => (y.since || '').localeCompare(x.since || ''))[0]; push({ id: 'pw:' + p.id, kind: 'pool', tpl: a && a.outcome === 'active' ? 'keepwarm' : 'reconnect', a, p, why: 'Keep warm date reached' + (a ? ' · ' + roleName(a) : '') }); }
   return out.filter(x => !(skip[x.id] && skip[x.id] > TODAY));
@@ -6006,12 +6007,27 @@ function byKindHTML(list) {
   const order = [...TASK_KINDS, 'Other'], hint = { 'Chase client': 'One email per client often covers several of these', 'Follow up': 'Candidates waiting for your message', 'Chase CV': 'CVs still to come in', 'Plan call': 'Calls to book', 'Plan interview': 'Interview dates to pin down', Other: 'Your own tasks' };
   return [...kinds.entries()].sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0])).map(([k, ts]) => `<section class="tcl glass"><header class="tcl-h"><span class="tcl-name">${k}</span><span class="tcl-n">${ts.length} · ${hint[k]}</span><button class="btn quiet sm" data-act="taskdoneall" data-ids="${ts.map(t => t.id).join(',')}">All done</button></header><div class="ttgrid">${ts.sort(taskSort).map(t => taskTile(t, true)).join('')}</div></section>`).join('');
 }
+/* whose task is it: a task on a candidate belongs to whoever added that candidate (the sourcer).
+   The role manager only gets the client-side tasks (client, feedback, interviews, offer) of other people's candidates. */
+function taskForMe(t, uid) { const me = uid || homeId(); if (!t) return false; if (t.ownerId) return t.ownerId === me; if (t.owner === me) return true; if (t.owner && rosterAll().some(p => p.id === t.owner)) return false; if (t.fromId) return true; if (t.byId) return t.byId === me;
+  if (!t.appId) return true; const a = appById(t.appId); if (!a) return true; const own = candOwnerId(a); if (!own || own === me) return true;
+  const r = roleOf(a), rm = r && (roleMgrId(r) === me || clientOwnerId(MC.get(r.clientId)) === me); return !!rm && (CLIENT_SIDE_RX.test(t.text || '') || !isPre(stageOf(a))); }
+const myTasks = () => S.tasks.filter(t => taskForMe(t));
+/* tasks on your candidates in colleagues' roles: they live in the role manager's Nimble, you see and tick them here */
+function xTasks() { const me = myUid(), sent = new Set((S.shareOut || []).filter(x => x.type === 'op' && x.op === 'taskdone').map(x => x.taskId)), out = [];
+  for (const c of (teamShared().roles || [])) { if (c.owner === me) continue; for (const a of c.apps || []) if ((a.ownerId === me || a.byId === me) && ['active', 'toreject'].includes(a.o)) for (const t of a.tasks || []) if (t.id && !sent.has(t.id) && !CLIENT_SIDE_RX.test(t.text || '')) out.push({ c, a, t }); }
+  return out.sort((x, y) => (x.t.due || '9').localeCompare(y.t.due || '9')); }
+function xTaskDone(k, aid, tid) { const c = xCard(k), a = c && c.apps.find(x => x.id === aid), t = a && (a.tasks || []).find(x => x.id === tid); if (!c || !t) return; snapshot(); S.shareOut = S.shareOut || [];
+  S.shareOut.push({ id: uid('sh'), type: 'op', op: 'taskdone', owner: c.owner, roleId: c.roleId, appId: a.id, taskId: t.id, by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title: c.title, client: c.client, name: a.n, text: t.text }); commit(); toast('Done ✓', true); }
+function xTasksHTML() { const L = xTasks(); if (!L.length) return '';
+  return `<section class="glass tcl xtk"><header class="tcl-h"><span class="tcl-name">On colleagues' roles</span><span class="tcl-n">${L.length} task${L.length === 1 ? '' : 's'} on your candidates</span></header>${L.map(({ c, a, t }) => { const k = esc(c.owner + '|' + c.roleId), late = isISO(t.due) && t.due < TODAY;
+    return `<div class="xtk-r"><button class="tcheck" data-act="xtaskdone" data-k="${k}" data-a="${esc(a.id)}" data-t="${esc(t.id)}" title="Done"></button><div class="lx-m"><div class="lx-n">${esc(t.text)}</div><div class="lx-s"><button class="name" data-act="xopen" data-k="${k}" data-a="${esc(a.id)}">${esc(a.n)}</button> · ${esc(c.title)}${c.client ? ' at ' + esc(c.client) : ''}</div></div><span class="tt-due2 ${late ? 'late' : ''}">${isISO(t.due) ? (t.due === TODAY ? 'today' : late ? daysBetween(t.due, TODAY) + 'd late' : esc(fmtDate(t.due))) : ''}</span></div>`; }).join('')}</section>`; }
 function tasksHTML() {
-  const all = S.tasks.filter(t => !t.done), q = TF.q.trim().toLowerCase();
+  const all = myTasks().filter(t => !t.done), q = TF.q.trim().toLowerCase();
   const dueOk = t => TF.due === 'all' ? true : !isISO(t.due) ? false : TF.due === 'week' ? t.due <= addDays(TODAY, 7) : t.due <= TODAY;
   const match = t => { if (TF.grade && taskGrade(t) !== TF.grade) return false; if (!dueOk(t)) return false; if (!q) return true; const a = appOfT(t); return (t.text + ' ' + (a ? personOf(a).name + ' ' + roleName(a) : 'general')).toLowerCase().includes(q); };
   const list = all.filter(match).sort((x, y) => (y.invoice ? 1 : 0) - (x.invoice ? 1 : 0));
-  const doneToday = S.tasks.filter(t => t.done && t.doneOn === TODAY).length, dueNow = all.filter(t => isISO(t.due) && t.due <= TODAY).length, overN = all.filter(t => isISO(t.due) && t.due < TODAY).length;
+  const doneToday = myTasks().filter(t => t.done && t.doneOn === TODAY).length, dueNow = all.filter(t => isISO(t.due) && t.due <= TODAY).length, overN = all.filter(t => isISO(t.due) && t.due < TODAY).length;
   const pct = Math.round(doneToday / Math.max(1, doneToday + dueNow) * 100);
   const seg = (k, opts) => `<div class="segc">${opts.map(([v, l]) => `<button class="${TF[k] === v ? 'on' : ''}" data-act="tfset" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   const gchip = (g, l) => `<button class="tf ${TF.grade === g ? 'on' : ''} ${g ? 'm' + g : ''}" data-act="tfgrade" data-g="${g}">${g ? `<span class="metal m${g}">${g}</span>` : ''}${l}</button>`;
@@ -6031,7 +6047,7 @@ function tasksHTML() {
     <div class="tbar">${seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']])}${seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']])}
       <span class="tbar-g">${gchip('', 'All')}${gchip('A', 'High priority')}${gchip('B', 'Medium')}${gchip('C', 'Low')}</span>
       <input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div>
-    ${givenHTML()}<div class="tkc">${body}</div>`;
+    ${givenHTML()}<div class="tkc">${body}</div>${xTasksHTML()}`;
 }
 /* tasks you gave to colleagues: open ones, and the ones they finished this week */
 function givenHTML() { const L = (S.given || []).filter(x => !x.gone && (!x.done || x.done >= addDays(TODAY, -7))); if (!L.length) return ''; const open = L.filter(x => !x.done);
@@ -6105,7 +6121,7 @@ const cBtn = (label, act, data = {}, primary) => ({ label, act, data, primary })
 function gradeRank(a) { const r = roleOf(a) || {}, c = (r.clientId && MC.get(r.clientId)) || {}; return { A: 0, B: 1, C: 2 }[r.priority || c.priority || 'B']; }
 /* everything the coach knows, in one pass */
 function coachFacts() {
-  const live = S.apps.filter(isLive), open = S.tasks.filter(t => !t.done);
+  const live = S.apps.filter(isLive), open = myTasks().filter(t => !t.done);
   const due = open.filter(t => isISO(t.due) && t.due <= TODAY), over = open.filter(t => isISO(t.due) && t.due < TODAY);
   const doneToday = S.tasks.filter(t => t.done && t.doneOn === TODAY);
   const contactsToday = live.filter(a => a.log.some(l => l.date === TODAY && l.type === 'contact')).length;
@@ -7142,7 +7158,7 @@ function shareRoleCard(r, owner, ds) { const c = MC.get(r.clientId) || {}, l = s
     mgrId: roleMgrId(r), mgrName: nameOf(roleMgrId(r)), salesId: clientOwnerId(c), salesName: nameOf(clientOwnerId(c)), fee: feeOfRole(r), openings: openAll(r) ? 99 : r.openings || 1, openAll: openAll(r), brief: r.brief || null, jdS: (d => d ? { about: d.about, req: d.req } : null)(jdDigest(r.jdText || '')), hot: r.hot || null, teamOpen: r.hot ? (r.teamOpen || { on: r.hot.on }) : (r.teamOpen || (rOpenEff(r) ? { on: r.created || '' } : null)), priv: !rOpenEff(r), helpers: (r.openTo || []).map(id => ({ id, name: nameOf(id), since: (r.openSince || {})[id] || '' })),
     goal: r.goal && r.goal.n ? r.goal : null, info: { location: [r.subregion, r.location].filter(Boolean).join(', '), salary: r.salary || '', jd: String(r.jdText || '').slice(0, 1800), notes: String(r.notes || '').slice(0, 800), created: r.created || '', status: r.status },
     apps: S.apps.filter(a => a.roleId === r.id && ['active', 'toreject', 'placed'].includes(a.outcome)).map(a => ({ id: a.id, n: personOf(a).name, t: personOf(a).title || '', e: personOf(a).employer || '', li: personOf(a).linkedin || '', stId: a.stage, st: stageOf(a).label, k: stageOf(a).kind, o: a.outcome, by: a.addedBy || '', byId: a.addedById || '', ownerId: candOwnerId(a), ownerName: candOwnerName(a), since: a.since || '', ni: a.nextInterview || '', nt: a.nextTime || '',
-      sid: a.shareId || '', tasks: openTasks(a).map(t => ({ text: t.text, due: t.due || '' })), log: (a.log || []).slice(0, 4).map(g => ({ d: g.date, t: g.text })), c: a.created || a.since || '', la: ((a.log || [])[0] || {}).date || a.since || '', ds: Object.keys(a.dates || {}), dd: a.dates || {}, asg: !!(a.cOwnerId && a.cOwnerId !== (a.addedById || homeId())),
+      sid: a.shareId || '', tasks: openTasks(a).map(t => ({ id: t.id, text: t.text, due: t.due || '' })), log: (a.log || []).slice(0, 4).map(g => ({ d: g.date, t: g.text })), c: a.created || a.since || '', la: ((a.log || [])[0] || {}).date || a.since || '', ds: Object.keys(a.dates || {}), dd: a.dates || {}, asg: !!(a.cOwnerId && a.cOwnerId !== (a.addedById || homeId())),
       dk: (() => { const o = {}; for (const st of l) { const d = (a.dates || {})[st.id]; if (d && (!o[st.kind] || d < o[st.kind])) o[st.kind] = d; } return o; })() })) }; }
 const feeOfRole = r => +(r.fee ?? (MC.get(r.clientId) || {}).fee ?? 0) || 0;
 /* the lead works this out for everyone, from all datasets in the team */
@@ -7320,6 +7336,7 @@ function applyOp(it) { if (it.op === 'cmerge') { const src = MC.get(it.cid) || S
         if (p && !S.apps.some(x => x.personId === p.id) && (p.addedById === by || p.ownerId === by || !p.cv)) S.people = S.people.filter(x => x !== p);
         roleNotify(r, by, `${it.by} deleted ${it.name || 'a candidate'} from ${r.title}`, 'removed'); }
       else pushNotice(by, a, `You can't delete ${personOf(a).name}: only the person who added them or the role manager can`, null, 'denied'); }
+    else if (it.op === 'taskdone' && a) { const t = S.tasks.find(x => x.id === it.taskId && x.appId === a.id); if (t && !t.done && (candOwnerId(a) === by || a.addedById === by || mgr)) { t.done = true; t.doneOn = TODAY; addLog(a, 'system', `${it.by} did: ${t.text}`); } }
     else if (it.op === 'reject' && a) { const own = candOwnerId(a) === by || a.addedById === by; if ((mgr || own) && a.outcome === 'toreject') { rejectNow(a); addLog(a, 'contact', `Rejection sent by ${it.by}`); } }
     else if (it.op === 'note' && a) { addLog(a, 'note', `${firstName(it.by)}: ${it.text}`); }
     else if (it.op === 'stage' && a) { const to = stagesFor(r.id).find(x => x.id === it.stage); if (!to) return; const own = candOwnerId(a) === by || a.addedById === by;
@@ -7639,7 +7656,8 @@ function togetherCards() { const me = myUid(), out = [];
   for (const r of S.roles.filter(x => rOn(x) && ((x.openTo || []).length || x.teamOpen || x.hot))) out.push({ ...shareRoleCard(r, me), mine: true });
   if (isLead()) { for (const m of TEAM.members) withData(m.ds, () => { for (const r of S.roles.filter(x => rOn(x) && ((x.openTo || []).includes(me) || roleMgrId(x) === me))) out.push(shareRoleCard(r, m.userId)); }); }
   else for (const c of ((TEAM.shared || {}).roles || [])) if (c.owner !== me) out.push(c);
-  return out.filter(c => !roleHidden(c.owner, c.roleId)); }
+  const onIt = c => c.mine || c.owner === me || c.mgrId === me || c.salesId === me || (c.helpers || []).some(h => h.id === me) || (c.apps || []).some(a => a.ownerId === me || a.byId === me);
+  return out.filter(c => onIt(c) && !roleHidden(c.owner, c.roleId)); }
 function togetherStats(c) { const ws = weekStart(TODAY), we = addDays(ws, 6), lws = addDays(ws, -7), lwe = addDays(ws, -1), inW = d => d && d >= ws && d <= we, inL = d => d && d >= lws && d <= lwe;
   const ppl = new Map(), add = (id, name) => { if (id && !ppl.has(id)) ppl.set(id, { id, name: name || nameOf(id), t: { add: 0, intro: 0, iv: 0, offer: 0, placed: 0 }, w: { add: 0, intro: 0, iv: 0 }, l: { add: 0, intro: 0, iv: 0 }, last: '' }); return ppl.get(id); };
   add(c.mgrId, c.mgrName); (c.helpers || []).forEach(h => add(h.id, h.name));
@@ -7898,7 +7916,7 @@ function memberStats(ds) {
       added: thisWeek('added'), sent: thisWeek('sent'), ivWeek: thisWeek('interviews'),
       stale: live.filter(a => staleLevel(a) === 2 && !snoozedUntil(a)).length,
       roles: S.roles.filter(rOn).length, needSourcing: S.roles.filter(r => rOn(r) && !roleHealth(r).healthy).length,
-      overdue: S.tasks.filter(t => !t.done && isISO(t.due) && t.due < TODAY).length,
+      overdue: S.tasks.filter(t => !t.done && isISO(t.due) && t.due < TODAY && taskForMe(t)).length,
       value: live.reduce((s, a) => s + weighted(a), 0)
     };
   });
@@ -8177,7 +8195,7 @@ function personStatsOwn(ds) { return withData(ds, () => { const live = S.apps.fi
     clientWait: live.filter(a => stageOf(a).kind === 'review' && isISO(a.since) && daysBetween(a.since, TODAY) >= 5),
     unplanned: live.filter(a => stageOf(a).kind === 'interview' && !(isISO(a.nextInterview) && a.nextInterview >= TODAY) && !(isISO(a.nextInterview) && a.nextInterview < TODAY)),
     late: live.filter(a => staleLevel(a) === 2 && !snoozedUntil(a)), pastIv: live.filter(a => stageOf(a).kind === 'interview' && isISO(a.nextInterview) && a.nextInterview < addDays(TODAY, -1)),
-    overdue: S.tasks.filter(t => !t.done && isISO(t.due) && t.due < TODAY), unsourced: S.roles.filter(r => rOn(r) && srcDays(r, roleHealth(r)) >= 10),
+    overdue: S.tasks.filter(t => !t.done && isISO(t.due) && t.due < TODAY && taskForMe(t)), unsourced: S.roles.filter(r => rOn(r) && srcDays(r, roleHealth(r)) >= 10),
     wk: f(wk, plus), lwk: f(lw, wk), toIntro: avg(intro), toIv: avg(firstIv),
     week: live.filter(a => isISO(a.nextInterview) && a.nextInterview >= TODAY && a.nextInterview <= addDays(TODAY, 7)).sort((x, y) => (x.nextInterview + (x.nextTime || '')).localeCompare(y.nextInterview + (y.nextTime || ''))).map(a => ({ n: personOf(a).name, st: stageOf(a).label, d: a.nextInterview, t: a.nextTime || '', c: (clientOf(a) || {}).name || '' })),
     wins: ev.filter(e => ['sent', 'offers', 'placed'].includes(e.m) && e.d >= addDays(TODAY, -30)).sort((x, y) => y.d.localeCompare(x.d)).slice(0, 10).map(e => ({ m: e.m, d: e.d, n: personOf(e.a).name, c: e.client, r: e.role })),
@@ -10332,7 +10350,7 @@ const ACT = {
     if (xo && xo.k === 'stage' && xo.sid) { setStage(a, xo.sid); syncAutoTasks(a); xmsg = `. Moved to ${stageOf(a).label}`; }
     if (fl.cancel) { const gone = S.tasks.filter(t => t.appId === a.id && !t.done && fl.cancel.test(t.text)); if (gone.length) { S.tasks = S.tasks.filter(t => !gone.includes(t)); gone.filter(t => t.auto).forEach(t => { a.autoSkip = [...new Set([...(a.autoSkip || []), String(t.auto).split('#')[0]])]; }); } }
     if (up) { logContact(a, up); if (det && a.log[0]) a.log[0].note = det; for (const t of S.tasks.filter(t => t.appId === a.id && !t.done)) { t.done = true; t.doneOn = TODAY; if (t.auto) a.autoSkip = [...new Set([...(a.autoSkip || []), String(t.auto).split('#')[0]])]; } }
-    if (nx) { if (!up) S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && !t.auto)); const nn = ((document.getElementById(P + '_ndet_' + a.id) || {}).value || '').trim(), fo = ruForOf(a); if (fo !== myUid()) { const kA = ACTOR; ACTOR = null; pushNotice(fo, a, `${S.settings.userName || 'Your colleague'} gave you a task for ${personOf(a).name}`, { text: nx + (nn ? ' — ' + nn : ''), due, auto: true }, 'task'); ACTOR = kA; addLog(a, 'system', `Next step for ${nameOf(fo)}: ${nx}${nn ? ' — ' + nn : ''}, ${fmtDate(due)}`); } else { S.tasks.push({ id: uid('t'), appId: a.id, text: nx, ...(nn ? { note: nn } : {}), due, done: false, created: TODAY }); addLog(a, 'system', `Next step: ${nx}${nn ? ' — ' + nn : ''}, ${fmtDate(due)}`); } delete RUFOR[a.id]; delete FLOWD[P + '_ndet_' + a.id]; }
+    if (nx) { if (!up) S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && !t.auto)); const nn = ((document.getElementById(P + '_ndet_' + a.id) || {}).value || '').trim(), fo = ruForOf(a); if (fo !== myUid()) { const kA = ACTOR; ACTOR = null; pushNotice(fo, a, `${S.settings.userName || 'Your colleague'} gave you a task for ${personOf(a).name}`, { text: nx + (nn ? ' — ' + nn : ''), due, auto: true }, 'task'); ACTOR = kA; addLog(a, 'system', `Next step for ${nameOf(fo)}: ${nx}${nn ? ' — ' + nn : ''}, ${fmtDate(due)}`); } else { S.tasks.push({ id: uid('t'), appId: a.id, text: nx, ...(nn ? { note: nn } : {}), due, done: false, created: TODAY, byId: realUid() }); addLog(a, 'system', `Next step: ${nx}${nn ? ' — ' + nn : ''}, ${fmtDate(due)}`); } delete RUFOR[a.id]; delete FLOWD[P + '_ndet_' + a.id]; }
     if (xo && xo.k === 'rej') { markToReject(a); xmsg = '. In To be rejected'; }
     delete RUDUE[a.id]; delete FLOWU[P + a.id]; delete FLOWN[P + a.id]; delete FLOWD[P + a.id];
     if (P === 'rm') MODAL = null;
@@ -10644,6 +10662,7 @@ const ACT = {
     addLog(a, 'system', `Closed: ${a.closeReason}${a.closeNote ? ' (' + a.closeNote + ')' : ''}`); MODAL = null; commit(); toast(`${personOf(a).name} moved to the talent pool`, true);
   },
   torej: el => { CTX = null; const a = appById(el.dataset.a); if (!a) return; snapshot(); markToReject(a); commit(); toast(`${personOf(a).name} added to To be rejected`, true); },
+  xtaskdone: el => xTaskDone(el.dataset.k, el.dataset.a, el.dataset.t),
   xrejone: el => xReject(el.dataset.k, el.dataset.a),
   rejone: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); rejectNow(a); addLog(a, 'contact', 'Rejection sent'); commit(); toast(`${personOf(a).name} rejected and kept in the talent pool`, true); },
   unreject: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); a.outcome = 'active'; delete a.toRejectOn; a.since = TODAY; addLog(a, 'system', 'Put back in the pipeline'); syncAutoTasks(a); commit(); toast(`${personOf(a).name} is back in the pipeline`, true); },
