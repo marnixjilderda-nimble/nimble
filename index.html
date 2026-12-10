@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y0y7Roa0qVf9LH6Ly88X0pm5fqO9ED3Yq7AbL27P0T8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SIbPpptqqA1sXrdmDU3763zArO8drlCKsUMq5bO95q8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -70,7 +70,7 @@ a{color:var(--cl)}
 #app{position:relative;z-index:1}
 
 /* shell */
-.shell{display:grid;grid-template-columns:184px minmax(0,1fr);min-height:calc(100vh / var(--z,1))}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh / var(--z,1))}
 .shell.rc{grid-template-columns:62px minmax(0,1fr)}
 .shell.rc .nl{display:none!important}
 .shell.rc .rail{padding:18px 9px 14px;align-items:center}
@@ -3115,6 +3115,22 @@ main .opp-main .hn-legend{margin-top:12px}
 .mp-tin{grid-column:1/-1;display:flex!important;gap:12px;text-align:left!important;margin-top:5px;font-size:12px;color:var(--muted)}.mp-tin span{white-space:nowrap}.mp-tin b{font-weight:700;color:var(--ink)}.mp-tin .z{opacity:.55}.mp-tin .nd b{color:light-dark(#9A6A0F,#F2C46B)}
 .mp-tim{grid-column:1/-1}
 .mp-tia{background:light-dark(#fff,#24304A)!important;box-shadow:-12px 0 12px light-dark(#fff,#24304A);border-radius:99px}
+.mp-cbs{column-width:auto!important;columns:auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.mp-cb{display:flex!important;flex-direction:column;margin:0!important;height:100%;padding:6px 16px 10px!important;border-radius:16px;background:light-dark(rgba(255,255,255,.72),rgba(30,40,60,.7))!important;border:1px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08))!important;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+.mp-cb.wide{grid-column:1/-1}
+.mp-cbh{padding:10px 0!important;border-bottom:1px solid light-dark(rgba(20,30,50,.1),rgba(255,255,255,.1))}.mp-cbh b{font-size:15px!important}
+.mp-cbl{display:block!important}
+.mp-lr{position:relative;border-bottom:1px solid light-dark(rgba(20,30,50,.06),rgba(255,255,255,.06))}.mp-lr:last-child{border-bottom:0}
+.mp-lrb{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:2px 12px;padding:9px 2px;width:100%;box-sizing:border-box}
+.mp-lrt{font-size:13.5px;font-weight:650;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp-lrt small{font-weight:500;font-size:12px;color:var(--muted);margin-left:8px}.mp-lrt small .flag{width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.mp-lrf{font-size:13px;font-weight:650;text-align:right;color:var(--ink)}
+.mp-lrn{grid-column:1/-1;font-size:12px;color:var(--muted)}.mp-lrn b{color:var(--ink);font-weight:700}.mp-lrn.nd .sourcing b{color:light-dark(#9A6A0F,#F2C46B)}.mp-lrn .z{opacity:.7}
+.mp-lr:hover .mp-lrt{text-decoration:underline}
+.mp-lra{position:absolute;right:0;bottom:7px;display:flex;gap:5px;opacity:0;pointer-events:none;transition:opacity .12s;padding-left:14px;background:light-dark(rgba(255,255,255,.96),rgba(30,40,60,.96));box-shadow:-10px 0 10px light-dark(rgba(255,255,255,.96),rgba(30,40,60,.96))}
+.mp-lr:hover .mp-lra,.mp-lr:focus-within .mp-lra{opacity:1;pointer-events:auto}
+.mp-lra .btn{border-radius:99px!important;padding:3px 11px!important;font-size:11.5px!important;font-weight:650;white-space:nowrap}.mp-lra .btn:not(.primary){background:transparent!important;border:1px solid light-dark(rgba(20,30,50,.16),rgba(255,255,255,.16))!important}
+@media (max-width:1100px){.mp-cbs{grid-template-columns:1fr}}
+.navsub{min-width:0;margin-right:0!important}.navsub .nav{min-width:0;max-width:100%;box-sizing:border-box}.navsub .nav .nl{min-width:0;white-space:normal;line-height:1.2}.navsub{margin-left:10px!important;padding-left:4px!important}.navsub .nav .badge{flex:none}
 /* ---------- role screen ---------- */
 .modal.rs-modal{width:min(1080px,95vw)!important;padding:0!important;overflow:auto;background:light-dark(rgba(250,251,253,.97),rgba(22,31,48,.97))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:20px!important;border:1px solid light-dark(rgba(20,30,50,.08),rgba(255,255,255,.08))!important;box-shadow:0 30px 90px rgba(10,20,40,.35)!important}
 .rs{display:flex;flex-direction:column}
@@ -3305,7 +3321,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:837132214d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:295c6ddab4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -7313,6 +7329,8 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
     <div class="mp-unm">${nums(c)}</div><div class="mp-uft">${ppl(c)}<span class="mp-uact">${btns(c)}</span></div></article>`;
   const roleCard = c => `<div class="mp-ti" tabindex="0"><button class="mp-tib" data-act="mkview" data-k="${kview(c)}"><span class="mp-tit">${esc(c.title)}</span><span class="mp-tif">${c.fee ? money(c.fee) : ''}</span><span class="mp-tim">${c.region ? flagHTML(c.region) + esc(c.region) : 'No country'} · Grade ${esc(c.priority || 'B')}</span><span class="mp-tin">${[[c.cnt.pre, 'sourcing', mkNeed(c)], [c.cnt.client, 'client'], [c.cnt.iv, 'interview'], [c.cnt.offer, 'offer']].filter((x, i) => i < 3 || x[0]).map(([n, l, nd]) => `<span class="${nd ? 'nd' : ''} ${n ? '' : 'z'}"><b>${n}</b> ${l}</span>`).join('')}</span></button><div class="mp-tia">${btns(c)}</div></div>`;
   const card = hotCard;
+  const lineOf = c => { const parts = [[c.cnt.pre, 'sourcing'], [c.cnt.client, 'client'], [c.cnt.iv, 'interview'], [c.cnt.offer, 'offer']].filter(x => x[0]); return parts.length ? parts.map(([n, l]) => `<span class="${l}"><b>${n}</b> ${l}</span>`).join(' · ') : '<span class="z">No candidates yet</span>'; };
+  const roleRow = c => `<div class="mp-lr" tabindex="0"><button class="mp-lrb" data-act="mkview" data-k="${kview(c)}"><span class="mp-lrt">${esc(c.title)}<small>${c.region ? flagHTML(c.region) + esc(c.region) : ''} · ${esc(c.priority || 'B')}</small></span><span class="mp-lrf">${c.fee ? money(c.fee) : '–'}</span><span class="mp-lrn ${mkNeed(c) ? 'nd' : ''}">${lineOf(c)}</span></button><span class="mp-lra">${btns(c)}</span></div>`;
   const byCl = new Map(); for (const c of restL) { if (!byCl.has(c.client)) byCl.set(c.client, []); byCl.get(c.client).push(c); }
   /* left panel: countries (with their clients) or clients (with their countries), one search for both */
   const lq = (TRF.lq || '').trim().toLowerCase(), hit = t => !lq || String(t || '').toLowerCase().includes(lq);
@@ -7351,8 +7369,8 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
       <div class="of-right mp-right">
         <div class="mp-sec hot"><div class="mp-sh mp-st hot"><span class="mp-sti">${HOTI}</span>Urgent roles${selName ? ` <span class="mp-stn">${esc(selName)}</span>` : ''}<span class="mp-stc">${hotL.length}</span></div>${hotL.length ? `<div class="mp-spot"><div class="mp-hgrid">${hotL.map(hotCard).join('')}</div></div>` : `<div class="mp-none">No urgent roles${selName ? ' here' : ''} right now.</div>`}
           ${hotElse.length ? `<div class="mp-sh mp-else">Urgent elsewhere <span class="muted">${hotElse.length}</span><span class="small muted" style="font-weight:500">the whole team works on these, wherever you are</span></div><div class="mp-spot soft"><div class="mp-hgrid">${hotElse.map(hotCard).join('')}</div></div>` : ''}</div>
-        ${TRF.urg ? '' : `<div class="mp-sec"><div class="mp-sh mp-st"><span class="mp-sti oth"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>${anySel ? 'Other roles' : 'All other roles'}${selName ? ` <span class="mp-stn">${esc(selName)}</span>` : ''}<span class="mp-stc">${restL.length}</span></div>${restL.length && TRF.cl ? `<div class="mp-tiles">${restL.map(roleCard).join('')}</div>` : restL.length ? [...byCl.entries()].sort((x, y) => x[0].localeCompare(y[0])).map(([cl, xs]) => { const off = shut(cl), need = xs.filter(mkNeed).length, cts = [...new Set(xs.map(ctOf))];
-          return `<section class="mp-cb"><button class="mp-cbh" data-act="mpgrp" data-k="${esc(grpKey(cl))}" title="${off ? 'Show' : 'Hide'} ${esc(cl)}"><b>${esc(cl)}</b><span>${xs.length} role${xs.length === 1 ? '' : 's'}</span><span class="mp-car">${off ? '▸' : '▾'}</span></button>${off ? '' : `<div class="mp-cbl">${xs.map(roleCard).join('')}</div>`}</section>`; }).join('').replace(/^/, '<div class="mp-cbs">') + '</div>' : `<div class="mp-none">${L.length ? 'Every role here is urgent.' : empty}</div>`}</div>`}
+        ${TRF.urg ? '' : `<div class="mp-sec"><div class="mp-sh mp-st"><span class="mp-sti oth"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>${anySel ? 'Other roles' : 'All other roles'}${selName ? ` <span class="mp-stn">${esc(selName)}</span>` : ''}<span class="mp-stc">${restL.length}</span></div>${restL.length && TRF.cl ? `<div class="mp-cbs"><section class="mp-cb wide"><div class="mp-cbl">${restL.map(roleRow).join('')}</div></section></div>` : restL.length ? [...byCl.entries()].sort((x, y) => x[0].localeCompare(y[0])).map(([cl, xs]) => { const off = shut(cl), need = xs.filter(mkNeed).length, cts = [...new Set(xs.map(ctOf))];
+          return `<section class="mp-cb"><button class="mp-cbh" data-act="mpgrp" data-k="${esc(grpKey(cl))}" title="${off ? 'Show' : 'Hide'} ${esc(cl)}"><b>${esc(cl)}</b><span>${xs.length} role${xs.length === 1 ? '' : 's'}</span><span class="mp-car">${off ? '▸' : '▾'}</span></button>${off ? '' : `<div class="mp-cbl">${xs.map(roleRow).join('')}</div>`}</section>`; }).join('').replace(/^/, '<div class="mp-cbs">') + '</div>' : `<div class="mp-none">${L.length ? 'Every role here is urgent.' : empty}</div>`}</div>`}
       </div></div>
     ${priv.length ? `<details class="mk-priv" ${TRF.privOpen ? 'open' : ''}><summary><b>Your private roles</b> <span class="muted small">${priv.length} · only you work on these. Open one to the team, or mark it urgent.</span></summary><div class="glass tr-wrap"><table class="tbl tr-t"><tbody>${priv.map(r => `<tr><td><b>${esc((MC.get(r.clientId) || {}).name || '')}</b> ${esc(r.title)} ${gradeTag(r.priority || 'B')}<div class="small muted">${esc(r.region || '')}${(r.openTo || []).length ? ' · with ' + esc(r.openTo.map(id => firstName(nameOf(id))).join(', ')) : ''}</div></td><td><div class="acts" style="justify-content:flex-end"><button class="btn sm" data-act="rsopen" data-r="${r.id}" data-mode="open">Open to team</button><button class="btn sm" data-act="rsopen" data-r="${r.id}" data-mode="urgent">${HOTI} Urgent</button></div></td></tr>`).join('')}</tbody></table></div></details>` : ''}`; }
 /* ===== Working together: the roles you share, with who does what and the traction it brings ===== */
