@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h8vIRuNzZo1b+zXVRQQVm+6Y+TM29WVyE+c++pe6o44=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jAVpvy5zNcTMtRewWRFpkxElJhhNOIPmPJesksp2FPs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3424,16 +3424,21 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .td-rjl{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;padding:0;background:none;border:0;cursor:pointer}
 .xtk{margin-top:14px}.xtk-r{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 2px;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}.xtk-r .lx-n{font-weight:600}.xtk-r .lx-s .name{display:inline;background:none;border:0;padding:0;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px}
 .cp-hunt{padding:6px 6px 4px}.cp-hunt p{margin:0 0 10px;font-size:13.5px;line-height:1.5}
-.bt-h{display:flex;align-items:baseline;gap:12px;margin:0 0 8px}.bt-h .bt-acc-h{margin:0}.bt-h .segc{margin-left:auto}
-.btopp{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);padding:0!important;margin-bottom:10px;overflow:hidden}
-.bto-l{position:relative;padding:12px 34px 12px 14px;border-right:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);display:flex;flex-direction:column;gap:3px;min-width:0}
-.bto-n{font:inherit;font-size:16px;font-weight:750;line-height:1.25;text-align:left;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}.bto-n:hover,.bto-c:hover{text-decoration:underline}
-.bto-c{font:inherit;font-size:12.5px;text-align:left;background:none;border:0;padding:0;color:var(--muted);cursor:pointer}
-.bto-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}.bto-m .chip{margin:0}
-.bto-x{position:absolute;top:8px;right:6px;width:24px;height:24px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:6px;font-size:13px}.bto-x:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
-.bto-r{padding:4px 10px;min-width:0;align-self:center}.bto-sum{padding:8px 4px}
-.btor{display:grid;grid-template-columns:18px minmax(0,1fr) auto 30px;gap:10px;align-items:center;padding:7px 4px;border-top:1px dashed color-mix(in srgb,var(--line) 80%,transparent)}.btor:first-child{border-top:0}
-.btor-m{min-width:0;font-size:14px}.btor-m .tname{font-weight:700}.btor-m small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btor .dchip{margin-left:0}
+.bt-h{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.btgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.btopp{display:grid;grid-template-columns:minmax(150px,38%) minmax(0,1fr);padding:0!important;overflow:hidden;border-top:3px solid var(--oc)!important}
+.bto-l{position:relative;padding:12px 30px 12px 14px;background:color-mix(in srgb,var(--oc) 13%,transparent);display:flex;flex-direction:column;gap:3px;min-width:0}
+.bto-av{width:30px;height:30px;border-radius:9px;background:var(--oc);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;margin-bottom:5px;letter-spacing:.3px}
+.bto-n{font:inherit;font-size:15.5px;font-weight:750;line-height:1.25;text-align:left;background:none;border:0;padding:0;color:var(--ink);cursor:pointer}.bto-n:hover,.bto-c:hover{text-decoration:underline}
+.bto-c{font:inherit;font-size:12.5px;text-align:left;background:none;border:0;padding:0;color:color-mix(in srgb,var(--oc) 70%,var(--ink));font-weight:650;cursor:pointer}
+.bto-m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--muted)}.bto-m .chip{margin:0;background:color-mix(in srgb,var(--oc) 20%,transparent);color:color-mix(in srgb,var(--oc) 65%,var(--ink));border-color:transparent}
+.bto-x{position:absolute;top:8px;right:4px;width:24px;height:24px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:6px;font-size:13px}.bto-x:hover{background:color-mix(in srgb,var(--oc) 18%,transparent)}
+.bto-r{padding:4px 8px;min-width:0;align-self:center}.bto-sum{padding:8px 4px}
+.btor{display:grid;grid-template-columns:18px 26px minmax(0,1fr) auto 28px;gap:8px;align-items:center;padding:7px 2px;border-top:1px dashed color-mix(in srgb,var(--line) 80%,transparent)}.btor:first-child{border-top:0}
+.btor.late{background:linear-gradient(90deg,color-mix(in srgb,var(--hot) 9%,transparent),transparent 70%);border-radius:8px}
+.btor-av{width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--oc) 22%,transparent);color:color-mix(in srgb,var(--oc) 70%,var(--ink));font-weight:750;font-size:10.5px;display:grid;place-items:center}
+.btor-m{min-width:0;font-size:13.5px}.btor-m .tname{font-weight:700}.btor-m small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btor .dchip{margin-left:0}
+@media (max-width:1200px){.btgrid{grid-template-columns:1fr}}
 @media (max-width:700px){.btopp{grid-template-columns:1fr}.bto-l{border-right:0;border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}}
 </style>
 <div id="wall"></div>
@@ -3457,7 +3462,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:3cb3b45643*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:f1e99ed708*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -12058,26 +12063,25 @@ function coRowsHTML(d, a) {
 }
 let BTF = '', BTSHUT = new Set();
 /* BD tasks: one block per opportunity, the opportunity big on the left, the people and what to do with them on the right */
+const BT_COL = ['#2E9E74', '#3B7DD8', '#7A6BD1', '#C2508F', '#D9822B', '#0E8E99', '#C9961A', '#E0533D'], btIni = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 function btOppCards(ts) {
   const g = new Map(); for (const t of ts) { const d = dealById(t.dealId); if (!d) continue; if (!g.has(d.id)) g.set(d.id, { d, ts: [] }); g.get(d.id).ts.push(t); }
   const nm = d => (accById(d.accountId) || {}).name || '';
   return [...g.values()].map(x => (x.ts.sort((p, q) => (p.due || '9').localeCompare(q.due || '9') || ((coById(x.d.accountId, p.coId) || {}).name || '').localeCompare((coById(x.d.accountId, q.coId) || {}).name || '')), x))
     .sort((p, q) => (p.ts[0].due || '9').localeCompare(q.ts[0].due || '9') || nm(p.d).localeCompare(nm(q.d)))
     .map(({ d, ts }) => { const a = accById(d.accountId) || {}, late = ts.filter(t => t.due && t.due < TODAY).length, shut = BTSHUT.has(d.id);
-      return `<section class="glass btopp${shut ? ' shut' : ''}" data-ctx="bdacc" data-id="${a.id}"><div class="bto-l"><button class="bto-n" data-act="bddeal" data-id="${d.id}">${esc(d.title || a.name || 'Opportunity')}</button><button class="bto-c" data-act="bdacc" data-id="${a.id}">${esc([a.name, a.market].filter(Boolean).join(' · '))}</button><div class="bto-m"><span class="chip">${esc(dealStage(d).label)}</span><span>${ts.length} task${ts.length === 1 ? '' : 's'}${late ? ` · <b style="color:var(--hot)">${late} late</b>` : ''}</span></div><button class="bto-x" data-act="btshut" data-id="${d.id}" title="${shut ? 'Open' : 'Fold away'}">${shut ? '▸' : '▾'}</button></div>
+      const oc = BT_COL[[...(a.name || '?')].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % BT_COL.length];
+      return `<section class="glass btopp${shut ? ' shut' : ''}" style="--oc:${oc}" data-ctx="bdacc" data-id="${a.id}"><div class="bto-l"><span class="bto-av">${esc(btIni(a.name))}</span><button class="bto-n" data-act="bddeal" data-id="${d.id}">${esc(d.title || a.name || 'Opportunity')}</button><button class="bto-c" data-act="bdacc" data-id="${a.id}">${esc([a.name, a.market].filter(Boolean).join(' · '))}</button><div class="bto-m"><span class="chip">${esc(dealStage(d).label)}</span><span>${ts.length} task${ts.length === 1 ? '' : 's'}${late ? ` · <b style="color:var(--hot)">${late} late</b>` : ''}</span></div><button class="bto-x" data-act="btshut" data-id="${d.id}" title="${shut ? 'Open' : 'Fold away'}">${shut ? '▸' : '▾'}</button></div>
         <div class="bto-r">${shut ? `<div class="bto-sum muted small">${esc(ts.map(t => [(coById(a.id, t.coId) || {}).name, ttx(t)].filter(Boolean).join(': ')).join(' · '))}</div>` : ts.map(t => { const c = t.coId ? coById(a.id, t.coId) : null, l = c ? coLast(c, d.id) : null;
-          return `<div class="btor${t.due && t.due < TODAY ? ' late' : ''}"><button class="tcheck" data-act="bdtaskdone" data-t="${t.id}" title="Done"></button><div class="btor-m"><div>${c ? `<button class="tname" data-act="bdco" data-k="${a.id}:${c.id}">${esc(c.name)}</button><span class="muted"> · </span>` : ''}${esc(ttx(t))}${t.repeat ? ' <span class="muted small">(again)</span>' : ''}</div>${c && (c.title || l) ? `<small>${esc([c.title && c.title.length < 60 ? c.title : '', l ? 'last: ' + ltx(l) + ', ' + fmtDate(l.date) : ''].filter(Boolean).join(' · '))}</small>` : ''}</div>${duePill(t.due)}<details class="menu"><summary class="ib" title="Move">⋯</summary><div class="pop"><button data-act="edittask" data-t="${t.id}">Edit task or date</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="1">Tomorrow</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="3">In 3 days</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="7">Next week</button><button data-act="bdtaskdel" data-t="${t.id}">Delete</button></div></details></div>`; }).join('')}</div></section>`; }).join(''); }
+          return `<div class="btor${t.due && t.due < TODAY ? ' late' : ''}"><button class="tcheck" data-act="bdtaskdone" data-t="${t.id}" title="Done"></button>${c ? `<span class="btor-av">${esc(btIni(c.name))}</span>` : '<span></span>'}<div class="btor-m"><div>${c ? `<button class="tname" data-act="bdco" data-k="${a.id}:${c.id}">${esc(c.name)}</button><span class="muted"> · </span>` : ''}${esc(ttx(t))}${t.repeat ? ' <span class="muted small">(again)</span>' : ''}</div>${c && (c.title || l) ? `<small>${esc([c.title && c.title.length < 60 ? c.title : '', l ? 'last: ' + ltx(l) + ', ' + fmtDate(l.date) : ''].filter(Boolean).join(' · '))}</small>` : ''}</div>${duePill(t.due)}<details class="menu"><summary class="ib" title="Move">⋯</summary><div class="pop"><button data-act="edittask" data-t="${t.id}">Edit task or date</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="1">Tomorrow</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="3">In 3 days</button><button data-act="bdtaskmove" data-t="${t.id}" data-n="7">Next week</button><button data-act="bdtaskdel" data-t="${t.id}">Delete</button></div></details></div>`; }).join('')}</div></section>`; }).join(''); }
 function bdTasksHTML() {
   const all = (S.bdTasks || []).filter(t => !t.done && (dealById(t.dealId) || {}).outcome === 'open');
-  const now = all.filter(t => t.due && t.due <= TODAY), later = all.filter(t => !(t.due && t.due <= TODAY)), wk = later.filter(t => t.due && t.due <= addDays(TODAY, 7));
-  const opps = ts => new Set(ts.map(t => t.dealId)).size, pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-  const seg = (v, l, n) => `<button class="${BTF === v ? 'on' : ''}" data-act="btf" data-v="${BTF === v ? '' : v}">${l} <span class="muted">${n}</span></button>`;
-  const shown = BTF === 'week' ? wk : BTF === 'all' ? later : [];
-  return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">Per opportunity: the opportunity on the left, the people and what to do on the right. Today and late first; later work behind the buttons below.</div></div><button class="btn primary big" data-act="addtask">Add task</button></div>
-    <div class="bt-h"><h2 class="bt-acc-h">To do today</h2><span class="muted small">${now.length ? `${pl(now.length, 'task')} across ${opps(now)} ${opps(now) === 1 ? 'opportunity' : 'opportunities'}` : 'Nothing due today. Nice.'}</span></div>
-    ${btOppCards(now)}
-    <div class="bt-h" style="margin-top:22px"><h2 class="bt-acc-h">Later</h2><div class="segc">${seg('week', 'This week', wk.length)}${seg('all', 'Everything', later.length)}</div></div>
-    ${shown.length ? btOppCards(shown) : `<div class="muted small" style="padding:2px 2px 10px">${later.length ? 'Pick This week or Everything to see what comes after today.' : all.length ? 'Nothing planned after today.' : 'No open BD tasks. Log an update on an opportunity and set the next step.'}</div>`}`;
+  const now = all.filter(t => t.due && t.due <= TODAY), wk = all.filter(t => t.due && t.due <= addDays(TODAY, 7));
+  const shown = BTF === 'week' ? wk : BTF === 'all' ? all : now, opps = new Set(shown.map(t => t.dealId)).size;
+  const seg = (v, l, n) => `<button class="${(BTF || '') === v ? 'on' : ''}" data-act="btf" data-v="${v}">${l} <span class="muted">${n}</span></button>`;
+  return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">Per opportunity: the opportunity on the left, the people and what to do on the right.</div></div><button class="btn primary big" data-act="addtask">Add task</button></div>
+    <div class="bt-h"><div class="segc">${seg('', 'Today', now.length)}${seg('week', 'This week', wk.length)}${seg('all', 'Everything', all.length)}</div><span class="muted small">${shown.length ? `${shown.length} task${shown.length === 1 ? '' : 's'} across ${opps} ${opps === 1 ? 'opportunity' : 'opportunities'}${BTF ? '' : ', late included'}` : ''}</span></div>
+    ${shown.length ? `<div class="btgrid">${btOppCards(shown)}</div>` : `<div class="glass empty">${all.length ? (BTF ? 'Nothing in this period.' : 'Nothing due today. Nice.') : 'No open BD tasks. Log an update on an opportunity and set the next step.'}</div>`}`;
 }
 
 /* ---------- Contacts database ---------- */
