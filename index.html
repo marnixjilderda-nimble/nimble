@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N422vBXGlz1DZl34fncz6Q3wt81bH0YIHL6BXu7baJw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uGoxM5wE5MSJGnmjnkJOG45YLG/Qiq2XRS5+aaVeiIc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6838,6 +6838,7 @@ function peerShare(base) { const me = myUid(), peers = TEAM.hubPeers || []; base
   const cards = [], items = [], done = new Set(), notes = [];
   for (const m of sets) { const run = () => { for (const r of S.roles.filter(rOn)) cards.push(shareRoleCard(r, m.userId)); for (const it of (S.shareOut || [])) items.push({ ...it, from: m.userId }); (S.inboxDone || []).forEach(x => done.add(x)); (S.notices || []).forEach(x => notes.push(x)); };
     if (m.ds === S) run(); else withData(m.ds, run); }
+  cmApply(cards);
   const byId = l => { const u = new Map(); for (const x of l) if (x && x.id && !u.has(x.id)) u.set(x.id, x); return [...u.values()]; };
   const roster = [...(base.roster || [])]; for (const m of sets) if (!roster.some(x => x.id === m.userId)) roster.push({ id: m.userId, name: m.member });
   return { kind: 'pipetree-shared', ...base, roster,
@@ -6969,6 +6970,7 @@ const feeOfRole = r => +(r.fee ?? (MC.get(r.clientId) || {}).fee ?? 0) || 0;
 /* the lead works this out for everyone, from all datasets in the team */
 function teamShareCompute() { const sets = teamDataSets(), lead = myUid(), roster = teamRoster(), cards = [], items = [], done = new Set(), notes = [];
   for (const m of sets) withData(m.ds, () => { for (const r of S.roles.filter(rOn)) cards.push(shareRoleCard(r, m.userId)); for (const it of (S.shareOut || [])) items.push({ ...it, from: m.userId }); (S.inboxDone || []).forEach(x => done.add(x)); (S.notices || []).forEach(x => notes.push(x)); });
+  cmApply(cards);
   const out = {}, revRows = revenueRows(sets);
   for (const p of roster) { if (p.id === lead) continue;
     const roles = cards.filter(c => c.owner !== p.id && (c.openTo.includes(p.id) || c.mgrId === p.id || c.salesId === p.id));
@@ -7239,8 +7241,10 @@ function liteCard(c) { const live = (c.apps || []).filter(a => a.o === 'active')
     openAll: !!c.openAll, info: c.info ? { ...c.info, jd: String(c.info.jd || '').slice(0, 1800) } : null, stages: c.stages || null,
     apps: c.apps ? c.apps.filter(a => a.o !== 'toreject').map(a => ({ n: a.n, t: a.t, e: a.e, li: a.li || '', stId: a.stId, st: a.st, k: a.k, o: a.o, ownerId: a.ownerId, ownerName: a.ownerName, la: a.la })) : null }; }
 const roleHidden = (o, r) => (S.settings.hiddenRoles || []).includes(o + '|' + r);
+/* clients merged across Nimbles: show the result right away, before (or even without) the colleague's Nimble catching up */
+function cmApply(cards) { const L = [...(S.cmMap || []), ...(S.shareOut || []).filter(it => it.type === 'op' && it.op === 'cmerge').map(it => ({ owner: it.owner, from: it.from, name: it.name, mgr: it.mgr, mgrName: it.mgrName }))]; if (!L.length) return cards; for (const c of cards) { if (!c) continue; const x = L.find(x => x.owner === c.owner && (accKey(c.client || '') === accKey(x.from) || accKey(c.client || '') === accKey(x.name))); if (!x) continue; c.client = x.name; if (x.mgr) { c.salesId = x.mgr; c.salesName = x.mgrName || nameOf(x.mgr); } } return cards; }
 function teamRolesAll() { const me = myUid();
-  if (isLead()) { const out = []; for (const m of teamDataSets()) { const run = () => { for (const r of S.roles.filter(rOn)) out.push(liteCard(shareRoleCard(r, m.userId))); }; if (m.ds === S) run(); else withData(m.ds, run); } return out.filter(c => !roleHidden(c.owner, c.roleId)); }
+  if (isLead()) { const out = []; for (const m of teamDataSets()) { const run = () => { for (const r of S.roles.filter(rOn)) out.push(liteCard(shareRoleCard(r, m.userId))); }; if (m.ds === S) run(); else withData(m.ds, run); } return cmApply(out).filter(c => !roleHidden(c.owner, c.roleId)); }
   const mine = S.roles.filter(rOn).map(r => liteCard(shareRoleCard(r, me))), sh = TEAM.shared || {};
   const others = sh.all ? sh.all : [...(sh.roles || []).map(liteCard), ...(sh.hot || []).map(liteCard)];
   const seen = new Set(); return [...mine, ...others.filter(c => c.owner !== me)].filter(c => { const k = c.owner + '|' + c.roleId; if (seen.has(k)) return false; seen.add(k); return true; }); }
@@ -7508,7 +7512,7 @@ function membersHTML() { if (!isLead()) return '<div class="glass empty">Only th
     <div class="mb-list">${ms.map(mrow).join('')}${open.map(irow).join('')}${!ms.length && !open.length ? '<div class="glass empty">Nobody in your team yet. Add your first team member.</div>' : ''}</div>
     ${gone.length ? `<div class="small muted" style="margin-top:12px">Removed: ${gone.map(g => `${esc(g.name)} <button class="btn sm quiet" data-act="mbrestore" data-u="${esc(g.id)}">Bring back</button>`).join(' · ')}</div>` : ''}`; }
 function sharedHTMLOld() {
-  const sh = TEAM.shared || {}, me = myUid(), lead = isLead(), roles = (sh.roles || []).filter(c => !lead || (c.openTo || []).includes(me) || c.mgrId === me || c.salesId === me).slice().sort((x, y) => x.ownerName.localeCompare(y.ownerName) || x.client.localeCompare(y.client) || x.title.localeCompare(y.title));
+  const sh = TEAM.shared || {}, me = myUid(), lead = isLead(), roles = cmApply((sh.roles || []).map(c => ({ ...c }))).filter(c => !lead || (c.openTo || []).includes(me) || c.mgrId === me || c.salesId === me).slice().sort((x, y) => x.ownerName.localeCompare(y.ownerName) || x.client.localeCompare(y.client) || x.title.localeCompare(y.title));
   const mine = (S.shareOut || []).slice().reverse().slice(0, 30);
   const by = {}; roles.forEach(c => (by[c.ownerName] = by[c.ownerName] || []).push(c));
   const card = c => { const pend = (S.shareOut || []).filter(it => it.owner === c.owner && it.roleId === c.roleId && !it.arrived);
@@ -10450,6 +10454,7 @@ const ACT = {
   cmergego: () => { const m = MODAL, c = m && MC.get(m.c), ox = m && cmergeOpts(c).find(x => x.k === m.o); if (!c || !ox) return;
     if (ox.ds) { const name = ((document.getElementById('cm_name') || {}).value || c.name).trim() || c.name, mgr = (document.getElementById('cm_mgr') || {}).value || clientOwnerId(c);
       snapshot(); const was = c.name; c.name = name; if (mgr === homeId()) delete c.salesId; else c.salesId = mgr;
+      S.cmMap = [...(S.cmMap || []).filter(x => !(x.owner === ox.uid && accKey(x.from) === accKey(ox.c.name))), { owner: ox.uid, from: ox.c.name, name, mgr, mgrName: (rosterAll().find(x => x.id === mgr) || {}).name || '', on: TODAY }];
       S.shareOut = S.shareOut || []; S.shareOut.push({ id: uid('sh'), type: 'op', op: 'cmerge', owner: ox.uid, by: S.settings.userName || 'Your lead', byId: myUid(), at: new Date().toISOString(), cid: ox.c.id, from: ox.c.name, name, mgr, mgrName: (rosterAll().find(x => x.id === mgr) || {}).name || '' });
       c.log = c.log || []; c.log.unshift({ id: uid('lg'), date: TODAY, at: new Date().toISOString(), type: 'system', text: `Merged ${ox.who}'s ${ox.c.name} into ${was}${name !== was ? ', renamed to ' + name : ''}` });
       MODAL = null; commit(); scheduleTeam && scheduleTeam(); toast(`${ox.who}'s ${ox.c.name} becomes ${name}. It changes in ${ox.who}'s Nimble with the next team sync; their roles keep their country and role manager.`, true); return; }
