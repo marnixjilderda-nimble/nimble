@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Bpp/nKWICOki3Z/SNQiIxFAkf32wGKV3WjoSfK+AMTQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-92EHgD0v4fDxOCKDg0uAESd9N1hQwj2/x7Vzr3zLG4w=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3185,6 +3185,10 @@ main .opp-main .hn-legend{margin-top:12px}
 .xl-safe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 12px;border-radius:12px;margin:10px 0;background:color-mix(in srgb,#5F8FD6 10%,transparent);border:1px solid color-mix(in srgb,#5F8FD6 25%,transparent)}.xl-safe .btn{margin-left:auto}
 .ac-imp{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;margin-bottom:12px;font-size:13px}
 .imp-l{display:grid;gap:6px}.imp-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.imp-r.off{opacity:.55}
+.cc-type{font-size:11.5px;font-weight:650;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,#5F8FD6 16%,transparent)}
+.cc-unv{font-size:10.5px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,#C9A227 22%,transparent);color:light-dark(#8A6400,#F2C86B)}
+.cc-hold{font-size:12px;margin:6px 0;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,#E24B4A 12%,transparent);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.cc-hold .ux-link{margin-left:auto;font-size:12px}
+.cc-msg{margin:6px 0;font-size:12.5px}.cc-msg summary{cursor:pointer;font-weight:650}.cc-msg p{margin:6px 0;line-height:1.5;white-space:pre-wrap}
 .cardback{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:6px;padding:3px 10px 3px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.cardback:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
 .cl-card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}.cl-card.off{opacity:.6}
@@ -3419,7 +3423,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:ad33d19f96*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:56a8373328*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -10723,6 +10727,7 @@ const ACT = {
     if (mine) { if (mgr === homeId()) delete mine.salesId; else mine.salesId = mgr; mine.log = mine.log || []; mine.log.unshift({ id: uid('lg'), date: TODAY, at: new Date().toISOString(), type: 'system', text: `Made one team account: ${name}` }); }
     S.shareOut = S.shareOut || []; for (const h of hs.filter(h => h.uid !== me)) { S.cmMap = [...(S.cmMap || []).filter(y => !(y.owner === h.uid && accKey(y.from) === accKey(h.name))), { owner: h.uid, from: h.name, name, mgr, mgrName, on: TODAY }]; S.shareOut.push({ id: uid('sh'), type: 'op', op: 'cmerge', owner: h.uid, by: S.settings.userName || 'Your lead', byId: me, at: new Date().toISOString(), cid: h.cid, from: h.name, name, mgr, mgrName }); }
     MODAL = null; reindex(); commit(); scheduleTeam && scheduleTeam(); toast(`${name} is one account now. Colleagues' Nimbles follow at their next team sync.`, true); },
+  cohold: el => { const [aid, cid] = el.dataset.k.split(':'), c = ((accById(aid) || {}).contacts || []).find(x => x.id === cid); if (!c) return; snapshot(); c.hold = false; commit(); },
   impopen: () => { MODAL = { kind: 'imports' }; render(); },
   impshow: el => { ACCF.imp = el.dataset.id; ACCF.limit = 50; MODAL = null; VIEW = 'accounts'; render(); },
   impundoask: el => { MODAL = { kind: 'impundo', id: el.dataset.id }; render(); },
@@ -11210,9 +11215,14 @@ function contactCardHTML(a, c, canDelete) {
   const tel = (c.phone || '').replace(/[^\d+]/g, ''), b = f => `contact|${a.id}:${c.id}|${f}|text`;
   return `<div class="cocard"><div class="cc-h">${BDD && BDD.contact === a.id + ':' + c.id ? `<b>${esc(c.name || 'No name yet')}</b>` : `<button class="tname" style="font-weight:700" data-act="bdco" data-k="${a.id}:${c.id}" title="Open ${esc(c.name || '')}'s card">${esc(c.name || 'No name yet')} ›</button>`}${c.title ? `<span class="muted"> · ${esc(c.title)}</span>` : ''}${canDelete ? `<button class="ib" style="margin-left:auto" data-act="codel" data-acc="${a.id}" data-id="${c.id}" title="Remove contact">×</button>` : ''}</div>
     <div class="cc-l"><span class="cc-k">Country</span><input class="inp sm cc-ctry" data-ctry autocomplete="off" value="${esc(c.market || '')}" placeholder="${esc(a.market || 'Pick a country')}" data-bind="${b('market')}"></div>
-    <div class="cc-l"><span class="cc-k">Email</span>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a><button class="ib" data-act="copyco" data-v="${esc(c.email)}" title="Copy email">${ICO_COPY}</button>` : '<span class="muted">not added</span>'}</div>
+    <div class="cc-l"><span class="cc-k">Email</span>${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>${c.emConf ? `<span class="cc-unv" title="${esc(c.emConf)}">unverified</span>` : ''}<button class="ib" data-act="copyco" data-v="${esc(c.email)}" title="Copy email">${ICO_COPY}</button>` : '<span class="muted">not added</span>'}</div>
     <div class="cc-l"><span class="cc-k">Phone</span>${c.phone ? `<a href="tel:${esc(tel)}">${esc(c.phone)}</a><button class="ib" data-act="copyco" data-v="${esc(c.phone)}" title="Copy phone">${ICO_COPY}</button>` : '<span class="muted">not added</span>'}</div>
     <div class="cc-l"><span class="cc-k">LinkedIn</span>${c.linkedin ? `<a href="${esc(/^https?:/.test(c.linkedin) ? c.linkedin : 'https://' + c.linkedin)}" target="_blank" rel="noopener">Open profile</a><button class="ib" data-act="copyco" data-v="${esc(c.linkedin)}" title="Copy link">${ICO_COPY}</button>${c.profile ? '' : `<button class="btn sm" style="margin-left:6px" data-act="coliread" data-k="${a.id}:${c.id}">Read profile</button>`}` : `<span style="display:flex;gap:6px;flex:1"><input class="inp sm" id="coli_${c.id}" placeholder="Paste LinkedIn link"><button class="btn sm" data-act="coliread" data-k="${a.id}:${c.id}">Read</button></span>`}</div>
+    ${c.type ? `<div class="cc-l"><span class="cc-k">Type</span><span class="cc-type">${esc(c.type)}</span></div>` : ''}${(c.markets || []).length > 1 ? `<div class="cc-l"><span class="cc-k">Covers</span><span>${c.markets.map(esc).join(', ')}</span></div>` : ''}
+    ${c.hold ? `<div class="cc-hold"><b>Outreach on hold</b>${c.holdWhy ? ' · ' + esc(c.holdWhy) : ''}<button class="ux-link" data-act="cohold" data-k="${a.id}:${c.id}">Clear hold</button></div>` : ''}
+    ${c.roleCheck || c.checkedOn ? `<div class="cc-l"><span class="cc-k">Role check</span><span class="muted">${esc(c.roleCheck || 'Checked')}${c.checkedOn ? ' · ' + esc(fmtDate(c.checkedOn)) : ''}</span></div>` : ''}${c.target ? `<div class="cc-l"><span class="cc-k">Target was</span><span class="muted">${esc(c.target)}</span></div>` : ''}
+    ${c.nextAction ? `<div class="cc-l"><span class="cc-k">Next action</span><span>${esc(c.nextAction)}${c.channel ? ` <span class="muted">· ${esc(c.channel)}</span>` : ''}</span></div>` : ''}
+    ${c.liMsg ? `<details class="cc-msg"><summary>Ready ${esc((c.channel || 'LinkedIn').toLowerCase() === 'linkedin' ? 'LinkedIn' : c.channel)} message</summary><p>${esc(c.liMsg)}</p><button class="btn sm" data-act="copyco" data-v="${esc(c.liMsg)}">Copy message</button></details>` : ''}
     ${c.profile ? (pf => `<div class="cc-p">${pf.headline && pf.headline.toLowerCase() !== [pf.role, pf.company].filter(Boolean).join(' at ').toLowerCase() ? `<div class="cc-hl">${esc(pf.headline)}</div>` : ''}
       ${pf.role || pf.company ? `<div class="cc-l"><span class="cc-k">Now</span><span>${esc([pf.role, pf.company].filter(Boolean).join(' at '))}${pf.since ? ` <span class="muted">· since ${esc(pf.since.replace(/\s*-\s*Present.*$/i, ''))}${pf.tenure ? ' (' + esc(pf.tenure) + ')' : ''}</span>` : ''}</span></div>` : ''}
       ${pf.location ? `<div class="cc-l"><span class="cc-k">Based in</span><span>${esc(pf.location)}</span></div>` : ''}
@@ -12228,7 +12238,7 @@ function csvRows(text) { const t = String(text || '').replace(/^﻿/, ''), first
 
 /* what Nimble can take, and the column names that usually hold it */
 const XL_F = [
-  ['company', 'Company', 'a', ['company', 'company name', 'account', 'account name', 'organisation', 'organization', 'target account', 'current employer', 'employer', 'target accounts', 'client']],
+  ['company', 'Company', 'a', ['company', 'company name', 'account', 'account name', 'organisation', 'organization', 'current employer', 'employer', 'target account', 'target accounts', 'client']],
   ['country', 'Country', 'a', ['country', 'market', 'countries covered', 'countries', 'region', 'location country']],
   ['sector', 'Sector', 'a', ['sector', 'industry', 'vertical']],
   ['website', 'Website', 'a', ['website', 'domain', 'company website', 'url', 'web']],
@@ -12244,11 +12254,23 @@ const XL_F = [
   ['phone', 'Phone', 'c', ['phone', 'mobile', 'telephone', 'phone number', 'direct dial']],
   ['linkedin', 'LinkedIn', 'c', ['direct linkedin', 'linkedin', 'linkedin url', 'linkedin profile', 'profile url']],
   ['status', 'Prospecting status', 'c', ['prospecting status', 'crm status', 'lead status', 'status']],
-  ['notes', 'Notes', 'c', ['notes', 'response / outcome', 'comments', 'remarks']]];
+  ['notes', 'Notes', 'c', ['notes', 'response / outcome', 'comments', 'remarks']],
+  ['type', 'Contact type', 'c', ['contact type', 'contact types', 'contact type s', 'persona', 'stakeholder type']],
+  ['emconf', 'Email confidence', 'c', ['email confidence', 'email status', 'email quality']],
+  ['rcheck', 'Role check', 'c', ['role check', 'role verified', 'title check']],
+  ['checked', 'Checked on', 'c', ['checked on', 'verified on', 'last checked']],
+  ['hold', 'Outreach on hold', 'c', ['outreach hold?', 'outreach hold', 'on hold', 'do not contact']],
+  ['holdwhy', 'Hold reason', 'c', ['hold reason', 'reason on hold']],
+  ['next', 'Next action', 'c', ['next action', 'next step']],
+  ['channel', 'Channel', 'c', ['channel', 'outreach channel']],
+  ['msg', 'Ready message', 'c', ['personalized linkedin message', 'linkedin message', 'personalised linkedin message', 'outreach message', 'message']],
+  ['cid', 'Contact ID', 'c', ['contact id', 'contact ids']],
+  ['accid', 'Account ID', 'a', ['account ids', 'account id']],
+  ['target', 'Target account', 'c', ['target accounts', 'target account']]];
 const xlNorm = h => String(h || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[_:]/g, ' ').replace(/\s+/g, ' ').trim();
 function xlGuess(headers) { const map = {}, used = new Set(), H = headers.map(xlNorm);
   for (const pass of [0, 1]) for (const [k, , , syn] of XL_F) { if (map[k] != null && k !== 'about') continue;
-    for (const s of syn) { const i = H.findIndex((h, j) => !used.has(j) && h && (pass ? h.startsWith(s + ' ') || h.endsWith(' ' + s) : h === s)); if (i < 0) continue;
+    for (const s of syn) { const i = H.findIndex((h, j) => !used.has(j) && h && !(k === 'name' && /owner|account|company/.test(h)) && (pass ? h.startsWith(s + ' ') || h.endsWith(' ' + s) : h === s)); if (i < 0) continue;
       if (k === 'about') { (map.about = map.about || []).push(i); used.add(i); continue; } map[k] = i; used.add(i); break; } }
   if (map.about && !map.about.length) delete map.about; return map; }
 function xlSheet(name, rows) { let best = -1, bs = 0;
@@ -12282,17 +12304,21 @@ function xlLike(k, list) { const s = xlSqz(k); if (s.length < 3) return null; le
 /* turn the sheets into a plan: which companies and people, new or existing, and what to ask */
 function xlPlan() { if (!XL) return null; const P = new Map(), skip = { noCo: 0, owner: 0 }, firstC = v => ctryCanon(String(v || '').split(/[;,|/]/)[0].trim()) || String(v || '').split(/[;,|/]/)[0].trim();
   const grade = v => { const x = String(v || '').trim().toUpperCase(); return /^[ABC]$/.test(x) ? x : /^(HIGH|1|TOP)/.test(x) ? 'A' : /^(LOW|3)/.test(x) ? 'C' : /^(MED|2)/.test(x) ? 'B' : ''; };
-  for (const s of XL.sheets) { if (!s.on) continue; const g = (r, k) => s.map[k] == null ? '' : String(r[s.map[k]] || '').trim();
+  for (const s of XL.sheets) { if (!s.on) continue; const g = (r, k) => s.map[k] == null ? '' : String(r[s.map[k]] || '').replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g, '').trim(), unv = s.map.email != null && /unverified|inferred|guess/i.test(s.headers[s.map.email] || '');
     for (const r of s.data) { if (XL.owner && s.map.owner != null && g(r, 'owner') && g(r, 'owner') !== XL.owner) { skip.owner++; continue; }
       const co = g(r, 'company').split(/\s*[;|]\s*/)[0]; if (!co) { skip.noCo++; continue; } const key = accKey(co); if (!key) { skip.noCo++; continue; }
       let A = P.get(key); if (!A && XL.sample && P.size >= XL.sample) continue; if (!A) P.set(key, A = { key, name: co, countries: [], sector: '', website: '', grade: '', rel: '', about: [], cos: new Map() });
-      const ct = firstC(g(r, 'country')); if (ct && !A.countries.includes(ct)) A.countries.push(ct);
+      const ct = firstC(g(r, 'country')), cts = String(g(r, 'country')).split(/[;,|/]/).map(x => ctryCanon(x.trim()) || x.trim()).filter(Boolean); for (const c of cts) if (!A.countries.includes(c)) A.countries.push(c); if (g(r, 'accid')) A.ext = [...new Set([...(A.ext || []), ...g(r, 'accid').split(/[;,]\s*/)])];
       for (const k of ['sector', 'website']) if (!A[k] && g(r, k)) A[k] = g(r, k); if (!A.grade) A.grade = grade(g(r, 'grade')); if (!A.rel) A.rel = g(r, 'rel');
       for (const i of s.map.about || []) { const v = String(r[i] || '').trim(); if (v && !A.about.some(x => x[1] === v)) A.about.push([s.headers[i], v]); }
       const nm = g(r, 'name') || [g(r, 'first'), g(r, 'last')].filter(Boolean).join(' '); if (!nm || s.kind === 'acc') continue;
       const li = liKey(g(r, 'linkedin')), em = g(r, 'email').toLowerCase(), ck = li && li.length > 12 ? 'li:' + li : em ? 'em:' + em : 'nm:' + coNorm(nm).trim();
       let C = A.cos.get(ck); if (!C) A.cos.set(ck, C = { name: nm, title: '', email: '', phone: '', linkedin: '', market: ct, notes: [] });
-      for (const k of ['title', 'email', 'phone', 'linkedin']) if (!C[k] && g(r, k)) C[k] = g(r, k); if (!C.market && ct) C.market = ct;
+      for (const k of ['title', 'email', 'phone', 'linkedin']) if (!C[k] && g(r, k)) C[k] = g(r, k); if (!C.market && ct) C.market = ct; if (cts.length > 1) C.markets = cts;
+      C.x = C.x || {}; const X = C.x, put = (k, v) => { if (v && !X[k]) X[k] = v; };
+      put('type', g(r, 'type')); put('emConf', g(r, 'emconf') || (unv && g(r, 'email') ? 'Unverified' : '')); put('roleCheck', g(r, 'rcheck')); put('checkedOn', (v => /^\d{5}$/.test(v) ? new Date(Date.UTC(1899, 11, 30) + v * 864e5).toISOString().slice(0, 10) : isISO(v) ? v : '')(g(r, 'checked')));
+      if (/^(yes|y|true|1|ja)$/i.test(g(r, 'hold'))) X.hold = true; put('holdWhy', g(r, 'holdwhy')); put('nextAction', g(r, 'next')); put('channel', g(r, 'channel')); put('liMsg', g(r, 'msg')); put('extId', g(r, 'cid'));
+      if (g(r, 'target') && accKey(g(r, 'target')) !== key) put('target', g(r, 'target'));
       if (g(r, 'status') && !/^(not contacted|target|new|-|n\/a)$/i.test(g(r, 'status')) && !C.notes.some(x => /^Status/.test(x))) C.notes.push('Status in ' + XL.file.replace(/\.\w+$/, '') + ': ' + g(r, 'status')); if (g(r, 'notes') && !C.notes.includes(g(r, 'notes'))) C.notes.push(g(r, 'notes')); } }
   /* match against what is already in Nimble, and what colleagues have */
   const tb = teamBD(), mineK = new Map(S.accounts.map(a => [accKey(a.name), a])), theirs = new Map(); for (const x of tb) if (!x.mine && !theirs.has(x.key)) theirs.set(x.key, x);
@@ -12334,7 +12360,7 @@ function xlHTML(m) {
 
 /* an account that is already in Nimble: what the list would add to it */
 function xlDiff(A) { const a = A.exist; if (!a) return null; const have = new Set([a.market, ...(a.markets || [])].filter(Boolean)), cts = A.countries.filter(c => c && !have.has(c));
-  const cos = [...A.cos.values()].filter(C => !C.clash && !C.ex), upd = [...A.cos.values()].filter(C => !C.clash && C.ex && ['title', 'email', 'phone', 'linkedin'].some(k => C[k] && !C.ex[k]));
+  const cos = [...A.cos.values()].filter(C => !C.clash && !C.ex), upd = [...A.cos.values()].filter(C => !C.clash && C.ex && (['title', 'email', 'phone', 'linkedin'].some(k => C[k] && !C.ex[k]) || Object.entries(C.x || {}).some(([k, v]) => v && !C.ex[k])));
   const info = [!a.website && A.website ? 'website' : '', !a.sector && !a.industry && A.sector ? 'sector' : ''].filter(Boolean); return { cts, cos, upd, info, n: cts.length + cos.length + upd.length + info.length }; }
 function xlExistHTML(pl) { const ex = pl.accs.filter(A => A.exist && !A.wait).map(A => ({ A, d: xlDiff(A) })).sort((x, y) => y.d.n - x.d.n || x.A.name.localeCompare(y.A.name)); if (!ex.length) return '';
   const withAdds = ex.filter(x => x.d.n), show = XL.allEx ? ex : ex.slice(0, 25), sk = XL.skip || {};
@@ -12346,20 +12372,20 @@ function xlExistHTML(pl) { const ex = pl.accs.filter(A => A.exist && !A.wait).ma
     ${ex.length > 25 ? `<button class="ux-link" data-act="xlallex" style="margin-top:6px">${XL.allEx ? 'Show fewer' : `Show all ${ex.length}`}</button>` : ''}</div>`; }
 function xlApply() { const pl = xlPlan(); if (!pl || pl.wait) return null; let a0 = 0, a1 = 0, c0 = 0, c1 = 0; const mk = new Set(bdMarkets()), imp = { id: uid('im'), file: XL.file, at: TODAY, by: S.settings.userName || '', test: !!XL.sample, prev: {} };
   for (const A of pl.accs) { if (A.wait) continue; if (A.exist && (XL.skip || {})[A.key]) continue; let a = A.exist, isNew = !a; if (a && !imp.prev[a.id]) imp.prev[a.id] = { market: a.market || '', markets: (a.markets || []).slice(), website: a.website || '', notes: a.notes || '', industry: a.industry || '', cos: {} }; const about = A.about.map(([h, v]) => `${h}: ${v}`).join('\n');
-    if (!a) { a = { id: uid('ac'), name: A.name, market: A.countries[0] || '', markets: A.countries.slice(1), sector: '', industry: '', website: A.website || '', status: /client/i.test(A.rel) && !/former|ex-?client/i.test(A.rel) ? 'client' : 'prospect', grade: A.grade || 'B', notes: about, contacts: [], log: [], created: TODAY, src: 'import', imp: imp.id };
+    if (!a) { a = { id: uid('ac'), name: A.name, market: A.countries[0] || '', markets: A.countries.slice(1), sector: '', industry: '', website: A.website || '', status: /client/i.test(A.rel) && !/former|ex-?client/i.test(A.rel) ? 'client' : 'prospect', grade: A.grade || 'B', notes: about, contacts: [], log: [], created: TODAY, src: 'import', imp: imp.id, ...(A.ext ? { extIds: A.ext } : {}) };
       a.sector = A.sector && sectorList().includes(A.sector) ? A.sector : ''; if (!a.sector) a.industry = A.sector || ''; if (!a.sector) a.sector = guessSector(a.name, A.sector || '', a.website) || ''; S.accounts.push(a); a0++; }
     else { if (!a.market && A.countries[0]) a.market = A.countries[0]; for (const ct of A.countries) if (ct && ct !== a.market && !(a.markets || []).includes(ct)) a.markets = [...(a.markets || []), ct]; if (!a.website && A.website) a.website = A.website; if (!a.notes && about) a.notes = about; if (!a.industry && A.sector && !a.sector) a.industry = A.sector; a1++; }
     for (const ct of A.countries) if (ct && !mk.has(ct)) { mk.add(ct); S.settings.bdMarkets = [...(S.settings.bdMarkets || []), ct]; }
     a.contacts = a.contacts || [];
     for (const C of A.cos.values()) { if (C.clash) continue; const ex = !isNew && C.ex;
-      if (ex) { if (!imp.prev[a.id].cos[ex.id]) imp.prev[a.id].cos[ex.id] = { title: ex.title || '', email: ex.email || '', phone: ex.phone || '', linkedin: ex.linkedin || '', market: ex.market || '' }; for (const k of ['title', 'email', 'phone', 'linkedin']) if (!ex[k] && C[k]) ex[k] = C[k]; if (!ex.market && C.market && C.market !== a.market) ex.market = C.market; c1++; continue; }
-      a.contacts.push({ id: uid('co'), created: TODAY, name: C.name, title: C.title, email: C.email, phone: C.phone, linkedin: C.linkedin, ...(C.market ? { market: C.market } : {}), ...(C.notes.length ? { notes: C.notes.join('\n') } : {}), src: 'import', imp: imp.id }); c0++; } }
+      if (ex) { if (!imp.prev[a.id].cos[ex.id]) imp.prev[a.id].cos[ex.id] = JSON.parse(JSON.stringify(ex)); for (const k of ['title', 'email', 'phone', 'linkedin']) if (!ex[k] && C[k]) ex[k] = C[k]; for (const [k, v] of Object.entries(C.x || {})) if (v && !ex[k]) ex[k] = v; if (C.markets && !ex.markets) ex.markets = C.markets; if (!ex.market && C.market && C.market !== a.market) ex.market = C.market; c1++; continue; }
+      a.contacts.push({ id: uid('co'), created: TODAY, name: C.name, title: C.title, email: C.email, phone: C.phone, linkedin: C.linkedin, ...(C.market ? { market: C.market } : {}), ...(C.markets ? { markets: C.markets } : {}), ...(C.x || {}), ...(C.notes.length ? { notes: C.notes.join('\n') } : {}), src: 'import', imp: imp.id }); c0++; } }
   Object.assign(imp, { a0, a1, c0, c1 }); S.imports = [imp, ...(S.imports || [])].slice(0, 30); return { a0, a1, c0, c1, id: imp.id }; }
 function impUndo(id) { const im = (S.imports || []).find(x => x.id === id); if (!im || im.undone) return null; let ra = 0, ka = 0, rc = 0;
   const busy = a => S.deals.some(d => d.accountId === a.id) || (a.log || []).some(l => l.type !== 'system') || a.clientId;
   S.accounts = S.accounts.filter(a => { if (a.imp !== id) return true; if (busy(a)) { ka++; delete a.imp; return true; } ra++; return false; });
   for (const a of S.accounts) { const n = (a.contacts || []).length; a.contacts = (a.contacts || []).filter(c => c.imp !== id); rc += n - a.contacts.length; const p = im.prev[a.id]; if (!p) continue;
-    Object.assign(a, { market: p.market, markets: p.markets, website: p.website, notes: p.notes, industry: p.industry }); for (const c of a.contacts) if (p.cos[c.id]) Object.assign(c, p.cos[c.id]); }
+    Object.assign(a, { market: p.market, markets: p.markets, website: p.website, notes: p.notes, industry: p.industry }); for (const c of a.contacts) if (p.cos[c.id]) { for (const k of Object.keys(c)) if (!(k in p.cos[c.id])) delete c[k]; Object.assign(c, p.cos[c.id]); } }
   im.undone = TODAY; im.prev = {}; return { ra, ka, rc }; }
 
 /* ===== BD Hunts (agreed with Marnix 30 Nov 2026): one company in one country, angles, people approached top-down several at once ===== */
