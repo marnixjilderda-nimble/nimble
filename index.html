@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QWMt8c4gsBE067VHBP2pe54Jhvw4Z1oWyNPaWk3Pl58=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iUoWa4A/5VRTEi/9oqCE7h0aAwKeMdzGXuDTVi3BISk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3178,7 +3178,11 @@ main .opp-main .hn-legend{margin-top:12px}
 .clc-kpi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:10px}.clc-kpi div{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent)}.clc-kpi b{display:block;font-size:22px}.clc-kpi span{font-size:12px;color:var(--muted)}
 .clc-tab{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}.clc-tab th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:650;padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}.clc-tab td{padding:7px 8px;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}.clc-tab td span{display:block;font-size:11.5px;color:var(--muted)}.clc-tab .flag{width:14px;height:10px;border-radius:2px;margin-right:4px}
 .clc-ev{display:grid;gap:2px;max-height:60vh;overflow:auto}.clc-ev div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 5%,transparent)}.clc-ev span{font-size:12px;color:var(--muted)}.clc-ev p{margin:0;font-size:13px}.clc-ev i{color:var(--muted);font-style:normal}
-.cc-roles{display:grid;gap:4px;margin-top:4px}
+.cc-lr{margin-top:12px}.cc-lh{font-size:12.5px;font-weight:700;margin-bottom:6px}.cc-lh span{font-weight:500;color:var(--muted)}
+.cc-roles{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;max-height:220px;overflow:auto}
+.cc-rl{display:flex!important;align-items:center;gap:9px;padding:7px 10px;border-radius:10px;cursor:pointer;background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);text-align:left;margin:0;font-size:13px}
+.cc-rl:has(input:checked){border-color:color-mix(in srgb,var(--ink) 40%,transparent);background:light-dark(#fff,rgba(255,255,255,.1))}
+.cc-rl input{margin:0;flex:none;width:15px;height:15px}.cc-rl b{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cc-rl span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);flex:none}.cc-rl .flag{width:14px;height:10px;border-radius:2px}
 @media (max-width:1100px){.clc-grid{grid-template-columns:1fr 1fr!important}.clc-two{grid-template-columns:1fr}}
 /* ---------- role screen ---------- */
 .modal.rs-modal{width:min(1080px,95vw)!important;padding:0!important;overflow:auto;background:light-dark(rgba(250,251,253,.97),rgba(22,31,48,.97))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:20px!important;border:1px solid light-dark(rgba(20,30,50,.08),rgba(255,255,255,.08))!important;box-shadow:0 30px 90px rgba(10,20,40,.35)!important}
@@ -3372,7 +3376,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:e87eb36174*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:96463ada39*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8983,7 +8987,7 @@ function modalHTML() {
   else if (m.kind === 'clct') { const c = MC.get(m.c), x = (c.contacts || []).find(y => y.id === m.id) || {}, rs = S.roles.filter(r => r.clientId === c.id), f = (l, id, v, ph) => `<label class="field">${l}<input class="inp" id="cc_${id}" value="${esc(v || '')}" placeholder="${esc(ph || '')}"></label>`;
     inner = `<h3>${m.id ? 'Edit contact' : 'Add a contact'} at ${esc(c.name)}</h3><div class="ae-grid">${f('Name', 'name', x.name, 'Jan Jansen')}${f('Job title', 'title', x.title, 'Head of Talent')}${f('Email', 'email', x.email, 'jan@company.com')}${f('Phone', 'phone', x.phone, '+31 6 1234 5678')}</div>
       <label class="field" style="margin-top:10px">Responsible for<input class="inp" id="cc_resp" value="${esc(x.resp || '')}" placeholder="e.g. Finance hiring NL, or IT in Spain"></label>
-      ${rs.length ? `<div class="field" style="margin-top:10px">Linked roles<div class="cc-roles">${rs.map(r => `<label class="check"><input type="checkbox" class="cc-r" value="${r.id}" ${(x.roles || []).includes(r.id) ? 'checked' : ''}> ${esc(r.title)} <span class="muted">${esc(r.region || '')}</span></label>`).join('')}</div></div>` : ''}
+      ${rs.length ? `<div class="cc-lr"><div class="cc-lh">Linked roles <span>optional</span></div><div class="cc-roles">${rs.map(r => `<label class="cc-rl"><input type="checkbox" class="cc-r" value="${r.id}" ${(x.roles || []).includes(r.id) ? 'checked' : ''}><b>${esc(r.title)}</b><span>${r.region ? flagHTML(r.region) + esc(r.region) : ''}</span></label>`).join('')}</div></div>` : ''}
       <div style="display:flex;gap:18px;margin-top:10px"><label class="check"><input type="checkbox" id="cc_main" ${x.main ? 'checked' : ''}> Main contact</label><label class="check"><input type="checkbox" id="cc_act" ${x.active === false ? '' : 'checked'}> Active</label></div>
       <div class="acts" style="margin-top:16px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="clctsave">Save</button></div>`; }
   else if (m.kind === 'clterms') { const c = MC.get(m.c), t = c.terms || {}, f = (l, id, v, ph, ty) => `<label class="field">${l}<input class="inp" id="ct_${id}" type="${ty || 'text'}" value="${esc(v || '')}" placeholder="${esc(ph || '')}"></label>`;
