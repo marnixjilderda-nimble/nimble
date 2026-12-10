@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5+RIs6bezuATVZ20cqMs4Hubm5fZOklU0cVm6vi5f38=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7yv/5Fg0yEQDkuQJHb1LAE0y3VHWn46tws8CZIIFMSk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3189,6 +3189,7 @@ main .opp-main .hn-legend{margin-top:12px}
 .cc-unv{font-size:10.5px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,#C9A227 22%,transparent);color:light-dark(#8A6400,#F2C86B)}
 .cc-hold{font-size:12px;margin:6px 0;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,#E24B4A 12%,transparent);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}.cc-hold .ux-link{margin-left:auto;font-size:12px}
 .cc-msg{margin:6px 0;font-size:12.5px}.cc-msg summary{cursor:pointer;font-weight:650}.cc-msg p{margin:6px 0;line-height:1.5;white-space:pre-wrap}
+.rc-key{display:grid;gap:2px;padding:10px 12px;border-radius:12px;margin-bottom:10px;background:color-mix(in srgb,#C9A227 14%,transparent);border:1px solid color-mix(in srgb,#C9A227 35%,transparent)}.rc-key .inp{flex:1}
 .rc-sc{display:grid;gap:6px;margin-top:6px}.rc-o{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);cursor:pointer;font-size:13px}.rc-o span{margin-left:auto;color:var(--muted);font-size:12px}.rc-o.on{border-color:var(--ink)}
 .rc-prog{display:flex;align-items:center;gap:10px;margin-top:8px}.rc-bar{flex:1;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);overflow:hidden}.rc-bar span{display:block;height:100%;background:var(--ink);transition:width .3s}
 .rc-res{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.rc-res div{padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent)}.rc-res b{display:block;font-size:18px}.rc-res span{font-size:11.5px;color:var(--muted)}
@@ -3427,7 +3428,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:b145a90d2c*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:8eaea07ebf*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -9084,7 +9085,7 @@ function modalHTML() {
   else if (m.kind === 'rolechk') { const R = RCHK || (RCHK = { scope: 'hold', ok: [], moved: [], nf: [], mail: 0, done: 0 }), nH = rcPool('hold').length, nA = rcPool('all').length, nU = rcPool('unchecked').length, n = rcPool(R.scope).length, key = apoKey();
     const started = R.done || R.busy;
     inner = `<h3>Check roles via Apollo</h3><p class="small muted" style="margin-top:-6px">Apollo looks up each contact by their LinkedIn link and tells Nimble their current title and employer. Same company: the role is confirmed and any hold comes off. Another company: the contact goes on hold with where they are now.</p>
-      ${key ? '' : '<div class="warn small">Add your Apollo key first (Contacts › Send to Apollo, or Settings).</div>'}
+      ${key ? `<div class="small muted" style="margin-bottom:6px">Apollo key saved in this browser · <button class="ux-link" data-act="rckeydel">Change key</button></div>` : `<div class="rc-key"><b>First: your Apollo API key</b><span class="small muted">In Apollo: Settings › Integrations › API › create or copy a key. It's saved only in this browser, never in the team folder.</span><span style="display:flex;gap:8px;margin-top:6px"><input class="inp" id="rc_key" type="password" placeholder="Paste the Apollo API key" autocomplete="off"><button class="btn primary" data-act="rckey">Save key</button></span></div>`}
       ${started ? '' : `<div class="rc-sc">${[['hold', 'On hold', nH], ['unchecked', 'Not checked via Apollo yet', nU], ['all', 'Everyone with a LinkedIn link', nA]].map(([v, l, k]) => `<label class="rc-o ${R.scope === v ? 'on' : ''}"><input type="radio" name="rcsc" data-act="rcscope" data-v="${v}" ${R.scope === v ? 'checked' : ''}><b>${l}</b><span>${k} contact${k === 1 ? '' : 's'}</span></label>`).join('')}</div>
       <p class="small" style="margin:10px 0 0">Apollo charges credits per person it looks up: expect up to <b>${n} credits</b> for this run. Start with a test of 3 contacts to see that it works.</p>`}
       ${started ? `<div class="rc-prog"><div class="rc-bar"><span style="width:${R.total ? Math.round(R.done / R.total * 100) : 0}%"></span></div><span class="small">${R.done} of ${R.total || n} checked${R.busy ? '…' : ''}</span></div>
@@ -10744,6 +10745,8 @@ const ACT = {
     MODAL = null; reindex(); commit(); scheduleTeam && scheduleTeam(); toast(`${name} is one account now. Colleagues' Nimbles follow at their next team sync.`, true); },
   cohold: el => { const [aid, cid] = el.dataset.k.split(':'), c = ((accById(aid) || {}).contacts || []).find(x => x.id === cid); if (!c) return; snapshot(); c.hold = false; commit(); },
   rcopen: () => { if (!RCHK || !RCHK.busy) RCHK = null; MODAL = { kind: 'rolechk' }; render(); },
+  rckey: () => { const v = ((document.getElementById('rc_key') || {}).value || '').trim(); if (!v) { toast('Paste the key first'); return; } try { localStorage.setItem('nimble.apolloKey', v); } catch (e) { toast('Could not save the key in this browser'); return; } toast('Apollo key saved in this browser', true); render(); },
+  rckeydel: () => { try { localStorage.removeItem('nimble.apolloKey'); } catch (e) { } render(); },
   rcscope: el => { if (RCHK) RCHK.scope = el.dataset.v; render(); },
   rcgo: el => { if (!RCHK || RCHK.busy) return; RCHK.test = !!el.dataset.test; rcRun(); },
   rcmore: () => { if (!RCHK) return; const sc = RCHK.scope; RCHK = { scope: sc, ok: [], moved: [], nf: [], mail: 0, done: 0 }; rcRun(); },
