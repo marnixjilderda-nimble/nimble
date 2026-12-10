@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q97iBf10YpQVLaA/bkbmBKi6Lbdaxy5i36dDnpGh2IM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B5vYgp4ifRxKZL0mC0BrCV5Qi7Rw3zreiF/suoahb/A=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3176,6 +3176,12 @@ main .opp-main .hn-legend{margin-top:12px}
 .ac-ph{justify-self:start;font-size:11.5px;font-weight:650;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.ac-ph.p-research{background:color-mix(in srgb,#C9A227 20%,transparent)}.ac-ph.p-contact{background:color-mix(in srgb,#5F8FD6 20%,transparent)}.ac-ph.p-opp{background:color-mix(in srgb,#8B6FD6 22%,transparent)}.ac-ph.p-client{background:color-mix(in srgb,#2E9E5B 20%,transparent)}
 .ac-more{display:block;margin:12px auto 0}
 @media (max-width:1000px){.ac-wrap{grid-template-columns:1fr}.ac-tree{position:static;max-height:none;display:flex;flex-wrap:wrap}.ac-head{display:none}.ac-row{grid-template-columns:1fr 1fr}}
+.xl-ex{margin-top:12px}.xl-ex .xl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}.xl-exa{margin-left:auto;font-size:12px}
+.xl-exl{display:grid;gap:5px;max-height:300px;overflow:auto;padding-right:2px}
+.xl-er{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.4fr) auto;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;font-size:12.5px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.05));border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.xl-er>*{min-width:0;overflow:hidden;text-overflow:ellipsis}.xl-er.same{opacity:.6}.xl-er.off .xl-plus{text-decoration:line-through;opacity:.6}
+.xl-plus{color:light-dark(#2E7D4F,#7FD9A4);font-weight:600}
+.xl-seg{display:inline-flex;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:99px;overflow:hidden}.xl-seg button{border:0;background:none;font:inherit;font-size:11.5px;padding:3px 10px;cursor:pointer;color:var(--ink)}.xl-seg button.on{background:var(--ink);color:light-dark(#fff,#111)}
 .cardback{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:6px;padding:3px 10px 3px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.cardback:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
 .cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
 .cl-card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}.cl-card.off{opacity:.6}
@@ -3410,7 +3416,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:964047c0f9*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:9cf7ef85da*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -9119,7 +9125,7 @@ function modalHTML() {
     inner = `<h3>Give these companies a sector</h3><p class="small muted" style="margin-top:-6px">${list.length ? `${list.length} compan${list.length === 1 ? 'y' : 'ies'}${m.m ? ' in ' + esc(m.m) : ''} without a sector. Nimble could not tell from the name or company info. Pick one per company; leave it empty to keep it under No sector.` : 'Every company has a sector.'}</p>
       <div class="secfix">${list.map(a => `<div class="sf-row"><div class="sf-n"><b>${esc(a.name)}</b><span class="small muted">${esc([a.market, a.status === 'client' ? 'client' : '', (a.contacts || []).length ? (a.contacts || []).length + ' contact' + ((a.contacts || []).length === 1 ? '' : 's') : ''].filter(Boolean).join(' · '))}</span></div><select class="inp" data-sf="${a.id}"><option value="">No sector</option>${sectorList().map(x => `<option ${(m.pick || {})[a.id] === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`).join('')}</div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button>${list.length ? '<button class="btn primary" data-act="secfixsave">Save sectors</button>' : ''}</div>`; }
-  else if (m.kind === 'bdacc' || m.kind === 'xlimp' || m.kind === 'bdclash' || m.kind === 'bddeal' || m.kind === 'bdcoadd' || m.kind === 'bdbulk' || m.kind === 'copause' || m.kind === 'bdplan' || m.kind === 'editlog' || m.kind === 'edittask' || m.kind === 'bdcountry' || m.kind === 'bdtask' || m.kind === 'bdmeet') { inner = bdModalHTML(m); }
+  else if (m.kind === 'bdacc' || m.kind === 'xlimp' || m.kind === 'bdclash' || m.kind === 'bddeal' || m.kind === 'bdcoadd' || m.kind === 'bdbulk' || m.kind === 'copause' || m.kind === 'bdplan' || m.kind === 'editlog' || m.kind === 'edittask' || m.kind === 'bdcountry' || m.kind === 'bdtask' || m.kind === 'bdmeet') { inner = bdModalHTML(m); if (m.kind === 'xlimp' && XL) wide = 'wide'; }
   else if (m.kind === 'bdmsg') { const d = dealById(m.d), keys = Object.keys(TPL).filter(k => TPL[k].bd);
     inner = `<h3>Message about ${esc((accById(d.accountId) || {}).name || '')}</h3><label class="field" style="margin-bottom:10px">Template<select id="bdtplsel">${keys.map(k => `<option value="${k}" ${k === m.tpl ? 'selected' : ''}>${TPL[k].label}</option>`).join('')}</select></label>
       <textarea class="msg" id="msgtext">${esc(tplText(m.tpl, bdCtx(d)))}</textarea><div class="acts" style="margin-top:12px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn" data-act="copy">Copy</button><button class="btn primary" data-act="bdcopylog" data-d="${d.id}">Copy and log</button></div>`; }
@@ -12312,11 +12318,23 @@ function xlHTML(m) {
   const n = pl.nNew + pl.nUpd + pl.cNew, ready = n && !pl.wait && !noCo;
   return `<h3>Import ${esc(XL.file)}</h3><p class="small muted" style="margin-top:-6px">Nimble found these sheets. Tick what to import; open a sheet's columns to change what goes where.</p>
     <div class="xl-shs">${sheetRows}</div>${noCo ? `<div class="warn small" style="margin:8px 0">Nimble needs a company name column to import. Open <b>Check columns</b> and pick which column has the company.</div>` : ''}
-    ${ownerSel}${asks}${clash}${sum}
+    ${ownerSel}${sum}${asks}${xlExistHTML(pl)}${clash}
     <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="xlreset" style="margin-right:auto">Other file</button><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="xlgo" ${ready ? '' : 'disabled'}>${pl.wait ? `Answer the ${pl.wait} question${pl.wait === 1 ? '' : 's'} first` : `Import ${pl.nNew + pl.nUpd} compan${pl.nNew + pl.nUpd === 1 ? 'y' : 'ies'} and ${pl.cNew} contact${pl.cNew === 1 ? '' : 's'}`}</button></div>`; }
 
+/* an account that is already in Nimble: what the list would add to it */
+function xlDiff(A) { const a = A.exist; if (!a) return null; const have = new Set([a.market, ...(a.markets || [])].filter(Boolean)), cts = A.countries.filter(c => c && !have.has(c));
+  const cos = [...A.cos.values()].filter(C => !C.clash && !C.ex), upd = [...A.cos.values()].filter(C => !C.clash && C.ex && ['title', 'email', 'phone', 'linkedin'].some(k => C[k] && !C.ex[k]));
+  const info = [!a.website && A.website ? 'website' : '', !a.sector && !a.industry && A.sector ? 'sector' : ''].filter(Boolean); return { cts, cos, upd, info, n: cts.length + cos.length + upd.length + info.length }; }
+function xlExistHTML(pl) { const ex = pl.accs.filter(A => A.exist && !A.wait).map(A => ({ A, d: xlDiff(A) })).sort((x, y) => y.d.n - x.d.n || x.A.name.localeCompare(y.A.name)); if (!ex.length) return '';
+  const withAdds = ex.filter(x => x.d.n), show = XL.allEx ? ex : ex.slice(0, 25), sk = XL.skip || {};
+  return `<div class="xl-ex"><div class="xl-h"><b>Already in Nimble: what your list adds</b><span class="small muted">${ex.length} compan${ex.length === 1 ? 'y is' : 'ies are'} already there. ${withAdds.length} get something new; the rest are left as they are.</span>${withAdds.length > 1 ? `<span class="xl-exa"><button class="ux-link" data-act="xlskipall" data-v="0">Add all</button> · <button class="ux-link" data-act="xlskipall" data-v="1">Skip all</button></span>` : ''}</div>
+    <div class="xl-exl">${show.map(({ A, d }) => { const a = A.exist, off = !!sk[A.key], have = [a.market, ...(a.markets || [])].filter(Boolean);
+      return `<div class="xl-er ${d.n ? '' : 'same'} ${off ? 'off' : ''}"><b>${esc(a.name)}</b><span class="muted">In Nimble: ${esc(have.join(', ') || 'no country')} · ${(a.contacts || []).length} contact${(a.contacts || []).length === 1 ? '' : 's'}</span>
+        <span>${d.n ? [d.cts.length ? `<span class="xl-plus">+ ${esc(d.cts.join(', '))}</span>` : '', d.cos.length ? `<span class="xl-plus" title="${esc(d.cos.map(c => c.name + (c.title ? ' (' + c.title + ')' : '')).join(', '))}">+ ${d.cos.length} stakeholder${d.cos.length === 1 ? '' : 's'}</span>` : '', d.upd.length ? `<span class="xl-plus">${d.upd.length} contact${d.upd.length === 1 ? '' : 's'} get details</span>` : '', d.info.length ? `<span class="xl-plus">+ ${d.info.join(', ')}</span>` : ''].filter(Boolean).join(' · ') : '<span class="muted">Nothing new</span>'}</span>
+        ${d.n ? `<span class="xl-seg"><button class="${off ? '' : 'on'}" data-act="xlskip" data-k="${esc(A.key)}" data-v="0">Add</button><button class="${off ? 'on' : ''}" data-act="xlskip" data-k="${esc(A.key)}" data-v="1">Skip</button></span>` : '<span></span>'}</div>`; }).join('')}</div>
+    ${ex.length > 25 ? `<button class="ux-link" data-act="xlallex" style="margin-top:6px">${XL.allEx ? 'Show fewer' : `Show all ${ex.length}`}</button>` : ''}</div>`; }
 function xlApply() { const pl = xlPlan(); if (!pl || pl.wait) return null; let a0 = 0, a1 = 0, c0 = 0, c1 = 0; const mk = new Set(bdMarkets());
-  for (const A of pl.accs) { if (A.wait) continue; let a = A.exist, isNew = !a; const about = A.about.map(([h, v]) => `${h}: ${v}`).join('\n');
+  for (const A of pl.accs) { if (A.wait) continue; if (A.exist && (XL.skip || {})[A.key]) continue; let a = A.exist, isNew = !a; const about = A.about.map(([h, v]) => `${h}: ${v}`).join('\n');
     if (!a) { a = { id: uid('ac'), name: A.name, market: A.countries[0] || '', markets: A.countries.slice(1), sector: '', industry: '', website: A.website || '', status: /client/i.test(A.rel) && !/former|ex-?client/i.test(A.rel) ? 'client' : 'prospect', grade: A.grade || 'B', notes: about, contacts: [], log: [], created: TODAY, src: 'import' };
       a.sector = A.sector && sectorList().includes(A.sector) ? A.sector : ''; if (!a.sector) a.industry = A.sector || ''; if (!a.sector) a.sector = guessSector(a.name, A.sector || '', a.website) || ''; S.accounts.push(a); a0++; }
     else { if (!a.market && A.countries[0]) a.market = A.countries[0]; for (const ct of A.countries) if (ct && ct !== a.market && !(a.markets || []).includes(ct)) a.markets = [...(a.markets || []), ct]; if (!a.website && A.website) a.website = A.website; if (!a.notes && about) a.notes = about; if (!a.industry && A.sector && !a.sector) a.industry = A.sector; a1++; }
@@ -13376,7 +13394,10 @@ const BD_ACT = {
   xlans: el => { if (!XL) return; XL.ans[el.dataset.k] = el.dataset.v; render(); },
   xlall: el => { if (!XL) return; for (const q of xlPlan().ask) XL.ans[q.key] = el.dataset.v; render(); },
   xlreset: () => { XL = null; render(); },
-  xlgo: () => { if (!XL) return; snapshot(); const r = xlApply(); if (!r) { toast('Answer the questions first'); return; } XL = null; MODAL = null; commit(); toast(`Imported: ${r.a0} new compan${r.a0 === 1 ? 'y' : 'ies'}${r.a1 ? `, ${r.a1} existing updated` : ''}, ${r.c0} new contact${r.c0 === 1 ? '' : 's'}${r.c1 ? `, ${r.c1} existing contact${r.c1 === 1 ? '' : 's'} filled in` : ''}`, true); },
+  xlskip: el => { if (!XL) return; XL.skip = XL.skip || {}; if (el.dataset.v === '1') XL.skip[el.dataset.k] = 1; else delete XL.skip[el.dataset.k]; render(); },
+  xlskipall: el => { if (!XL) return; const pl = xlPlan(); XL.skip = {}; if (el.dataset.v === '1') for (const A of pl.accs) if (A.exist) XL.skip[A.key] = 1; render(); },
+  xlallex: () => { if (!XL) return; XL.allEx = !XL.allEx; render(); },
+  xlgo: () => { if (!XL) return; snapshot(); const r = xlApply(); if (!r) { toast('Answer the questions first'); return; } XL = null; MODAL = null; VIEW = 'accounts'; Object.assign(ACCF, { q: '', phase: '', grade: '', sector: '', opp: '', market: '', limit: 50 }); commit(); toast(`Imported: ${r.a0} new compan${r.a0 === 1 ? 'y' : 'ies'}${r.a1 ? `, ${r.a1} existing updated` : ''}, ${r.c0} new contact${r.c0 === 1 ? '' : 's'}${r.c1 ? `, ${r.c1} existing contact${r.c1 === 1 ? '' : 's'} filled in` : ''}`, true); },
   bdbulk: el => { CTX = null; MODAL = { kind: 'bdbulk', w: el.dataset.w, text: '', market: BDSEL.market || '', acc: '' }; render(); setTimeout(() => { const t = document.getElementById('bulk_txt'); t && t.focus(); }); },
   bulkcheck: () => { const t = document.getElementById('bulk_txt'); if (t) MODAL.text = t.value; render(); },
   bulkset: el => { const t = document.getElementById('bulk_txt'); if (t) MODAL.text = t.value; MODAL[el.dataset.k] = el.value; render(); },
