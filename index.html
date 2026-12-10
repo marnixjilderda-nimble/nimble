@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K1W3IrPNhQOj9u4p80yTAG1CaioQbi1xM86Xm6KT5Gs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vBUxjKBxBKItCMm1WCo5DNSRVAPDuQeu4CQOlwIlZHo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3071,6 +3071,7 @@ main .opp-main .hn-legend{margin-top:12px}
 .mp-aact .btn{border-radius:99px!important;padding:5px 13px!important;font-size:12px!important;font-weight:650;white-space:nowrap}
 .mp-aact .btn:not(.primary){background:transparent!important;border:1px solid light-dark(rgba(20,30,50,.16),rgba(255,255,255,.16))!important;box-shadow:none!important}
 .mp-ppl{margin-left:auto;font-size:11.5px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mp-top .mp-filt .mp-q{width:220px;flex:none}.mp-fsep{width:1px;height:22px;background:light-dark(rgba(20,30,50,.12),rgba(255,255,255,.12))}.mp-top .mp-filt{margin-top:4px}
 button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:pointer}button.mp-ust.hot{background:color-mix(in srgb,#C8553D 14%,transparent);color:light-dark(#A23B26,#FF9D85)}button.mp-ust.on{background:#C8553D!important;color:#fff!important}button.mp-ust.on .hoti{color:#fff}
 .mp-ust{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:13px;background:color-mix(in srgb,var(--ink) 5%,transparent)}.mp-ust.on{background:color-mix(in srgb,#C8553D 14%,transparent);color:#A23B26}.mp-ust b{font-weight:700}.mp-ust .hoti,.mp-hb .hoti,.mp-sh .hoti,.mp-hi .hoti,.mp-nudge .hoti{width:14px;height:14px}
 .mp-nudge{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 12px;border-radius:12px;background:color-mix(in srgb,#C8553D 11%,var(--panel));border:1px solid color-mix(in srgb,#C8553D 35%,transparent);color:var(--ink);font-size:13.5px}.mp-nudge .hoti{color:#C8553D;width:18px;height:18px}
@@ -3211,7 +3212,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:1ddd851645*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d7c5798777*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -7221,8 +7222,7 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
   const empty = TEAM.state !== 'on' && !isLead() ? 'Connect your team folder (Team › Settings) to see the roles of your team.' : 'No roles match. Clear a filter, or open one of your roles to the team below.';
   const grpKey = n => 'mp:' + n, shut = n => (TRF.closed || []).includes(grpKey(n));
   return `<div class="opp-top mp-top"><div class="ot-r1"><h1>Marketplace</h1><div class="opp-stats"><button class="${!nf ? 'on' : ''}" data-act="trclr"><b>${L0.length}</b> open roles</button><button class="mp-ust ${urgent.length ? 'hot' : ''} ${TRF.urg ? 'on' : ''}" data-act="trtog" data-k="urg" title="Show only urgent roles; click again for all">${HOTI}<b>${urgent.length}</b> urgent</button>${stat('need', L0.filter(mkNeed).length, 'need sourcing')}${stat('mine', L0.filter(c => !isMine(c) && !helps(c)).length, "you're not on yet")}</div></div>
-    <div class="ot-r2"><input class="inp" id="trq" placeholder="Search client, role, country or person" value="${esc(TRF.q)}"><div class="segc">${chip('who', 'all', 'Everyone')}${chip('who', 'others', 'Colleagues only')}</div></div>
-    <div class="mp-filt"><span class="mp-fl">Grade</span><div class="segc">${['', 'A', 'B', 'C'].map(g => `<button class="${(TRF.grade || '') === g ? 'on' : ''}" data-act="trf" data-k="grade" data-v="${g}">${g || 'All'}</button>`).join('')}</div>
+    <div class="mp-filt"><input class="inp sm mp-q" id="trq" placeholder="Search roles or people" value="${esc(TRF.q)}"><div class="segc">${chip('who', 'all', 'Everyone')}${chip('who', 'others', 'Colleagues')}</div><span class="mp-fsep"></span><span class="mp-fl">Grade</span><div class="segc">${['', 'A', 'B', 'C'].map(g => `<button class="${(TRF.grade || '') === g ? 'on' : ''}" data-act="trf" data-k="grade" data-v="${g}">${g || 'All'}</button>`).join('')}</div>
       <label class="mp-fsel"><span class="mp-fl">Role manager</span><select class="inp sm" data-act-change="mprm"><option value="">Anyone</option>${rms.map(([id, n]) => `<option value="${esc(id)}" ${TRF.rm === id ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
       <label class="mp-fsel"><span class="mp-fl">Fee from</span><input class="inp sm" id="mpfee" type="number" min="0" step="1000" placeholder="any" value="${minFee || ''}" data-act-change="mpfee"></label>
       <button class="mp-tg ${TRF.multi ? 'on' : ''}" data-act="trtog" data-k="multi">More than 1 opening</button>
