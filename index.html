@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vk5AwY30mAwyXgqiQxl0D52zaby+++AyRCHbEk2WrYc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-00Y8lXht63koT9jnzA//jCLaOzQLezM5IwZ2+NpncnQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7383,7 +7383,7 @@ function teamNews(j) { const me = myUid(), roles = j.roles || [], accs = j.accou
   for (const a of accs) { const k = akey(a); if (seen.has(k)) continue; seen.add(k); S.newsSeen.push(k); const hs = a.holders || []; if (!hs.length || hs.some(h => h.uid === me)) continue; const h = hs[0], who = h.who || nameOf(h.uid) || 'A colleague';
     S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: who, byId: h.uid, kind: 'newclient', client: a.name || h.name || '', role: '', text: `${firstName(who)} added a new client: ${a.name || h.name}`, got: TODAY }); n++; }
   if (S.newsSeen.length > 3000) S.newsSeen = S.newsSeen.slice(-2000); return n; }
-function applyShared(j) { if (!j || j.kind !== 'pipetree-shared') return; TEAM.shared = j; let news = 0; try { news = teamNews(j); } catch (e) { } if (!APPSIG) teamDiff(); const n = shareImport(j.inbox || []) + takeNotices(j.notices || []); try { teamDiff(); } catch (e) { }
+function applyShared(j) { if (!j || j.kind !== 'pipetree-shared') return; TEAM.shared = j; clearTimeout(applyShared.t); applyShared.t = setTimeout(() => kvSet('teamSharedCache', j).catch(() => { }), 1500); let news = 0; try { news = teamNews(j); } catch (e) { } if (!APPSIG) teamDiff(); const n = shareImport(j.inbox || []) + takeNotices(j.notices || []); try { teamDiff(); } catch (e) { }
   const ack = new Set(j.acks || []); for (const it of (S.shareOut || [])) if (ack.has(it.id) && !it.arrived) { it.arrived = TODAY; } try { handoverFinish(); } catch (e) { console.error(e); } if (n || news) save(); }
 /* notices addressed to me arrive through the team folder */
 function takeNotices(list) { S.inNotes = S.inNotes || []; S.noteSeen = S.noteSeen || []; let n = 0;
@@ -14258,7 +14258,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sav
     else if (!S.settings.inviteId && !S.apps.length && !(S.deals || []).length && !S.people.length) { applyStart(inv); persistNow(); }
     else if (inv.keepId && inv.keepId === S.settings.userId) MODAL = { kind: 'fresh', inv };
     else STARTCLASH = inv; } { const ns = sweepStaleTasks(); if (ns) { save(); setTimeout(() => toast(`${ns} old task${ns > 1 ? 's' : ''} cleared that no longer fit the candidate's stage`), 1500); } }
-  { const nf = fillAutoTasks(); if (nf) { save(); setTimeout(() => toast(`${nf} automatic tasks added for candidates without one`, true), 600); } } render(); initBackup(); initTeam().then(() => { if (['team', 'projects'].includes(VIEW)) render(); });
+  { const nf = fillAutoTasks(); if (nf) { save(); setTimeout(() => toast(`${nf} automatic tasks added for candidates without one`, true), 600); } } try { const cs = await kvGet('teamSharedCache'); if (cs && cs.kind === 'pipetree-shared' && !TEAM.shared) TEAM.shared = cs; } catch (e) { }
+  render(); initBackup(); initTeam().then(() => render());
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) { }
   if (STARTCLASH) setTimeout(() => toast(`This is ${STARTCLASH.name}'s Nimble file, but this browser already holds someone else's Nimble. ${firstName(STARTCLASH.name)} should open it on their own computer (or in a separate browser profile).`), 800);
 })();
