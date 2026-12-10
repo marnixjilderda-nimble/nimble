@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O7t8G78ymvv7SAhv0ACtgQraS95572PgYlenDjX+qn4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a70WsMD+dJZ9K8WbRkdRfMBfNE6j6f/P8joQbEgPm9w=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3411,6 +3411,8 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .dcx-g{display:grid;gap:6px;margin-top:6px}.dcx-r{display:grid;grid-template-columns:72px 1fr 56px 26px;gap:8px;align-items:center}.dcx-l{font-size:12.5px;color:var(--muted);font-weight:600}.dcx-i{min-width:0}.dcx-go{justify-content:center;text-decoration:none}.dcx-cp{font-size:13px}
 .tu-lk{border:0;background:none;padding:0;font:inherit;color:inherit;font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:2px}.tu-lk:hover{color:var(--cl);text-decoration-color:currentColor}.tu-chips{display:inline-flex;gap:6px;flex-wrap:wrap}.tu-chip{font-size:12px;font-weight:600;padding:0 7px;border-radius:6px;background:color-mix(in srgb,var(--cl) 10%,transparent);text-decoration:none}
 .rjbox.tdc,:root[data-theme] .rjbox.tdc{box-shadow:none!important;padding:16px 18px;margin:14px 0 0}.rjbox .rj-sub{margin:-4px 0 6px}.rjbox .rj-body{max-height:340px;overflow-y:auto;margin:0 -6px;padding:0 6px}.rjbox .rj-row:first-child{border-top:0}
+.td-main .tdc>.cardh,.tu-col>.cardh{position:sticky;top:-14px;z-index:3;margin:-14px -16px 4px;padding:14px 16px 10px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;background:color-mix(in srgb,var(--sc,#7a8ca0) 7%,rgb(244,248,252));-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+:root[data-theme=glass-dark] .td-main .tdc>.cardh,:root[data-theme=night] .td-main .tdc>.cardh,:root[data-theme=glass-dark] .tu-col>.cardh,:root[data-theme=night] .tu-col>.cardh{background:color-mix(in srgb,var(--sc,#7a8ca0) 10%,rgb(24,32,40))}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3433,7 +3435,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:acb530664d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:f722888add*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
