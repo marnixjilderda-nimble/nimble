@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gi1HIdP9uKODNZOVfk15BvAhdOWKNu/n8BB8xTmUSvM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CehVcucjEmnBQiSRqcxpvvjzrlrTCrfy+OQ2lbaS42M=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5175,14 +5175,14 @@ function todayHTML(tm) {
   const rem = (tm.back || []).length + (tm.recontact || []).length + (tm.aftercare || []).length, dueT = (tm.tasks || []).length;
   const card = (title, sub, body, n, extra = '') => `<section class="glass tdcard"><div class="td-h"><h2>${title}${n != null ? ` <span class="count">${n}</span>` : ''}</h2><span class="small muted">${sub}</span>${extra}</div>${body}</section>`;
   const rjN = allToReject().length;
-  const summary = [...(rjN ? [`<button class="ux-link td-rjl" data-act="view" data-v="tasks" title="To be rejected is on Tasks">${rjN} to reject</button>`] : []), today.length + todayBd.length ? `${today.length + todayBd.length} call${today.length + todayBd.length > 1 ? 's' : ''} or interview${today.length + todayBd.length > 1 ? 's' : ''} today` : 'no calls or interviews today', ready.length ? `${ready.length} ready to introduce` : '', src.length ? `${src.length} role${src.length > 1 ? 's' : ''} need sourcing` : ''].filter(Boolean).join(' · ');
+  const summary = [...(rjN ? [`${rjN} to reject`] : []), today.length + todayBd.length ? `${today.length + todayBd.length} call${today.length + todayBd.length > 1 ? 's' : ''} or interview${today.length + todayBd.length > 1 ? 's' : ''} today` : 'no calls or interviews today', ready.length ? `${ready.length} ready to introduce` : '', src.length ? `${src.length} role${src.length > 1 ? 's' : ''} need sourcing` : ''].filter(Boolean).join(' · ');
   return `<div class="head"><div><h1>${longDate(TODAY)}</h1><div class="sub">${hello} ${summary.charAt(0).toUpperCase() + summary.slice(1)}.</div></div>
     <div class="acts"><button class="btn" data-act="addtask">Add task</button><button class="btn primary big" data-act="addcand">Add candidate</button></div></div>
     <div class="stats"><span><b class="num">${live.length}</b> live processes</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'interview').length}</b> in interviews</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'offer').length}</b> at offer</span>${dueT ? `<button class="tlink" data-act="view" data-v="tasks"><b class="num">${dueT}</b> tasks due → Tasks</button>` : ''}${rem ? `<span><b class="num">${rem}</b> reconnects and check-ins</span>` : ''}</div>
     ${perfCardHTML()}${teamUpdatesHTML()}<div class="td-main">${planHTML(tm)}<section class="glass plan tdc td-ag"><div class="cardh"><h2 title="Calls, phone screens and interviews">Agenda <span class="hcount">(${today.length + todayBd.length})</span></h2></div>
       <div class="ag-sec"><div class="ag-sh">Today</div>${(today.map(agendaRow).join('') + todayBd.map(bdRow).join('')) || '<div class="td-empty">Nothing planned today.</div>'}</div>
       <div class="ag-sec"><div class="ag-sh">Next 7 days <span class="muted">${later.length + bdMeet.filter(d => d.meetOn > TODAY).length}</span></div>${week || '<div class="td-empty">Nothing planned yet.</div>'}</div></section></div>
-    `;
+    ${(() => { const k = kwBoxHTML(), r = rejBoxHTML(); return k && r ? `<div class="tk-duo">${r}${k}</div>` : (k || r) ? `<div class="tk-duo tk-one">${r}${k}</div>` : ''; })()}`;
 }
 
 /* ---------- Pipeline: tree, path, board ---------- */
@@ -6031,7 +6031,7 @@ function tasksHTML() {
     <div class="tbar">${seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']])}${seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']])}
       <span class="tbar-g">${gchip('', 'All')}${gchip('A', 'High priority')}${gchip('B', 'Medium')}${gchip('C', 'Low')}</span>
       <input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div>
-    ${givenHTML()}<div class="tkc">${body}</div>${(() => { const k = kwBoxHTML(), r = rejBoxHTML(); return k && r ? `<div class="tk-duo">${r}${k}</div>` : k + r; })()}`;
+    ${givenHTML()}<div class="tkc">${body}</div>`;
 }
 /* tasks you gave to colleagues: open ones, and the ones they finished this week */
 function givenHTML() { const L = (S.given || []).filter(x => !x.gone && (!x.done || x.done >= addDays(TODAY, -7))); if (!L.length) return ''; const open = L.filter(x => !x.done);
