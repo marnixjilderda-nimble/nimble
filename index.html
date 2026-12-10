@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uGoxM5wE5MSJGnmjnkJOG45YLG/Qiq2XRS5+aaVeiIc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a9HFy8XWGcsa/cTl/EyHplZqABDxksRLbswURG8rjFY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3137,6 +3137,8 @@ main .opp-main .hn-legend{margin-top:12px}
 .mp-lra .btn:not(.primary){background:light-dark(rgba(255,255,255,.9),rgba(30,40,60,.9))!important}
 .mp-lr:hover .mp-lrn,.mp-lr:focus-within .mp-lrn{padding-right:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-grid{display:grid;grid-template-columns:1fr 28px 1fr;gap:8px;align-items:start;margin-top:12px}.cm-box{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent)}.cm-box b{font-size:14px;display:block}.cm-box>span{font-size:12px;color:var(--muted)}.cm-box ul{margin:8px 0 0;padding-left:16px;font-size:13px;display:grid;gap:3px}.cm-box .flag{width:14px;height:10px;margin:0 3px 0 6px;border-radius:2px}.cm-arrow{text-align:center;font-size:20px;color:var(--muted);padding-top:12px}
+.tby{display:flex;gap:2px;padding:2px;margin:8px 0 6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.tby button{flex:1;border:0;background:none;font:inherit;font-size:12px;font-weight:600;color:var(--muted);padding:4px 6px;border-radius:7px;cursor:pointer}.tby button.on{background:var(--card,#fff);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tcl .tn.client .lab .flag{width:15px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}.tn.client.static{cursor:default;padding-left:28px;font-size:12.5px;color:var(--muted)}
 /* ---------- role screen ---------- */
 .modal.rs-modal{width:min(1080px,95vw)!important;padding:0!important;overflow:auto;background:light-dark(rgba(250,251,253,.97),rgba(22,31,48,.97))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:20px!important;border:1px solid light-dark(rgba(20,30,50,.08),rgba(255,255,255,.08))!important;box-shadow:0 30px 90px rgba(10,20,40,.35)!important}
 .rs{display:flex;flex-direction:column}
@@ -3329,7 +3331,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:2c3cf13857*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:92a0d76d1e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5083,10 +5085,26 @@ function treeHTML() {
     hs += rgs.map(rg => xRegion(rg, xr.filter(c => (c.region || 'Other') === rg))).join('') || '<div class="tbox glass"><div class="small muted" style="padding:6px 10px">No roles match.</div></div>';
     hs += `<div class="tbox glass tfoot"><button class="btn quiet" style="justify-content:flex-start;padding-left:2px" data-act="view" data-v="teamroles">Find more roles in the Marketplace</button>${treeLegend()}</div>`; return `<nav class="tree">${hs}</nav>`; }
   let h = `<div class="tbox glass"><div class="tree-title">Pipelines</div>${sw}<div class="tq"><input class="inp" placeholder="Filter roles" id="treeq" value="${esc(TREE_Q)}"><button class="tq-add" data-act="addcountry" title="Add a country">+ Country</button></div>
+    <div class="tby"><button class="${S.settings.treeBy === 'cl' ? '' : 'on'}" data-act="treeby" data-v="ct">By country</button><button class="${S.settings.treeBy === 'cl' ? 'on' : ''}" data-act="treeby" data-v="cl">By client</button></div>
     <button class="tn all ${!SEL.region && !SEL.client && !SEL.role ? 'on' : ''}" data-act="selall"><span class="lab">Everything live</span><span class="cnt">${S.apps.filter(isLive).length}</span></button>`;
   const pins = S.settings.pins.map(id => MR.get(id)).filter(Boolean);
   if (pins.length && !q) h += `<div class="tsec">Pinned</div>${pins.map(r => roleNode(r, true)).join('')}`;
   h += `</div>`;
+  if (S.settings.treeBy === 'cl') { const rOrder = regionsList(), rgIx = rg => { const i = rOrder.indexOf(rg); return i < 0 ? 999 : i; }, lc = n => String(n || '').trim().toLowerCase();
+    const xByC = new Map(); if (mixIn) for (const x of xr) { const k = lc(x.client); if (!xByC.has(k)) xByC.set(k, []); xByC.get(k).push(x); }
+    const ownCl = sortClients([...new Set(roles.map(r => r.clientId))].map(id => MC.get(id)).filter(Boolean));
+    for (const c of ownCl) { const cid = c.id, rs = roles.filter(r => r.clientId === cid), xs = xByC.get(lc(c.name)) || []; xByC.delete(lc(c.name));
+      const rgs = [...new Set([...rs.map(r => r.region || 'Other'), ...xs.map(x => x.region || 'Other')])].sort((a, b) => rgIx(a) - rgIx(b) || a.localeCompare(b)), here = SEL.client === cid || rs.some(r => r.id === SEL.role), key = 'clc:' + cid, open = q ? true : !isCollapsed(key, here || rs.length <= 6);
+      h += `<div class="tbox glass country tcl ${here ? 'here' : ''}"><button class="tn region ${SEL.client === cid && !SEL.region && !SEL.role ? 'on' : ''} ${clientOn(c) ? '' : 'paused'}" data-act="selclient" data-key="${esc(key)}" data-c="${cid}" data-rg="" data-ctx="client" data-id="${cid}">${car(open)}<span class="lab">${esc(c.name)}</span>${c.moving ? ` <span class="tn-who mv">→ ${esc(initials(nameOf(c.moving.to)))}</span>` : whoChip(clientOwnerId(c), 'Client manager', 'cl')}${c.priority === 'A' ? gradeTag('A') : c.priority === 'C' ? gradeTag('C') : ''}<span class="cnt">${liveCount(r => r && r.clientId === cid)}</span></button>`;
+      if (open) { h += `<div class="tkids">`; for (const rg of rgs) { const rr = sortRoles(rs.filter(r => (r.region || 'Other') === rg)), xx = xs.filter(x => (x.region || 'Other') === rg), k2 = 'clr:' + cid + '/' + rg, o2 = q ? true : !isCollapsed(k2, true);
+          h += `<button class="tn client ${SEL.client === cid && SEL.region === rg && !SEL.role ? 'on' : ''}" data-act="selclient" data-key="${esc(k2)}" data-c="${cid}" data-rg="${esc(rg)}" data-sub="">${car(o2)}<span class="lab">${flagHTML(rg)}${esc(rg)}</span><span class="cnt">${liveCount(r => r && r.clientId === cid && (r.region || 'Other') === rg)}</span></button>`;
+          if (o2) h += `<div class="tkids roles">${rr.map(r => roleNode(r, false, rg + '//' + cid)).join('')}${xx.map(xNode).join('')}</div>`; }
+        if (!q) h += `<button class="tn add" style="padding-left:28px" data-act="addrole" data-c="${cid}">+ Add role</button>`; h += `</div>`; }
+      h += `</div>`; }
+    for (const [k, xs] of [...xByC.entries()].sort((a, b) => a[0].localeCompare(b[0]))) { const cn = xs[0].client, key = 'xclc:' + k, open = q ? true : !isCollapsed(key, true), so = xs[0].salesId, rgs = [...new Set(xs.map(x => x.region || 'Other'))].sort((a, b) => rgIx(a) - rgIx(b));
+      h += `<div class="tbox glass country xcountry tcl"><button class="tn region" data-act="togglekey" data-key="${esc(key)}">${car(open)}<span class="lab">${esc(cn)}</span>${whoChip(so, 'Client manager', 'cl')}<span class="cnt">${xs.reduce((n, c) => n + c.apps.filter(a => a.o === 'active').length, 0)}</span></button>${open ? `<div class="tkids">${rgs.map(rg => `<div class="tn client static"><span class="lab">${flagHTML(rg)}${esc(rg)}</span></div><div class="tkids roles">${xs.filter(x => (x.region || 'Other') === rg).map(xNode).join('')}</div>`).join('')}</div>` : ''}</div>`; }
+    if (!ownCl.length && !xByC.size) h += '<div class="tbox glass"><div class="small muted" style="padding:6px 10px">No roles match.</div></div>';
+  } else
   for (const rg of regionsList().filter(rg => roles.some(r => (r.region || 'Other') === rg) || ((S.settings.recMarkets || []).includes(rg) && !S.roles.some(r => (r.region || 'Other') === rg) && (!q || rg.toLowerCase().includes(q))))) {
     const inRg = roles.filter(r => (r.region || 'Other') === rg);
     if (!inRg.length) { h += `<div class="tbox glass country ${SEL.region === rg ? 'here' : ''}"><button class="tn region ${SEL.region === rg ? 'on' : ''}" data-act="selregion" data-rg="${esc(rg)}" data-ctx="region" data-id="${esc(rg)}">${car(true)}<span class="lab">${flagHTML(rg)}${esc(rg)}</span><span class="cnt">0</span></button><div class="tkids"><div class="small muted" style="padding:2px 10px 4px 28px">No roles yet.</div><button class="tn add" style="padding-left:28px" data-act="addroleregion" data-rg="${esc(rg)}">+ Add client and role</button><button class="tn add muted" style="padding-left:28px" data-act="rmrecmarket" data-rg="${esc(rg)}">Remove ${esc(rg)}</button></div></div>`; continue; }
@@ -5117,7 +5135,7 @@ function treeHTML() {
     }
     h += `</div>`;
   }
-  if (mixIn) { const ownRg = new Set(roles.map(r => r.region || 'Other')); for (const rg of [...new Set(xr.map(c => c.region || 'Other'))].filter(x => !ownRg.has(x)).sort()) h += xRegion(rg, xr.filter(c => (c.region || 'Other') === rg)); }
+  if (mixIn && S.settings.treeBy !== 'cl') { const ownRg = new Set(roles.map(r => r.region || 'Other')); for (const rg of [...new Set(xr.map(c => c.region || 'Other'))].filter(x => !ownRg.has(x)).sort()) h += xRegion(rg, xr.filter(c => (c.region || 'Other') === rg)); }
   if (false && xr.length) { const mgd = xr.filter(c => c.mgrId === myUid()), hlp = xr.filter(c => c.mgrId !== myUid()); const node = c => `<button class="tn role xrole ${SEL.xrole === c.owner + '|' + c.roleId ? 'on' : ''}" data-act="selxrole" data-k="${esc(c.owner + '|' + c.roleId)}"><span class="bul"></span><span class="lab xlab"><span class="xt">${esc(c.client)} ${esc(c.title)}</span><span class="tn-who x" title="${esc(c.ownerName)}'s role">${esc(initials(c.ownerName))}</span></span><span class="cnt">${c.apps.filter(a => a.o === 'active').length}</span></button>`;
     h += `<div class="tbox glass xbox"><div class="xhead">${ICON.team || ''}<span>Colleagues' roles</span><span class="xn">${xr.length}</span></div><div class="xsub">Roles your team shared with you</div>${mgd.length ? `<div class="xgrp">You manage</div>${mgd.map(node).join('')}` : ''}${hlp.length ? `<div class="xgrp">You source for</div>${hlp.map(node).join('')}` : ''}</div>`; }
   const pausedN = S.roles.filter(r => !rOn(r)).length;
@@ -10319,6 +10337,7 @@ const ACT = {
   selsub: el => { const k = 'sub:' + el.dataset.rg + '/' + el.dataset.sub; const wasSel = SEL.sub === el.dataset.sub && !SEL.client && !SEL.role; SEL = { region: el.dataset.rg, sub: el.dataset.sub, client: null, role: null }; if (wasSel) S.settings.collapsed[k] = !isCollapsed(k, true); save(); render(); },
   selclient: el => { const k = el.dataset.key; const wasSel = SEL.client === el.dataset.c && !SEL.role; SEL = { region: el.dataset.rg, sub: el.dataset.sub || null, client: el.dataset.c, role: null }; if (wasSel) S.settings.collapsed[k] = !isCollapsed(k, true); else if (k) S.settings.collapsed[k] = false; save(); render(); },
   selrole: el => goRole(el.dataset.r),
+  treeby: el => { S.settings.treeBy = el.dataset.v === 'cl' ? 'cl' : ''; save(); render(); },
   crumb: el => { CRUMB = CRUMB === el.dataset.level ? null : el.dataset.level; render(); },
   pickregion: el => { SEL = { region: el.dataset.rg, sub: null, client: null, role: null }; VIEW = 'pipeline'; JUMP = null; CRUMB = el.dataset.go ? null : 'client'; save(); render(); },
   picksub: el => { SEL = { ...SEL, sub: el.dataset.sub || null, client: null, role: null }; CRUMB = 'client'; save(); render(); },
