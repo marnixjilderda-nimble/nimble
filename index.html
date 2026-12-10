@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bSA5T2uraFz1iTOJPeysPpkou01RU1B4LHQnYCsNoOQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vk5AwY30mAwyXgqiQxl0D52zaby+++AyRCHbEk2WrYc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4641,7 +4641,7 @@ async function cvPhoto(f, buf) { const n = f.name || '', small = (src, w, h) => 
 async function cvFile(f, pid) {
   const p = MP.get(pid); if (!p || !f) return; toast('Reading the CV…');
   const buf = await f.arrayBuffer(); let text = ''; try { text = await cvTextOf(f, buf); } catch (e) { console.error(e); }
-  try { await kvSet('cv:' + p.id, { name: f.name, type: f.type || cvMime(f.name), data: buf }); } catch (e) { toast('Could not store the CV file in this browser'); return; }
+  try { await (cvTeamPut(p.id, { name: f.name, type: f.type || cvMime(f.name), data: buf }), kvSet('cv:' + p.id, { name: f.name, type: f.type || cvMime(f.name), data: buf })); } catch (e) { toast('Could not store the CV file in this browser'); return; }
   snapshot(); if (p.cv) { p.tags = []; p.autoTags = []; p.tagNo = []; p.cvExp = []; p.specs = []; p.skillsFound = []; p.certs = []; delete p.dob; p.sectorSet = false; p.sector = ''; }
   p.cv = { name: f.name, type: f.type || cvMime(f.name), size: f.size, addedOn: TODAY, text: (text || '').slice(0, 15000) };
   const was = { email: p.email || '', phone: p.phone || '', linkedin: p.linkedin || '', title: p.title || '', employer: p.employer || '', location: p.location || '' };
@@ -4679,7 +4679,7 @@ function pipePhases(cols, html) { const out = []; let cur = null;
   cols.forEach((c, i) => { const ph = PIPE_PH[c.kind] || (cur ? cur.ph : 'Sourcing'); if (!cur || cur.ph !== ph) out.push(cur = { ph, h: [], full: 0 }); cur.h.push(html[i]); if (!/class="col slim/.test(html[i])) cur.full++; });
   return out.map(g => `<div class="phg" style="flex:${g.full || 0} 1 ${g.full ? 0 : 'auto'}"><div class="phg-h"><span class="phn">${g.ph}</span></div><div class="phg-c">${g.h.join('')}</div></div>`).join(''); }
 function cvvKeep() { if (!CVV_NODE || !MODAL || MODAL.kind !== 'cvview' || MODAL.busy) return; const b = document.getElementById('cvv-doc'); if (b && CVV_NODE.parentNode !== b) b.appendChild(CVV_NODE); }
-async function cvView(pid) { const p = MP.get(pid); if (!p) return; let f = null; try { f = await kvGet('cv:' + pid); } catch (e) { }
+async function cvView(pid) { const p = MP.get(pid); if (!p) return; let f = null; try { f = await cvGet(pid); } catch (e) { }
   CVV_NODE = document.createElement('div'); CVV_NODE.className = 'cvv-pages'; MODAL = { kind: 'cvview', p: pid, has: !!f, name: (f && f.name) || (p.cv || {}).name || 'CV', type: (f && f.type) || (p.cv || {}).type || '', busy: !!f }; render();
   if (!f) return; const node = CVV_NODE, box = () => (CVV_NODE === node ? node : null);
   try { if (/pdf/.test(f.type) || /\.pdf$/i.test(f.name || '')) { const pdfjs = await loadPdfJs(), doc = await pdfjs.getDocument({ data: f.data.slice(0), isEvalSupported: false }).promise; MODAL.busy = false; render();
@@ -4689,22 +4689,22 @@ async function cvView(pid) { const p = MP.get(pid); if (!p) return; let f = null
       if (!ok && MODAL && MODAL.kind === 'cvview') { CVV_NODE = null; MODAL.docx = false; MODAL.text = await docxText(f.data.slice(0)); MODAL.busy = false; render(); toast('Showing the CV as text: the Word layout could not be drawn'); } }
     else { const t = new TextDecoder().decode(new Uint8Array(f.data)); MODAL.text = t; MODAL.busy = false; render(); } }
   catch (e) { CVV_NODE = null; MODAL.busy = false; MODAL.text = (p.cv || {}).text || ''; render(); toast('Showing the CV as text: the file could not be drawn'); } }
-async function cvDownload(pid) { const p = MP.get(pid); try { const f = await kvGet('cv:' + pid); if (!f) { toast('The CV file is not in this browser, only its text'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type })), l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.pdf'); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { toast('Could not download the CV'); } }
+async function cvDownload(pid) { const p = MP.get(pid); try { const f = await cvGet(pid); if (!f) { toast('The CV file is not in this browser, only its text'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type })), l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.pdf'); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { toast('Could not download the CV'); } }
 function cvViewHTML(m) { const p = MP.get(m.p) || {}, txt = m.text != null ? m.text : (!m.has ? (p.cv || {}).text || '' : null);
   return `<div class="cvv-h"><div><h3 style="margin:0">${esc(p.name || 'CV')}</h3><div class="small muted">${esc(m.name)}${p.cv && p.cv.addedOn ? ' · added ' + esc(fmtDate(p.cv.addedOn)) : ''}</div></div>
     <div class="acts">${m.has ? `<button class="btn sm" data-act="cvdl" data-p="${m.p}">Download</button><button class="btn sm quiet" data-act="cvtab" data-p="${m.p}">Open in new tab</button>` : ''}<button class="btn sm quiet" data-act="cvpick" data-p="${m.p}">Replace with a new CV</button><button class="btn sm quiet danger" data-act="cvdelv" data-p="${m.p}">Remove</button><button class="btn sm primary" data-act="modalclose">Close</button></div></div>
-    ${m.has ? '' : '<div class="cvv-note small">The CV file itself isn\'t in this browser (it was added on another computer, or before Nimble kept files). Here is the text Nimble read from it. Replace it to have the file here too.</div>'}
+    ${m.has ? '' : '<div class="cvv-note small">The original file isn\'t in the team folder yet. Nimble puts it there automatically as soon as the person who added it opens Nimble; then you see the real PDF or Word file here. Until then, this is the text Nimble read from it.</div>'}
     <div class="cvv-doc" id="cvv-doc">${m.busy ? '<div class="cvv-load small muted">Opening the CV…</div>' : txt != null ? `<div class="cvv-text">${esc(txt || 'No text found in this CV.').replace(/\n/g, '<br>')}</div>` : ''}</div>`; }
 /* open the CV exactly as it is: a PDF in the browser's own PDF viewer in a new tab, a Word file in Word. Only without the file here does Nimble show the text it read */
 function cvOrig(pid) { const p = MP.get(pid);
-  kvGet('cv:' + pid).then(f => { if (!f) { cvView(pid); return; }
+  cvGet(pid).then(f => { if (!f) { cvView(pid); return; }
     const isPdf = /pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name || ''), url = URL.createObjectURL(new Blob([f.data], { type: isPdf ? 'application/pdf' : (f.type || cvMime(f.name || '')) }));
     if (isPdf) { if (CVPDF_URL) URL.revokeObjectURL(CVPDF_URL); CVPDF_URL = url; MODAL = { kind: 'cvpdf', p: pid, name: f.name || 'CV.pdf', url }; render(); return; }
     const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 120000);
     if (!S.settings.wordTip) { S.settings.wordTip = 1; save(); toast('Opening in Word. To skip this step from now on: in Chrome, click the arrow next to the download and choose "Always open files of this type".', true); } }).catch(() => toast('Could not open the CV')); }
 let CVPDF_URL = null;
 function cvPdfHTML(m) { return `<div class="cvp-h"><b>${esc((MP.get(m.p) || {}).name || 'CV')}</b><span class="small muted">${esc(m.name)}</span><span style="flex:1"></span><button class="btn sm quiet" data-act="cvpick" data-p="${m.p}">Replace</button><button class="btn sm primary" data-act="modalclose">Close</button></div><iframe class="cvp-f" src="${m.url}#navpanes=0&view=FitH" title="CV"></iframe>`; }
-async function cvOpen(pid) { const p = MP.get(pid); try { const f = await kvGet('cv:' + pid); if (!f) { toast('The CV file is not in this browser (only its text). Upload it again to attach it.'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type }));
+async function cvOpen(pid) { const p = MP.get(pid); try { const f = await cvGet(pid); if (!f) { toast('The CV file is not in this browser (only its text). Upload it again to attach it.'); return; } const url = URL.createObjectURL(new Blob([f.data], { type: f.type }));
   if (/pdf/.test(f.type)) window.open(url, '_blank'); else { const l = document.createElement('a'); l.href = url; l.download = f.name || ((p ? p.name : 'CV') + '.docx'); document.body.appendChild(l); l.click(); l.remove(); } setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (e) { toast('Could not open the CV'); } }
 /* key points: max 6 one-line bullets from profile, CV, transcript and notes */
 function cleanTranscript(t) { return String(t || '').split(/\r?\n/).map(l => l.replace(/^\s*\[?\d{1,2}:\d{2}(:\d{2})?(\.\d+)?\]?\s*/, '').replace(/^\s*[A-Z][\w'’-]+(?:\s+[A-Z][\w'’-]+){0,3}\s*[:：]\s*/, '').trim()).filter(l => l && !/^\d{1,2}:\d{2}/.test(l) && !(l.split(/\s+/).length <= 4 && !/[.!?,]/.test(l) && /^[A-Z]/.test(l))).join('\n'); }
@@ -7031,7 +7031,17 @@ function teamDiag() { try { return { role: S.settings.teamRole || '', folder: TE
 function mySnapshot() { const d = JSON.parse(JSON.stringify(S)); d.settings.wallImage = null; const w = fileWhere(); return { kind: 'pipetree-team', member: S.settings.userName || 'Me', userId: S.settings.userId, publishedAt: new Date().toISOString(), v: APP_V, sharedSeen: (TEAM.shared && TEAM.shared.at) || '', sharedRoles: ((TEAM.shared && TEAM.shared.roles) || []).length, web: !!WEB, openedFrom: WEB ? 'the web link' : [w.nice, w.path ? w.path.split('/').pop() : ''].filter(Boolean).join(' › '), openedCopy: !!w.copy || !w.inOneDrive, diag: teamDiag(), data: d }; }
 let teamTimer = null, teamBusy = false;
 function scheduleTeam() { if (TEAM.state !== 'on') return; clearTimeout(teamTimer); teamTimer = setTimeout(() => syncTeam(false), 250); }
-async function syncTeam(readAll) {
+/* CV files live in the team folder too (cvs/), so everyone in the team sees the original PDF or Word file, with its layout, on any computer */
+async function cvDir(create) { if (TEAM.state !== 'on' || !TEAM.handle) return null; try { return await TEAM.handle.getDirectoryHandle('cvs', { create: !!create }); } catch (e) { return null; } }
+async function cvTeamPut(pid, rec) { try { if (!rec || !rec.data) return; const d = await cvDir(true); if (!d) return; const w1 = await (await d.getFileHandle(pid + '.bin', { create: true })).createWritable(); await w1.write(new Blob([rec.data])); await w1.close();
+  const w2 = await (await d.getFileHandle(pid + '.json', { create: true })).createWritable(); await w2.write(JSON.stringify({ name: rec.name || 'CV', type: rec.type || '' })); await w2.close(); } catch (e) { } }
+async function cvTeamGet(pid) { try { const d = await cvDir(false); if (!d) return null; const meta = JSON.parse(await (await (await d.getFileHandle(pid + '.json')).getFile()).text()); const data = await (await (await d.getFileHandle(pid + '.bin')).getFile()).arrayBuffer(); return { name: meta.name, type: meta.type, data }; } catch (e) { return null; } }
+async function cvTeamDel(pid) { try { const d = await cvDir(false); if (!d) return; await d.removeEntry(pid + '.bin').catch(() => { }); await d.removeEntry(pid + '.json').catch(() => { }); } catch (e) { } }
+async function cvGet(pid) { let f = null; try { f = await kvGet('cv:' + pid); } catch (e) { } if (f && f.data) return f; const t = await cvTeamGet(pid); if (t) { kvSet('cv:' + pid, t).catch(() => { }); return t; } return f; }
+let CV_BACKFILL = false;
+async function cvBackfill() { if (CV_BACKFILL || TEAM.state !== 'on') return; CV_BACKFILL = true; const d = await cvDir(true); if (!d) return; let n = 0;
+  for (const p of S.people || []) { if (!p.cv || n >= 300) continue; try { await d.getFileHandle(p.id + '.bin'); continue; } catch (e) { } let f = null; try { f = await kvGet('cv:' + p.id); } catch (e) { } if (f && f.data) { await cvTeamPut(p.id, f); n++; } } }
+async function syncTeam(readAll) { if (!CV_BACKFILL) setTimeout(() => { cvBackfill().catch(() => { }); }, 20000);
   if (!TEAM.handle || TEAM.state !== 'on' || !S || teamBusy || VIEWAS) return; teamBusy = true; const sig0 = teamViewSig(), notes0 = new Set((S.inNotes || []).map(x => x.id));
   try {
     const dir = TEAM.handle, folder = [], peerIn = []; TEAM.dirs = [];
@@ -7267,7 +7277,7 @@ async function clientHandover(c, to, rows) { const me = myUid(), myName = S.sett
   const rel = S.tasks.filter(t => (t.appId && aids.has(t.appId)) || t.clientId === c.id || (t.roleId && rids.has(t.roleId)));
   const stay = rel.filter(t => !t.done && t.appId && !CLIENT_SIDE_RX.test(t.text || '') && candOwnerId(appById(t.appId) || {}) === me), stayS = new Set(stay.map(t => t.id)), go = rel.filter(t => !stayS.has(t.id));
   const cvs = {}; let size = 0;
-  for (const p of people) { try { const f = await kvGet('cv:' + p.id); if (!f || !f.data) continue; const buf = f.data instanceof Blob ? await f.data.arrayBuffer() : f.data, b = ab2b64(buf); if (size + b.length > 6e6) continue; cvs[p.id] = { name: f.name, type: f.type, b64: b }; size += b.length; } catch (e) { } }
+  for (const p of people) { try { const f = await cvGet(p.id); if (!f || !f.data) continue; const buf = f.data instanceof Blob ? await f.data.arrayBuffer() : f.data, b = ab2b64(buf); if (size + b.length > 6e6) continue; cvs[p.id] = { name: f.name, type: f.type, b64: b }; size += b.length; } catch (e) { } }
   const id = uid('sh'); S.shareOut = S.shareOut || [];
   S.shareOut.push({ id, type: 'op', op: 'handover', owner: to, by: myName, byId: me, at: new Date().toISOString(), client: c.name, roleId: '', pkg: { client: cc, roles: rr, apps: aa, people: clone(people), tasks: go.map(clone), cvs } });
   c.moving = { to, id, on: TODAY, stay: stay.map(t => t.id), go: go.map(t => t.id), keep: roles.filter(r => (rows[r.id] || {}).keep).map(r => r.id) };
@@ -7281,7 +7291,7 @@ function handoverIn(it) { const P = it.pkg; if (!P || !P.client) return; safetyC
   let nr = 0, na = 0; for (const r of P.roles || []) { if (S.roles.some(x => x.id === r.id)) continue; const x = { ...r, clientId: c.id }; if (x.mgrId === me) delete x.mgrId; if (x.openTo) { x.openTo = x.openTo.filter(y => y !== me); if (!x.openTo.length) delete x.openTo; } x.order = S.roles.length; S.roles.push(x); if (rOn(x)) nr++; }
   for (const a of P.apps || []) { if (S.apps.some(x => x.id === a.id)) continue; const x = { ...a, personId: pmap[a.personId] || a.personId }; if (x.cOwnerId === me) { delete x.cOwnerId; delete x.cOwnerName; } S.apps.push(x); if (x.outcome === 'active') na++; }
   for (const t of P.tasks || []) { if (S.tasks.some(x => x.id === t.id)) continue; const x = { ...t }; if (x.clientId) x.clientId = c.id; S.tasks.push(x); }
-  for (const [pid, f] of Object.entries(P.cvs || {})) { const id = pmap[pid] || pid; kvGet('cv:' + id).then(x => { if (!x) return kvSet('cv:' + id, { name: f.name, type: f.type, data: b642ab(f.b64) }); }).catch(() => { }); }
+  for (const [pid, f] of Object.entries(P.cvs || {})) { const id = pmap[pid] || pid; cvGet(id).then(x => { if (!x) return kvSet('cv:' + id, { name: f.name, type: f.type, data: b642ab(f.b64) }); }).catch(() => { }); }
   reindex(); S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mandate', appId: '', roleId: '', home: me, cand: '', role: '', client: c.name, text: `${it.by} appointed you client manager of ${c.name}: ${nr} role${nr === 1 ? '' : 's'} and ${na} candidate${na === 1 ? '' : 's'} are now in your Nimble`, got: TODAY });
   AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `${c.name} is now yours, from ${firstName(it.by)}`; }
 /* the sending side: once it has arrived, the client leaves this Nimble */
@@ -10370,8 +10380,8 @@ const ACT = {
   cvview: el => cvView(el.dataset.p),
   cvdl: el => cvDownload(el.dataset.p),
   cvtab: el => cvOpen(el.dataset.p),
-  cvdelv: el => { const p = MP.get(el.dataset.p); if (!p) return; confirmBox(`Remove ${firstName(p.name)}'s CV?`, 'The file and the text Nimble read from it go. You can undo straight after.', 'Remove', () => { snapshot(); delete p.cv; p._ts = ''; kvSet('cv:' + p.id, null).catch(() => { }); MODAL = null; commit(); setTimeout(() => toast('CV removed', true)); }, true); },
-  cvdel: el => { const p = MP.get(el.dataset.p); if (!p) return; snapshot(); delete p.cv; p._ts = ''; kvSet('cv:' + p.id, null).catch(() => { }); commit(); toast('CV removed', true); },
+  cvdelv: el => { const p = MP.get(el.dataset.p); if (!p) return; confirmBox(`Remove ${firstName(p.name)}'s CV?`, 'The file and the text Nimble read from it go. You can undo straight after.', 'Remove', () => { snapshot(); delete p.cv; p._ts = ''; (cvTeamDel(p.id), kvSet('cv:' + p.id, null).catch(() => { })); MODAL = null; commit(); setTimeout(() => toast('CV removed', true)); }, true); },
+  cvdel: el => { const p = MP.get(el.dataset.p); if (!p) return; snapshot(); delete p.cv; p._ts = ''; (cvTeamDel(p.id), kvSet('cv:' + p.id, null).catch(() => { })); commit(); toast('CV removed', true); },
   setsector: el => { const p = MP.get(el.dataset.p); if (!p) return; p.sector = el.value; p.sectorSet = !!el.value; commit(); },
   kpgen: el => { const p = MP.get(el.dataset.p); if (!p) return; snapshot(); const ka = appById(el.dataset.a); p.kp = kpMake(p, ka).join('\n'); p.kpRole = ka ? ka.roleId : ''; commit(); toast(p.kp ? 'Key points made. Edit them if needed.' : 'Not enough to go on yet. Add a CV, LinkedIn PDF or notes first.', true); },
   introopen: el => { CTX = null; const a = el.dataset.a && appById(el.dataset.a), cid = el.dataset.c || (a && roleOf(a) ? roleOf(a).clientId : SEL.client || (SEL.role && MR.get(SEL.role) ? MR.get(SEL.role).clientId : '')); if (!cid) { toast('Pick a client or role first'); return; }
@@ -10406,14 +10416,14 @@ const ACT = {
     m.made = true; save(); render(); toast(`Outlook opens a new email${to ? ' to ' + tos.map(t => firstName(t.name)).join(', ') : ''}. ${inBody ? 'The message is in it; for the formatted version, select all and paste (Ctrl+V).' : 'Click in the message and paste (Ctrl+V): it is copied with formatting.'}${hasCv ? ' Drag the downloaded CV' + (sel.length > 1 ? 's' : '') + ' in from your Downloads.' : ''}`); },
   claudekey: el => { const v = (el.value || '').trim(); if (!v || /^•+$/.test(v)) return; try { localStorage.setItem('nimble.claudeKey', v); } catch (e) { toast('Could not save the key in this browser'); return; } render(); toast('Claude key saved in this browser', true); },
   claudekeydel: () => { try { localStorage.removeItem('nimble.claudeKey'); } catch (e) { } render(); toast('Claude key removed', true); },
-  introcvs: async () => { introRead(); const sel = introPool(MODAL.c, MODAL.r).filter(a => MODAL.sel.includes(a.id)); let n = 0; for (const a of sel) { const p = personOf(a), f = await kvGet('cv:' + p.id).catch(() => null); if (!f || !f.data || !f.data.byteLength) continue; const ext = (f.name.match(/\.\w+$/) || ['.pdf'])[0]; const u = URL.createObjectURL(new Blob([f.data], { type: f.type || 'application/pdf' })), l = document.createElement('a'); l.href = u; l.download = asciiName(`${p.name} - CV${ext}`); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); n++; await new Promise(r => setTimeout(r, 400)); } toast(n ? `${n} CV${n > 1 ? 's' : ''} downloaded` : 'No CV files in this browser: upload them again'); },
+  introcvs: async () => { introRead(); const sel = introPool(MODAL.c, MODAL.r).filter(a => MODAL.sel.includes(a.id)); let n = 0; for (const a of sel) { const p = personOf(a), f = await cvGet(p.id).catch(() => null); if (!f || !f.data || !f.data.byteLength) continue; const ext = (f.name.match(/\.\w+$/) || ['.pdf'])[0]; const u = URL.createObjectURL(new Blob([f.data], { type: f.type || 'application/pdf' })), l = document.createElement('a'); l.href = u; l.download = asciiName(`${p.name} - CV${ext}`); document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); n++; await new Promise(r => setTimeout(r, 400)); } toast(n ? `${n} CV${n > 1 ? 's' : ''} downloaded` : 'No CV files in this browser: upload them again'); },
   introrebuild: () => { introRead(); MODAL.edited = false; MODAL.body = null; MODAL.subj = null; render(); },
   introcopy: () => { introRead(); introRecips(MODAL, true); const tx = introText(MODAL); copyText(MODAL.body ?? tx.body); toast('Message copied'); },
   introeml: async () => { introRead(); const m = MODAL, c = MC.get(m.c), cts = clientContacts(c), v = id => ((document.getElementById(id) || {}).value || '').trim();
     const tos = introRecips(m, true);
     const sel = introPool(m.c, m.r).filter(a => m.sel.includes(a.id)); if (!sel.length) { toast('Tick at least one candidate'); return; }
     const tx = introText(m), body = m.body ?? tx.body, subj = m.subj ?? tx.subj, files = [], missing = [];
-    for (const a of sel) { const p = personOf(a); if (!p.cv) { missing.push(firstName(p.name)); continue; } const f = await kvGet('cv:' + p.id).catch(() => null); if (!f || !f.data || !(f.data.byteLength > 100)) { missing.push(firstName(p.name)); continue; } const ext = (f.name.match(/\.\w+$/) || ['.pdf'])[0]; files.push({ name: `${p.name} - CV${ext}`, type: f.type || cvMime(f.name), data: f.data }); }
+    for (const a of sel) { const p = personOf(a); if (!p.cv) { missing.push(firstName(p.name)); continue; } const f = await cvGet(p.id).catch(() => null); if (!f || !f.data || !(f.data.byteLength > 100)) { missing.push(firstName(p.name)); continue; } const ext = (f.name.match(/\.\w+$/) || ['.pdf'])[0]; files.push({ name: `${p.name} - CV${ext}`, type: f.type || cvMime(f.name), data: f.data }); }
     const eml = buildEml({ to: tos.map(to => to.email ? `${mimeWord(to.name)} <${to.email}>` : mimeWord(to.name)).join(', '), subject: subj, text: body, html: textToHtml(body), files });
     downloadFile(`Introduction ${c.name} ${TODAY}.eml`, eml, 'message/rfc822'); m.made = true; save(); render();
     toast(`Email created${files.length ? ' with ' + files.length + ' CV' + (files.length > 1 ? 's' : '') : ''}. Open the downloaded file: it opens in Outlook as a draft.${missing.length ? ' No CV for ' + missing.join(', ') + '.' : ''}`); },
