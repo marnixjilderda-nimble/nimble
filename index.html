@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oqkR8NCTYm6LQI16q8UvBNqiI4tl0nTE1uki49Lub34=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8YKVDkGlyQOPRdcFn8iBtTDVdJX/K87Jp4wNutfEohw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3144,15 +3144,17 @@ main .opp-main .hn-legend{margin-top:12px}
 .ta-hs{display:grid;gap:4px;margin:10px 0}.ta-h{display:flex;gap:10px;align-items:baseline;font-size:13px}.ta-h span{color:var(--muted);font-size:12.5px}.ta-h .flag,.ta-row .flag{width:14px;height:10px;border-radius:2px;margin-left:3px}
 .ta-a{display:flex;gap:6px;justify-content:flex-end}
 .ta-grid{display:grid;gap:2px;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--panel) 80%,transparent)}.ta-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:10px;padding:9px 14px;font-size:13px;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}.ta-row span{color:var(--muted)}
-.cl-list{display:grid;gap:8px}
-.cl-row{border-radius:14px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}.cl-row.off{opacity:.65}
-.cl-h{display:flex;align-items:center;gap:10px;padding:10px 14px}
-.cl-tg{border:0;background:none;cursor:pointer;color:var(--muted);font-size:12px;width:18px}
-.cl-n{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.cl-n b{font-size:15px;font-weight:700}.cl-n:hover b{text-decoration:underline}
-.cl-m{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--muted);margin-left:auto;margin-right:10px;flex-wrap:wrap}.cl-m .flag{width:15px;height:11px;border-radius:2px;margin-right:-8px}.cl-m .flag:last-of-type{margin-right:0}
-.cl-roles{display:grid;gap:6px;padding:0 14px 12px 42px}
-.cl-r{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:8px 12px;border-radius:10px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.05));font-size:13px}.cl-r:hover{background:light-dark(#fff,rgba(255,255,255,.09))}
-.cl-r span{color:var(--muted);font-size:12px}.cl-r .flag{width:14px;height:10px;border-radius:2px;margin-right:4px}.cl-rn b{color:var(--ink);font-weight:700}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;align-items:start}
+.cl-card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}.cl-card.off{opacity:.6}
+.cl-ch{display:flex;align-items:center;gap:8px}.cl-fl{margin-left:auto;display:flex;gap:4px}.cl-fl .flag{width:16px;height:12px;border-radius:2px}
+.cl-n{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-width:0}.cl-n b{font-size:16px;font-weight:700}.cl-n:hover b{text-decoration:underline}
+.cl-meta{font-size:12.5px;color:var(--muted);margin-top:-4px}
+.cl-roles{display:grid;gap:5px}
+.cl-r{all:unset;cursor:pointer;display:grid;gap:1px;padding:7px 10px;border-radius:10px;background:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.05))}.cl-r:hover{background:light-dark(#fff,rgba(255,255,255,.09))}
+.cl-rt{display:flex;align-items:center;gap:6px;min-width:0}.cl-rt b{font-size:13px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cl-rt .flag{width:14px;height:10px;border-radius:2px;flex:none}
+.cl-rn{font-size:12px;color:var(--muted)}.cl-rn b{color:var(--ink);font-weight:700}
+.cl-none{font-size:12.5px;color:var(--muted);padding:4px 0}.cl-more{justify-self:start;font-size:12.5px}
+.cl-ft{display:flex;justify-content:flex-end;margin-top:auto;padding-top:2px}
 .clc .clc-nav{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 14px}.clc-nav button{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--panel) 70%,transparent);border-radius:99px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:650;cursor:pointer;color:var(--ink)}.clc-nav button.on{background:var(--ink);color:light-dark(#fff,#111);border-color:var(--ink)}.clc-nav .clc-back{border-style:dashed}
 .clc-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .clc-ct{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}.clc-ct:last-of-type{border-bottom:0}.clc-ct.off{opacity:.6}
@@ -3370,7 +3372,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:e6d0e0c181*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:09a6891d7c*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8575,13 +8577,14 @@ const dealFee = a => +(a.fee ?? (roleOf(a) || {}).fee ?? 0) || 0;
 function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => teamCoNorm(n || '');
   const rows = sortClients(S.clients).sort((a, b) => (clientOn(a) ? 0 : 1) - (clientOn(b) ? 0 : 1)).map(c => {
     const cards = tc.filter(x => rOnCard(x) && lc(x.client) === lc(c.name)), cts = [...new Set(cards.map(x => x.region || 'Other'))], open = (S.settings.clOpen || []).includes(c.id), live = cards.reduce((n, x) => n + x.cnt.pre + x.cnt.client + x.cnt.iv + x.cnt.offer, 0);
-    return `<section class="cl-row ${clientOn(c) ? '' : 'off'}" data-ctx="client" data-id="${c.id}"><div class="cl-h"><button class="cl-tg" data-act="cltog" data-c="${c.id}" aria-label="${open ? 'Fold' : 'Unfold'}">${open ? '▾' : '▸'}</button>
-      <button class="cl-n" data-act="clcard" data-c="${c.id}"><b>${esc(c.name)}</b>${gradeTag(c.priority || 'B')}${clientOn(c) ? '' : '<span class="tag">inactive</span>'}</button>
-      <span class="cl-m">${cts.map(r => flagHTML(r)).join('')}<span>${cards.length} active role${cards.length === 1 ? '' : 's'}</span><span>${live} live</span><span>Client manager ${esc(clientOwnerId(c) === me ? 'you' : firstName(nameOf(clientOwnerId(c))))}</span></span>
-      <button class="btn sm primary" data-act="clcard" data-c="${c.id}">Open client card</button></div>
-      ${open ? `<div class="cl-roles">${cards.length ? cards.map(x => `<button class="cl-r" data-act="${x.owner === me ? 'selrole' : 'mkview'}" ${x.owner === me ? `data-r="${esc(x.roleId)}" data-go="1"` : `data-k="${esc(x.owner + '|' + x.roleId)}"`}><b>${esc(x.title)}</b><span>${x.region ? flagHTML(x.region) + esc(x.region) : ''} · ${esc(x.priority || 'B')} · RM ${esc(x.mgrId === me ? 'you' : firstName(x.mgrName || x.ownerName || ''))}</span><span class="cl-rn">${[[x.cnt.pre, 'sourcing'], [x.cnt.client, 'client'], [x.cnt.iv, 'interview'], [x.cnt.offer, 'offer']].filter(y => y[0]).map(([n, l]) => `<b>${n}</b> ${l}`).join(' · ') || 'No candidates yet'}</span></button>`).join('') : '<div class="small muted" style="padding:6px 4px">No active roles.</div>'}</div>` : ''}</section>`; }).join('');
+    const shown = open ? cards : cards.slice(0, 4), nums = x => [[x.cnt.pre, 'sourcing'], [x.cnt.client, 'client'], [x.cnt.iv, 'interview'], [x.cnt.offer, 'offer']].filter(y => y[0]).map(([n, l]) => `<b>${n}</b> ${l}`).join(' · ') || 'No candidates yet';
+    return `<section class="cl-card ${clientOn(c) ? '' : 'off'}" data-ctx="client" data-id="${c.id}"><div class="cl-ch"><button class="cl-n" data-act="clcard" data-c="${c.id}"><b>${esc(c.name)}</b>${gradeTag(c.priority || 'B')}${clientOn(c) ? '' : '<span class="tag">inactive</span>'}</button><span class="cl-fl">${cts.map(r => flagHTML(r)).join('')}</span></div>
+      <div class="cl-meta">CM ${esc(clientOwnerId(c) === me ? 'you' : firstName(nameOf(clientOwnerId(c))))} · ${cards.length} active role${cards.length === 1 ? '' : 's'} · ${live} live</div>
+      <div class="cl-roles">${shown.map(x => `<button class="cl-r" data-act="${x.owner === me ? 'selrole' : 'mkview'}" ${x.owner === me ? `data-r="${esc(x.roleId)}" data-go="1"` : `data-k="${esc(x.owner + '|' + x.roleId)}"`}><span class="cl-rt"><b>${esc(x.title)}</b>${x.region ? flagHTML(x.region) : ''}</span><span class="cl-rn">${nums(x)}${x.mgrId === me ? '' : ' · RM ' + esc(firstName(x.mgrName || ''))}</span></button>`).join('') || '<div class="cl-none">No active roles.</div>'}
+      ${cards.length > 4 ? `<button class="ux-link cl-more" data-act="cltog" data-c="${c.id}">${open ? 'Show fewer' : `+ ${cards.length - 4} more`}</button>` : ''}</div>
+      <div class="cl-ft"><button class="btn sm primary" data-act="clcard" data-c="${c.id}">Open client card</button></div></section>`; }).join('');
   return `<div class="head"><div><h1>Clients</h1><div class="sub">Every client, with its active roles. Open the client card for contacts, terms, notes and history.</div></div><div class="acts">${isLead() ? `<button class="btn big" data-act="view" data-v="teamaccts">Team accounts${(n => n ? ` <span class="badge">${n}</span>` : '')(acctIssues().length)}</button>` : ''}<button class="btn primary big" data-act="addclient">Add client</button></div></div>
-    <div class="cl-list">${rows || '<div class="glass empty">No clients yet.</div>'}</div>`; }
+    <div class="cl-grid">${rows || '<div class="glass empty">No clients yet.</div>'}</div>`; }
 const rOnCard = x => !x.status || x.status === 'active';
 /* ===== Client card: one shared card per client ===== */
 let CLC = null;
