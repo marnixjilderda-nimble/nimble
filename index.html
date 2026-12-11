@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mqw9eEIZF7EpJv/wME512oGmP22wpgv100cKr9vpMbQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3W3tPxqoQffejLzHAcLayg4MtyTXDoLN6cJKWzKoHBU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3590,6 +3590,14 @@ button.ivat-t .ivat-c b{color:color-mix(in srgb,#D9822B 60%,var(--ink))}
 .tzl-c,.tzl-s{font:inherit;font-size:12.5px;color:color-mix(in srgb,var(--ink) 75%,transparent)}.tzl-s{border:0;background:transparent;cursor:pointer;padding:2px 0;max-width:150px}
 .tzl-use,.tzl-on{margin-left:auto;font:inherit;font-size:11.5px;font-weight:650}.tzl-use{border:0;background:none;color:color-mix(in srgb,var(--sc) 60%,var(--ink));cursor:pointer;padding:2px 6px;border-radius:6px}.tzl-use:hover{background:color-mix(in srgb,var(--sc) 12%,transparent)}.tzl-on{color:var(--muted)}
 .ivb .ivf:has(.tzl){margin-bottom:4px!important}
+.tzb{display:flex;flex-wrap:wrap;gap:6px}
+.tzb-c{width:150px;padding:5px 10px;border-radius:10px;background:color-mix(in srgb,var(--sc) 6%,transparent);border:1px dashed color-mix(in srgb,var(--sc) 22%,transparent);cursor:pointer;line-height:1.25}
+.tzb-c.on{border-style:solid;border-color:color-mix(in srgb,var(--sc) 40%,transparent);background:color-mix(in srgb,var(--sc) 11%,transparent);cursor:default}
+.tzb-n{font-size:11px;color:var(--muted)}.tzb-t{font-size:12px;color:var(--muted)}.tzb-t b{font-size:14px;color:var(--ink)}.tzb-t i{font-style:normal;font-size:11px}
+.tzb-z{font:inherit;font-size:11px;color:var(--muted)}.tzb-s{border:0;background:transparent;padding:0;cursor:pointer;max-width:130px}
+.tzb{flex-wrap:nowrap!important;width:100%}.tzb-c{width:auto!important;flex:1 1 0;min-width:0}
+.tzb-s{-webkit-appearance:none;appearance:none;text-decoration:underline dotted;text-underline-offset:2px}
+select.tzb-s{background-image:none!important;padding-right:0!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3612,7 +3620,7 @@ button.ivat-t .ivat-c b{color:color-mix(in srgb,#D9822B 60%,var(--ink))}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:d880e614ff*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:ed59d3adc5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6727,8 +6735,8 @@ function tzSel(m, a) { const cur = m.tz || LOCAL_TZ, ppl = planPeople(m, a), opt
 function planTzStrip(m, a, F) { const ppl = planPeople(m, a), cur = m.tz || LOCAL_TZ, d = m.d || '', t = m.t || '', zs = new Set(ppl.map(x => x.tz).concat(cur));
   if (zs.size === 1) return F('', `<span class="small muted">Everyone is in ${esc(tzAbbr(cur))} (${esc(tzCity(cur))}).</span>`);
   const ms = isISO(d) && t ? zToUtc(d, t, cur) : null;
-  return ppl.map(x => { const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur;
-    return F(esc(x.n), `<div class="tzl ${on ? 'on' : ''}"><b class="tzl-t">${v ? v.t : '–'}</b><span class="tzl-z">${esc(tzAbbr(x.tz, ms || Date.now()))}${v && v.d !== d ? ' · ' + esc(v.day) : ''}</span>${x.fixed ? `<span class="tzl-c">${esc(tzCity(x.tz))}</span>` : `<select class="tzl-s" data-act-change="tzset" data-k="${esc(x.k)}" title="${esc(x.n)}'s time zone">${[...new Set([x.tz, ...TZ_LIST])].map(z => `<option value="${esc(z)}" ${z === x.tz ? 'selected' : ''}>${esc(tzCity(z))}</option>`).join('')}</select>`}${on ? '<span class="tzl-on">typing in this time</span>' : `<button class="tzl-use" data-act="tzuse" data-v="${esc(x.tz)}">Type in this time</button>`}</div>`); }).join(''); }
+  return F('', `<div class="tzb">${ppl.map(x => { const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur;
+    return `<div class="tzb-c ${on ? 'on' : ''}"><div ${on ? '' : `data-act="tzuse" data-v="${esc(x.tz)}" title="Click to type the time in ${esc(x.n)}'s time"`}><div class="tzb-n">${x.k === 'me' ? 'You' : 'For ' + esc(x.n)}</div><div class="tzb-t"><b>${v ? v.t : '–'}</b> ${esc(tzAbbr(x.tz, ms || Date.now()))}${v && v.d !== d ? ` <i>${esc(v.day)}</i>` : ''}</div></div>${x.fixed ? `<div class="tzb-z">${esc(tzCity(x.tz))}</div>` : `<select class="tzb-z tzb-s" data-act-change="tzset" data-k="${esc(x.k)}" title="${esc(x.n)}'s time zone">${[...new Set([x.tz, ...TZ_LIST])].map(z => `<option value="${esc(z)}" ${z === x.tz ? 'selected' : ''}>${esc(tzCity(z))}</option>`).join('')}</select>`}</div>`; }).join('')}</div>`); }
 /* the When line of a message: in the recipients' own time only */
 function planWhen(m, a, dur, L) { const d = m.d || a.nextInterview, t = m.t ?? a.nextTime; if (!isISO(d) || !t) return ''; const cur = m.tz || LOCAL_TZ, ms = zToUtc(d, t, cur), en = ms + dur * 60000, everyone = planPeople(m, a);
   const ppl = everyone.filter(x => x.k !== 'me' && (m.scPlan ? x.k === 'cand' : m.fwdOn ? x.iv : true)), multi = new Set(everyone.map(x => x.tz).concat(cur)).size > 1;
