@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8hN2RTyPgzqp8o8o2pGpgsSjYAmtrgz+DmoKCsxdfeU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0aCHF8q9Cou9wCA/+Fnsx+SrbjR2Yv65nsGSSKVICyU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3548,6 +3548,15 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .ivp-x{width:24px;height:24px;border-radius:7px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}.ivp-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .ivp-add{height:34px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--sc) 45%,transparent)!important;background:transparent!important;color:var(--sc);font-weight:600}
 .ivi-a{font-size:12px!important;padding:4px 10px!important}
+.ivb .pw-seg{background:color-mix(in srgb,var(--sc) 9%,transparent)!important}
+.ivb .pw-seg button{color:color-mix(in srgb,var(--sc) 55%,var(--ink))!important}
+.ivb .pw-seg button.on{background:var(--sc)!important;color:#fff!important;box-shadow:0 1px 3px color-mix(in srgb,var(--sc) 45%,transparent)!important}
+.ivat{display:grid;grid-template-columns:1fr;gap:6px;width:100%}
+.ivat-t{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:12px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);min-width:0}
+.ivat-ic{width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;font-weight:800;font-size:13px}
+.ivat-t.ok .ivat-ic{background:color-mix(in srgb,#2E9E74 16%,transparent);color:#2E9E74}.ivat-t.no .ivat-ic{background:color-mix(in srgb,#D9822B 16%,transparent);color:#D9822B}
+.ivat-c{min-width:0;flex:1}.ivat-c b{display:block;font-size:12.5px}.ivat-c small{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ivat-up{font:inherit;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;border:0;background:color-mix(in srgb,var(--sc) 14%,transparent);color:var(--sc);cursor:pointer}.ivat-up:hover{background:color-mix(in srgb,var(--sc) 22%,transparent)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3570,7 +3579,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0c886f4c9f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d53014f896*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6712,7 +6721,7 @@ function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
     + (how === 'person' ? F('Address', `<input class="inp" id="ask_loc" value="${esc(ivLoc(m, a))}" placeholder="${esc(cl.name || 'Client')} office, street and city" data-act-change="ivloc">`) : ''), 'cal', '#3B7DD8');
   const ivRow = (w, i) => { const x = w.k && w.k !== '_new' ? pool.find(z => z.k === w.k) : null, del = `<button class="ivp-x" data-act="askwdel" data-i="${i}" title="Remove" aria-label="Remove">×</button>`, av = n => `<span class="ivp-av">${esc(initials(n || '?'))}</span>`;
     if (x) { const e = w.email || x.email; return `<div class="ivp-r">${av(x.name)}<div class="ivp-c"><div class="ivp-l1"><b>${esc(x.name)}</b>${x.title ? `<span>${esc(x.title)}</span>` : ''}</div><div class="ivp-l2">${e ? `<span class="ivp-mail">${esc(e)}</span>` : `<input class="inp ivp-need" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email needed for the invite">`}</div></div>${del}</div>`; }
-    if (w.k === '_new') return `<div class="ivp-r ivp-newr">${av(w.name || '+')}<div class="ivp-c"><div class="ivp-l1 ivp-two"><input class="inp" id="ask_wn_${i}" value="${esc(w.name || '')}" placeholder="Full name"><input class="inp" id="ask_wt_${i}" value="${esc(w.title || '')}" placeholder="Title, e.g. Hiring manager"></div><div class="ivp-l2"><input class="inp ${w.email ? '' : 'ivp-need'}" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email"></div></div>${del}</div>`; return ''; };
+    if (w.k === '_new') return `<div class="ivp-r ivp-newr">${av(w.name || '+')}<div class="ivp-c"><div class="ivp-l1 ivp-two"><input class="inp" id="ask_wn_${i}" value="${esc(w.name || '')}" placeholder="Full name"><input class="inp" id="ask_wt_${i}" value="${esc(w.title || '')}" placeholder="Title, e.g. Head of Accounting"></div><div class="ivp-l2"><input class="inp ${w.email ? '' : 'ivp-need'}" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email"></div></div>${del}</div>`; return ''; };
   const taken = new Set(rows.map(w => w.k)), list = rows.map(ivRow).join('');
   const b2 = blk(`Interviewers${ws.length ? ` <span class="ivb-n">${ws.length}</span>` : ''}`, `${list ? `<div class="ivp-list">${list}</div>` : `<div class="small muted" style="margin-bottom:8px">Nobody yet.</div>`}<select class="inp ivp-add" data-act-change="ivwadd"><option value="">+ Add an interviewer…</option>${pool.filter(z => !taken.has(z.k)).map(z => `<option value="${esc(z.k)}">${esc(z.name)}${z.title ? ' · ' + esc(z.title) : ''}</option>`).join('')}<option value="_new">Someone new at ${esc(cl.name || 'the client')}…</option></select><div class="small muted" style="margin-top:6px">New people are saved as contacts at ${esc(cl.name || 'the client')}.</div>`, 'ppl', '#7A6BD1');
   const mode = m.cinv ? 'client' : m.fwdOn ? 'fwd' : 'us', L = ivLang(m, a), cvOk = !!p.cv, li = cvOk && isLinkedInCv(p.cv.text), jdOk = !!r.jdFile, cts = clientContacts(cl).filter(c => c.email);
@@ -6722,7 +6731,8 @@ function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
       : F('Send to', `<div class="pw-seg">${sb('ivmode', 'us', mode === 'us', 'Everyone')}${sb('ivmode', 'fwd', mode === 'fwd', 'One contact who forwards')}</div>`)
         + (mode === 'fwd' ? F('Contact', `<select class="inp" id="ask_fwd" data-act-change="ivfwd"><option value="">Pick the contact at ${esc(cl.name || 'the client')}…</option>${cts.map(c => `<option value="${c.id}" ${m.fwd === c.id ? 'selected' : ''}>${esc(c.name)}${c.title ? ' · ' + esc(c.title) : ''}</option>`).join('')}</select>`) : F('', `<span class="small muted">${esc(to)}</span>`) + (em ? '' : F(`${fn}'s email`, `<input class="inp ivp-need" id="ask_ce" type="email" placeholder="Needed for the invite">`)))
         + F('Language', `<div class="pw-seg">${[['en', 'English'], ['nl', 'Dutch'], ['es', 'Spanish']].map(([v, l]) => sb('ivlang', v, L === v, l)).join('')}</div>`)
-        + F('Attach', `<span class="ivi-a ${cvOk && !li ? 'ok' : 'no'}">${cvOk && !li ? '✓ CV' : li ? '! CV is a LinkedIn profile' : '! No CV'}</span>${!cvOk || li ? `<button class="ux-link" data-act="cvpick" data-p="${p.id}">Upload</button>` : ''}<span class="ivi-a ${jdOk ? 'ok' : 'no'}">${jdOk ? '✓ JD' : '! No JD'}</span>${jdOk ? '' : `<button class="ux-link" data-act="jdpick" data-r="${r.id}">Upload</button>`}`)
+        + F('Attach', `<div class="ivat">${(() => { const t = (ok, name, file, warn, up) => `<div class="ivat-t ${ok ? 'ok' : 'no'}"><span class="ivat-ic">${ok ? '✓' : '+'}</span><div class="ivat-c"><b>${name}</b><small>${ok ? esc(file) : warn}</small></div>${ok ? '' : up}</div>`;
+          return t(cvOk && !li, 'CV', cvOk ? p.cv.name : '', li ? 'This is a LinkedIn profile' : 'Not uploaded yet', `<button class="ivat-up" data-act="cvpick" data-p="${p.id}">Upload</button>`) + t(jdOk, 'Job description', jdOk ? r.jdFile.name : '', 'Not uploaded yet', `<button class="ivat-up" data-act="jdpick" data-r="${r.id}">Upload</button>`); })()}</div>`)
         + F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`)
         + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
         + `<div class="small muted ivf-note">Saving opens the invite and downloads the CV and JD to drag in.</div>`), 'note', '#2E9E74');
