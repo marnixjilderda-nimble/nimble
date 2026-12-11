@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hn87zwBn+ric/FSs6uRnVPJvR245iorWM3rUTMJoP74=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vCxt8fnv2SrADLXLK2nj5MjbD7M5YiLe1sExTBu5Jbw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3598,6 +3598,25 @@ button.ivat-t .ivat-c b{color:color-mix(in srgb,#D9822B 60%,var(--ink))}
 .tzb{flex-wrap:nowrap!important;width:100%}.tzb-c{width:auto!important;flex:1 1 0;min-width:0}
 .tzb-s{-webkit-appearance:none;appearance:none;text-decoration:underline dotted;text-underline-offset:2px}
 select.tzb-s{background-image:none!important;padding-right:0!important}
+/* planners: frosted, light and a little playful */
+.modal.ivwide{background:color-mix(in srgb,var(--panel) 60%,transparent)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);border:1px solid color-mix(in srgb,#fff 40%,transparent)!important;box-shadow:0 30px 90px rgba(18,28,58,.28)!important;border-radius:28px!important}
+.plh{display:flex;gap:16px;align-items:center;padding:18px 20px;margin:0 0 14px;border-radius:22px;border:1px solid color-mix(in srgb,#fff 45%,transparent);background:radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,#3B7DD8 26%,transparent),transparent 55%),radial-gradient(120% 160% at 100% 100%,color-mix(in srgb,#1F7F86 24%,transparent),transparent 55%),radial-gradient(80% 120% at 70% 0%,color-mix(in srgb,#7A6BD1 16%,transparent),transparent 60%),color-mix(in srgb,var(--panel) 35%,transparent)}
+.plh-av{position:relative;width:56px;height:56px;flex:0 0 56px;border-radius:18px;transform:rotate(-5deg);display:grid;place-items:center;font-weight:800;font-size:19px;color:#fff;background:linear-gradient(135deg,#3B7DD8,#1F7F86);box-shadow:0 8px 22px color-mix(in srgb,#1F7F86 35%,transparent)}
+.plh-sp{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#D9A21B;transform:rotate(5deg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.plh-t{min-width:0}.plh h3{margin:0;font-size:21px;letter-spacing:-.01em}.plh-s{font-size:13px;color:color-mix(in srgb,var(--ink) 62%,transparent);margin-top:2px}
+.plh-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.plh-tags span{font-size:11.5px;font-weight:650;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid color-mix(in srgb,#fff 50%,transparent)}.plh-tags .plh-tk{color:var(--muted);font-weight:500}
+.modal.ivwide .ivb{background:color-mix(in srgb,var(--panel) 48%,transparent)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid color-mix(in srgb,#fff 42%,transparent)!important;box-shadow:0 6px 24px rgba(18,28,58,.06)}
+.modal.ivwide .ivb-h{background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 16%,transparent),color-mix(in srgb,var(--sc) 4%,transparent))!important;border-bottom:1px solid color-mix(in srgb,#fff 40%,transparent)!important}
+.modal.ivwide .ivb-i{border-radius:10px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--sc) 30%,transparent),color-mix(in srgb,var(--sc) 12%,transparent))!important}
+.modal.ivwide .acts .btn.primary{background:linear-gradient(135deg,#3B7DD8,#1F7F86)!important;border:0!important;color:#fff!important;border-radius:999px!important;padding:10px 20px!important;font-weight:700;box-shadow:0 8px 20px color-mix(in srgb,#1F7F86 32%,transparent);transition:transform .15s,box-shadow .15s}
+.modal.ivwide .acts .btn.primary:hover{transform:translateY(-1px);box-shadow:0 12px 26px color-mix(in srgb,#1F7F86 40%,transparent)}
+.modal.ivwide .acts .btn:not(.primary){border-radius:999px!important;background:color-mix(in srgb,var(--panel) 55%,transparent)!important}
+.modal.ivwide .inp{background:color-mix(in srgb,var(--panel) 78%,transparent)}
+.tzin{display:inline-flex;align-items:center;gap:8px;margin-left:6px}.tzin .inp{width:170px!important}.tzin-d{font-size:12px;font-weight:650;color:color-mix(in srgb,var(--sc) 55%,var(--ink));white-space:nowrap}
+.tzb-dd{font-size:11.5px;font-weight:700;color:color-mix(in srgb,var(--sc) 60%,var(--ink));margin-top:1px}
+.tzb-e{font:inherit;font-size:11px;border:0;background:none;padding:0;color:var(--muted);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
+.tzb-in{font:inherit;font-size:12px;width:100%;margin-top:3px;padding:3px 6px;border-radius:7px;border:1px solid color-mix(in srgb,var(--sc) 40%,transparent);background:var(--panel);color:var(--ink)}
+.ivf-v:has(> .tzin){flex-wrap:nowrap}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3620,7 +3639,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:ed59d3adc5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:2fa876e3cb*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6699,7 +6718,7 @@ function whenLabel(a, short) {
 function icsStamp(d, t) { return d.replace(/-/g, '') + (t ? 'T' + t.replace(':', '') + '00' : ''); }
 function icsEscape(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\;'); }
 /* calendar invite straight from the date: a Teams meeting sent to the candidate, or a phone call only in your own calendar */
-function calTitle(a, byId) { const p = personOf(a), r = roleOf(a), who = byId && byId !== myUid() && byId !== realUid() ? nameOf(byId) : realName(); return `${p.name} / ${who} - ${r ? r.title : ''}`.trim(); }
+function calTitle(a, byId) { const p = personOf(a), r = roleOf(a), who = byId && byId !== myUid() && byId !== realUid() ? nameOf(byId) : realName(); return `${p.name} & ${firstName(who)} · Call about ${r ? r.title : 'the role'}`.trim(); }
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const candEmail = p => p.email || ((p.cv && p.cv.text || '').match(EMAIL_RE) || [])[0] || ((p.notes || '').match(EMAIL_RE) || [])[0] || '';
 function calField(a) { const p = personOf(a), em = candEmail(p), def = calTitle(a, a.screenBy), fn = esc(firstName(p.name)), ph = p.phone || '';
@@ -6730,13 +6749,24 @@ function planPeople(m, a) { m.ztz = m.ztz || {}; const p = personOf(a), out = [{
   return out; }
 function planTzInit(m, a) { if (m.tzInit) return; m.tzInit = true; if (a.nextTz && a.nextTz !== LOCAL_TZ && isISO(a.nextInterview) && a.nextTime && m.d == null) { const l = inTz(zToUtc(a.nextInterview, a.nextTime, LOCAL_TZ), a.nextTz); m.d = l.d; m.t = l.t; m.tz = a.nextTz; } }
 const tzLabel = z => `${tzAbbr(z)} · ${tzCity(z)}`;
-function tzSel(m, a) { const cur = m.tz || LOCAL_TZ, ppl = planPeople(m, a), opts = [...new Set([cur, ...ppl.map(x => x.tz), ...TZ_LIST])]; return `<select class="inp tzsel" id="ask_tz" data-act-change="ivtz" title="The time zone you type the time in">${opts.map(z => `<option value="${esc(z)}" ${z === cur ? 'selected' : ''}>${esc(tzLabel(z))}</option>`).join('')}</select>`; }
+/* every time zone the browser knows, searchable by city, with its offset to you */
+const ALL_TZ = (() => { try { const l = Intl.supportedValuesOf('timeZone'); if (l && l.length) return [...new Set([...l, ...TZ_LIST, LOCAL_TZ])]; } catch (e) { } return [...new Set([...TZ_LIST, LOCAL_TZ])]; })();
+const tzOffMin = (z, ms = Date.now()) => Math.round(tzOff(ms, z) / 60000);
+const tzUtc = (z, ms) => { const o = tzOffMin(z, ms), h = Math.floor(Math.abs(o) / 60), mi = Math.abs(o) % 60; return `UTC${o < 0 ? '−' : '+'}${h}${mi ? ':' + pad(mi) : ''}`; };
+const tzDiff = (z, ms = Date.now()) => { const d = tzOffMin(z, ms) - tzOffMin(LOCAL_TZ, ms); if (!d) return 'same time as you'; const h = Math.floor(Math.abs(d) / 60), mi = Math.abs(d) % 60; return `${d < 0 ? '−' : '+'}${h}${mi ? ':' + pad(mi) : ''}h vs you`; };
+const tzRegion = z => { const p = String(z).split('/'); return p.length > 1 ? p[0].replace(/_/g, ' ') : ''; };
+const tzOpt = (z, ms) => `${tzCity(z)}${tzRegion(z) ? ' (' + tzRegion(z) + ')' : ''} · ${tzAbbr(z, ms)} · ${tzUtc(z, ms)} · ${tzDiff(z, ms)}`;
+function tzList(ms) { return `<datalist id="tzlist">${ALL_TZ.map(z => `<option value="${esc(tzOpt(z, ms))}"></option>`).join('')}</datalist>`; }
+/* what someone typed: a full option, a city, an abbreviation or a zone id */
+function tzFind(txt, ms) { const v = String(txt || '').trim().toLowerCase(); if (!v) return ''; const exact = ALL_TZ.find(z => tzOpt(z, ms).toLowerCase() === v || z.toLowerCase() === v); if (exact) return exact;
+  const city = v.split(' · ')[0].replace(/\s*\(.*\)\s*$/, '').trim(); return ALL_TZ.find(z => tzCity(z).toLowerCase() === city) || ALL_TZ.find(z => tzCity(z).toLowerCase().startsWith(city)) || tzGuess(city) || ALL_TZ.find(z => tzAbbr(z, ms).toLowerCase() === v) || ''; }
+function tzSel(m, a) { const cur = m.tz || LOCAL_TZ, ms = Date.now(); return `<label class="tzin" title="The time zone you type the time in. Type a city to search"><input class="inp" id="ask_tz" list="tzlist" value="${esc(tzCity(cur) + ' · ' + tzAbbr(cur, ms))}" data-act-change="ivtz" onfocus="this.select()"><span class="tzin-d">${esc(tzDiff(cur, ms) === 'same time as you' ? 'your time' : tzDiff(cur, ms))}</span></label>${tzList(ms)}`; }
 /* the strip under date and time: the same moment for everyone; click a card to plan in that person's time */
 function planTzStrip(m, a, F) { const ppl = planPeople(m, a), cur = m.tz || LOCAL_TZ, d = m.d || '', t = m.t || '', zs = new Set(ppl.map(x => x.tz).concat(cur));
   if (zs.size === 1) return F('', `<span class="small muted">Everyone is in ${esc(tzAbbr(cur))} (${esc(tzCity(cur))}).</span>`);
   const ms = t ? zToUtc(isISO(d) ? d : TODAY, t, cur) : null;
   return F('', `<div class="tzb">${ppl.map(x => { const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur;
-    return `<div class="tzb-c ${on ? 'on' : ''}"><div ${on ? '' : `data-act="tzuse" data-v="${esc(x.tz)}" title="Click to type the time in ${esc(x.n)}'s time"`}><div class="tzb-n">${x.k === 'me' ? 'You' : 'For ' + esc(x.n)}</div><div class="tzb-t"><b>${v ? v.t : '–'}</b> ${esc(tzAbbr(x.tz, ms || Date.now()))}${v && isISO(d) && v.d !== d ? ` <i>${esc(v.day)}</i>` : ''}</div></div>${x.fixed ? `<div class="tzb-z">${esc(tzCity(x.tz))}</div>` : `<select class="tzb-z tzb-s" data-act-change="tzset" data-k="${esc(x.k)}" title="${esc(x.n)}'s time zone">${[...new Set([x.tz, ...TZ_LIST])].map(z => `<option value="${esc(z)}" ${z === x.tz ? 'selected' : ''}>${esc(tzCity(z))}</option>`).join('')}</select>`}</div>`; }).join('')}</div>`); }
+    return `<div class="tzb-c ${on ? 'on' : ''}"><div ${on ? '' : `data-act="tzuse" data-v="${esc(x.tz)}" title="Click to type the time in ${esc(x.n)}'s time"`}><div class="tzb-n">${x.k === 'me' ? 'You' : 'For ' + esc(x.n)}</div><div class="tzb-t"><b>${v ? v.t : '–'}</b> ${esc(tzAbbr(x.tz, ms || Date.now()))}${v && isISO(d) && v.d !== d ? ` <i>${esc(v.day)}</i>` : ''}</div></div>${x.fixed ? `<div class="tzb-z">${esc(tzCity(x.tz))}</div>` : `<div class="tzb-dd">${esc(tzDiff(x.tz, ms || Date.now()))}</div>${m.candEdit ? `<input class="tzb-in" list="tzlist" data-act-change="tzcand" placeholder="Type a city" autofocus>` : `<button class="tzb-z tzb-e" data-act="tzcandedit" title="Change ${esc(x.n)}'s time zone">${esc(tzCity(x.tz))} ✎</button>`}`}</div>`; }).join('')}</div>`); }
 /* the candidate's location decides their time zone: ask for it when it isn't known */
 function planLocRow(m, a, F) { const p = personOf(a); if (p.location && !m.clocAsk) return ''; m.clocAsk = true; return F(`${esc(firstName(p.name))}'s location`, `<input class="inp ${(m.cloc || '').trim() ? '' : 'ivp-need'}" id="ask_cloc" value="${esc(m.cloc || '')}" placeholder="City, country: needed for the time zone" data-act-change="cloc">`); }
 /* the When line of a message: in the recipients' own time only */
@@ -6747,6 +6777,11 @@ function planWhen(m, a, dur, L) { const d = m.d || a.nextInterview, t = m.t ?? a
   if (groups.size === 1) return one([...groups.keys()][0]);
   return [...groups.entries()].map(([z, ns]) => `${one(z)} (${ns.join(', ')})`).join(' / '); }
 
+/* the top of both planners: friendly, a bit festive, it's a good next step */
+function planHero(m, a, kind) { const p = personOf(a), fn = firstName(p.name), r = roleOf(a) || {}, cl = clientOf(a) || {}, lbl = m.label || stageOf(a).label, nice = lbl.replace(/^1st /i, 'first ').replace(/^2nd /i, 'second ').replace(/^3rd /i, 'third ').toLowerCase();
+  const t = m.change ? `A new moment for ${fn}'s ${nice}` : kind === 'sc' ? `Let's get ${fn} on the phone` : `Let's line up ${fn}'s ${nice}`, sub = kind === 'sc' ? 'A first conversation, the start of something good.' : 'A great next step. Pick the moment and the people, then send it off.';
+  const tk = m.task ? (S.tasks.find(x => x.id === m.task) || {}).text || '' : '';
+  return `<div class="plh"><div class="plh-av">${esc(initials(p.name))}<span class="plh-sp"><svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M8 0l1.6 5.2L15 7l-5.4 1.8L8 14l-1.6-5.2L1 7l5.4-1.8z"/></svg></span></div><div class="plh-t"><h3>${esc(t)}</h3><div class="plh-s">${esc(sub)}</div><div class="plh-tags">${[r.title, cl.name, lbl].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}${tk ? `<span class="plh-tk">Ticks off: ${esc(tk)}</span>` : ''}</div></div></div>`; }
 /* ---------- planning a phone screen / intro call: same look as the interview planner ---------- */
 const isScPlan = (a, m) => !!a && stageOf(a).kind !== 'placed' && m.kind2 !== 'placed' && !isIvPlan(a, m) && (stageOf(a).kind === 'screen' || ruleKey(stageOf(a)) === 'planning' || /phone|call|screen/i.test(m.label || ''));
 const scHow = (m, a) => m.how || (a.nextHow === 'teams' ? 'teams' : 'phone'), scDur = (m, a) => m.dur || a.nextDur || 30;
@@ -6773,8 +6808,7 @@ function scPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
       + F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`)
       + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
       : F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`) + `<div class="small muted">Only in your calendar. ${fn} gets nothing from Nimble.</div>`), 'note', '#1F7F86');
-  return `<h3>${m.change ? 'New date for' : 'Plan'} ${fn}'s ${esc(lbl.toLowerCase())}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${tk ? `. Saving ticks off “${esc(tk)}”` : ''}</p>
-    <input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}</div><div class="ivb-col">${b2}</div></div>
+  return planHero(m, a, 'sc') + `<input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}</div><div class="ivb-col">${b2}</div></div>
     <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Not planned yet'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${send ? 'Save and open the invite' : 'Save and add to my calendar'}</button></div>`; }
 
 /* ---------- planning an interview: who interviews, when (or who gets availability), and the invite ---------- */
@@ -6792,7 +6826,7 @@ const isIvPlan = (a, m) => !!a && stageOf(a).kind !== 'placed' && m.kind2 !== 'p
 function ivRows(m, a) { if (!Array.isArray(m.with) || !m.ivInit) { m.ivInit = true; const pool = ivPool(a); m.with = (a.nextWith || []).filter(w => w.name).map(w => { const x = pool.find(z => z.k === w.name.trim().toLowerCase()); return x ? { k: x.k, name: x.name, title: x.title, email: w.email || x.email } : { k: '_new', name: w.name, title: w.title || '', email: w.email || '' }; }); if (!m.with.length) m.with = [{ k: pool.length ? '' : '_new', name: '', title: '', email: '' }]; } return m.with; }
 function ivRowsRead(m) { const v = id => { const e = document.getElementById(id); return e ? e.value.trim() : null; }; (m.with || []).forEach((w, i) => { const sv = v('ask_ws_' + i); if (sv != null) w.k = sv; for (const [k, id] of [['name', 'ask_wn_'], ['title', 'ask_wt_'], ['email', 'ask_we_']]) { const x = v(id + i); if (x != null) w[k] = x; } }); }
 function ivPeople(m, a) { const pool = ivPool(a); return (m.with || []).map(w => { if (w.k && w.k !== '_new') { const x = pool.find(z => z.k === w.k); return x ? { name: x.name, title: x.title, email: w.email || x.email } : null; } return w.k === '_new' && w.name ? { name: w.name, title: w.title, email: w.email } : null; }).filter(Boolean); }
-function ivTitle(m, a) { const r = roleOf(a), ws = ivPeople(m, a); return [`${m.label || stageOf(a).label} ${r ? r.title : ''} - ${personOf(a).name}`, ...ws.map(w => w.name)].join(' / ').replace(/\s+/g, ' ').trim(); }
+function ivTitle(m, a) { const r = roleOf(a), cl = clientOf(a) || {}, lbl = (m.label || stageOf(a).label).replace(/^1st /i, 'First ').replace(/^2nd /i, 'Second ').replace(/^3rd /i, 'Third '); return `${personOf(a).name} × ${cl.name || 'client'} · ${lbl.charAt(0).toUpperCase() + lbl.slice(1)}${r ? ' for ' + r.title : ''}`.replace(/\s+/g, ' ').trim(); }
 function ivAvailWho(a) { const me = realUid(), r = roleOf(a), L = [], add = (id, why) => { if (!id) return; const x = L.find(z => z.id === id); if (x) { x.why.push(why); return; } L.push({ id, why: [why] }); };
   add(candOwnerId(a), 'sourcer'); add(roleMgrId(r), 'role manager'); add(me, 'me'); return L.map(x => { const why = x.why.map(w => w === 'me' ? 'you' : w); return { id: x.id, label: `${x.id === me ? realName() : nameOf(x.id)} (${why.join(', ')})` }; }); }
 /* ---- interview planner helpers ---- */
@@ -6823,7 +6857,7 @@ function ivPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
   const sb = (act, v, on, l) => `<button class="${on ? 'on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`, F = (l, body) => `<div class="ivf"><span class="ivf-l">${l}</span><div class="ivf-v">${body}</div></div>`;
   const tk = m.task ? (S.tasks.find(x => x.id === m.task) || {}).text || '' : '';
   const agreed = fixed ? '' : F('Slot agreed?', `<div class="pw-seg">${sb('ivwhen', 'date', when === 'date', 'Yes')}${sb('ivwhen', 'avail', when === 'avail', 'Not yet')}</div>`);
-  const head = `<h3>${m.change ? 'New date for' : 'Plan'} ${fn}'s ${esc(lbl.toLowerCase())}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${tk ? `. Saving ticks off “${esc(tk)}”` : ''}</p>`;
+  const head = planHero(m, a, 'iv');
   if (when === 'avail') { const who = ivAvailWho(a), whoCur = m.aw || who[0].id;
     return head + `<div class="ivb-one">${blk('The interview', `${agreed}<div class="small muted" style="margin-bottom:10px">No planning yet. Nimble makes a task to get ${fn}'s availability; once both sides agree, you plan it here.</div>${F('Task for', `<select class="inp" id="ask_aw">${who.map(x => `<option value="${esc(x.id)}" ${x.id === whoCur ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`)}${F('By', `<input class="inp" type="date" id="ask_ad" value="${esc(m.ad || TODAY)}">`)}${F('Note', `<input class="inp" id="ask_an" value="${esc(m.an || '')}" placeholder="Optional, e.g. mornings work best for the client">`)}`, 'cal', '#3B7DD8')}</div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Later</button><button class="btn primary" data-act="asksave" data-a="${a.id}">Send the task</button></div>`; }
@@ -11318,7 +11352,9 @@ const ACT = {
   cloc: el => { const m = MODAL; ivRowsRead(m); m.cloc = el.value; render(); },
   tzuse: el => { const m = MODAL, z = el.dataset.v, cur = m.tz || LOCAL_TZ; if (z === cur) return; ivRowsRead(m); if (isISO(m.d) && m.t) { const l = inTz(zToUtc(m.d, m.t, cur), z); m.d = l.d; m.t = l.t; } m.tz = z; render(); },
   tzset: el => { const m = MODAL; ivRowsRead(m); m.ztz = m.ztz || {}; m.ztz[el.dataset.k] = el.value; render(); },
-  ivtz: el => { MODAL.tz = el.value; render(); },
+  tzcandedit: () => { const m = MODAL; ivRowsRead(m); m.candEdit = true; render(); setTimeout(() => { const i = document.querySelector('.tzb-in'); i && i.focus(); }, 30); },
+  tzcand: el => { const m = MODAL, z = tzFind(el.value); ivRowsRead(m); m.candEdit = false; if (z) { m.ztz = m.ztz || {}; m.ztz.cand = z; } else if (el.value.trim()) toast('No time zone found for that, try a city name'); render(); },
+  ivtz: el => { const z = tzFind(el.value); if (z) MODAL.tz = z; else if (el.value.trim()) toast('No time zone found for that, try a city name'); render(); },
   ivday: el => { const m = MODAL; ivRowsRead(m); m.d = el.dataset.v; render(); },
   ivdate: el => { const m = MODAL; if (!m) return; ivRowsRead(m); m.d = el.value; render(); },
   ivtime: el => { const m = MODAL; if (!m) return; m.t = el.value; render(); },
@@ -14247,7 +14283,7 @@ document.addEventListener('change', e => {
   if (el.id === 'nd_acc') { const w = document.getElementById('nd_newwrap'); if (w) w.style.display = el.value === '_new' ? '' : 'none'; }
   if (el.dataset && el.dataset.actChange === 'holddate') { ACT.holddate(el); return; }
   if (el.dataset && (el.dataset.actChange === 'pwto' || el.dataset.actChange === 'pwleft') && MODAL && MODAL.kind === 'placewrap') { ACT[el.dataset.actChange](el); return; }
-  if (el.dataset && (/^iv(date|time|loc|to|fwd|body|own|ct|wadd|tz)$/.test(el.dataset.actChange || '') || /^(sc(ph|sb)|tzset|cloc)$/.test(el.dataset.actChange || '')) && MODAL && (MODAL.ivPlan || MODAL.scPlan)) { ACT[el.dataset.actChange](el); return; }
+  if (el.dataset && (/^iv(date|time|loc|to|fwd|body|own|ct|wadd|tz)$/.test(el.dataset.actChange || '') || /^(sc(ph|sb)|tzset|tzcand|cloc)$/.test(el.dataset.actChange || '')) && MODAL && (MODAL.ivPlan || MODAL.scPlan)) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'accmarket') { ACCF.market = el.value; render(); }
   if (el.dataset && el.dataset.actChange === 'xlsample') { if (XL) XL.sample = el.checked ? 25 : 0; render(); return; }
   if (el.dataset && el.dataset.actChange === 'accfs') { ACCF[el.dataset.k] = el.value; ACCF.limit = 50; render(); }
