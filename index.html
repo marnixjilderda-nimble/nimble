@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rQmtYJ0bDmfyN3QrGhA6q4tVJ77qnOe4+b1+P6c92Kk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KvAVixBDpquLNzATMlFeOERzmSIsWTbohfCHt1cBW1k=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3641,6 +3641,13 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .ivf-v .tzw .tzp{position:absolute!important;top:40px!important;left:0!important;width:340px!important;margin:0!important;box-shadow:0 18px 50px rgba(18,28,58,.22)!important}
 .ivf-v:has(.tzw){flex-wrap:nowrap}
 .modal.ivwide .ivb{overflow:visible!important;position:relative}.modal.ivwide .ivb-h{border-radius:18px 18px 0 0}.modal.ivwide .ivb:has(.tzp){z-index:6}
+.cl-card.off{opacity:1!important;background:color-mix(in srgb,var(--panel) 90%,transparent)!important;border:1px dashed color-mix(in srgb,var(--ink) 22%,transparent)!important}
+.cl-card.off .cl-n b{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.cl-offbar{display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:12px;font-weight:700;color:color-mix(in srgb,var(--ink) 60%,transparent)}
+.cl-offsec{margin-top:18px;padding:0!important;overflow:hidden}
+.cl-offh{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;background:color-mix(in srgb,var(--ink) 4%,transparent);font:inherit;color:var(--ink);cursor:pointer;text-align:left}.cl-offh b{font-size:15px}.cl-offh .small{margin-left:auto}
+.cl-offi{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:11px}
+.cl-offgrid{padding:12px 14px 14px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3663,7 +3670,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:50bbb4b27a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:ca15c2fd00*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -9134,15 +9141,18 @@ function roleOptions(roles, sel) {
 /* ---------- Clients ---------- */
 const dealFee = a => +(a.fee ?? (roleOf(a) || {}).fee ?? 0) || 0;
 function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => teamCoNorm(n || '');
-  const rows = sortClients(S.clients).sort((a, b) => (clientOn(a) ? 0 : 1) - (clientOn(b) ? 0 : 1)).map(c => {
+  const card = c => {
     const cards = tc.filter(x => rOnCard(x) && lc(x.client) === lc(c.name)), cts = [...new Set(cards.map(x => x.region || 'Other'))], open = (S.settings.clOpen || []).includes(c.id), live = cards.reduce((n, x) => n + x.cnt.pre + x.cnt.client + x.cnt.iv + x.cnt.offer, 0);
     const shown = cards, nums = x => [[x.cnt.pre, 'sourcing'], [x.cnt.client, 'client'], [x.cnt.iv, 'interview'], [x.cnt.offer, 'offer']].filter(y => y[0]).map(([n, l]) => `<b>${n}</b> ${l}`).join(' · ') || 'No candidates yet';
-    return `<section class="cl-card ${clientOn(c) ? '' : 'off'}" data-ctx="client" data-id="${c.id}"><div class="cl-ch"><button class="cl-n" data-act="clcard" data-c="${c.id}"><b>${esc(c.name)}</b><span class="cl-go">›</span>${gradeTag(c.priority || 'B')}${clientOn(c) ? '' : '<span class="tag">inactive</span>'}</button><span class="cl-fl">${cts.map(r => flagHTML(r)).join('')}</span></div>
+    return `<section class="cl-card ${clientOn(c) ? '' : 'off'}" data-ctx="client" data-id="${c.id}"><div class="cl-ch"><button class="cl-n" data-act="clcard" data-c="${c.id}"><b>${esc(c.name)}</b><span class="cl-go">›</span>${gradeTag(c.priority || 'B')}</button><span class="cl-fl">${cts.map(r => flagHTML(r)).join('')}</span></div>
+      ${clientOn(c) ? '' : `<div class="cl-offbar"><span>Inactive</span><button class="ux-link" data-act="toggleclient" data-c="${c.id}">Make active</button></div>`}
       <div class="cl-meta">CM ${esc(clientOwnerId(c) === me ? 'you' : firstName(nameOf(clientOwnerId(c))))} · ${live} live candidate${live === 1 ? '' : 's'}</div>
       <button class="cl-tgl ${open ? 'on' : ''}" data-act="cltog" data-c="${c.id}" ${cards.length ? '' : 'disabled'}><span>${cards.length} active role${cards.length === 1 ? '' : 's'}</span><i>${cards.length ? (open ? '▴' : '▾') : ''}</i></button>
-      ${open && cards.length ? `<div class="cl-roles">${shown.map(x => `<button class="cl-r" data-ctx="${x.owner === me ? 'role' : 'xrole'}" data-id="${esc(x.owner === me ? x.roleId : x.owner + '|' + x.roleId)}" data-act="${x.owner === me ? 'selrole' : 'mkview'}" ${x.owner === me ? `data-r="${esc(x.roleId)}" data-go="1"` : `data-k="${esc(x.owner + '|' + x.roleId)}"`}><span class="cl-rt"><b>${esc(x.title)}</b>${x.region ? flagHTML(x.region) : ''}</span><span class="cl-rn">${nums(x)}${x.mgrId === me ? '' : ' · RM ' + esc(firstName(x.mgrName || ''))}</span></button>`).join('') || ''}</div>` : ''}</section>`; }).join('');
+      ${open && cards.length ? `<div class="cl-roles">${shown.map(x => `<button class="cl-r" data-ctx="${x.owner === me ? 'role' : 'xrole'}" data-id="${esc(x.owner === me ? x.roleId : x.owner + '|' + x.roleId)}" data-act="${x.owner === me ? 'selrole' : 'mkview'}" ${x.owner === me ? `data-r="${esc(x.roleId)}" data-go="1"` : `data-k="${esc(x.owner + '|' + x.roleId)}"`}><span class="cl-rt"><b>${esc(x.title)}</b>${x.region ? flagHTML(x.region) : ''}</span><span class="cl-rn">${nums(x)}${x.mgrId === me ? '' : ' · RM ' + esc(firstName(x.mgrName || ''))}</span></button>`).join('') || ''}</div>` : ''}</section>`; };
+  const all = sortClients(S.clients), act = all.filter(clientOn), off = all.filter(c => !clientOn(c)), rows = act.map(card).join(''), offOpen = !!S.settings.clOffOpen;
   return `<div class="head"><div><h1>Clients</h1><div class="sub">Unfold a client to see its active roles. Click the name for the client card.</div></div><div class="acts">${isLead() ? `<button class="btn big" data-act="view" data-v="teamaccts">Team accounts${(n => n ? ` <span class="badge">${n}</span>` : '')(acctIssues().length)}</button>` : ''}<button class="btn primary big" data-act="addclient">Add client</button></div></div>
-    <div class="cl-grid">${rows || '<div class="glass empty">No clients yet.</div>'}</div>`; }
+    <div class="cl-grid">${rows || '<div class="glass empty">No active clients yet.</div>'}</div>
+    ${off.length ? `<section class="glass cl-offsec ${offOpen ? 'open' : ''}"><button class="cl-offh" data-act="cloffopen"><span class="cl-offi">${offOpen ? '▾' : '▸'}</span><b>Inactive clients</b><span class="hcount">${off.length}</span><span class="small muted">${offOpen ? 'Click to fold away' : 'Folded away. Click to show them'}</span></button>${offOpen ? `<div class="cl-grid cl-offgrid">${off.map(card).join('')}</div>` : ''}</section>` : ''}`; }
 const rOnCard = x => !x.status || x.status === 'active';
 /* ===== Client card: one shared card per client ===== */
 var CLC = null;
@@ -14233,6 +14243,7 @@ const BD_ACT = {
   btf: el => { BTF = el.dataset.v; render(); },
   btstg: el => { const k = +el.dataset.v; BTSTG = BTSTG === k ? -1 : k; render(); },
   btct: el => { BTCT = el.dataset.v; render(); },
+  cloffopen: () => { S.settings.clOffOpen = !S.settings.clOffOpen; save(); render(); },
   btshut: el => { const k = el.dataset.id; BTSHUT.has(k) ? BTSHUT.delete(k) : BTSHUT.add(k); render(); },
   cosave: el => { const d = dealById(el.dataset.d); if (!d) return; const a = accById(d.accountId), ids = coSel(d), g = k => ((document.getElementById(`cu_${k}_${d.id}`) || {}).value || '').trim(), up = g('u') || FLOWU['cu' + d.id] || '', det = g('det'), nx = g('n') || FLOWN['cu' + d.id] || '', altOn = isNegUpd(up) && (document.getElementById('cu_alt_' + d.id) || {}).checked, refOn = /referred/i.test(up);
     if (!ids.length) { toast('Pick with whom first'); return; } if (!up && !nx) { toast('Fill in what you did, the next step, or both'); const i = document.getElementById('cu_u_' + d.id); i && i.focus(); return; }
