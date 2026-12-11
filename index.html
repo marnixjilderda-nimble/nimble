@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ckRZto0f8+mIg/g2szhNaZ9pGXnzPj1cOjeHLEy+L68=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BNgULRsU2Ss4tg9pHzQJasRwLDDgw6Bum65vI59C9nQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6707,7 +6707,7 @@ function scPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
       + F('Language', `<div class="pw-seg">${[['en', 'English'], ['nl', 'Dutch'], ['es', 'Spanish']].map(([v, l]) => sb('ivlang', v, L === v, l)).join('')}</div>`)
       + F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`)
       + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
-      : F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`) + `<div class="small muted">Only in your calendar. ${fn} gets nothing from Nimble.</div>`), 'note', '#6E7D92');
+      : F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`) + `<div class="small muted">Only in your calendar. ${fn} gets nothing from Nimble.</div>`), 'note', '#1F7F86');
   return `<h3>${m.change ? 'New date for' : 'Plan'} ${fn}'s ${esc(lbl.toLowerCase())}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${tk ? `. Saving ticks off “${esc(tk)}”` : ''}</p>
     <input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}</div><div class="ivb-col">${b2}</div></div>
     <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Not planned yet'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${send ? 'Save and open the invite' : 'Save and add to my calendar'}</button></div>`; }
@@ -6782,7 +6782,7 @@ function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
           return t(cvOk && !li, 'CV', cvOk ? p.cv.name : '', li ? 'This is a LinkedIn profile' : 'Not uploaded yet', `<button class="ivat-up" data-act="cvpick" data-p="${p.id}">Upload</button>`) + t(jdOk, 'Job description', jdOk ? r.jdFile.name : '', 'Not uploaded yet', `<button class="ivat-up" data-act="jdpick" data-r="${r.id}">Upload</button>`); })()}</div>`)
         + F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`)
         + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
-        + `<div class="small muted ivf-note">Saving opens the invite and downloads the CV and JD to drag in.</div>`), 'note', '#6E7D92');
+        + `<div class="small muted ivf-note">Saving opens the invite and downloads the CV and JD to drag in.</div>`), 'note', '#1F7F86');
   return head + `<input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}${b2}</div><div class="ivb-col">${b3}</div></div>
     <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Later'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${mode === 'client' ? (m.own === false ? 'Save' : 'Save and add to my calendar') : 'Save and open the invite'}</button></div>`; }
 /* who the invoice goes to: a client contact, or someone new (saved as a contact) */
