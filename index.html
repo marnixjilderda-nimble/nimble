@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D7xgPfnZ7/+t4k4h4aVDga6m6TvAzsejHdYOmfRpfFE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VB0OzRsdF4F0M/CXDYNFOOs+rmzWVrZ7Xk4Hf8Yw33o=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14661,17 +14661,17 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sav
 })();
 setInterval(() => { if (TEAM.state === 'on') syncTeam(true); }, 2 * 60 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && TEAM.state === 'on' && (!TEAM.loadedAt || Date.now() - TEAM.loadedAt > 30000)) syncTeam(true); });
-let WEBNEW = false;
+let WEBNEW = false, NEWV = '';
 /* load the newest copy from the server, not a cached one (the address differs each time; the hash with an invite stays) */
 function freshReload() { try { const u = new URL(location.href); u.searchParams.set('r', Date.now().toString(36)); location.replace(u.toString()); } catch (e) { location.reload(); } }
 if (WEB) { try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js'); } catch (e) { }
   /* a new version updates itself while Nimble is open, at a quiet moment: nothing open, nothing being typed, no click for a while */
-  const quiet = () => !MODAL && !DRAWER && !VIEWAS && !JUMP && !teamBusy && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement && document.activeElement.isContentEditable) && (document.hidden || Date.now() - LAST_ACT > 45000);
-  const upd = () => { if (!WEBNEW) return; try { if (Date.now() - (+sessionStorage.getItem('ptUpdAt') || 0) < 10 * 60000) return; } catch (e) { } if (!S || LOCKED || quiet()) { try { if (S) persistNow(); } catch (e) { } try { if (S && !LOCKED) sessionStorage.setItem('ptUpd', String(Date.now() + 60000)); sessionStorage.setItem('ptUpdDone', '1'); sessionStorage.setItem('ptUpdAt', String(Date.now())); } catch (e) { } WEBNEW = false; setTimeout(freshReload, 300); } };
-  const chk = async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json(); if (j && j.v && j.v !== APP_V && !WEBNEW) { WEBNEW = true; render(); upd(); } } catch (e) { } };
+  const quiet = () => !MODAL && !DRAWER && !VIEWAS && !JUMP && !teamBusy && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement && document.activeElement.isContentEditable) && (document.hidden || Date.now() - LAST_ACT > 20000);
+  const upd = () => { if (!WEBNEW) return; try { const pv = JSON.parse(sessionStorage.getItem('ptUpdFor') || 'null'); if (pv && pv.v === NEWV && Date.now() - pv.at < 120000) return; } catch (e) { } if (!S || LOCKED || quiet()) { try { if (S) persistNow(); } catch (e) { } try { if (S && !LOCKED) sessionStorage.setItem('ptUpd', String(Date.now() + 60000)); sessionStorage.setItem('ptUpdDone', '1'); sessionStorage.setItem('ptUpdFor', JSON.stringify({ v: NEWV, at: Date.now() })); } catch (e) { } WEBNEW = false; setTimeout(freshReload, 300); } };
+  const chk = async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json(); if (j && j.v && j.v !== APP_V) { NEWV = j.v; if (!WEBNEW) { WEBNEW = true; render(); } upd(); } } catch (e) { } };
   setInterval(upd, 15000);
   try { if (sessionStorage.getItem('ptUpdDone')) { sessionStorage.removeItem('ptUpdDone'); setTimeout(() => toast('Nimble updated itself to the newest version', true), 1500); } } catch (e) { }
-  setInterval(chk, 3 * 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); }); setTimeout(chk, 20000); }
+  setInterval(chk, 60 * 1000); document.addEventListener('visibilitychange', () => { if (!document.hidden) chk(); }); window.addEventListener('focus', chk); setTimeout(chk, 8000); }
 /* a new day while Nimble stays open: move "today" along, so "in 2 days" counts from the real today */
 function dayCheck(quiet) { if (FIXED_DAY) return false; const n = localISO(new Date()); if (n === TODAY) return false; const was = TODAY; TODAY = n; OB_CACHE = null;
   if (!S) return true; try { sweepStaleTasks(); } catch (e) { } try { noWeekendTasks(); } catch (e) { } try { coachTick(); } catch (e) { } save();
