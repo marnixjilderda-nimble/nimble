@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-et+93JvBXAGcvcFKLyJsb8dlZ5MIzcjrBgItl+oSEdI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D7xgPfnZ7/+t4k4h4aVDga6m6TvAzsejHdYOmfRpfFE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -9586,11 +9586,11 @@ function modalHTML() {
     inner = `<h3>Update for ${esc(c.name)}</h3><textarea class="msg" id="msgtext">${esc(clientUpdateText(c))}</textarea>
       <div class="acts" style="margin-top:12px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="copyclient" data-c="${c.id}">Copy and mark sent</button></div>`;
   } else if (m.kind === 'hold') {
-    const a = S.apps.find(x => x.id === m.a), p = personOf(a), ch = [['1 week', 7], ['2 weeks', 14], ['1 month', 30]].map(([l, n]) => [l, dueIn(n)]);
+    const a = S.apps.find(x => x.id === m.a), p = personOf(a), ch = [['1 week', 7], ['2 weeks', 14]].map(([l, n]) => [l, dueIn(n)]);
     inner = `<h3>${m.end ? `${esc(firstName(p.name))}'s hold has ended` : a.onHold ? `Change the hold on ${esc(p.name)}` : `Put ${esc(p.name)} on hold`}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${a.holdWhy ? ` · ${esc(a.holdWhy)}` : ''}</p>
       ${m.end ? `<div class="mt"><div class="mt-h"><span class="u3-n">1</span>What now?</div><div class="hd-now"><button class="btn" data-act="holdoff" data-a="${a.id}">Take off hold</button><button class="btn" data-act="holdmsg">Send a message</button><span class="small muted">or keep the hold longer below</span></div></div>` : ''}
-      <div class="mt"><div class="mt-h"><span class="u3-n">${m.end ? 2 : 1}</span>${m.end ? 'Keep on hold until' : 'Until'}</div><div class="chips">${ch.map(([l, d]) => `<button class="${m.until === d ? 'on' : ''}" data-act="holdpick" data-v="${d}">${l} <span class="hd-d">${esc(fmtDate(d))}</span></button>`).join('')}<input type="date" class="inp" style="width:auto" id="hd_date" value="${esc(m.until || '')}"></div>
-        <div class="small muted" style="margin-top:6px">On that day you get a task: keep the hold longer, or send a message.</div></div>
+      <div class="mt"><div class="mt-h"><span class="u3-n">${m.end ? 2 : 1}</span>${m.end ? 'Keep on hold until' : 'Until'}</div><div class="chips">${ch.map(([l, d]) => `<button class="${m.until === d ? 'on' : ''}" data-act="holdpick" data-v="${d}">${l} <span class="hd-d">${esc(fmtDate(d))}</span></button>`).join('')}<button class="${m.until === 'none' ? 'on' : ''}" data-act="holdpick" data-v="none">Indefinitely</button><input type="date" class="inp" style="width:auto" id="hd_date" value="${esc(isISO(m.until) ? m.until : '')}" data-act-change="holddate"></div>
+        <div class="small muted" style="margin-top:6px">${m.until === 'none' ? 'No end date and no reminder: the candidate stays on hold until you take them off.' : 'On that day you get a task: keep the hold longer, or send a message.'}</div></div>
       <div class="mt"><div class="mt-h"><span class="u3-n">${m.end ? 3 : 2}</span>Why <span class="muted" style="font-weight:500">(optional)</span></div><input class="inp" id="hd_why" value="${esc(m.why || '')}" placeholder="e.g. Waits for his bonus in March"></div>
       <div class="acts"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="holdsave">${m.end ? 'Keep on hold' : a.onHold ? 'Save' : 'Put on hold'}</button></div>`;
   } else if (m.kind === 'close') {
@@ -10614,13 +10614,14 @@ const ACT = {
   aftercare: el => { const a = appById(el.dataset.a); snapshot(); aftercareDue(a).forEach(c => a.aftercareDone.push(c.key)); addLog(a, 'contact', 'Check-in after placement'); commit(); toast('Check-in logged', true); },
   advance: el => { const a = appById(el.dataset.a); const n = nextStageId(a); if (!n) return; snapshot(); setStage(a, n); commit(); toast(`${personOf(a).name} moved to ${stageOf(a).label}`, true); },
   moveto: el => { const a = appById(el.dataset.a); snapshot(); setStage(a, el.dataset.s); CTX = null; commit(); toast(`${personOf(a).name} moved to ${stageOf(a).label}`, true); },
-  holdopen: el => { CTX = null; const a = appById(el.dataset.a); if (!a) return; MODAL = { kind: 'hold', a: a.id, until: isISO(a.holdUntil) ? a.holdUntil : dueIn(7), why: a.holdWhy || '' }; render(); },
+  holdopen: el => { CTX = null; const a = appById(el.dataset.a); if (!a) return; MODAL = { kind: 'hold', a: a.id, until: isISO(a.holdUntil) ? a.holdUntil : a.onHold ? 'none' : dueIn(7), why: a.holdWhy || '' }; render(); },
+  holddate: el => { if (MODAL && MODAL.kind === 'hold' && isISO(el.value)) { const w = document.getElementById('hd_why'); if (w) MODAL.why = w.value; MODAL.until = el.value; render(); } },
   holdpick: el => { if (!MODAL || MODAL.kind !== 'hold') return; const w = document.getElementById('hd_why'); if (w) MODAL.why = w.value; MODAL.until = el.dataset.v; render(); },
-  holdsave: () => { const m = MODAL; if (!m || m.kind !== 'hold') return; const a = appById(m.a); if (!a) return; const d = (document.getElementById('hd_date') || {}).value || m.until, why = ((document.getElementById('hd_why') || {}).value || '').trim(); if (!isISO(d)) { toast('Pick an end date'); return; } snapshot();
+  holdsave: () => { const m = MODAL; if (!m || m.kind !== 'hold') return; const a = appById(m.a); if (!a) return; const none = m.until === 'none', d = none ? null : (document.getElementById('hd_date') || {}).value || m.until, why = ((document.getElementById('hd_why') || {}).value || '').trim(); if (!none && !isISO(d)) { toast('Pick an end date, or Indefinitely'); return; } snapshot();
     const was = a.onHold; a.onHold = true; a.holdUntil = d; a.holdWhy = why; const n = was ? 0 : holdClear(a);
     S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && t.hold));
-    S.tasks.push({ id: uid('t'), appId: a.id, text: 'On hold ends: keep on hold longer or send a message', due: d, done: false, created: TODAY, hold: d, fixed: true, keep: true });
-    addLog(a, 'system', `${was ? 'Hold changed' : 'Put on hold'} until ${fmtDate(d)}${why ? ': ' + why : ''}`); MODAL = null; commit(); toast(`${personOf(a).name} is on hold until ${fmtDate(d)}${n ? `. ${n} open task${n > 1 ? 's' : ''} removed` : ''}`, true); },
+    if (d) S.tasks.push({ id: uid('t'), appId: a.id, text: 'On hold ends: keep on hold longer or send a message', due: d, done: false, created: TODAY, hold: d, fixed: true, keep: true });
+    const till = d ? ` until ${fmtDate(d)}` : ' indefinitely'; addLog(a, 'system', `${was ? 'Hold changed' : 'Put on hold'}${till}${why ? ': ' + why : ''}`); MODAL = null; commit(); toast(`${personOf(a).name} is on hold${till}${n ? `. ${n} open task${n > 1 ? 's' : ''} removed` : ''}`, true); },
   holdoff: el => { CTX = null; const a = appById(el.dataset.a || (MODAL && MODAL.a)); if (!a) return; snapshot(); a.onHold = false; delete a.holdUntil; delete a.holdWhy; S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done && t.hold)); addLog(a, 'system', 'Back from hold'); MODAL = null; commit(); toast(`${personOf(a).name} is off hold`, true); },
   holdmsg: () => { const a = appById(MODAL && MODAL.a); if (!a) return; MODAL = { kind: 'msg', a: a.id, tpl: defaultTpl(a) }; render(); },
   undomove: el => { CTX = null; const a = appById(el.dataset.a); if (!a || !a.prevStage) return; const to = stagesFor(a.roleId).find(x => x.id === a.prevStage); if (!to) return; snapshot(); const from = stageOf(a).label; setStage(a, to.id); addLog(a, 'system', `Move undone: back from ${from} to ${to.label}`); ASK = null; commit(); toast(`${personOf(a).name} is back in ${to.label}`, true); },
@@ -14241,6 +14242,7 @@ document.addEventListener('input', e => { const el = e.target; if (!el || (el.id
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'nd_acc') { const w = document.getElementById('nd_newwrap'); if (w) w.style.display = el.value === '_new' ? '' : 'none'; }
+  if (el.dataset && el.dataset.actChange === 'holddate') { ACT.holddate(el); return; }
   if (el.dataset && (el.dataset.actChange === 'pwto' || el.dataset.actChange === 'pwleft') && MODAL && MODAL.kind === 'placewrap') { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && (/^iv(date|time|loc|to|fwd|body|own|ct|wadd|tz)$/.test(el.dataset.actChange || '') || /^(sc(ph|sb)|tzset)$/.test(el.dataset.actChange || '')) && MODAL && (MODAL.ivPlan || MODAL.scPlan)) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'accmarket') { ACCF.market = el.value; render(); }
