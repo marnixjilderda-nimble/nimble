@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3W3tPxqoQffejLzHAcLayg4MtyTXDoLN6cJKWzKoHBU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-et+93JvBXAGcvcFKLyJsb8dlZ5MIzcjrBgItl+oSEdI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6734,9 +6734,9 @@ function tzSel(m, a) { const cur = m.tz || LOCAL_TZ, ppl = planPeople(m, a), opt
 /* the strip under date and time: the same moment for everyone; click a card to plan in that person's time */
 function planTzStrip(m, a, F) { const ppl = planPeople(m, a), cur = m.tz || LOCAL_TZ, d = m.d || '', t = m.t || '', zs = new Set(ppl.map(x => x.tz).concat(cur));
   if (zs.size === 1) return F('', `<span class="small muted">Everyone is in ${esc(tzAbbr(cur))} (${esc(tzCity(cur))}).</span>`);
-  const ms = isISO(d) && t ? zToUtc(d, t, cur) : null;
+  const ms = t ? zToUtc(isISO(d) ? d : TODAY, t, cur) : null;
   return F('', `<div class="tzb">${ppl.map(x => { const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur;
-    return `<div class="tzb-c ${on ? 'on' : ''}"><div ${on ? '' : `data-act="tzuse" data-v="${esc(x.tz)}" title="Click to type the time in ${esc(x.n)}'s time"`}><div class="tzb-n">${x.k === 'me' ? 'You' : 'For ' + esc(x.n)}</div><div class="tzb-t"><b>${v ? v.t : '–'}</b> ${esc(tzAbbr(x.tz, ms || Date.now()))}${v && v.d !== d ? ` <i>${esc(v.day)}</i>` : ''}</div></div>${x.fixed ? `<div class="tzb-z">${esc(tzCity(x.tz))}</div>` : `<select class="tzb-z tzb-s" data-act-change="tzset" data-k="${esc(x.k)}" title="${esc(x.n)}'s time zone">${[...new Set([x.tz, ...TZ_LIST])].map(z => `<option value="${esc(z)}" ${z === x.tz ? 'selected' : ''}>${esc(tzCity(z))}</option>`).join('')}</select>`}</div>`; }).join('')}</div>`); }
+    return `<div class="tzb-c ${on ? 'on' : ''}"><div ${on ? '' : `data-act="tzuse" data-v="${esc(x.tz)}" title="Click to type the time in ${esc(x.n)}'s time"`}><div class="tzb-n">${x.k === 'me' ? 'You' : 'For ' + esc(x.n)}</div><div class="tzb-t"><b>${v ? v.t : '–'}</b> ${esc(tzAbbr(x.tz, ms || Date.now()))}${v && isISO(d) && v.d !== d ? ` <i>${esc(v.day)}</i>` : ''}</div></div>${x.fixed ? `<div class="tzb-z">${esc(tzCity(x.tz))}</div>` : `<select class="tzb-z tzb-s" data-act-change="tzset" data-k="${esc(x.k)}" title="${esc(x.n)}'s time zone">${[...new Set([x.tz, ...TZ_LIST])].map(z => `<option value="${esc(z)}" ${z === x.tz ? 'selected' : ''}>${esc(tzCity(z))}</option>`).join('')}</select>`}</div>`; }).join('')}</div>`); }
 /* the When line of a message: in the recipients' own time only */
 function planWhen(m, a, dur, L) { const d = m.d || a.nextInterview, t = m.t ?? a.nextTime; if (!isISO(d) || !t) return ''; const cur = m.tz || LOCAL_TZ, ms = zToUtc(d, t, cur), en = ms + dur * 60000, everyone = planPeople(m, a);
   const ppl = everyone.filter(x => x.k !== 'me' && (m.scPlan ? x.k === 'cand' : m.fwdOn ? x.iv : true)), multi = new Set(everyone.map(x => x.tz).concat(cur)).size > 1;
@@ -14236,6 +14236,8 @@ function bdBind(kind, id, field, v) {
   if (kind === 'contact') { const [aid, cid] = id.split(':'), a = accById(aid), c = a && (a.contacts || []).find(x => x.id === cid); if (c) c[field] = v; return true; }
   return false;
 }
+/* typing a time updates the time-zone boxes straight away */
+document.addEventListener('input', e => { const el = e.target; if (!el || (el.id !== 'ask_t' && el.id !== 'ask_d') || !MODAL || !(MODAL.ivPlan || MODAL.scPlan)) return; if (el.id === 'ask_t') MODAL.t = el.value; else MODAL.d = el.value; const box = document.querySelector('.tzb'), a = appById(MODAL.a); if (!box || !a) return; const h = planTzStrip(MODAL, a, (l, b) => b); const t = document.createElement('div'); t.innerHTML = h; const nb = t.querySelector('.tzb'); if (nb) box.replaceWith(nb); });
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'nd_acc') { const w = document.getElementById('nd_newwrap'); if (w) w.style.display = el.value === '_new' ? '' : 'none'; }
