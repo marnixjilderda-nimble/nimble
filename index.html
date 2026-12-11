@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OjX6xwYJGjZiZrX81jAJq1V+/E6oZNG5s9CiT4JKsUc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JC1bOSMqjkqSfvkD6DyuVYLjBROLBycC+Xbpvytb2aw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3703,6 +3703,20 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .tzp-r{padding:7px 14px 7px 22px!important}.tzp-r:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)!important}
 .tzp-r.on{background:color-mix(in srgb,var(--sc,var(--cl)) 14%,transparent)!important}
 @media (prefers-reduced-motion:reduce){.modal.ivwide *{transition:none!important}}
+.modal.ivwide .tzb-c{display:flex;flex-direction:column;gap:3px;padding:9px 12px!important}
+.tzb-h{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);min-width:0;white-space:nowrap}.tzb-h>span:not(.tzb-sep){overflow:hidden;text-overflow:ellipsis}
+.tzb-sep{opacity:.5}
+.modal.ivwide .tzb-h .tzb-e{font-size:11.5px;color:var(--muted);margin:0;text-decoration:none;border-bottom:1px dotted currentColor;overflow:hidden;text-overflow:ellipsis}
+.modal.ivwide .tzb-h .tzb-e:hover{color:var(--ink)}
+.tzb-t{display:flex;align-items:baseline;gap:5px;cursor:default}.tzb-t[data-act]{cursor:pointer}
+.modal.ivwide .tzb-t b{font-family:var(--display);font-size:19px;line-height:1.1;color:var(--ink)}.tzb-none{color:var(--muted)!important;font-weight:500!important}
+.tzb-ab{font-size:12px;font-weight:600;color:var(--muted)}
+.tzb-f{display:flex}.modal.ivwide .tzb-dd{margin:0}.modal.ivwide .tzb-warn{background:color-mix(in srgb,var(--me) 16%,transparent)!important;color:color-mix(in srgb,var(--me) 75%,var(--ink))!important}
+/* invite block as tall as the two blocks on the left */
+.modal.ivwide .ivb-grid{align-items:stretch!important}.modal.ivwide .ivb-col:last-child{display:flex;flex-direction:column}
+.modal.ivwide .ivb-col:last-child>.ivb{flex:1;display:flex;flex-direction:column}.modal.ivwide .ivb-col:last-child>.ivb>.ivb-b{flex:1;display:flex;flex-direction:column}
+.modal.ivwide .ivb-col:last-child .ivf:has(.ivi-body){flex:1;align-items:stretch}.modal.ivwide .ivb-col:last-child .ivf:has(.ivi-body) .ivf-l{padding-top:10px}
+.modal.ivwide .ivb-col:last-child .ivf:has(.ivi-body) .ivf-v{align-items:stretch}.modal.ivwide .ivi-body{min-height:160px;height:100%!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3725,7 +3739,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:4dc1d4c8f7*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:c27a0b1aa7*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6859,9 +6873,10 @@ function tzFilter(inp) { const q = inp.value.trim().toLowerCase(), box = inp.par
 function tzSel(m, a) { const cur = m.tz || LOCAL_TZ, ms = Date.now(), dd = tzDiff(cur, ms);
   return `<div class="tzw"><button class="tzbtn ${m.tzOpen === 'me' ? 'open' : ''}" data-act="tzopen" data-v="me" title="The time zone you type the time in"><b>${esc(tzCity(cur))}</b> ${esc(tzAbbr(cur, ms))}<span class="tzbtn-d">${dd === 'same time as you' ? 'your time' : esc(dd)}</span><span class="tzbtn-c">▾</span></button>${m.tzOpen === 'me' ? tzPick(m, 'me', cur) : ''}</div>`; }
 function planTzStrip(m, a, F) { const ppl = planPeople(m, a), cur = m.tz || LOCAL_TZ, d = m.d || '', t = m.t || '', ms = t ? zToUtc(isISO(d) ? d : TODAY, t, cur) : null, c = ppl.find(x => x.k === 'cand');
-  const boxes = ppl.map(x => { if (!x.tz) return `<div class="tzb-c tzb-q"><div class="tzb-n">For ${esc(x.n)}</div><div class="tzb-t"><b>Time zone?</b></div><button class="tzb-e" data-act="tzopen" data-v="cand">Pick ${esc(x.n)}'s zone ✎</button></div>`;
-    const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur;
-    return `<div class="tzb-c ${on ? 'on' : ''}"><div ${on ? '' : `data-act="tzuse" data-v="${esc(x.tz)}" title="Click to type the time in ${esc(x.n)}'s time"`}><div class="tzb-n">${x.k === 'me' ? 'You' : 'For ' + esc(x.n)}</div><div class="tzb-t"><b>${v ? v.t : '–'}</b> ${esc(tzAbbr(x.tz, ms || Date.now()))}${v && isISO(d) && v.d !== d ? ` <i>${esc(v.day)}</i>` : ''}</div></div>${x.fixed ? `<div class="tzb-z">${esc(tzCity(x.tz))}</div>` : `<div class="tzb-dd">${esc(tzDiff(x.tz, ms || Date.now()))}</div><button class="tzb-e" data-act="tzopen" data-v="cand" title="Change ${esc(x.n)}'s time zone">${esc(tzCity(x.tz))} ✎</button>`}</div>`; }).join('');
+  const boxes = ppl.map(x => { const who = x.k === 'me' ? 'You' : 'For ' + esc(x.n), place = x.fixed ? `<span>${esc(tzCity(x.tz))}</span>` : `<button class="tzb-e" data-act="tzopen" data-v="cand" title="Change ${esc(x.n)}'s time zone">${x.tz ? esc(tzCity(x.tz)) : 'Pick zone'} ✎</button>`;
+    if (!x.tz) return `<div class="tzb-c tzb-q"><div class="tzb-h">${who}<span class="tzb-sep">·</span>${place}</div><div class="tzb-t"><b>Time zone?</b></div><div class="tzb-f"><span class="tzb-dd tzb-warn">Needed for the invite</span></div></div>`;
+    const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur, diff = tzDiff(x.tz, ms || Date.now());
+    return `<div class="tzb-c ${on ? 'on' : ''}"><div class="tzb-h">${who}<span class="tzb-sep">·</span>${place}</div><div class="tzb-t" ${on ? '' : `data-act="tzuse" data-v="${esc(x.tz)}" title="Click to type the time in ${esc(x.n)}'s time"`}>${v ? `<b>${v.t}</b>` : '<b class="tzb-none">--:--</b>'} <span class="tzb-ab">${esc(tzAbbr(x.tz, ms || Date.now()))}</span>${v && isISO(d) && v.d !== d ? ` <i>${esc(v.day)}</i>` : ''}</div><div class="tzb-f"><span class="tzb-dd">${diff === 'same time as you' ? (x.k === 'me' ? 'your time' : 'same as you') : esc(diff)}</span></div></div>`; }).join('');
   return F('', `<div class="tzb">${boxes}</div>${m.tzOpen === 'cand' ? tzPick(m, 'cand', c && c.tz) : ''}`); }
 /* the strip under date and time: the same moment for everyone; click a card to plan in that person's time */
 /* the candidate's location decides their time zone: ask for it when it isn't known */
@@ -14378,6 +14393,9 @@ function bdBind(kind, id, field, v) {
   if (kind === 'contact') { const [aid, cid] = id.split(':'), a = accById(aid), c = a && (a.contacts || []).find(x => x.id === cid); if (c) c[field] = v; return true; }
   return false;
 }
+/* the zone list folds away when you click next to it, or press Esc */
+document.addEventListener('mousedown', e => { if (!MODAL || !MODAL.tzOpen) return; const t = e.target; if (t.closest && (t.closest('.tzp') || t.closest('[data-act="tzopen"]'))) return; MODAL.tzOpen = ''; render(); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && MODAL && MODAL.tzOpen) { e.stopPropagation(); e.preventDefault(); MODAL.tzOpen = ''; render(); } }, true);
 /* typing a time updates the time-zone boxes straight away */
 document.addEventListener('input', e => { const el = e.target; if (el && el.classList && el.classList.contains('tzp-q')) { tzFilter(el); return; } if (!el || (el.id !== 'ask_t' && el.id !== 'ask_d') || !MODAL || !(MODAL.ivPlan || MODAL.scPlan)) return; if (el.id === 'ask_t') MODAL.t = el.value; else MODAL.d = el.value; const box = document.querySelector('.tzb'), a = appById(MODAL.a); if (!box || !a) return; const h = planTzStrip(MODAL, a, (l, b) => b); const t = document.createElement('div'); t.innerHTML = h; const nb = t.querySelector('.tzb'); if (nb) box.replaceWith(nb); const tb = document.getElementById('ask_body'); if (tb && !MODAL.bodyEdited) tb.value = MODAL.ivPlan ? ivBody(MODAL, a, ivPeople(MODAL, a)) : scBody(MODAL, a); });
 document.addEventListener('change', e => {
