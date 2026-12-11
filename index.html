@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gq6xHVCycdRj8xC0GYClAQvwqSSdu0m3g/UG0uhaD5A=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8hN2RTyPgzqp8o8o2pGpgsSjYAmtrgz+DmoKCsxdfeU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3527,6 +3527,27 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .ivp-add{width:100%}
 .ivf-note{margin-top:4px}
 .lro-o.on{box-shadow:inset 0 0 0 2px #2E9E74}
+/* interview planner, polished */
+.ivb{border-radius:18px;background:color-mix(in srgb,var(--panel) 72%,transparent)!important;border:1px solid color-mix(in srgb,var(--sc) 20%,transparent)!important}
+.ivb-h{background:color-mix(in srgb,var(--sc) 10%,transparent)!important;padding:10px 16px!important}
+.ivb-i{width:28px!important;height:28px!important;flex:0 0 28px!important;border-radius:9px!important;background:color-mix(in srgb,var(--sc) 18%,transparent)!important;color:var(--sc)!important}
+.ivb-b{padding:14px 16px!important}
+.ivb .pw-seg{display:inline-flex;gap:2px;padding:3px;border:0!important;border-radius:11px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:visible}
+.ivb .pw-seg button{border:0!important;border-radius:8px;padding:5px 13px!important;font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--ink) 62%,transparent);background:none;transition:background .15s,color .15s}
+.ivb .pw-seg button:hover{color:var(--ink)}
+.ivb .pw-seg button.on{background:var(--panel)!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(0,0,0,.10),0 0 0 1px color-mix(in srgb,var(--sc) 35%,transparent)}
+.ivb .inp{height:34px;border-radius:10px}.ivb textarea.inp{height:auto}
+.ivf{grid-template-columns:104px minmax(0,1fr)!important;margin-bottom:10px!important}
+.ivp-list{gap:8px!important}
+.ivp-r{display:grid!important;grid-template-columns:34px minmax(0,1fr) 24px!important;gap:10px!important;align-items:start!important;padding:10px 12px!important;border-radius:14px!important;background:var(--panel)!important;border:1px solid color-mix(in srgb,var(--sc) 18%,transparent)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.ivp-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc)}
+.ivp-c{display:grid;gap:6px;min-width:0}
+.ivp-l1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;min-width:0}.ivp-l1 b{font-size:13.5px}.ivp-l1 span{font-size:12.5px;color:var(--muted)}
+.ivp-two{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}.ivp-l2 .inp{width:100%}
+.ivp-mail{font-size:12.5px;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.ivp-x{width:24px;height:24px;border-radius:7px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}.ivp-x:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.ivp-add{height:34px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--sc) 45%,transparent)!important;background:transparent!important;color:var(--sc);font-weight:600}
+.ivi-a{font-size:12px!important;padding:4px 10px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3549,7 +3570,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:4a0ef8556a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:0c886f4c9f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6680,18 +6701,18 @@ function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
   const blk = (t, body, k, c, extra = '') => `<section class="ivb" style="--sc:${c}"><div class="ivb-h"><span class="ivb-i"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${SEC_ICO[k]}</svg></span><b>${t}</b>${extra}</div><div class="ivb-b">${body}</div></section>`;
   const sb = (act, v, on, l) => `<button class="${on ? 'on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`, F = (l, body) => `<div class="ivf"><span class="ivf-l">${l}</span><div class="ivf-v">${body}</div></div>`;
   const tk = m.task ? (S.tasks.find(x => x.id === m.task) || {}).text || '' : '';
-  const agreed = fixed ? '' : `<div class="pw-seg ivb-x">${sb('ivwhen', 'date', when === 'date', 'Slot agreed')}${sb('ivwhen', 'avail', when === 'avail', 'Not yet')}</div>`;
+  const agreed = fixed ? '' : F('Slot agreed?', `<div class="pw-seg">${sb('ivwhen', 'date', when === 'date', 'Yes')}${sb('ivwhen', 'avail', when === 'avail', 'Not yet')}</div>`);
   const head = `<h3>${m.change ? 'New date for' : 'Plan'} ${fn}'s ${esc(lbl.toLowerCase())}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${tk ? `. Saving ticks off “${esc(tk)}”` : ''}</p>`;
   if (when === 'avail') { const who = ivAvailWho(a), whoCur = m.aw || who[0].id;
-    return head + `<div class="ivb-one">${blk('The interview', `<div class="small muted" style="margin-bottom:10px">No planning yet. Nimble makes a task to get ${fn}'s availability; once both sides agree, you plan it here.</div>${F('Task for', `<select class="inp" id="ask_aw">${who.map(x => `<option value="${esc(x.id)}" ${x.id === whoCur ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`)}${F('By', `<input class="inp" type="date" id="ask_ad" value="${esc(m.ad || TODAY)}">`)}${F('Note', `<input class="inp" id="ask_an" value="${esc(m.an || '')}" placeholder="Optional, e.g. mornings work best for the client">`)}`, 'cal', '#3B7DD8', agreed)}</div>
+    return head + `<div class="ivb-one">${blk('The interview', `${agreed}<div class="small muted" style="margin-bottom:10px">No planning yet. Nimble makes a task to get ${fn}'s availability; once both sides agree, you plan it here.</div>${F('Task for', `<select class="inp" id="ask_aw">${who.map(x => `<option value="${esc(x.id)}" ${x.id === whoCur ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select>`)}${F('By', `<input class="inp" type="date" id="ask_ad" value="${esc(m.ad || TODAY)}">`)}${F('Note', `<input class="inp" id="ask_an" value="${esc(m.an || '')}" placeholder="Optional, e.g. mornings work best for the client">`)}`, 'cal', '#3B7DD8')}</div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Later</button><button class="btn primary" data-act="asksave" data-a="${a.id}">Send the task</button></div>`; }
   const dVal = m.d ?? (m.change ? a.nextInterview || '' : a.nextInterview && a.nextInterview >= TODAY ? a.nextInterview : ''), tVal = m.t ?? (a.nextTime || ''), how = ivHow(m, a), dur = ivDur(m, a);
-  const b1 = blk('The interview', F('Date', `<input class="inp" type="date" id="ask_d" value="${esc(dVal)}" data-act-change="ivdate">`) + F('Time', `<input class="inp" type="time" step="900" id="ask_t" value="${esc(tVal)}" data-act-change="ivtime">`)
+  const b1 = blk('The interview', agreed + F('Date', `<input class="inp" type="date" id="ask_d" value="${esc(dVal)}" data-act-change="ivdate">`) + F('Time', `<input class="inp" type="time" step="900" id="ask_t" value="${esc(tVal)}" data-act-change="ivtime">`)
     + F('Length', `<div class="pw-seg">${[30, 45, 60].map(n => sb('ivdur', n, dur === n, n + ' min')).join('')}</div>`) + F('Where', `<div class="pw-seg">${sb('ivhow', 'teams', how === 'teams', 'Teams')}${sb('ivhow', 'person', how === 'person', 'In person')}</div>`)
-    + (how === 'person' ? F('Address', `<input class="inp" id="ask_loc" value="${esc(ivLoc(m, a))}" placeholder="${esc(cl.name || 'Client')} office, street and city" data-act-change="ivloc">`) : ''), 'cal', '#3B7DD8', agreed);
-  const ivRow = (w, i) => { const x = w.k && w.k !== '_new' ? pool.find(z => z.k === w.k) : null, del = `<button class="ib ivp-x" data-act="askwdel" data-i="${i}" title="Remove">×</button>`;
-    if (x) { const e = w.email || x.email; return `<div class="ivp-r"><div class="ivp-n"><b>${esc(x.name)}</b><small>${esc(x.title || 'No title')}</small></div><div class="ivp-e">${e ? `<span class="small">${esc(e)}</span>` : `<input class="inp ivp-need" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email needed for the invite">`}</div>${del}</div>`; }
-    if (w.k === '_new') return `<div class="ivp-r ivp-newr"><div class="ivp-n"><input class="inp" id="ask_wn_${i}" value="${esc(w.name || '')}" placeholder="Full name"><input class="inp" id="ask_wt_${i}" value="${esc(w.title || '')}" placeholder="Title, e.g. Hiring manager"></div><div class="ivp-e"><input class="inp ${w.email ? '' : 'ivp-need'}" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email"></div>${del}</div>`; return ''; };
+    + (how === 'person' ? F('Address', `<input class="inp" id="ask_loc" value="${esc(ivLoc(m, a))}" placeholder="${esc(cl.name || 'Client')} office, street and city" data-act-change="ivloc">`) : ''), 'cal', '#3B7DD8');
+  const ivRow = (w, i) => { const x = w.k && w.k !== '_new' ? pool.find(z => z.k === w.k) : null, del = `<button class="ivp-x" data-act="askwdel" data-i="${i}" title="Remove" aria-label="Remove">×</button>`, av = n => `<span class="ivp-av">${esc(initials(n || '?'))}</span>`;
+    if (x) { const e = w.email || x.email; return `<div class="ivp-r">${av(x.name)}<div class="ivp-c"><div class="ivp-l1"><b>${esc(x.name)}</b>${x.title ? `<span>${esc(x.title)}</span>` : ''}</div><div class="ivp-l2">${e ? `<span class="ivp-mail">${esc(e)}</span>` : `<input class="inp ivp-need" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email needed for the invite">`}</div></div>${del}</div>`; }
+    if (w.k === '_new') return `<div class="ivp-r ivp-newr">${av(w.name || '+')}<div class="ivp-c"><div class="ivp-l1 ivp-two"><input class="inp" id="ask_wn_${i}" value="${esc(w.name || '')}" placeholder="Full name"><input class="inp" id="ask_wt_${i}" value="${esc(w.title || '')}" placeholder="Title, e.g. Hiring manager"></div><div class="ivp-l2"><input class="inp ${w.email ? '' : 'ivp-need'}" id="ask_we_${i}" type="email" value="${esc(w.email || '')}" placeholder="Email"></div></div>${del}</div>`; return ''; };
   const taken = new Set(rows.map(w => w.k)), list = rows.map(ivRow).join('');
   const b2 = blk(`Interviewers${ws.length ? ` <span class="ivb-n">${ws.length}</span>` : ''}`, `${list ? `<div class="ivp-list">${list}</div>` : `<div class="small muted" style="margin-bottom:8px">Nobody yet.</div>`}<select class="inp ivp-add" data-act-change="ivwadd"><option value="">+ Add an interviewer…</option>${pool.filter(z => !taken.has(z.k)).map(z => `<option value="${esc(z.k)}">${esc(z.name)}${z.title ? ' · ' + esc(z.title) : ''}</option>`).join('')}<option value="_new">Someone new at ${esc(cl.name || 'the client')}…</option></select><div class="small muted" style="margin-top:6px">New people are saved as contacts at ${esc(cl.name || 'the client')}.</div>`, 'ppl', '#7A6BD1');
   const mode = m.cinv ? 'client' : m.fwdOn ? 'fwd' : 'us', L = ivLang(m, a), cvOk = !!p.cv, li = cvOk && isLinkedInCv(p.cv.text), jdOk = !!r.jdFile, cts = clientContacts(cl).filter(c => c.email);
