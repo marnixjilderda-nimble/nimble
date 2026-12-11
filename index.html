@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uDdA0HiLV4sedbngc5oMNY6/zhVEcZD2/O8fUyg9MNU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mqw9eEIZF7EpJv/wME512oGmP22wpgv100cKr9vpMbQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3584,6 +3584,12 @@ button.ivat-t .ivat-c b{color:color-mix(in srgb,#D9822B 60%,var(--ink))}
 .ivf-v:has(> .tzsel){flex-wrap:nowrap}.ivf-v:has(> .tzsel)>input[type=time]{max-width:150px}.tzsel{max-width:180px;flex:0 0 auto}
 .tzs{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important}
 .tzc-me{color:var(--muted)!important;cursor:default}
+.tzl{display:flex;align-items:center;gap:10px;width:100%;padding:3px 10px;border-radius:10px;background:color-mix(in srgb,var(--sc) 5%,transparent);min-height:32px}
+.tzl.on{background:color-mix(in srgb,var(--sc) 12%,transparent)}
+.tzl-t{font-size:14px;min-width:44px}.tzl-z{font-size:12px;color:var(--muted);min-width:44px}
+.tzl-c,.tzl-s{font:inherit;font-size:12.5px;color:color-mix(in srgb,var(--ink) 75%,transparent)}.tzl-s{border:0;background:transparent;cursor:pointer;padding:2px 0;max-width:150px}
+.tzl-use,.tzl-on{margin-left:auto;font:inherit;font-size:11.5px;font-weight:650}.tzl-use{border:0;background:none;color:color-mix(in srgb,var(--sc) 60%,var(--ink));cursor:pointer;padding:2px 6px;border-radius:6px}.tzl-use:hover{background:color-mix(in srgb,var(--sc) 12%,transparent)}.tzl-on{color:var(--muted)}
+.ivb .ivf:has(.tzl){margin-bottom:4px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3606,7 +3612,7 @@ button.ivat-t .ivat-c b{color:color-mix(in srgb,#D9822B 60%,var(--ink))}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:623e8337fd*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d880e614ff*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3760,8 +3766,12 @@ function roleWorkIn(o, rid) { const m = TEAM.members.find(x => x.userId === o); 
   VIEWAS.raw = m.data; S = scopeLook(mgrOverlay(peerOverlay(prepForeign(m.data), o, me), (m.data || {}).mgrApplied), keep); reindex(); const r = MR.get(rid), c = MC.get(r.clientId) || {};
   VIEWAS.scope.mgr = lead || roleMgrId(r) === me || clientOwnerId(c) === me; VIEWAS.scope.lead = lead; VIEWAS.scope.cmgr = lead || clientOwnerId(c) === me; VIEWAS.scope.cid = c.id; VIEWAS.scope.title = r.title; VIEWAS.scope.client = c.name || '';
   VIEWAS.prev = JSON.stringify(mgrSlice(S)); UNDO = null; DRAWER = null; BDD = null; MODAL = null; CTX = null; JUMP = null; VIEW = 'pipeline'; SEL = { region: r.region, client: r.clientId, role: rid }; render(); return true; }
+/* a colleague's role always opens in the working view (move candidates as usual); if their file isn't read yet, wait for it instead of showing a read-only view */
+function xroleOpen(k, after) { const [o, r] = String(k).split('|'); clearInterval(xroleOpen.t); if (roleWorkIn(o, r)) { after && after(); return; }
+  if (VIEWAS && !VIEWAS.scope) { SEL = { xrole: k }; VIEW = 'pipeline'; DRAWER = null; render(); return; }
+  toast('Opening the role…'); const t0 = Date.now(); xroleOpen.t = setInterval(() => { if (roleWorkIn(o, r)) { clearInterval(xroleOpen.t); after && after(); return; } if (Date.now() - t0 > 15000) { clearInterval(xroleOpen.t); toast("This role can't be opened yet: the team folder hasn't been read. Try again in a moment"); } }, 500); }
 /* in a colleague's role you keep your own way of looking at things: columns or rows, menu, theme, photo */
-const SCOPE_UI = ['pipeView', 'nav', 'railCollapsed', 'treeHidden', 'treeW', 'theme', 'wall', 'wallImage', 'wallKind', 'photoGlass', 'pins', 'space', 'zoom', 'uiZoom'];
+const SCOPE_UI = ['pipeView', 'nav', 'railCollapsed', 'treeHidden', 'treeW', 'theme', 'wall', 'wallImage', 'wallKind', 'wallShift', 'wallCol', 'photoGlass', 'pins', 'space', 'zoom', 'uiZoom'];
 function scopeLook(d, keep) { for (const k of SCOPE_UI) { if (keep.settings[k] === undefined) delete d.settings[k]; else d.settings[k] = keep.settings[k]; } return d; }
 function scopeExit() { if (!VIEWAS || !VIEWAS.scope) return; S = VIEWAS.keep; VIEWAS = null; UNDO = null; reindex(); DRAWER = null; BDD = null; MODAL = null; CTX = null; SEL = {}; scheduleTeam(); }
 setInterval(async () => { try { if (!VIEWAS || !VIEWAS.scope || !TEAM.handle || TEAM.state !== 'on') return; const who = VIEWAS;
@@ -5187,6 +5197,7 @@ function renderSafe() { try { renderImpl(); RENDER_FAILS = 0; return; } catch (e
 function hnAlign() { try { const tr = document.querySelector('.hn-pt tbody tr'); for (const el of document.querySelectorAll('.t-ang .hn-angl, .t-upd .hn-updb')) { el.style.marginTop = ''; if (!tr) continue; const ref = tr.querySelector('.hn-link') || tr, tg = el.querySelector('.hn-ang > b, .hn-empty, .hn-uh, b, label, button') || el, tt = n => { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, { acceptNode: x => x.nodeValue.trim() ? 1 : 3 }), t = w.nextNode(); if (!t) return n.getBoundingClientRect().top; const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect().top; }, d = tt(ref) - tt(tg), z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; if (d > 0 && d < 160) { el.style.marginTop = (d / z) + 'px'; const d2 = tt(ref) - tt(tg); if (Math.abs(d2) > 1) el.style.marginTop = (d / z + d2 / z) + 'px'; } } } catch (e) { } }
 addEventListener('resize', () => { clearTimeout(hnAlign.t); hnAlign.t = setTimeout(hnAlign, 120); });
 function render() {
+  if (SEL && SEL.xrole && !VIEWAS && typeof xroleOpen === 'function') { const k = SEL.xrole; SEL = {}; setTimeout(() => xroleOpen(k), 0); }
   if (PW_Q && !MODAL) pwOpen();
   if (CH_Q && !MODAL) { const a = appById(CH_Q); CH_Q = null; if (a && isISO(a.nextInterview)) MODAL = { kind: 'chaseask', a: a.id }; } if (RENDERING) { RERENDER = true; return; } RENDERING = true; try { renderSafe(); cvvKeep(); secDecorate(); hnAlign(); if (document.querySelector('.hn-pt')) { clearTimeout(hnAlign.r); hnAlign.r = setTimeout(hnAlign, 350); } } finally { RENDERING = false; if (RERENDER) { RERENDER = false; setTimeout(render, 0); } } }
 function renderImpl() { if (S && S.settings && !VIEWAS) HOK = S.settings.healthOk = S.settings.healthOk || {};
@@ -6716,8 +6727,8 @@ function tzSel(m, a) { const cur = m.tz || LOCAL_TZ, ppl = planPeople(m, a), opt
 function planTzStrip(m, a, F) { const ppl = planPeople(m, a), cur = m.tz || LOCAL_TZ, d = m.d || '', t = m.t || '', zs = new Set(ppl.map(x => x.tz).concat(cur));
   if (zs.size === 1) return F('', `<span class="small muted">Everyone is in ${esc(tzAbbr(cur))} (${esc(tzCity(cur))}).</span>`);
   const ms = isISO(d) && t ? zToUtc(d, t, cur) : null;
-  return F('', `<div class="tzs">${ppl.map(x => { const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur;
-    return `<div class="tzc ${on ? 'on' : ''}"><button class="tzc-b" data-act="tzuse" data-v="${esc(x.tz)}" title="${on ? 'You type the time in this zone' : `Plan in ${esc(x.n)}'s time`}"><small>${esc(x.n)} · ${esc(tzCity(x.tz))}</small><b>${v ? v.t : '–'}</b><small>${esc(tzAbbr(x.tz, ms || Date.now()))}${v && v.d !== d ? ' · ' + esc(v.day) : ''}</small></button>${x.fixed ? `<span class="tzc-s tzc-me">Your zone</span>` : `<select class="tzc-s" data-act-change="tzset" data-k="${esc(x.k)}" title="${esc(x.n)}'s time zone">${[...new Set([x.tz, ...TZ_LIST])].map(z => `<option value="${esc(z)}" ${z === x.tz ? 'selected' : ''}>${esc(tzLabel(z))}</option>`).join('')}</select>`}</div>`; }).join('')}</div>`); }
+  return ppl.map(x => { const v = ms != null ? inTz(ms, x.tz) : null, on = x.tz === cur;
+    return F(esc(x.n), `<div class="tzl ${on ? 'on' : ''}"><b class="tzl-t">${v ? v.t : '–'}</b><span class="tzl-z">${esc(tzAbbr(x.tz, ms || Date.now()))}${v && v.d !== d ? ' · ' + esc(v.day) : ''}</span>${x.fixed ? `<span class="tzl-c">${esc(tzCity(x.tz))}</span>` : `<select class="tzl-s" data-act-change="tzset" data-k="${esc(x.k)}" title="${esc(x.n)}'s time zone">${[...new Set([x.tz, ...TZ_LIST])].map(z => `<option value="${esc(z)}" ${z === x.tz ? 'selected' : ''}>${esc(tzCity(z))}</option>`).join('')}</select>`}${on ? '<span class="tzl-on">typing in this time</span>' : `<button class="tzl-use" data-act="tzuse" data-v="${esc(x.tz)}">Type in this time</button>`}</div>`); }).join(''); }
 /* the When line of a message: in the recipients' own time only */
 function planWhen(m, a, dur, L) { const d = m.d || a.nextInterview, t = m.t ?? a.nextTime; if (!isISO(d) || !t) return ''; const cur = m.tz || LOCAL_TZ, ms = zToUtc(d, t, cur), en = ms + dur * 60000, everyone = planPeople(m, a);
   const ppl = everyone.filter(x => x.k !== 'me' && (m.scPlan ? x.k === 'cand' : m.fwdOn ? x.iv : true)), multi = new Set(everyone.map(x => x.tz).concat(cur)).size > 1;
@@ -10831,7 +10842,7 @@ const ACT = {
   otsave: el => { const r = MR.get(el.dataset.r); if (!r || !MODAL) return; snapshot(); r.openTo = (MODAL.sel || []).slice(); r.openTo.forEach(id => { r.openSince = r.openSince || {}; if (!r.openSince[id]) r.openSince[id] = TODAY; }); if (!r.openTo.length) delete r.openTo; teamReconcile(r, { kind: 'mgr', by: S.settings.userName || '' }); addLogRole(r); MODAL = null; commit(); scheduleTeam(); toast(r.openTo ? `${r.title} is open to ${r.openTo.map(rosterName).map(firstName).join(', ')}` : `${r.title} is only yours again`, true); },
   wtseen: el => { S.settings.wtSeen = S.settings.wtSeen || {}; S.settings.wtSeen[el.dataset.key] = TODAY; save(); render(); },
   wtseenall: el => { S.settings.wtSeen = S.settings.wtSeen || {}; for (const k of String(el.dataset.ks || '').split('§').filter(Boolean)) S.settings.wtSeen[k] = TODAY; save(); render(); toast('All marked seen'); },
-  selxrole: el => { CTX = null; CLC = null; if (MODAL && MODAL.kind === 'mkview') MODAL = null; const [o, r] = String(el.dataset.k).split('|'); if (roleWorkIn(o, r)) return; if (VIEWAS && VIEWAS.scope) scopeExit(); SEL = { xrole: el.dataset.k }; VIEW = 'pipeline'; DRAWER = null; save(); render(); },
+  selxrole: el => { CTX = null; CLC = null; if (MODAL && MODAL.kind === 'mkview') MODAL = null; const [o, r] = String(el.dataset.k).split('|'); xroleOpen(el.dataset.k); },
   scopeback: () => { scopeExit(); VIEW = 'pipeline'; render(); },
   hotopen: el => ACT.rsopen({ dataset: { r: el.dataset.r, mode: 'urgent' } }),
   hotopen0: el => { CTX = null; const r = MR.get(el.dataset.r); if (!r) return; MODAL = { kind: 'hotrole', r: r.id }; render(); setTimeout(() => { const i = document.getElementById('hot_why'); i && i.focus(); }, 30); },
@@ -14105,7 +14116,7 @@ const BD_ACT = {
   wttab: el => { S.settings.wtTab = el.dataset.v; save(); render(); },
   wtview: el => { S.settings.wtView = el.dataset.v; save(); render(); },
   treeside: el => { S.settings.treeSide = el.dataset.v; SEL = {}; VIEW = 'pipeline'; save(); render(); },
-  xopenapp: el => { const [o, r] = String(el.dataset.k).split('|'), id = el.dataset.a; if (roleWorkIn(o, r)) { const a = S.apps.find(x => x.id === id || x.shareId === id); if (a) { DRAWER = { p: a.personId, a: a.id }; render(); } } else { SEL = { xrole: el.dataset.k }; render(); } },
+  xopenapp: el => { const id = el.dataset.a; xroleOpen(el.dataset.k, () => { const a = S.apps.find(x => x.id === id || x.shareId === id); if (a) { DRAWER = { p: a.personId, a: a.id }; render(); } }); },
   treemode: () => { S.settings.treeMode = (S.settings.treeMode || 'split') === 'split' ? 'mixed' : 'split'; save(); render(); toast(S.settings.treeMode === 'mixed' ? 'Colleagues\' roles now sit between yours' : 'My roles and Sourcing for are separate again', true); },
   togglekey: el => { const k = el.dataset.key; S.settings.collapsed[k] = !isCollapsed(k, true); save(); render(); },
   donenone: el => { const a = appById(el.dataset.a); MODAL = null; if (a) { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; } render(); toast('Done. No next step planned', true); },
