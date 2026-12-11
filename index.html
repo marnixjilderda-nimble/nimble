@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aI1S5m9BcFBpd+O1MUWoXMD/tkFmgwHX9LxhwVvKgWw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7i/I7rxfRWKHjaK75/vIrcNHVIvL+zrRUhGIYi+mMzs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3458,6 +3458,22 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .btm-sum{font-size:12px;color:var(--muted)}
 .btm .flag,.btm-b img{width:16px;height:auto}
 .bt-ct{background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line);border-radius:12px;padding:7px 12px!important;border-bottom:1px solid var(--line)!important}
+.pw-hd{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pw-hd h3{margin:0}.pw-hd p{margin:2px 0 0}
+.pw-ic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:#2E9E74;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.pw-os{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pw-o{display:grid;gap:3px;text-align:left;padding:11px 13px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);cursor:pointer;font:inherit}.pw-o span{font-size:12.5px;color:var(--muted)}.pw-o:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.pw-o.on{border:2px solid #2E9E74;padding:10px 12px;background:color-mix(in srgb,#2E9E74 9%,transparent)}
+.pw-left{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:600;font-size:13px}.pw-left input{width:70px}
+.pw-list{display:grid;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:14px;overflow:hidden}
+.pw-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;padding:9px 12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.pw-r:first-child{border-top:0}
+.pw-rm b{display:block;font-size:13.5px}.pw-rm small{color:var(--muted);font-size:12px}
+.pw-seg{display:inline-flex;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:10px;overflow:hidden}.pw-seg button{font:inherit;font-size:12.5px;font-weight:600;padding:5px 10px;border:0;border-left:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:none;color:var(--ink);cursor:pointer}.pw-seg button:first-child{border-left:0}
+.pw-seg button.on{background:var(--ink);color:var(--panel)}
+.pw-to,.pw-note{grid-column:1/-1}
+.pw-fs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pw-f{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--ink) 3%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);cursor:pointer}.pw-f input{margin-top:2px}.pw-f b{display:block;font-size:13px}.pw-f small{color:var(--muted);font-size:12px}
+.pw-auto{cursor:default}.pw-tick{color:#2E9E74;font-weight:800}
+@media (max-width:640px){.pw-os,.pw-fs{grid-template-columns:1fr}}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3480,7 +3496,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:9d0f9d42be*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:0485b3796a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4049,6 +4065,31 @@ function seatInfo(a) { const r = roleOf(a); if (!r || openAll(r) || a.outcome !=
   const rest = live.filter(x => stageOf(x).kind !== 'offer' && stageOf(x).kind !== 'placed' && !x.onHold && stagesFor(r.id).findIndex(s => s.id === x.stage) > 0);
   const more = offers.length > left; if (!more && (offers.length < left || !rest.length)) return null; return { r, offers, left, placed, rest, more }; }
 function holdClear(a) { const n = S.tasks.filter(t => t.appId === a.id && !t.done).length; S.tasks = S.tasks.filter(t => !(t.appId === a.id && !t.done)); if (n) addLog(a, 'system', `${n} open task${n > 1 ? 's' : ''} removed (on hold)`); return n; }
+/* After a placement: what happens with the role, the other candidates in it, and the follow-up */
+const pwOthers = (a, r) => S.apps.filter(x => x.roleId === r.id && x.id !== a.id && x.outcome === 'active');
+function placeWrapHTML(m, a, r) {
+  const p = personOf(a), cl = MC.get(r.clientId) || {}, placedN = S.apps.filter(x => x.roleId === r.id && x.outcome === 'placed').length, tot = openAll(r) ? 0 : +r.openings || 1, os = pwOthers(a, r);
+  const others = S.roles.filter(x => rOn(x) && x.id !== r.id).sort((x, y) => ((MC.get(x.clientId) || {}).name || '').localeCompare((MC.get(y.clientId) || {}).name || '') || x.title.localeCompare(y.title));
+  const opt = (v, t, d) => `<button class="pw-o ${m.role === v ? 'on' : ''}" data-act="pwrole" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
+  const seg = (x, v, l) => `<button class="${(m.c[x.id] || 'rej') === v ? 'on' : ''}" data-act="pwc" data-a="${x.id}" data-v="${v}">${l}</button>`;
+  const row = x => { const v = m.c[x.id] || 'rej', own = candOwnerId(x), who = !own || own === myUid() ? 'yours' : firstName(nameOf(own)) + "'s";
+    return `<div class="pw-r"><div class="pw-rm"><b>${esc(personOf(x).name)}</b><small>${esc(stageOf(x).label)}${x.onHold ? ' · on hold' : ''} · ${esc(who)}</small></div><div class="pw-seg">${seg(x, 'rej', 'Reject')}${seg(x, 'move', 'Other role')}${seg(x, 'backup', 'Backup')}</div>
+      ${v === 'move' ? `<select class="inp pw-to" data-act-change="pwto" data-a="${x.id}"><option value="">Pick the role…</option>${others.map(o => `<option value="${o.id}" ${m.to[x.id] === o.id ? 'selected' : ''}>${esc((MC.get(o.clientId) || {}).name || '')} · ${esc(o.title)}</option>`).join('')}</select>` : v === 'backup' ? `<div class="pw-note small muted">Stays on hold in this role, out of Today, ready if ${esc(firstName(p.name))} drops out.</div>` : ''}</div>`; };
+  const ck = (k, t, d) => `<label class="pw-f"><input type="checkbox" id="pwf_${k}" ${m.f[k] === false ? '' : 'checked'}><span><b>${t}</b><small>${d}</small></span></label>`;
+  const cmN = nameOf(clientOwnerId(cl)), cmMe = clientOwnerId(cl) === myUid(), team = pwTeam(a, r);
+  const nRej = os.filter(x => (m.c[x.id] || 'rej') === 'rej').length;
+  return `<div class="pw-hd"><div class="pw-ic">✓</div><div><h3>${esc(p.name)} is placed at ${esc(cl.name || 'the client')}</h3><p class="small muted">${esc(r.title)}${tot ? ` · ${placedN} of ${tot} position${tot === 1 ? '' : 's'} filled` : ''}${a.startDate ? ` · starts ${fmtDate(a.startDate)}` : ''}</p></div></div>
+    <div class="iv-step"><div class="ib-sh"><span class="u3-n">1</span>What happens with the role?</div>
+      <div class="pw-os">${opt('close', 'Close the role', 'Filled. Out of the pipeline and the overviews; the history stays.')}${opt('open', 'Keep it open', 'More hires to come on this role.')}</div>
+      ${m.role === 'open' ? `<label class="pw-left">Positions still to fill <input class="inp sm num" type="number" min="1" max="99" id="pw_left" value="${m.left}" data-act-change="pwleft"></label><div class="small muted" style="margin-top:6px">The other candidates carry on in the process.</div>` : ''}</div>
+    ${m.role === 'close' ? `<div class="iv-step"><div class="ib-sh"><span class="u3-n">2</span>The other ${os.length} candidate${os.length === 1 ? '' : 's'} in it</div>
+      ${os.length ? `<div class="small muted" style="margin:-2px 0 8px">Reject puts them on To be rejected, for their owner to close properly. Pick Backup for whoever you want to keep in reserve.</div><div class="pw-list">${os.map(row).join('')}</div>` : '<div class="small muted">Nobody else is in this role.</div>'}</div>` : ''}
+    <div class="iv-step"><div class="ib-sh"><span class="u3-n">${m.role === 'close' ? 3 : 2}</span>Follow-up</div>
+      <div class="pw-fs">${ck('client', `Thank ${esc(cl.name || 'the client')} and ask for feedback`, `Task for ${cmMe ? 'you' : esc(firstName(cmN))}, in 2 days`)}${ck('bd', 'Ask for new roles', `Task for ${cmMe ? 'you' : esc(firstName(cmN))}, ${a.startDate ? '2 weeks after the start' : 'in a month'}`)}${team.length ? ck('team', 'Let the team know', esc(team.map(u => firstName(nameOf(u))).join(', ')) + ' get a note') : ''}
+      <div class="pw-f pw-auto"><span class="pw-tick">✓</span><span><b>Check-ins with ${esc(firstName(p.name))}</b><small>${a.startDate ? 'Good-luck message before day one, then 30, 60 and 90 days. Already planned.' : 'Good-luck message and 30, 60, 90-day check-ins, once the start date is in.'}</small></span></div></div></div>
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="pwlater" title="Puts a task on Today to decide this later">Decide later</button><button class="btn primary" data-act="pwsave">${m.role === 'close' ? `Close the role${os.length ? ` and sort ${os.length} candidate${os.length === 1 ? '' : 's'}` : ''}` : 'Keep it open'}</button></div>`;
+}
+const pwTeam = (a, r) => [...new Set([...(r.openTo || []), ...S.apps.filter(x => x.roleId === r.id && x.outcome === 'active').map(candOwnerId), candOwnerId(a), roleMgrId(r)].filter(u => u && u !== myUid()))];
 function markToReject(a) { a.outcome = 'toreject'; a.toRejectOn = TODAY; S.tasks = S.tasks.filter(t => !(t.appId === a.id && t.auto && !t.done)); addLog(a, 'system', 'Added to To be rejected'); }
 /* To be rejected: one clear block on Tasks and Today, oldest first, with the message one click away */
 function rejBoxHTML() { const list = allToReject().sort((x, y) => (x.toRejectOn || '').localeCompare(y.toRejectOn || '')), xl = xToReject(); if (!list.length && !xl.length) return '';
@@ -5034,7 +5075,8 @@ function renderSafe() { try { renderImpl(); RENDER_FAILS = 0; return; } catch (e
 /* opportunity card: angles and the update start on the same line as the first stakeholder */
 function hnAlign() { try { const tr = document.querySelector('.hn-pt tbody tr'); for (const el of document.querySelectorAll('.t-ang .hn-angl, .t-upd .hn-updb')) { el.style.marginTop = ''; if (!tr) continue; const ref = tr.querySelector('.hn-link') || tr, tg = el.querySelector('.hn-ang > b, .hn-empty, .hn-uh, b, label, button') || el, tt = n => { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, { acceptNode: x => x.nodeValue.trim() ? 1 : 3 }), t = w.nextNode(); if (!t) return n.getBoundingClientRect().top; const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect().top; }, d = tt(ref) - tt(tg), z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; if (d > 0 && d < 160) { el.style.marginTop = (d / z) + 'px'; const d2 = tt(ref) - tt(tg); if (Math.abs(d2) > 1) el.style.marginTop = (d / z + d2 / z) + 'px'; } } } catch (e) { } }
 addEventListener('resize', () => { clearTimeout(hnAlign.t); hnAlign.t = setTimeout(hnAlign, 120); });
-function render() { if (RENDERING) { RERENDER = true; return; } RENDERING = true; try { renderSafe(); cvvKeep(); secDecorate(); hnAlign(); if (document.querySelector('.hn-pt')) { clearTimeout(hnAlign.r); hnAlign.r = setTimeout(hnAlign, 350); } } finally { RENDERING = false; if (RERENDER) { RERENDER = false; setTimeout(render, 0); } } }
+function render() {
+  if (PW_Q && !MODAL) pwOpen(); if (RENDERING) { RERENDER = true; return; } RENDERING = true; try { renderSafe(); cvvKeep(); secDecorate(); hnAlign(); if (document.querySelector('.hn-pt')) { clearTimeout(hnAlign.r); hnAlign.r = setTimeout(hnAlign, 350); } } finally { RENDERING = false; if (RERENDER) { RERENDER = false; setTimeout(render, 0); } } }
 function renderImpl() { if (S && S.settings && !VIEWAS) HOK = S.settings.healthOk = S.settings.healthOk || {};
   if (needsTerms() && !LOCKED && (!MODAL || !['terms', 'start', 'fresh'].includes(MODAL.kind))) MODAL = { kind: 'terms' };
   if (WEB && !MODAL && !LOCKED && S && isFresh() && !S.settings.movedIn && !window.PT_START && !S.settings.inviteId && FS_OK) MODAL = { kind: 'movein' };
@@ -9386,6 +9428,7 @@ function modalHTML() {
   } else if (m.kind === 'donenext') { const a = appById(m.a); if (!a) { MODAL = null; return ''; } wide = 'wide';
     inner = `<h3>${m.stage ? esc(personOf(a).name) + ': ' + esc(m.t) : 'Done: ' + esc(m.t)}</h3><p class="small muted" style="margin-top:-6px">${m.stage ? esc(roleName(a)) + '. What happened, and what\'s next?' : esc(personOf(a).name) + ' · ' + esc(roleName(a)) + ' · ' + esc(stageOf(a).label) + '. Anything to add, and what\'s next?'}</p>${recUpdHTML(a, 'rm')}<div class="acts" style="margin-top:10px"><button class="btn quiet" data-act="donenone" data-a="${a.id}">Skip</button></div>`;
   } else if (m.kind === 'apollo') { wide = 'wide'; inner = apolloHTML(m);
+  } else if (m.kind === 'placewrap') { const a = appById(m.a), r = a && roleOf(a); if (!a || !r) { MODAL = null; return ''; } wide = 'wide'; inner = placeWrapHTML(m, a, r);
   } else if (m.kind === 'lroleoff') { inner = `<h3>Close or delete ${esc(m.t)}?</h3><p class="small muted" style="margin-top:-6px">${esc(firstName(m.o))}'s role. Either way it leaves every overview straight away.</p>
       <div class="lro"><button class="lro-o" data-act="lroledo" data-v="close"><b>Close the role</b><span>Out of the pipeline and the overviews. The history stays, and ${esc(firstName(m.o))} can reopen it.</span></button><button class="lro-o bad" data-act="lroledo" data-v="del"><b>Delete for good</b><span>For test roles and mistakes: the role and its candidate processes are removed.</span></button></div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button></div>`;
@@ -11014,6 +11057,27 @@ const ACT = {
   askwname: el => { const i = +el.dataset.i, t = document.getElementById('ask_wt_' + i); if (!t || t.value.trim()) return; ensureAccounts(); const a = appById(MODAL.a), acc = S.accounts.find(x => x.clientId === (clientOf(a) || {}).id), c = ((acc || {}).contacts || []).find(x => (x.name || '').toLowerCase() === el.value.trim().toLowerCase()); if (c && c.title) t.value = c.title; },
   askquick: el => { document.getElementById('ask_d').value = el.dataset.v; },
   askdate: el => { const a = appById(el.dataset.a); if (!a) return; CTX = null; const L = stagesFor(a.roleId), i = L.findIndex(x => x.id === a.stage), cur = L[i] || {}, nxt = ['screen', 'interview'].includes(cur.kind) ? cur : L.slice(i + 1).find(x => ['screen', 'interview'].includes(x.kind)); MODAL = { kind: 'ask', a: a.id, label: (isISO(a.nextInterview) && a.nextLabel) || (nxt || {}).label || 'call', change: isISO(a.nextInterview), when: 'date' }; render(); },
+  pwrole: el => { MODAL.role = el.dataset.v; render(); },
+  pwc: el => { MODAL.c[el.dataset.a] = el.dataset.v; render(); },
+  pwto: el => { MODAL.to[el.dataset.a] = el.value; },
+  pwleft: el => { MODAL.left = Math.max(1, +el.value || 1); },
+  pwlater: () => { const m = MODAL, a = appById(m.a), r = a && roleOf(a); if (!r) { MODAL = null; render(); return; } snapshot(); S.tasks.push({ id: uid('t'), appId: a.id, text: `Decide what happens with ${(MC.get(r.clientId) || {}).name || ''} ${r.title} and the candidates still in it`, due: addDays(TODAY, 1), done: false, created: TODAY, owner: myUid(), pwrap: true }); a.wrapDone = true; MODAL = null; commit(); toast('Task for tomorrow: decide on the role'); },
+  pwsave: () => { const m = MODAL, a = appById(m.a), r = a && roleOf(a); if (!r) return; const os = pwOthers(a, r), p = personOf(a), cl = MC.get(r.clientId) || {};
+    const get = k => { const e = document.getElementById('pwf_' + k); return e ? e.checked : false; }, f = { client: get('client'), bd: get('bd'), team: get('team') };
+    if (m.role === 'close') { const miss = os.find(x => m.c[x.id] === 'move' && !MR.get(m.to[x.id])); if (miss) { toast(`Pick the role for ${personOf(miss).name}`); return; } }
+    snapshot(); let nR = 0, nM = 0, nB = 0;
+    if (m.role === 'close') { r.status = 'closed'; addLog(a, 'system', `Role closed after the placement`);
+      for (const x of os) { const v = m.c[x.id] || 'rej';
+        if (v === 'move') { const tr = MR.get(m.to[x.id]); if (hasLiveApp(x.personId, tr.id)) { markToReject(x); nR++; continue; } const old = roleName(x), list = stagesFor(tr.id), st = list[0]; x.roleId = tr.id; x.stage = st.id; x.dates = x.dates || {}; x.dates[st.id] = x.dates[st.id] || TODAY; x.since = TODAY; x.onHold = false; addLog(x, 'system', `Moved here from ${old} after ${p.name} was placed`); syncAutoTasks(x); nM++; }
+        else if (v === 'backup') { x.onHold = true; x.holdUntil = a.startDate ? addDays(a.startDate, 90) : addDays(TODAY, 90); x.holdWhy = `Backup for ${p.name}'s placement`; x.backupFor = a.id; holdClear(x); addLog(x, 'system', `Kept as backup for ${p.name}'s placement`); nB++; }
+        else { markToReject(x); x.rejNote = x.rejNote || `${r.title} was filled`; nR++; } } }
+    else { const placedN = S.apps.filter(x => x.roleId === r.id && x.outcome === 'placed').length; if (!openAll(r)) r.openings = placedN + Math.max(1, +((document.getElementById('pw_left') || {}).value) || m.left || 1); }
+    const cmId = clientOwnerId(cl), fn = firstName(p.name);
+    if (f.client) S.tasks.push({ id: uid('t'), appId: a.id, text: `Thank ${cl.name || 'the client'} for hiring ${p.name} and ask how the process felt`, due: addDays(TODAY, 2), done: false, created: TODAY, owner: cmId });
+    if (f.bd) S.tasks.push({ id: uid('t'), appId: a.id, text: `Ask ${cl.name || 'the client'} about new roles, now ${fn} has started`, due: a.startDate ? addDays(a.startDate, 14) : addDays(TODAY, 30), done: false, created: TODAY, owner: cmId });
+    if (f.team) for (const u of pwTeam(a, r)) pushNotice(u, a, `${p.name} is placed at ${cl.name || 'the client'}. ${m.role === 'close' ? `${r.title} is closed${os.length ? '; the other candidates are sorted, rejections are on To be rejected' : ''}` : `${r.title} stays open for more hires`}`, null, 'update');
+    a.wrapDone = true; MODAL = null; commit();
+    toast(m.role === 'close' ? [`Role closed`, nR && `${nR} to reject`, nM && `${nM} moved`, nB && `${nB} kept as backup`].filter(Boolean).join(' · ') : 'Role stays open', true); },
   asksave: el => {
     { const a0 = appById(el.dataset.a); if (MODAL && MODAL.ivPlan && MODAL.when === 'avail' && a0) { ivAvailSave(a0); return; } }
     const a = appById(el.dataset.a), d = (document.getElementById('ask_d') || {}).value || null, was = a.nextInterview, wasT = a.nextTime || '';
@@ -11228,6 +11292,12 @@ const ACT = {
   fresh: () => { S = upgrade(blank()); if (WEB) S.settings.movedIn = TODAY; commit(); },
   wipe: () => confirmBox('Delete all data?', 'This removes everything from this browser. A safety copy is kept in your connected folders, and you can download a backup first.', 'Delete everything', async () => { await safetyCopy('before-delete-all'); clearTimeout(saveTimer); saveTimer = null; localStorage.removeItem(KEY); localStorage.removeItem(OLDKEY); kvSet('state', null).catch(() => { }); S = null; DRAWER = null; VIEW = 'today'; }, true)
 };
+/* after the placement and invoice are saved: ask what happens with the role and the other candidates */
+{ const o = ACT.asksave; ACT.asksave = el => { const a = appById(el.dataset.a), pl = !!a && (stageOf(a).kind === 'placed' || (MODAL && MODAL.kind2 === 'placed')); o(el);
+  if (pl && a && stageOf(a).kind === 'placed' && !a.wrapDone && roleOf(a)) { PW_Q = a.id; if (!MODAL) render(); } }; }
+var PW_Q = null;
+function pwOpen() { if (!PW_Q || MODAL || VIEWAS) return; const a = appById(PW_Q); PW_Q = null; if (!a || a.wrapDone || stageOf(a).kind !== 'placed' || !roleOf(a)) return; const r = roleOf(a), left = openLeftOf(r), fin = left > 0 && left !== Infinity; MODAL = { kind: 'placewrap', a: a.id, role: fin || openAll(r) ? 'open' : 'close', left: fin ? left : 1, c: {}, to: {}, f: {} }; }
+
 let PDF_TARGET = null;
 function applyStages(alsoDefault) {
   const m = MODAL, draft = m.draft.map(s => ({ ...s, label: (s.label || '').trim() || 'Stage', stale: s.stale === '' || s.stale == null ? undefined : +s.stale, ball: s.ball || undefined }));
@@ -13914,6 +13984,7 @@ function bdBind(kind, id, field, v) {
 document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'nd_acc') { const w = document.getElementById('nd_newwrap'); if (w) w.style.display = el.value === '_new' ? '' : 'none'; }
+  if (el.dataset && (el.dataset.actChange === 'pwto' || el.dataset.actChange === 'pwleft') && MODAL && MODAL.kind === 'placewrap') { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'accmarket') { ACCF.market = el.value; render(); }
   if (el.dataset && el.dataset.actChange === 'xlsample') { if (XL) XL.sample = el.checked ? 25 : 0; render(); return; }
   if (el.dataset && el.dataset.actChange === 'accfs') { ACCF[el.dataset.k] = el.value; ACCF.limit = 50; render(); }
