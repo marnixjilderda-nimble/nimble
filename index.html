@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BTBdtz/dr6cz9gABR4TsuBTkMaB7OvE4L9Mbwwjc4EM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4wJ1lUZIKbSmB9X8QGDHWIEvKZ7Q3J1sqiViOCnYRQE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3474,6 +3474,17 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 .pw-f{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border-radius:12px;background:color-mix(in srgb,var(--ink) 3%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);cursor:pointer}.pw-f input{margin-top:2px}.pw-f b{display:block;font-size:13px}.pw-f small{color:var(--muted);font-size:12px}
 .pw-auto{cursor:default}.pw-tick{color:#2E9E74;font-weight:800}
 @media (max-width:640px){.pw-os,.pw-fs{grid-template-columns:1fr}}
+.ivd-days{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin-bottom:10px}
+.ivd{font:inherit;font-size:12.5px;font-weight:700;min-width:54px;padding:6px 8px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent);color:var(--ink);cursor:pointer;text-align:center}.ivd small{display:block;font-weight:500;color:var(--muted);font-size:11px}
+.ivd.on,.ivp.on{border-color:var(--accent,#3B7DD8);background:color-mix(in srgb,var(--accent,#3B7DD8) 14%,transparent);box-shadow:inset 0 0 0 1px var(--accent,#3B7DD8)}
+.ivd-other{display:flex;flex-direction:column;font-size:11.5px;color:var(--muted);gap:2px;margin-left:4px}.ivd-other input{font:inherit;font-size:12.5px;padding:4px 6px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:transparent;color:var(--ink)}
+.ivd-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.ivd-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}.ivd-l input{width:110px}
+.ivd-k{font-size:12px;color:var(--muted);margin:0 2px 0 8px}
+.ivp{font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:none;color:var(--ink);cursor:pointer}
+.ivd-loc{margin-top:8px}.ivd-loc input{flex:1;min-width:220px}
+.ivi-to{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.ivi-att{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}.ivi-a{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px}.ivi-a.ok{background:color-mix(in srgb,#2E9E74 15%,transparent);color:#2E9E74}.ivi-a.no{background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot)}
+.ivi-body{width:100%;font:inherit;font-size:13px;line-height:1.5;resize:vertical}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3496,7 +3507,7 @@ button.mp-ust{border:1px solid transparent;font:inherit;font-size:13px;cursor:po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0485b3796a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d6bfb41317*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4719,6 +4730,7 @@ async function cvFile(f, pid) {
   try { await (cvTeamPut(p.id, { name: f.name, type: f.type || cvMime(f.name), data: buf }), kvSet('cv:' + p.id, { name: f.name, type: f.type || cvMime(f.name), data: buf })); } catch (e) { toast('Could not store the CV file in this browser'); return; }
   snapshot(); if (p.cv) { p.tags = []; p.autoTags = []; p.tagNo = []; p.cvExp = []; p.specs = []; p.skillsFound = []; p.certs = []; delete p.dob; p.sectorSet = false; p.sector = ''; }
   p.cv = { name: f.name, type: f.type || cvMime(f.name), size: f.size, addedOn: TODAY, text: (text || '').slice(0, 15000) };
+  if (isLinkedInCv(text)) setTimeout(() => toast(`This looks like a LinkedIn profile, not ${firstName(p.name)}'s CV. Ask for the real CV: it won't go with interview invites`), 1200);
   const was = { email: p.email || '', phone: p.phone || '', linkedin: p.linkedin || '', title: p.title || '', employer: p.employer || '', location: p.location || '' };
   const links = await cvLinks(f, buf), em = text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/), ph = text.match(/(\+\d{1,3}[\s-]?)?\(?\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}/), li = (text + '\n' + links.join('\n')).match(/linkedin\.com\/in\/[\w%-]+/i);
   const mail = em ? em[0] : ((links.find(u => /^mailto:/i.test(u)) || '').replace(/^mailto:/i, '').split('?')[0]);
@@ -6598,6 +6610,39 @@ function ivPeople(m, a) { const pool = ivPool(a); return (m.with || []).map(w =>
 function ivTitle(m, a) { const r = roleOf(a), ws = ivPeople(m, a); return [`${m.label || stageOf(a).label} ${r ? r.title : ''} - ${personOf(a).name}`, ...ws.map(w => w.name)].join(' / ').replace(/\s+/g, ' ').trim(); }
 function ivAvailWho(a) { const me = realUid(), r = roleOf(a), L = [], add = (id, why) => { if (!id) return; const x = L.find(z => z.id === id); if (x) { x.why.push(why); return; } L.push({ id, why: [why] }); };
   add(candOwnerId(a), 'sourcer'); add(roleMgrId(r), 'role manager'); add(me, 'me'); return L.map(x => { const why = x.why.map(w => w === 'me' ? 'you' : w); return { id: x.id, label: `${x.id === me ? realName() : nameOf(x.id)} (${why.join(', ')})` }; }); }
+/* ---- interview planner helpers ---- */
+const IVMON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ivDays = () => { const out = []; let d = TODAY; while (out.length < 6) { d = addDays(d, 1); const w = new Date(d + 'T12:00:00').getDay(); if (w && w !== 6) out.push(d); } return out; };
+const ivDur = (m, a) => m.dur || a.nextDur || 60, ivHow = (m, a) => m.how || (a.nextHow === 'person' ? 'person' : 'teams');
+const ivLoc = (m, a) => m.loc ?? (a.nextWhere || (clientOf(a) || {}).office || '');
+/* a LinkedIn "Save to PDF" profile is not a CV */
+const isLinkedInCv = t => { t = String(t || ''); return /linkedin\.com\/in\//i.test(t) && /(Top Skills|Aptitudes principales|Principales aptitudes|Belangrijkste vaardigheden|Top-Kenntnisse|Page \d+ of \d+|P[aá]gina \d+ de \d+|Pagina \d+ van \d+)/i.test(t); };
+function ivBody(m, a, ws) { const p = personOf(a), fn = firstName(p.name), r = roleOf(a) || {}, cl = clientOf(a) || {}, d = m.d || a.nextInterview, t = m.t ?? a.nextTime, dur = ivDur(m, a);
+  const end = t ? (() => { const [h, mi] = t.split(':').map(Number), e = h * 60 + mi + dur; return `${pad(Math.floor(e / 60) % 24)}:${pad(e % 60)}`; })() : '';
+  const day = isISO(d) ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '[day]';
+  const names = ws.map(w => w.name + (w.title ? ` (${w.title})` : '')), who = names.length ? names.length === 1 ? names[0] : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : '[interviewers]';
+  const where = ivHow(m, a) === 'person' ? (ivLoc(m, a) || `${cl.name || 'the client'}'s office`) : 'Teams, link in this invite';
+  return `Hi all,\n\nGreat to have this one in the calendar. ${fn}, you'll be speaking with ${who} about the ${r.title || 'role'} role at ${cl.name || 'the client'}.\n\nWhen: ${day}, ${t || '[time]'}${end ? '–' + end : ''}\nWhere: ${where}\n\nAttached are ${fn}'s CV and the job description.\n\n${fn}, best of luck, I'm sure you'll do great. I'll give you a call afterwards to hear how it went.\n\nAll the best,\n${firstName(realName())}`; }
+function ivInviteHTML(m, a, ws, em, def) { const p = personOf(a), fn = esc(firstName(p.name)), cl = clientOf(a) || {}, r = roleOf(a) || {}, cts = clientContacts(cl).filter(c => c.email);
+  const opt = (v, on, t, d) => `<button type="button" class="calhow-o ${on ? 'on' : ''}" data-act="ivinv" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
+  const cvOk = !!p.cv, li = cvOk && isLinkedInCv(p.cv.text), jdOk = !!r.jdFile;
+  const fwd = m.fwd && cts.find(c => c.id === m.fwd), to = m.fwdOn ? (fwd ? [`${fwd.name} (${fwd.email}), who forwards it`] : []) : [em ? `${firstName(p.name)} (${em})` : `${firstName(p.name)} (no email yet)`, ...ws.map(w => w.name + (w.email ? ` (${w.email})` : ' (no email)'))];
+  return `<div class="calhow-g">${opt('1', !!m.cinv, 'The client sends it', 'Nobody gets anything from us.')}${opt('', !m.cinv, 'We send it', 'The invite opens with everything filled in; you press Send.')}</div>
+    <input type="checkbox" id="ask_cal" checked hidden>
+    ${m.cinv ? `<label class="check" style="margin-top:8px"><input type="checkbox" id="ask_own" ${m.own === false ? '' : 'checked'} data-act-change="ivown"> Put it in my calendar</label>`
+    : `<div class="ivi-to"><label class="check"><input type="radio" name="ivto" ${m.fwdOn ? '' : 'checked'} data-act-change="ivto" value=""> To ${fn} and the interviewers</label><label class="check"><input type="radio" name="ivto" ${m.fwdOn ? 'checked' : ''} data-act-change="ivto" value="1"> To one contact at ${esc(cl.name || 'the client')} who forwards it</label></div>
+      ${m.fwdOn ? `<select class="inp" id="ask_fwd" data-act-change="ivfwd" style="margin-top:6px"><option value="">Pick the contact…</option>${cts.map(c => `<option value="${c.id}" ${m.fwd === c.id ? 'selected' : ''}>${esc(c.name)}${c.title ? ' · ' + esc(c.title) : ''} · ${esc(c.email)}</option>`).join('')}</select>` : `<label class="field" style="margin-top:6px">${fn}'s email<input id="ask_ce" type="email" value="${esc(em)}" placeholder="Not known yet: type it, it's saved on the candidate"></label>`}
+      <div class="small muted" style="margin-top:6px">Goes to: ${to.length ? esc(to.join(', ')) : 'pick the contact above'}.</div>
+      <div class="ivi-att"><span class="ivi-a ${cvOk && !li ? 'ok' : 'no'}">${cvOk && !li ? '✓' : '!'} CV${cvOk ? ': ' + esc(p.cv.name) : ''}</span>${li ? `<span class="small" style="color:var(--hot)">This is a LinkedIn profile, not a CV.</span>` : ''}${!cvOk || li ? `<button class="btn sm" data-act="cvpick" data-p="${p.id}">Upload ${li ? 'the real ' : ''}CV</button>` : ''}
+        <span class="ivi-a ${jdOk ? 'ok' : 'no'}">${jdOk ? '✓' : '!'} JD${jdOk ? ': ' + esc(r.jdFile.name) : ''}</span>${jdOk ? '' : `<button class="btn sm" data-act="jdpick" data-r="${r.id}">Upload JD</button>`}</div>
+      <div class="small muted">Saving downloads the CV and JD, so you drag them into the invite before you press Send.</div>
+      <label class="field" style="margin-top:8px">Title<input id="ask_ct" value="${esc(def)}" data-def="${esc(def)}"></label>
+      <label class="field">Message<textarea class="inp ivi-body" id="ask_body" rows="9" data-act-change="ivbody">${esc(m.bodyEdited ? m.body : ivBody(m, a, ws))}</textarea></label>`}`; }
+async function ivDownloads(a) { const p = personOf(a), r = roleOf(a) || {}, dl = (f, name) => { const u = URL.createObjectURL(new Blob([f.data], { type: f.type })), x = document.createElement('a'); x.href = u; x.download = name; document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); };
+  const ext = n => (String(n || '').match(/\.[a-z0-9]+$/i) || [''])[0]; let n = 0;
+  try { const f = p.cv && !isLinkedInCv(p.cv.text) ? await cvGet(p.id) : null; if (f && f.data) { dl(f, `${p.name} - CV${ext(f.name || p.cv.name)}`); n++; } } catch (e) { }
+  try { const j = r.jdFile ? await kvGet('jd:' + r.id) : null; if (j && j.data) { await new Promise(res => setTimeout(res, 400)); dl(j, `${r.title} - Job description${ext(j.name || r.jdFile.name)}`); n++; } } catch (e) { }
+  if (n) toast(`${n === 2 ? 'CV and JD' : n === 1 && p.cv ? 'CV' : 'JD'} downloaded: drag ${n === 2 ? 'them' : 'it'} into the invite`); }
 function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), pool = ivPool(a), rows = ivRows(m, a), cl = clientOf(a) || {}, ws = ivPeople(m, a), lbl = m.label || stageOf(a).label;
   /* "Scheduled for…" or a new date means it is agreed: no availability option then */
   const fixed = !!(m.task || m.change || isISO(a.nextInterview)), when = fixed ? 'date' : (m.when || 'date'); m.when = when; const em = candEmail(p), def = ivTitle(m, a), fx = null;
@@ -6611,23 +6656,18 @@ function ivPlanHTML(m, a) { const p = personOf(a), fn = esc(firstName(p.name)), 
   const opt = (act, v, on, t, d) => `<button type="button" class="calhow-o ${on ? 'on' : ''}" data-act="${act}" data-v="${v}"><b>${t}</b><span>${d}</span></button>`;
   const who = ivAvailWho(a), whoCur = m.aw || who[0].id;
   const dVal = m.d ?? (m.change ? a.nextInterview || '' : a.nextInterview && a.nextInterview >= TODAY ? a.nextInterview : ''), tVal = m.t ?? (a.nextTime || '');
-  const s1 = step(1, 'When?', `${fixed ? '' : `<div class="calhow-g">${opt('ivwhen', 'date', when === 'date', 'Date and time are agreed', 'Fill them in below and send the invite.')}${opt('ivwhen', 'avail', when === 'avail', 'Not agreed yet', `Someone gets ${fn}'s availability first. You plan it here once it's agreed.`)}</div>`}
+  const s1 = step(1, fixed ? 'When and how?' : 'Is the slot agreed?', `${fixed ? '' : `<div class="calhow-g">${opt('ivwhen', 'date', when === 'date', 'Yes, agreed by both sides', 'Fill in the day, time and how below, then send the invite.')}${opt('ivwhen', 'avail', when === 'avail', 'Not yet', `No planning yet: a task to get availability. Once both sides agree, you plan it here.`)}</div>`}
     ${when === 'avail' ? `<div class="fgrid"><label class="field">Who gets ${fn}'s availability?<select class="inp" id="ask_aw">${who.map(x => `<option value="${esc(x.id)}" ${x.id === whoCur ? 'selected' : ''}>${esc(x.label)}</option>`).join('')}</select></label><label class="field">By when?<input type="date" id="ask_ad" value="${esc(m.ad || TODAY)}"></label></div><label class="field">Note with the task <span class="muted">(optional)</span><input class="inp" id="ask_an" value="${esc(m.an || '')}" placeholder="e.g. Get availability for the next 2 weeks, mornings work best for the client"></label>`
-      : `<div class="chips" style="margin-bottom:10px">${[['Today', TODAY], ['Tomorrow', dueIn(1)], ['In 2 days', dueIn(2)], ['In 3 days', dueIn(3)], ['Next week', addDays(TODAY, 7)]].map(([l, d]) => `<button data-act="askquick" data-v="${d}">${l} <small class="cd">${DOW[new Date(d + 'T12:00:00').getDay()]} ${+d.slice(8)}</small></button>`).join('')}</div>
-      <div class="fgrid"><label class="field">Date<input type="date" id="ask_d" value="${esc(dVal)}"></label><label class="field">Time<input type="time" step="900" id="ask_t" value="${esc(tVal)}"></label></div>${howPick(a)}`}`);
+      : `<div class="ivd-days">${ivDays().map(d => `<button class="ivd ${dVal === d ? 'on' : ''}" data-act="ivday" data-v="${d}">${DOW[new Date(d + 'T12:00:00').getDay()]}<small>${+d.slice(8)} ${IVMON[+d.slice(5, 7) - 1]}</small></button>`).join('')}<label class="ivd-other">Other date<input type="date" id="ask_d" value="${esc(dVal)}" data-act-change="ivdate"></label></div>
+      <div class="ivd-row"><label class="ivd-l">Time<input class="inp" type="time" step="900" id="ask_t" value="${esc(tVal)}" data-act-change="ivtime"></label><span class="ivd-k">for</span>${[30, 45, 60].map(n => `<button class="ivp ${ivDur(m, a) === n ? 'on' : ''}" data-act="ivdur" data-v="${n}">${n} min</button>`).join('')}<span class="ivd-k">via</span>${[['teams', 'Teams'], ['person', 'In person']].map(([v, l]) => `<button class="ivp ${ivHow(m, a) === v ? 'on' : ''}" data-act="ivhow" data-v="${v}">${l}</button>`).join('')}</div>
+      ${ivHow(m, a) === 'person' ? `<label class="ivd-row ivd-loc"><span class="ivd-k" style="margin-left:0">Location</span><input class="inp" id="ask_loc" value="${esc(ivLoc(m, a))}" placeholder="e.g. ${esc(cl.name || 'Client')} office, street and city" data-act-change="ivloc"></label>` : ''}`}`);
   const s2 = step(2, `Who interviews ${fn}?`, `<div class="ivrs">${rows.map(rowH).join('')}</div><button class="ux-link" data-act="askwadd">+ Add another interviewer</button><div class="small muted">New interviewers are saved as contacts at ${esc(cl.name || 'the client')}.</div>`);
   const to = [em ? `${firstName(p.name)} (${em})` : '', ...ws.map(w => w.name + (w.email ? ` (${w.email})` : ' (no email)'))].filter(Boolean);
-  const s3 = when === 'date' ? step(3, 'How does the invite go?', `<div class="calhow-g">${opt('ivinv', '', !m.cinv, 'We send a calendar invite', `Teams meeting with ${fn} and the interviewers. Outlook opens with everything filled in; you press Send.`)}${opt('ivinv', '1', !!m.cinv, 'The client sends it', `The client invites ${fn} and the interviewers. It goes in your own calendar only.`)}</div>
-    <input type="checkbox" id="ask_cal" checked hidden>
-    <label class="check small cal-skip"><input type="checkbox" id="ask_nocal" data-act-change="calskip"> No invite: it's already in my calendar</label>
-    <div class="calf-b">${m.cinv ? '' : `<div class="fgrid"><label class="field">${fn}'s email<input id="ask_ce" type="email" value="${esc(em)}" placeholder="Not known yet: type it, it's saved on the candidate"></label><label class="check" style="align-self:end"><input type="checkbox" id="ask_cteams" checked> Teams meeting</label></div>`}
-      <label class="field">Title in the calendar<input id="ask_ct" value="${esc(def)}" data-def="${esc(def)}"></label>
-      ${m.cinv ? '' : `<div class="small muted">Goes to: ${to.length ? esc(to.join(', ')) : 'nobody yet, add emails above'}.</div>`}
-</div>${chaseSel()}`) : '';
+  const s3 = when === 'date' ? step(3, 'The invite', ivInviteHTML(m, a, ws, em, def) + chaseSel()) : '';
   const tk = m.task ? (S.tasks.find(x => x.id === m.task) || {}).text || '' : '';
   return `<h3>${m.change ? 'New date for' : 'When is'} ${fn}'s ${esc(lbl.toLowerCase())}${m.change ? '' : '?'}</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}${tk ? `. Saving ticks off “${esc(tk)}”` : ''}.</p>
     ${s1}${s2}${s3}
-    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Later'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${when === 'avail' ? 'Send the task' : m.task ? 'Save and tick off' : 'Save'}</button></div>`; }
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Later'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${when === 'avail' ? 'Send the task' : m.cinv ? (m.own === false ? 'Save' : 'Save and add to my calendar') : 'Save and open the invite'}</button></div>`; }
 /* who the invoice goes to: a client contact, or someone new (saved as a contact) */
 function invContactRead(a) { const cl = clientOf(a) || {}, cts = clientContacts(cl), v = id => ((document.getElementById(id) || {}).value || '').trim(), sel = v('ask_ics');
   if (sel && sel !== '_new') { const c = cts.find(x => x.id === sel); if (!c) return ''; const e = v('ask_ice'); if (e && !c.email) c.email = e; return c.email ? `${c.name} <${c.email}>` : c.name; }
@@ -6647,7 +6687,7 @@ function ivAvailSave(a) { const m = MODAL, { ws } = ivSaveWith(a), who = (docume
   if (m.task) { const t = S.tasks.find(x => x.id === m.task); if (t && !t.done && !/^plan /i.test(t.text || '')) { t.done = true; t.doneOn = TODAY; } }
   const chEl = document.getElementById('ask_ch'); if (chEl) a.chaseDays = +chEl.value;
   MODAL = null; syncAutoTasks(a); commit(); toast(who === myUid() || who === realUid() ? `Task for you: get ${firstName(pn)}'s availability` : `${firstName(nameOf(who))} gets the task to get ${firstName(pn)}'s availability`, true); }
-function calOpen(a, title, teams, em, invite) { const p = personOf(a), d = a.nextInterview, t = a.nextTime, st = new Date(`${d}T${t}:00`), mins = stageOf(a).kind === 'interview' ? 60 : 30, en = new Date(st.getTime() + mins * 60000), E = encodeURIComponent;
+function calOpen(a, title, teams, em, invite) { const p = personOf(a), d = a.nextInterview, t = a.nextTime, st = new Date(`${d}T${t}:00`), mins = a.nextDur || (stageOf(a).kind === 'interview' ? 60 : 30), en = new Date(st.getTime() + mins * 60000), E = encodeURIComponent;
   const url = teams ? `https://teams.microsoft.com/l/meeting/new?subject=${E(title)}&startTime=${E(st.toISOString())}&endTime=${E(en.toISOString())}${em ? '&attendees=' + E(em) : ''}${invite && invite.body ? '&content=' + E(invite.body) : ''}`
     : `https://outlook.office.com/calendar/0/deeplink/compose?path=${E('/calendar/action/compose')}&rru=addevent&subject=${E(title)}&startdt=${E(st.toISOString())}&enddt=${E(en.toISOString())}${invite && em ? '&to=' + E(em) : ''}&body=${E(invite && invite.body ? invite.body : [roleName(a), p.phone ? 'Phone: ' + p.phone : '', p.email ? 'Email: ' + p.email : '', p.linkedin || ''].filter(Boolean).join('\n'))}`;
   window.open(url, '_blank', 'noopener'); addLog(a, 'system', `Calendar invite: ${title}${teams ? ` (Teams${em ? ', sent to ' + em : ''})` : invite ? (em ? ', sent to ' + em : '') : ' (phone call)'}`); }
@@ -10079,7 +10119,7 @@ const REC_FLOW = {
   /* in an interview stage without a date yet: only scheduling. Chasing feedback comes once there is a date. */
   ivsched: [['Asked the candidate for availability', 'Asked the candidate for availability', () => [['Follow up on availability', 1]]], ['Asked the client for availability', 'Asked the client for availability', () => [['Follow up on availability', 1]]],
     ['Got the candidate\'s availability', 'Got the candidate\'s availability', () => [['Send the availability to the client', 0]]], ['Got the client\'s availability', 'Got the client\'s availability', fn => [['Send the client\'s availability to ' + fn, 0]]],
-    ['Sent availability to the client', 'Sent the candidate\'s availability to the client', () => [['Follow up with the client on a slot', 1]]], ['Sent availability to the candidate', 'Sent the client\'s availability to the candidate', fn => [['Follow up with ' + fn + ' on a slot', 1]]], ['Date agreed', 'Interview date agreed', () => [], { askdate: true, hint: 'Save, then set the date. Then you choose when to chase for feedback.' }]],
+    ['Sent availability to the client', 'Sent the candidate\'s availability to the client', () => [['Follow up with the client on a slot', 1]]], ['Sent availability to the candidate', 'Sent the client\'s availability to the candidate', fn => [['Follow up with ' + fn + ' on a slot', 1]]], ['Slot agreed by both sides', 'Interview slot agreed by both sides', () => [], { askdate: true, hint: 'Save, then plan it: day, time, interviewers and the invite.' }]],
   interview: [['Needs to be rescheduled', 'Interview needs to be rescheduled', fn => [['Get availability from the client', 0], ['Get availability from ' + fn, 0]], { cancel: /^chase (the )?client for feedback/i, hint: 'The “Chase client for feedback” task goes away. Once you have a new slot, choose “New date agreed” and set when to chase again.' }], ['New date agreed', 'Interview rescheduled', () => [], { askdate: true, hint: 'Save, then set the new date.' }], ['Done, waiting for feedback', 'Interview done, waiting for feedback', fn => [['Chase client for feedback', 1], ['Debrief with ' + fn, 0]]]],
   offer: [['Offer made', 'Offer made', () => [['Follow up on the offer', 2], ['Check for a counter-offer', 1]]], ['Spoke to the candidate', 'Spoke to the candidate about the offer', () => [['Pass the comp details to the client', 0], ['Follow up on the offer', 2]]], ['Spoke to the client', 'Spoke to the client about the offer', () => [['Pre-close the candidate', 0], ['Get the written offer across', 1]]], ['Comp details in from the candidate', 'Comp details received from the candidate', () => [['Pass the comp details to the client', 0]]], ['Offer details in from the client', 'Offer details received from the client', () => [['Pre-close the candidate', 0]]], ['Candidate pre-closed', 'Candidate pre-closed', () => [['Get the written offer across', 1]]], ['Written offer sent', 'Written offer sent to the candidate', () => [['Follow up on the offer', 2], ['Get back to the client on the answer', 2]]]]
 };
@@ -11078,6 +11118,16 @@ const ACT = {
     if (f.team) for (const u of pwTeam(a, r)) pushNotice(u, a, `${p.name} is placed at ${cl.name || 'the client'}. ${m.role === 'close' ? `${r.title} is closed${os.length ? '; the other candidates are sorted, rejections are on To be rejected' : ''}` : `${r.title} stays open for more hires`}`, null, 'update');
     a.wrapDone = true; MODAL = null; commit();
     toast(m.role === 'close' ? [`Role closed`, nR && `${nR} to reject`, nM && `${nM} moved`, nB && `${nB} kept as backup`].filter(Boolean).join(' · ') : 'Role stays open', true); },
+  ivday: el => { const m = MODAL; ivRowsRead(m); m.d = el.dataset.v; render(); },
+  ivdate: el => { const m = MODAL; if (!m) return; ivRowsRead(m); m.d = el.value; render(); },
+  ivtime: el => { const m = MODAL; if (!m) return; m.t = el.value; if (!m.cinv) render(); },
+  ivdur: el => { const m = MODAL; ivRowsRead(m); m.dur = +el.dataset.v; render(); },
+  ivhow: el => { const m = MODAL; ivRowsRead(m); m.how = el.dataset.v; render(); },
+  ivloc: el => { MODAL.loc = el.value; },
+  ivto: el => { const m = MODAL; ivRowsRead(m); m.fwdOn = !!el.value; render(); },
+  ivfwd: el => { MODAL.fwd = el.value; render(); },
+  ivbody: el => { MODAL.bodyEdited = true; MODAL.body = el.value; },
+  ivown: el => { MODAL.own = el.checked; render(); },
   asksave: el => {
     { const a0 = appById(el.dataset.a); if (MODAL && MODAL.ivPlan && MODAL.when === 'avail' && a0) { ivAvailSave(a0); return; } }
     const a = appById(el.dataset.a), d = (document.getElementById('ask_d') || {}).value || null, was = a.nextInterview, wasT = a.nextTime || '';
@@ -11091,9 +11141,12 @@ const ACT = {
     else { if (MODAL && MODAL.task && !d) { toast('Pick the date first'); return; } const lbl = ((document.getElementById('ask_l') || {}).value || '').trim() || (MODAL && MODAL.label) || stageOf(a).label; const calOn = !!(document.getElementById('ask_cal') || {}).checked; if (d && calOn && !(document.getElementById('ask_t') || {}).value) { toast('Add a time for the invite, or untick “Put it in the calendar”'); const ti = document.getElementById('ask_t'); ti && ti.focus(); return; }
       a.nextInterview = d; a.nextLabel = lbl; a.nextTime = document.getElementById('ask_t').value || ''; { const ch = document.querySelector('.calhow .calhow-o.on'), hw = document.querySelector('input[name="ask_how"]:checked'); a.nextHow = ch ? (ch.dataset.v === 'teams' ? 'teams' : 'phone') : hw ? hw.value : (a.nextHow || ''); } if (d && isISO(was) && (was !== d || wasT !== a.nextTime)) addLog(a, 'system', `${lbl} moved from ${fmtDate(was)}${wasT ? ' ' + wasT : ''} to ${fmtDate(d)}${a.nextTime ? ' ' + a.nextTime : ''}`); else if (d && !isISO(was)) addLog(a, 'system', `${lbl} planned for ${fmtDate(d)}${a.nextTime ? ' at ' + a.nextTime : ''}`); if (d && calOn) { const ct = document.getElementById('ask_ct'), sb = document.getElementById('ask_sb'); let title = (ct.value || '').trim(); if (!title || title === ct.dataset.def) title = calTitle(a, sb ? sb.value : a.screenBy);
         const em = ((document.getElementById('ask_ce') || {}).value || '').trim(), teams = !MODAL.cinv && (a.nextHow ? a.nextHow === 'teams' : !!(document.getElementById('ask_cteams') || {}).checked);
-        if (MODAL && MODAL.ivPlan) { const { ws, fx } = ivSaveWith(a); MODAL.ivSaved = true; { const t0 = (ct.value || '').trim(); title = !t0 || t0 === ct.dataset.def ? ivTitle(MODAL, a) : t0; } const fxe = fx && (fx.email || ''), tos = [em, ...(fx ? [fxe] : ws.map(w => w.email))].filter(Boolean);
-          const body = [`${a.nextLabel || stageOf(a).label}: ${roleName(a)}`, `Candidate: ${personOf(a).name}`, ws.length ? `Interviewers: ${ws.map(w => w.name + (w.title ? ' (' + w.title + ')' : '')).join(', ')}` : '', fx ? `${fx.name}, could you forward this invite to ${ws.length ? ws.map(w => firstName(w.name)).join(', ') : 'the interviewers'}?` : ''].filter(Boolean).join('\n');
-          if (MODAL.cinv) calOpen(a, title, false, '', { body, own: true }); else calOpen(a, title, teams, tos.join(','), { body }); const miss = MODAL.cinv ? [] : ws.filter(w => !w.email).map(w => firstName(w.name)); if (miss.length) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${miss.join(', ')}: add them in Outlook`; }
+        if (MODAL && MODAL.ivPlan) { const M = MODAL, { ws } = ivSaveWith(a); M.ivSaved = true; a.nextDur = ivDur(M, a); a.nextHow = ivHow(M, a); { const cl0 = clientOf(a); if (a.nextHow === 'person') { const lc = ((document.getElementById('ask_loc') || {}).value || ivLoc(M, a)).trim(); a.nextWhere = lc; if (cl0 && lc) cl0.office = lc; } else a.nextWhere = ''; }
+          const isT = a.nextHow === 'teams', ttl = (ct && (ct.value || '').trim()) || '', fw = M.fwdOn && clientContacts(clientOf(a) || {}).find(c => c.id === M.fwd); title = !ttl || (ct && ttl === ct.dataset.def) ? ivTitle(M, a) : ttl;
+          const body = ((document.getElementById('ask_body') || {}).value || '').trim() || ivBody(M, a, ws);
+          if (M.cinv) { if (M.own !== false) calOpen(a, title, false, '', { body, own: true }); }
+          else { if (M.fwdOn && !fw) { toast('Pick the contact who forwards the invite'); return; } const tos = fw ? [fw.email] : [em, ...ws.map(w => w.email)].filter(Boolean); calOpen(a, title, isT, tos.join(','), { body }); ivDownloads(a);
+            const miss = fw ? [] : ws.filter(w => !w.email).map(w => firstName(w.name)); if (miss.length) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${miss.join(', ')}: add them in the invite`; } }
         else calOpen(a, title, teams, em); } }
     { const em = ((document.getElementById('ask_ce') || {}).value || '').trim(), pp = personOf(a); if (em && EMAIL_RE.test(em) && em !== pp.email) { const had = !!pp.email; pp.email = em; addLog(a, 'system', `Email ${had ? 'changed' : 'added'}: ${em}`); AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `${firstName(pp.name)}'s email saved on the candidate`; } }
     /* every interview gets prep: as soon as it has a date, a task for today to schedule the prep call */
@@ -13985,6 +14038,7 @@ document.addEventListener('change', e => {
   const el = e.target;
   if (el.id === 'nd_acc') { const w = document.getElementById('nd_newwrap'); if (w) w.style.display = el.value === '_new' ? '' : 'none'; }
   if (el.dataset && (el.dataset.actChange === 'pwto' || el.dataset.actChange === 'pwleft') && MODAL && MODAL.kind === 'placewrap') { ACT[el.dataset.actChange](el); return; }
+  if (el.dataset && /^iv(date|time|loc|to|fwd|body|own)$/.test(el.dataset.actChange || '') && MODAL && MODAL.ivPlan) { ACT[el.dataset.actChange](el); return; }
   if (el.dataset && el.dataset.actChange === 'accmarket') { ACCF.market = el.value; render(); }
   if (el.dataset && el.dataset.actChange === 'xlsample') { if (XL) XL.sample = el.checked ? 25 : 0; render(); return; }
   if (el.dataset && el.dataset.actChange === 'accfs') { ACCF[el.dataset.k] = el.value; ACCF.limit = 50; render(); }
