@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BuaHW8yDwh2DLuVbh/7cDVG48MwwlL/oQic6Y3n3j4E=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ghqryVT14eaBlsr6LqsYm524pnCFLnDAN/mFoKYXgWY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7124,7 +7124,7 @@ function ivPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
         + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
         + `<div class="small muted ivf-note">Saving opens the invite and downloads the CV and JD to drag in.</div>`), 'note', '#1F7F86');
   return head + planMissHTML(m) + `<input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}${b2}</div><div class="ivb-col">${b3}</div></div>
-    <div class="acts" style="margin-top:14px">${mode === 'client' && m.own === false ? '' : msBar(mode !== 'client')}<button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Later'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${mode === 'client' ? (m.own === false ? 'Save' : 'Save and add to my calendar') : (msOn() ? 'Save and send the invite' : 'Save and open the invite')}</button></div>`; }
+    <div class="acts" style="margin-top:14px">${mode === 'client' && m.own === false ? '' : msBar(mode !== 'client')}<button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Later'}</button>${mode !== 'client' && !msOn() ? `<button class="btn" data-act="ivics" data-a="${a.id}" title="One file with the people, the text, the CV and the JD. Open it in Outlook and press Send">Save and download invite</button>` : ''}<button class="btn primary" data-act="asksave" data-a="${a.id}">${mode === 'client' ? (m.own === false ? 'Save' : 'Save and add to my calendar') : (msOn() ? 'Save and send the invite' : 'Save and open the invite')}</button></div>`; }
 /* who the invoice goes to: a client contact, or someone new (saved as a contact) */
 function invContactRead(a) { const cl = clientOf(a) || {}, cts = clientContacts(cl), v = id => ((document.getElementById(id) || {}).value || '').trim(), sel = v('ask_ics');
   if (sel && sel !== '_new') { const c = cts.find(x => x.id === sel); if (!c) return ''; const e = v('ask_ice'); if (e && !c.email) c.email = e; return c.email ? `${c.name} <${c.email}>` : c.name; }
@@ -7182,6 +7182,16 @@ async function msInvite(a, o) { const html = mdHTML(o.body || ''), u = d => d.to
     if (size > 3e6) { skip.push(x.k); continue; } try { await msApi(`/me/events/${ev.id}/attachments`, 'POST', { '@odata.type': '#microsoft.graph.fileAttachment', name: x.name, contentType: x.f.type || 'application/octet-stream', contentBytes: await fileB64(x.f) }); got.push(x.k); } catch (e) { skip.push(x.k); } }
   if (o.tos.length) await msApi(`/me/events/${ev.id}`, 'PATCH', { attendees: o.tos.map(e => ({ emailAddress: { address: e }, type: 'required' })) });
   return { got, skip, link: ev.webLink }; }
+/* the invite as one package: an .ics file with the people, the formatted text and the CV and JD inside; open it in Outlook and press Send */
+async function icsPackage(a, o) { const z = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'), e = t => String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+  const fold = l => { const out = []; let cur = ''; for (const ch of l) { if (new TextEncoder().encode(cur + ch).length > 74) { out.push(cur); cur = ' ' + ch; } else cur += ch; } out.push(cur); return out.join('\r\n'); };
+  const me = S.settings.userEmail || '', meN = S.settings.userName || '', L = ['BEGIN:VCALENDAR', 'PRODID:-//Nimble//Interview invite//EN', 'VERSION:2.0', 'METHOD:REQUEST', 'BEGIN:VEVENT', `UID:${uid('nimble')}@nimble`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(o.st)}`, `DTEND:${z(o.en)}`, `SUMMARY:${e(o.title)}`];
+  if (o.where) L.push(`LOCATION:${e(o.where)}`); else if (o.teams) L.push('LOCATION:Microsoft Teams'); L.push(`DESCRIPTION:${e(mdText(o.body))}`, `X-ALT-DESC;FMTTYPE=text/html:${e('<html><body>' + mdHTML(o.body) + '</body></html>')}`);
+  if (me) L.push(`ORGANIZER;CN="${meN.replace(/"/g, '')}":mailto:${me}`); for (const t of o.tos) L.push(`ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${t}`);
+  const got = []; for (const x of await msFiles(a)) { try { L.push(`ATTACH;ENCODING=BASE64;VALUE=BINARY;FMTTYPE=${x.f.type || 'application/octet-stream'};X-FILENAME="${x.name.replace(/"/g, '')}":${await fileB64(x.f)}`); got.push(x.k); } catch (er) { } }
+  L.push('SEQUENCE:0', 'STATUS:CONFIRMED', 'TRANSP:OPAQUE', 'END:VEVENT', 'END:VCALENDAR'); saveAs(`${o.title.replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 80)}.ics`, L.map(fold).join('\r\n') + '\r\n', 'text/calendar');
+  addLog(a, 'system', `Invite package downloaded: ${o.title}${got.length ? ', with ' + got.join(' and ') : ''}`); save();
+  toast(`Invite downloaded${got.length ? ' with ' + got.join(' and ') : ''}. Open it, check it and press Send${o.teams ? '. Click "Teams meeting" in Outlook to add the link' : ''}`); }
 function msBar(send) { if (!msCfg().client) return ''; return msOn() ? `<span class="msbar on" title="Signed in as ${esc((msTok() || {}).user || '')}">${send ? 'Sends from your Outlook, CV and JD attached' : 'Goes straight into your Outlook calendar'}</span>` : `<button class="msbar" data-act="msconnect">Connect Outlook</button>`; }
 queueMicrotask(() => { ACT.msconnect = () => { msLogin().then(() => { toast('Outlook connected'); render(); }).catch(e => toast(e.message)); }; });
 
@@ -11681,6 +11691,7 @@ const ACT = {
   ivfwd: el => { MODAL.fwd = el.value; render(); },
   ivbody: el => { MODAL.bodyEdited = true; MODAL.body = el.value; },
   ivown: el => { MODAL.own = el.checked; render(); },
+  ivics: el => { const M = MODAL; if (M) M.ics = true; ACT.asksave(el); if (M) M.ics = false; },
   asksave: el => {
     { const a0 = appById(el.dataset.a); if (MODAL && MODAL.ivPlan && MODAL.when === 'avail' && a0) { ivAvailSave(a0); return; } }
     const a = appById(el.dataset.a), d = (document.getElementById('ask_d') || {}).value || null, was = a.nextInterview, wasT = a.nextTime || '';
@@ -11698,7 +11709,7 @@ const ACT = {
           const isT = a.nextHow === 'teams', ttl = (ct && (ct.value || '').trim()) || '', fw = M.fwdOn && clientContacts(clientOf(a) || {}).find(c => c.id === M.fwd); title = !ttl || (ct && ttl === ct.dataset.def) ? ivTitle(M, a) : ttl;
           const body = M.bodyEdited ? (((document.getElementById('ask_body') || {}).value || '').trim() || ivBody(M, a, ws)) : ivBody(M, a, ws);
           if (M.cinv) { if (M.own !== false) calOpen(a, title, false, '', { body, own: true }); }
-          else { if (M.fwdOn && !fw) { toast('Pick the contact who forwards the invite'); return; } const tos = fw ? [fw.email] : [em || candEmail(personOf(a)), ...ws.map(w => w.email)].filter(Boolean); calOpen(a, title, isT, tos.join(','), { body, attach: true }); if (!(msCfg().client && msOn())) ivDownloads(a);
+          else { if (M.fwdOn && !fw) { toast('Pick the contact who forwards the invite'); return; } const tos = fw ? [fw.email] : [em || candEmail(personOf(a)), ...ws.map(w => w.email)].filter(Boolean); if (M.ics) { const st = new Date(`${a.nextInterview}T${a.nextTime}:00`); icsPackage(a, { title, body, st, en: new Date(st.getTime() + (a.nextDur || 60) * 60000), tos, teams: isT, where: a.nextHow === 'person' ? a.nextWhere : '' }); } else { calOpen(a, title, isT, tos.join(','), { body, attach: true }); if (!(msCfg().client && msOn())) ivDownloads(a); }
             const miss = fw ? [] : ws.filter(w => !w.email).map(w => firstName(w.name)); if (miss.length) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${miss.join(', ')}: add them in the invite`; } }
         else if (MODAL && MODAL.scPlan) { const M = MODAL, isT = scHow(M, a) === 'teams', pp = personOf(a); a.nextDur = scDur(M, a); a.nextHow = isT ? 'teams' : 'phone'; const phv = ((document.getElementById('ask_ph') || {}).value || '').trim(); if (phv && phv !== pp.phone) pp.phone = phv;
           const ttl = (ct && (ct.value || '').trim()) || ''; title = ttl || calTitle(a, a.screenBy); const body = M.bodyEdited ? (((document.getElementById('ask_body') || {}).value || '').trim() || scBody(M, a)) : scBody(M, a), emC = em || candEmail(pp), inv = M.send !== false && !!emC;
