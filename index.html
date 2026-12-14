@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2T27qvs4il3BgGNkhdLVJ/kmS79EmQQvyUYU+S43d5U=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SAwjMH1v0j6QLCt8hHHikzrcur64lJzsKoi4lgJ4E2A=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3829,7 +3829,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .wt-c4{display:flex;flex-direction:column;align-items:center;padding:4px 6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 4%,transparent);line-height:1.15}.wt-c4 b{font-size:17px;font-weight:700}.wt-c4 span{font-size:11px;color:var(--muted);text-align:center}
 .wt-c4.on{background:color-mix(in srgb,var(--me) 30%,transparent)}.wt-c4:not(.on) b{opacity:.35}
 .wt-c6{display:flex;align-items:center;gap:10px;justify-content:flex-end}
-@media(max-width:1350px){.wt-row{grid-template-columns:200px 300px 230px 88px;row-gap:8px}.wt-c6{grid-column:1/-1;justify-content:flex-start}}
+
 .tt-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .tt-t{width:100%;border-collapse:collapse;font-size:13px}.tt-t th{font-size:11.5px;font-weight:600;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line)}.tt-t th.num,.tt-t td.num{text-align:center}
 .tt-t td{padding:8px 6px;border-top:1px solid var(--line)}.tt-t td.num b{display:block;font-size:17px;font-weight:700}.tt-t td.num b.z{opacity:.3}.tt-t td.num small{color:var(--muted);font-size:11px}
@@ -3851,6 +3851,14 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .tdb[data-band=money] .pf2-split>section{height:300px}.tdb[data-band=team] .tu-col.tdcx{height:300px;max-height:300px}
 .tdb[data-band=today] .td-main .tdc{height:460px;max-height:460px}:root main .tdb[data-band=follow] .tk-duo>.rjbox.tdcx{height:340px;max-height:340px}
 .tdb .mny-sort{margin-left:auto}
+.wt-c6{display:grid!important;grid-template-columns:minmax(0,1fr) 62px auto;align-items:center;gap:10px}.wt-c6 .wt-pp{flex-wrap:nowrap;overflow:hidden;min-width:0}.wt-c6 .wt-mg{margin:0}
+
+/* Working together rows: fluid columns that stay identical in every client card */
+.wt-cc{container-type:inline-size}
+.wt-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1.45fr) minmax(0,1.15fr) 90px minmax(0,1.25fr)!important;column-gap:16px!important}
+.wt-row>div{min-width:0}.wt-c2{overflow:hidden}.wt-c3{overflow:hidden;text-overflow:ellipsis}
+.wt-c6{grid-template-columns:minmax(0,1fr) auto auto!important;justify-content:end}.wt-c6 .wt-pp{justify-content:flex-start}
+@container (max-width:980px){.wt-row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px!important;row-gap:8px!important}.wt-c3{grid-column:2}.wt-c4{grid-column:3;grid-row:1/span 2}.wt-c6{grid-column:1/-1}}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3873,7 +3881,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:e6e7cc9107*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6b0ad535a7*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8609,14 +8617,14 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
     const roleRowW = c => { const k = c.owner + '|' + c.roleId, w = wk7(c), f = Object.fromEntries(statOf.get(c).f), helpers = (c.helpers || []).filter(h => h.id !== c.mgrId);
       const wait = (c.apps || []).filter(a => a.o === 'active' && a.k === 'cvwait').length;
       const now = [[f['In sourcing'], 'sourcing'], [f['With client'], 'client'], [f['Interviews'], 'interview'], [f['Offer'], 'offer'], [f['Placed'], 'placed']].filter(x => x[0]);
-      const ppl = `<span class="wt-pp"><span class="wt-av rm" title="Role manager">${esc(c.mgrId === me ? 'You' : firstName(c.mgrName || c.ownerName || ''))}</span>${helpers.map(h => `<span class="wt-av" title="${esc(h.id === me ? 'You' : h.name)}, sourcing">${esc(h.id === me ? 'You' : initials(h.name || '?'))}</span>`).join('')}${c.mine ? `<a class="wt-l wt-mg" data-act="rsopen" data-r="${esc(c.roleId)}" title="Who can see this role and source on it">Manage</a>` : ''}</span>`;
+      const ppl = `<span class="wt-pp"><span class="wt-av rm" title="Role manager">${esc(c.mgrId === me ? 'You' : firstName(c.mgrName || c.ownerName || ''))}</span>${helpers.map(h => `<span class="wt-av" title="${esc(h.id === me ? 'You' : h.name)}, sourcing">${esc(h.id === me ? 'You' : initials(h.name || '?'))}</span>`).join('')}</span>`, mng = c.mine ? `<a class="wt-l wt-mg" data-act="rsopen" data-r="${esc(c.roleId)}" title="Who can see this role and source on it">Manage</a>` : '<span></span>';
       const n = (v, l) => `<span class="wt-k ${v ? '' : 'z'}"><b>${v}</b> ${l}</span>`;
       return `<div class="wt-row" draggable="true" data-wtdrag="${esc(k)}" data-wtsec="${esc(tab + '|' + c.client)}">
         <div class="wt-c1"><span class="wt-grip" title="Drag to reorder">⋮⋮</span><div>${roleLink2(c)}<div class="wt-sub">${c.region ? flagHTML(c.region) + esc(c.region) : 'No country'}${tab === 'src' ? ' · ' + esc(firstName(c.mgrName || c.ownerName || '')) + "'s role" : ''}</div></div></div>
         <div class="wt-c2"><span class="wt-lab">Now</span>${now.length ? `<span class="wt-bar">${now.map(([v, l]) => `<span><b>${v}</b> ${l}</span>`).join('')}</span>` : '<span class="muted small">nobody in the pipeline</span>'}</div>
         <div class="wt-c3"><span class="wt-lab">This week</span>${n(w.screen, w.screen === 1 ? 'screen planned' : 'screens planned')}${n(w.cv, w.cv === 1 ? 'CV received' : 'CVs received')}</div>
         <div class="wt-c4 ${wait ? 'on' : ''}" title="Candidates waiting for their CV"><b>${wait}</b><span>waiting for CV</span></div>
-        <div class="wt-c6">${ppl}<button class="btn sm" data-act="wtteam" data-k="${esc(k)}">Team input</button></div></div>`; };
+        <div class="wt-c6">${ppl}${mng}<button class="btn sm" data-act="wtteam" data-k="${esc(k)}">Team input</button></div></div>`; };
     const roleLink2 = c => `<a class="wt-rt" ${c.mine ? `data-act="selrole" data-r="${esc(c.roleId)}"` : `data-act="selxrole" data-k="${esc(c.owner + '|' + c.roleId)}"`} data-go="1" title="Open the pipeline">${esc(c.title)}</a>`;
     /* left: countries -> clients, or clients -> countries */
     const grp = (xs, f) => { const m = new Map(); for (const c of xs) { const v = f(c); if (!m.has(v)) m.set(v, []); m.get(v).push(c); } return [...m.entries()]; };
