@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OS2PdaqZKnMhlGND++l/jfgHGt8mew8Qmc8Dn0D70Fs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+84tvQ6pA9W5SobD2lcASTvCAUzjis+HxkJ8vSWQhuM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3754,6 +3754,18 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .hu-more,.hu-dl{display:block!important;width:max-content}
 .hu-more{margin-bottom:8px}
 .tscope{display:inline-flex;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);gap:2px;margin-right:6px}.tscope button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font:600 13px var(--body);color:var(--muted);display:inline-flex;align-items:center;gap:6px}.tscope button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}.tsc-n{font-size:11px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--cl) 18%,transparent);color:var(--cl)}
+
+/* glass that shows the wallpaper itself: no added colour, so each panel carries the colours that are behind it
+   (sea above, beach below), softly blurred and lightened */
+:root[data-theme=glass-light]{--panel:rgba(255,255,255,.52);--rail:rgba(255,255,255,.44);--colbg:rgba(255,255,255,.30);--fr-bg:rgba(252,253,255,.56);--fr-bg2:rgba(252,253,255,.80);--blur:blur(28px) saturate(135%) brightness(1.04)}
+:root[data-theme=glass-dark]{--panel:rgba(14,18,26,.56);--rail:rgba(12,16,24,.52);--colbg:rgba(255,255,255,.05);--fr-bg:rgba(18,24,36,.56);--fr-bg2:rgba(20,26,40,.82);--blur:blur(28px) saturate(135%) brightness(.92)}
+:root[data-theme=glass-dark] .rail{background:var(--rail)!important}
+:root[data-theme=glass-light]{--card:rgba(255,255,255,.94);--btn:#1E2738;--navon:#1E2738}
+:root[data-theme=glass-dark]{--card:#1a202b;--input:rgba(8,11,16,.55);--navon:rgba(255,255,255,.16)}
+:root[data-theme=glass-light] .board .phg{background:rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)}
+:root[data-theme=glass-dark] .board .phg{background:rgba(14,18,26,.40)!important}
+:root[data-theme=glass-light] .modal,:root[data-theme=glass-light] .drawer{background:rgba(255,255,255,.80)!important;border-color:rgba(255,255,255,.6)!important}
+:root[data-theme=glass-dark] .modal,:root[data-theme=glass-dark] .drawer{background:rgba(18,24,36,.86)!important;border-color:rgba(255,255,255,.10)!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3776,7 +3788,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:048f66f0a7*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:8e5071e505*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
