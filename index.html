@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pD5RDYMbn6eXZorcLStcNedHGiD2ww0xM0zXtg/yPC0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R4Z0t3mqb2k716TH88X8n2Q46UrmjibyDijeeboz6QM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7286,7 +7286,7 @@ async function listBackups() { const out = [], seen = new Set();
   const me = S.settings.userId, role = S.settings.teamRole || '', fresh = isFresh();
   return out.filter(x => fresh || role !== 'lead' || !x.data.settings.userId || x.data.settings.userId === me || /safety|this browser/.test(x.where + x.name)).sort((a, b) => b.at - a.at); }
 async function restoreData(obj, label) { await safetyCopy('before-restore'); const keep = { ui: S.settings.ui, uiScale: S.settings.uiScale, lockHash: S.settings.lockHash, termsOk: S.settings.termsOk };
-  S = upgrade(JSON.parse(JSON.stringify(obj))); for (const k in keep) if (keep[k] !== undefined && S.settings[k] === undefined) S.settings[k] = keep[k]; reindex(); SYNC.base = null; persistNow(); MODAL = null; render(); toast(`Restored${label ? ' from ' + label : ''}: ${recCount(S)} records. Your previous state is kept as a safety copy.`); }
+  const myLock = S.settings.lock, myId = S.settings.userId; S = upgrade(JSON.parse(JSON.stringify(obj))); for (const k in keep) if (keep[k] !== undefined && S.settings[k] === undefined) S.settings[k] = keep[k]; if (myLock) S.settings.lock = myLock; else if (S.settings.lock && S.settings.userId !== myId) delete S.settings.lock; reindex(); SYNC.base = null; persistNow(); MODAL = null; render(); toast(`Restored${label ? ' from ' + label : ''}: ${recCount(S)} records. Your previous state is kept as a safety copy.`); }
 function restoreHTML(m) { const L = m.list;
   return `<h3>Restore your data</h3><p class="small muted" style="margin-top:-6px">Every copy Nimble can find in your connected folders and this browser, newest first. Restoring keeps a safety copy of what you have now, so it can always be undone.</p>
     ${m.why ? `<div class="small" style="background:color-mix(in srgb,var(--warn,#e8a33d) 16%,transparent);border-radius:10px;padding:10px 12px;margin:6px 0">${m.why}</div>` : ''}
