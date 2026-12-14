@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bgSzP5LUpHbrJtdP9yMbv6kuuGlo9ltxvCFnnxJqUxI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-otzPCx6mbtcPqJeYQ91BNBE9tI5tub9igpZo8FrIRw8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3869,6 +3869,9 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .br-g{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:5px 40px;justify-content:start}.br-k{width:66px!important}
 .br-i{display:flex;gap:10px;align-items:baseline;min-width:0}.br-k{flex:none;width:72px;font-size:12px;font-weight:700;opacity:.65}.br-v{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.br-i.q .br-v{opacity:.65}
 @media(max-width:1000px){.br-g{grid-template-columns:1fr}}
+
+:root main .head .br-l,:root main .head .tlink,:root main .head .sub button{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:inherit!important;font:inherit;font-weight:650;cursor:pointer;text-decoration:underline!important;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)!important;text-underline-offset:3px}
+:root main .head .br-l:hover,:root main .head .tlink:hover{text-decoration-color:currentColor!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3891,7 +3894,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:ad9b4ec1c8*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:0bbe04e658*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
