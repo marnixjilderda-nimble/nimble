@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NyAGxWkGWgrVCAOZCBbugi1vV2bGC3Pua45G97fyrRM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u/2jJv83UJvfASEWsZ3ILXqjhzeemfvvTr3ZlNraz3c=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4760,12 +4760,13 @@ const SCENE_TINT = { dawn: '#C493AE', day: '#7FAED4', golden: '#DDA27E', dusk: '
 let CUR_TINT = '';
 function tintSoft(hex) { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return hex; const n = parseInt(m[1], 16), R = (n >> 16 & 255) / 255, G = (n >> 8 & 255) / 255, B = (n & 255) / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B); let h = 0, sl = 0; const l = (mx + mn) / 2;
   if (mx !== mn) { const d = mx - mn; sl = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = (mx === R ? ((G - B) / d + (G < B ? 6 : 0)) : mx === G ? (B - R) / d + 2 : (R - G) / d + 4) / 6; }
-  sl = Math.min(.42, sl); const L = .86, q = L < .5 ? L * (1 + sl) : L + sl - L * sl, p = 2 * L - q, f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+  sl = Math.min(.55, Math.max(.3, sl)); const L = .88, q = L < .5 ? L * (1 + sl) : L + sl - L * sl, p = 2 * L - q, f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
   return '#' + [f(h + 1 / 3), f(h), f(h - 1 / 3)].map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join(''); }
 /* light wallpapers get a light, airy version of the colour; dark wallpapers keep the deeper one */
 function setTint(hex) { if (!hex || hex === CUR_TINT) return; CUR_TINT = hex; document.documentElement.style.setProperty('--tint', hex); document.documentElement.style.setProperty('--tintsoft', tintSoft(hex)); }
 /* the colour the panels take from the wallpaper: not the average (that turns everything grey) but the photo's strongest colour family
    (green hills, blue sea, warm stone), toned down to a calm, businesslike shade. A truly grey photo still gives grey. */
+const TINT_CLEAN = { rose: '#D88CA2', peach: '#E59C82', green: '#6FB38D', teal: '#55AFB1', blue: '#6A9FDB', lavender: '#9A8EDB', orchid: '#C38ACF', grey: '#9EAEC2' };
 function tintFromImage(img) {
   try {
     const c = document.createElement('canvas'); c.width = 48; c.height = 30; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, 48, 30);
@@ -4777,11 +4778,13 @@ function tintFromImage(img) {
     if (!tw) return null; const avgSat = sw / tw;
     const hex = (r, g, b) => '#' + [r, g, b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
     let best = -1, bw = 0; for (let k = 0; k < N; k++) { const w = bin[k].w + .5 * (bin[(k + N - 1) % N].w + bin[(k + 1) % N].w); if (w > bw) { bw = w; best = k; } }
-    if (best < 0 || avgSat < .1) { const m = (ar + ag + ab) / (3 * tw); return hex(m + (ar / tw - m) * .35, m + (ag / tw - m) * .35, m + (ab / tw - m) * .35); }
+    if (best < 0 || avgSat < .1) return TINT_CLEAN.grey;
     const ks = [(best + N - 1) % N, best, (best + 1) % N]; let W = 0, r = 0, g = 0, b = 0; for (const k of ks) { W += bin[k].w; r += bin[k].r; g += bin[k].g; b += bin[k].b; } r /= W; g /= W; b /= W;
     /* to HSL, then calm it: enough colour to feel the photo, never loud */
     const R = r / 255, G = g / 255, B = b / 255, mx = Math.max(R, G, B), mn = Math.min(R, G, B), l = (mx + mn) / 2; let h = 0, sl = 0;
     if (mx !== mn) { const dd = mx - mn; sl = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn); h = mx === R ? ((G - B) / dd + (G < B ? 6 : 0)) : mx === G ? (B - R) / dd + 2 : (R - G) / dd + 4; h /= 6; }
+    /* never a muddy shade (clay, olive, khaki): the photo's colour family is mapped onto a small set of clean tints */
+    const deg = h * 360; return deg < 15 || deg >= 345 ? TINT_CLEAN.rose : deg < 70 ? TINT_CLEAN.peach : deg < 160 ? TINT_CLEAN.green : deg < 200 ? TINT_CLEAN.teal : deg < 250 ? TINT_CLEAN.blue : deg < 290 ? TINT_CLEAN.lavender : TINT_CLEAN.orchid;
     sl = Math.min(.5, Math.max(.26, sl * .85)); const L2 = Math.min(.6, Math.max(.4, l));
     const q = L2 < .5 ? L2 * (1 + sl) : L2 + sl - L2 * sl, p2 = 2 * L2 - q, f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p2 + (q - p2) * 6 * t : t < .5 ? q : t < 2 / 3 ? p2 + (q - p2) * (2 / 3 - t) * 6 : p2; };
     return hex(f(h + 1 / 3) * 255, f(h) * 255, f(h - 1 / 3) * 255);
