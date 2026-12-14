@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7KGcP+sjQr34r4tT3AK0AT/KBkox85+e5glP4KcDUlw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pPBQfrue1qD8AHwnD8OcFUJdAYC1sveam3Jy7eWjMlA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6938,7 +6938,7 @@ function whenLabel(a, short) {
 function icsStamp(d, t) { return d.replace(/-/g, '') + (t ? 'T' + t.replace(':', '') + '00' : ''); }
 function icsEscape(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\;'); }
 /* calendar invite straight from the date: a Teams meeting sent to the candidate, or a phone call only in your own calendar */
-function calTitle(a, byId) { const p = personOf(a), r = roleOf(a), who = byId && byId !== myUid() && byId !== realUid() ? nameOf(byId) : realName(); return `${p.name} & ${firstName(who)} · Call about ${r ? r.title : 'the role'}`.trim(); }
+function calTitle(a, byId) { const p = personOf(a), r = roleOf(a), who = byId && byId !== myUid() && byId !== realUid() ? nameOf(byId) : realName(); return `${p.name} & ${firstName(who)} - Call about ${r ? r.title : 'the role'}`.trim(); }
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const candEmail = p => p.email || ((p.cv && p.cv.text || '').match(EMAIL_RE) || [])[0] || ((p.notes || '').match(EMAIL_RE) || [])[0] || '';
 function calField(a) { const p = personOf(a), em = candEmail(p), def = calTitle(a, a.screenBy), fn = esc(firstName(p.name)), ph = p.phone || '';
@@ -7050,7 +7050,7 @@ function scPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
       + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
       : F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`) + `<div class="small muted">Only in your calendar. ${fn} gets nothing from Nimble.</div>`), 'note', '#1F7F86');
   return planHero(m, a, 'sc') + planMissHTML(m) + `<input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}</div><div class="ivb-col">${b2}</div></div>
-    <div class="acts" style="margin-top:14px">${msBar(send)}<button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Not planned yet'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${send ? (msOn() ? 'Save and send the invite' : 'Save and open the invite') : 'Save and add to my calendar'}</button></div>`; }
+    <div class="acts" style="margin-top:14px">${msBar(send)}<button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Not planned yet'}</button>${send && !msOn() ? `<button class="btn" data-act="ivics" data-a="${a.id}" title="One file with the text and the candidate. Open it in Outlook and press Send">Save and download invite</button>` : ''}<button class="btn primary" data-act="asksave" data-a="${a.id}">${send ? (msOn() ? 'Save and send the invite' : 'Save and open the invite') : 'Save and add to my calendar'}</button></div>`; }
 
 /* ---------- planning an interview: who interviews, when (or who gets availability), and the invite ---------- */
 /* inside an interview stage: still being scheduled, planned, or done and waiting for feedback */
@@ -7188,7 +7188,7 @@ async function icsPackage(a, o) { const z = d => d.toISOString().replace(/[-:]/g
   const me = S.settings.userEmail || '', meN = S.settings.userName || '', L = ['BEGIN:VCALENDAR', 'PRODID:-//Nimble//Interview invite//EN', 'VERSION:2.0', 'METHOD:REQUEST', 'BEGIN:VEVENT', `UID:${uid('nimble')}@nimble`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(o.st)}`, `DTEND:${z(o.en)}`, `SUMMARY:${e(o.title)}`];
   if (o.where) L.push(`LOCATION:${e(o.where)}`); else if (o.teams) L.push('LOCATION:Microsoft Teams'); L.push(`DESCRIPTION:${e(mdText(o.body))}`, `X-ALT-DESC;FMTTYPE=text/html:${e('<html><body>' + mdHTML(o.body) + '</body></html>')}`);
   if (me) L.push(`ORGANIZER;CN="${meN.replace(/"/g, '')}":mailto:${me}`); for (const t of o.tos) L.push(`ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:${t}`);
-  const got = []; for (const x of await msFiles(a)) { try { L.push(`ATTACH;ENCODING=BASE64;VALUE=BINARY;FMTTYPE=${x.f.type || 'application/octet-stream'};X-FILENAME="${x.name.replace(/"/g, '')}":${await fileB64(x.f)}`); got.push(x.k); } catch (er) { } }
+  const got = []; for (const x of o.attach === false ? [] : await msFiles(a)) { try { L.push(`ATTACH;ENCODING=BASE64;VALUE=BINARY;FMTTYPE=${x.f.type || 'application/octet-stream'};X-FILENAME="${x.name.replace(/"/g, '')}":${await fileB64(x.f)}`); got.push(x.k); } catch (er) { } }
   L.push('SEQUENCE:0', 'STATUS:CONFIRMED', 'TRANSP:OPAQUE', 'END:VEVENT', 'END:VCALENDAR'); saveAs(`${o.title.replace(/[\\/:*?"<>|]+/g, ' ').slice(0, 80)}.ics`, L.map(fold).join('\r\n') + '\r\n', 'text/calendar');
   addLog(a, 'system', `Invite package downloaded: ${o.title}${got.length ? ', with ' + got.join(' and ') : ''}`); save();
   toast(`Invite downloaded${got.length ? ' with ' + got.join(' and ') : ''}. Open it, check it and press Send${o.teams ? '. Click "Teams meeting" in Outlook to add the link' : ''}`); }
@@ -7202,7 +7202,9 @@ function calOpen(a, title, teams, em, invite) { const p = personOf(a), d = a.nex
     run.then(r => { addLog(a, 'system', `Calendar invite sent from Outlook: ${title}${tos.length ? ', to ' + tos.join(', ') : ' (own calendar)'}${r.got.length ? ', with ' + r.got.join(' and ') : ''}`); save();
       toast(tos.length ? `Invite sent${r.got.length ? ' with ' + r.got.join(' and ') : ''}${r.skip.length ? `. ${r.skip.join(' and ')} too big or missing: add by hand` : ''}` : 'In your Outlook calendar'); })
       .catch(e => { toast(`Outlook didn't take it (${e.message}). Opening the invite instead`); calOpen(a, title, teams, em, { ...invite, noGraph: true }); if (invite.attach) ivDownloads(a); }); return; }
-  const url = teams ? `https://teams.microsoft.com/l/meeting/new?subject=${E(title)}&startTime=${E(st.toISOString())}&endTime=${E(en.toISOString())}${em ? '&attendees=' + E(em) : ''}${invite && invite.body ? '&content=' + E(mdText(invite.body)) : ''}`
+  /* Teams' own invite link drops every line break, so an invite with a written message always opens in Outlook (formatting kept); you switch on "Teams meeting" there */
+  const tOnly = teams && !(invite && invite.body); if (teams && !tOnly) setTimeout(() => toast('Opened in Outlook with your formatting. Switch on "Teams meeting" in the invite, then Send'), 400);
+  const url = tOnly ? `https://teams.microsoft.com/l/meeting/new?subject=${E(title)}&startTime=${E(st.toISOString())}&endTime=${E(en.toISOString())}${em ? '&attendees=' + E(em) : ''}${invite && invite.body ? '&content=' + E(mdText(invite.body)) : ''}`
     : `https://outlook.office.com/calendar/0/deeplink/compose?path=${E('/calendar/action/compose')}&rru=addevent&subject=${E(title)}&startdt=${E(st.toISOString())}&enddt=${E(en.toISOString())}${invite && em ? '&to=' + E(em) : ''}&body=${E(mdHTML(invite && invite.body ? invite.body : [roleName(a), p.phone ? 'Phone: ' + p.phone : '', p.email ? 'Email: ' + p.email : '', p.linkedin || ''].filter(Boolean).join('\n')))}`;
   calGo(url); addLog(a, 'system', `Calendar invite: ${title}${teams ? ` (Teams${em ? ', sent to ' + em : ''})` : invite ? (em ? ', sent to ' + em : '') : ' (phone call)'}`); }
 function icsEvent(a) {
@@ -11713,7 +11715,7 @@ const ACT = {
             const miss = fw ? [] : ws.filter(w => !w.email).map(w => firstName(w.name)); if (miss.length) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${miss.join(', ')}: add them in the invite`; } }
         else if (MODAL && MODAL.scPlan) { const M = MODAL, isT = scHow(M, a) === 'teams', pp = personOf(a); a.nextDur = scDur(M, a); a.nextHow = isT ? 'teams' : 'phone'; const phv = ((document.getElementById('ask_ph') || {}).value || '').trim(); if (phv && phv !== pp.phone) pp.phone = phv;
           const ttl = (ct && (ct.value || '').trim()) || ''; title = ttl || calTitle(a, a.screenBy); const body = M.bodyEdited ? (((document.getElementById('ask_body') || {}).value || '').trim() || scBody(M, a)) : scBody(M, a), emC = em || candEmail(pp), inv = M.send !== false && !!emC;
-          if (M.send !== false && !emC) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${firstName(pp.name)}: add it in the invite`; calOpen(a, title, isT, inv ? emC : '', inv ? { body } : { body, own: true }); }
+          if (M.send !== false && !emC) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${firstName(pp.name)}: add it in the invite`; if (M.ics) { const st = new Date(`${a.nextInterview}T${a.nextTime}:00`); icsPackage(a, { title, body, st, en: new Date(st.getTime() + (a.nextDur || 30) * 60000), tos: inv ? [emC] : [], teams: isT, where: isT ? '' : (pp.phone ? 'Phone: ' + pp.phone : 'Phone call'), attach: false }); } else calOpen(a, title, isT, inv ? emC : '', inv ? { body } : { body, own: true }); }
         else calOpen(a, title, teams, em); } }
     { const em = ((document.getElementById('ask_ce') || {}).value || '').trim(), pp = personOf(a); if (em && EMAIL_RE.test(em) && em !== pp.email) { const had = !!pp.email; pp.email = em; addLog(a, 'system', `Email ${had ? 'changed' : 'added'}: ${em}`); AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `${firstName(pp.name)}'s email saved on the candidate`; } }
     /* every interview gets prep: as soon as it has a date, a task for today to schedule the prep call */
