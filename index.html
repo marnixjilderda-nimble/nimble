@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e4Zx4eP1vyw1tL8SReWVDrkhElpWKER+K2ybv+A/tnk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7Tg9aMO9ys3kygze2FrM0PeRuJDqYlPQdLOwduDIc10=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3723,6 +3723,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .modal.ivwide .plmiss-f{border-color:color-mix(in srgb,var(--me) 75%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--me) 22%,transparent)!important}
 .lro-2{grid-template-columns:1fr 1fr}.lro-2 .lro-o{padding:10px 12px}
 .u3-foot{flex-wrap:wrap!important;row-gap:8px;min-width:0}.u3-foot .ux-move{flex-wrap:wrap;justify-content:flex-end}
+.msbar{margin-right:auto;align-self:center;font:500 12px var(--body);color:var(--muted);background:none;border:1px dashed var(--cardline);border-radius:999px;padding:5px 12px;cursor:pointer}.msbar:hover{color:var(--cl);border-color:var(--cl)}.msbar.on{border-style:solid;cursor:default;color:var(--win)}.msbar.on::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--win);margin-right:7px;vertical-align:1px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3745,7 +3746,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:854fe2262f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:cdd503f999*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6937,7 +6938,7 @@ function scPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
       + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
       : F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`) + `<div class="small muted">Only in your calendar. ${fn} gets nothing from Nimble.</div>`), 'note', '#1F7F86');
   return planHero(m, a, 'sc') + planMissHTML(m) + `<input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}</div><div class="ivb-col">${b2}</div></div>
-    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Not planned yet'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${send ? 'Save and open the invite' : 'Save and add to my calendar'}</button></div>`; }
+    <div class="acts" style="margin-top:14px">${msBar(send)}<button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Not planned yet'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${send ? (msOn() ? 'Save and send the invite' : 'Save and open the invite') : 'Save and add to my calendar'}</button></div>`; }
 
 /* ---------- planning an interview: who interviews, when (or who gets availability), and the invite ---------- */
 /* inside an interview stage: still being scheduled, planned, or done and waiting for feedback */
@@ -7011,7 +7012,7 @@ function ivPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
         + F('Message', `<textarea class="inp ivi-body" id="ask_body" rows="7" data-act-change="ivbody">${esc(body)}</textarea>`)
         + `<div class="small muted ivf-note">Saving opens the invite and downloads the CV and JD to drag in.</div>`), 'note', '#1F7F86');
   return head + planMissHTML(m) + `<input type="checkbox" id="ask_cal" checked hidden><div class="ivb-grid"><div class="ivb-col">${b1}${b2}</div><div class="ivb-col">${b3}</div></div>
-    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Later'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${mode === 'client' ? (m.own === false ? 'Save' : 'Save and add to my calendar') : 'Save and open the invite'}</button></div>`; }
+    <div class="acts" style="margin-top:14px">${mode === 'client' && m.own === false ? '' : msBar(mode !== 'client')}<button class="btn" data-act="modalclose">${m.change ? 'Cancel' : 'Later'}</button><button class="btn primary" data-act="asksave" data-a="${a.id}">${mode === 'client' ? (m.own === false ? 'Save' : 'Save and add to my calendar') : (msOn() ? 'Save and send the invite' : 'Save and open the invite')}</button></div>`; }
 /* who the invoice goes to: a client contact, or someone new (saved as a contact) */
 function invContactRead(a) { const cl = clientOf(a) || {}, cts = clientContacts(cl), v = id => ((document.getElementById(id) || {}).value || '').trim(), sel = v('ask_ics');
   if (sel && sel !== '_new') { const c = cts.find(x => x.id === sel); if (!c) return ''; const e = v('ask_ice'); if (e && !c.email) c.email = e; return c.email ? `${c.name} <${c.email}>` : c.name; }
@@ -7034,8 +7035,51 @@ function ivAvailSave(a) { const m = MODAL, { ws } = ivSaveWith(a), who = (docume
 /* open the invite; if the browser blocks the new tab, show a button that opens it with one click */
 function calGo(url) { let w = null; try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (e) { } if (!w) { CAL_URL = url; setTimeout(() => { if (!MODAL) { MODAL = { kind: 'calgo', url }; render(); } else CAL_Q = url; }, 50); } }
 var CAL_URL = '', CAL_Q = '';
+/* Outlook connection (Microsoft Graph): Nimble creates the invite itself, with the text as written and the CV and JD attached */
+const MS_APP = { client: '', tenant: 'organizations' }, MS_SCOPE = 'openid profile offline_access User.Read Calendars.ReadWrite';
+function msCfg() { let o = null; try { o = JSON.parse(localStorage.getItem('nimble.msApp') || 'null'); } catch (e) { } return { client: MS_APP.client || (o && o.client) || '', tenant: (o && o.tenant) || MS_APP.tenant }; }
+function msTok() { try { return JSON.parse(localStorage.getItem('nimble.ms') || 'null'); } catch (e) { return null; } }
+function msRedir() { return location.origin + location.pathname.replace(/[^/]*$/, '') + 'auth.html'; }
+function msOn() { const t = msTok(); return !!(msCfg().client && t && t.rt); }
+function msFresh() { const t = msTok(), n = Date.now(); return !!(t && ((t.exp > n + 60000) || (t.rt && t.rtExp > n + 300000))); }
+const msB64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+function msLogin() { const c = msCfg(); if (!c.client) return Promise.reject(new Error('Outlook is not set up yet'));
+  const w = window.open('', 'nimblems', 'width=520,height=700'); if (!w) return Promise.reject(new Error('The sign-in window was blocked. Allow pop-ups for Nimble and try again'));
+  const rnd = n => msB64(crypto.getRandomValues(new Uint8Array(n))), ver = rnd(48), state = rnd(16); localStorage.removeItem('nimble.msAuth');
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(ver)).then(h => {
+    w.location.href = `https://login.microsoftonline.com/${c.tenant}/oauth2/v2.0/authorize?client_id=${c.client}&response_type=code&response_mode=query&redirect_uri=${encodeURIComponent(msRedir())}&scope=${encodeURIComponent(MS_SCOPE)}&state=${state}&code_challenge=${msB64(h)}&code_challenge_method=S256&prompt=select_account`;
+    return new Promise((res, rej) => { const t0 = Date.now(), iv = setInterval(() => { const v = localStorage.getItem('nimble.msAuth');
+      if (v) { clearInterval(iv); localStorage.removeItem('nimble.msAuth'); const q = new URLSearchParams(v); if (q.get('error')) rej(new Error(q.get('error_description') || q.get('error'))); else if (q.get('state') !== state) rej(new Error('Sign-in did not match, try again')); else res(q.get('code')); }
+      else if (Date.now() - t0 > 240000) { clearInterval(iv); rej(new Error('Sign-in took too long')); } }, 400); }); })
+    .then(code => msToken({ grant_type: 'authorization_code', code, code_verifier: ver })); }
+async function msToken(extra) { const c = msCfg(), f = new URLSearchParams({ client_id: c.client, redirect_uri: msRedir(), scope: MS_SCOPE, ...extra });
+  const r = await fetch(`https://login.microsoftonline.com/${c.tenant}/oauth2/v2.0/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: f }), j = await r.json();
+  if (!r.ok) { if (extra.grant_type === 'refresh_token') localStorage.removeItem('nimble.ms'); throw new Error(j.error_description ? j.error_description.split('\r')[0] : 'Outlook sign-in failed'); }
+  const old = msTok() || {}; let user = old.user || ''; try { user = JSON.parse(atob(j.id_token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).preferred_username || user; } catch (e) { }
+  localStorage.setItem('nimble.ms', JSON.stringify({ at: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000, rt: j.refresh_token || old.rt, rtExp: j.refresh_token ? Date.now() + 23.5 * 3600000 : old.rtExp, user })); return j.access_token; }
+async function msAccess() { const t = msTok(); if (t && t.exp > Date.now() + 60000) return t.at; if (t && t.rt) return msToken({ grant_type: 'refresh_token', refresh_token: t.rt }); throw new Error('Connect Outlook first'); }
+async function msApi(path, method, body) { const at = await msAccess(), r = await fetch('https://graph.microsoft.com/v1.0' + path, { method: method || 'GET', headers: { Authorization: 'Bearer ' + at, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+  const j = r.status === 204 ? {} : await r.json().catch(() => ({})); if (!r.ok) throw new Error((j.error && j.error.message) || 'Outlook said no (' + r.status + ')'); return j; }
+const fileB64 = f => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.onerror = rej; fr.readAsDataURL(new Blob([f.data], { type: f.type })); });
+async function msFiles(a) { const p = personOf(a), r = roleOf(a) || {}, ext = n => (String(n || '').match(/\.[a-z0-9]+$/i) || [''])[0], out = [];
+  try { const f = p.cv && !isLinkedInCv(p.cv.text) ? await cvGet(p.id) : null; if (f && f.data) out.push({ name: `${p.name} - CV${ext(f.name || p.cv.name)}`, f, k: 'CV' }); } catch (e) { }
+  try { const j = r.jdFile ? await kvGet('jd:' + r.id) : null; if (j && j.data) out.push({ name: `${r.title} - Job description${ext(j.name || r.jdFile.name)}`, f: j, k: 'JD' }); } catch (e) { } return out; }
+async function msInvite(a, o) { const html = esc(o.body || '').replace(/\r?\n/g, '<br>'), u = d => d.toISOString().slice(0, 19);
+  const ev = await msApi('/me/events', 'POST', { subject: o.title, body: { contentType: 'HTML', content: html }, start: { dateTime: u(o.st), timeZone: 'UTC' }, end: { dateTime: u(o.en), timeZone: 'UTC' }, ...(o.where ? { location: { displayName: o.where } } : {}), ...(o.teams ? { isOnlineMeeting: true, onlineMeetingProvider: 'teamsForBusiness' } : {}) });
+  const got = [], skip = []; if (o.attach) for (const x of await msFiles(a)) { const size = x.f.data.byteLength || x.f.data.size || x.f.data.length || 0;
+    if (size > 3e6) { skip.push(x.k); continue; } try { await msApi(`/me/events/${ev.id}/attachments`, 'POST', { '@odata.type': '#microsoft.graph.fileAttachment', name: x.name, contentType: x.f.type || 'application/octet-stream', contentBytes: await fileB64(x.f) }); got.push(x.k); } catch (e) { skip.push(x.k); } }
+  if (o.tos.length) await msApi(`/me/events/${ev.id}`, 'PATCH', { attendees: o.tos.map(e => ({ emailAddress: { address: e }, type: 'required' })) });
+  return { got, skip, link: ev.webLink }; }
+function msBar(send) { if (!msCfg().client) return ''; return msOn() ? `<span class="msbar on" title="Signed in as ${esc((msTok() || {}).user || '')}">${send ? 'Sends from your Outlook, CV and JD attached' : 'Goes straight into your Outlook calendar'}</span>` : `<button class="msbar" data-act="msconnect">Connect Outlook</button>`; }
+queueMicrotask(() => { ACT.msconnect = () => { msLogin().then(() => { toast('Outlook connected'); render(); }).catch(e => toast(e.message)); }; });
+
 function planMissMark(miss) { setTimeout(() => { for (const [id] of miss) { let el = document.getElementById(id); if (!el && id === 'ivp-add') el = document.querySelector('.ivp-add'); if (!el && /^iv-mail-/.test(id)) el = document.getElementById('ask_we_' + id.slice(8)); if (el) el.classList.add('plmiss-f'); } const f = document.querySelector('.plmiss-f'); f && f.focus && f.focus({ preventScroll: false }); }, 30); }
 function calOpen(a, title, teams, em, invite) { const p = personOf(a), d = a.nextInterview, t = a.nextTime, st = new Date(`${d}T${t}:00`), mins = a.nextDur || (stageOf(a).kind === 'interview' ? 60 : 30), en = new Date(st.getTime() + mins * 60000), E = encodeURIComponent;
+  if (invite && msCfg().client && msOn() && !invite.noGraph) { const tos = String(em || '').split(',').map(x => x.trim()).filter(Boolean), go = () => msInvite(a, { title, body: invite.body, st, en, teams: teams || a.nextHow === 'teams', where: a.nextHow === 'person' ? a.nextWhere : '', tos, attach: !!invite.attach && tos.length > 0 });
+    const run = msFresh() ? go() : msLogin().then(go); toast(tos.length ? 'Sending the invite from Outlook…' : 'Adding it to your Outlook calendar…');
+    run.then(r => { addLog(a, 'system', `Calendar invite sent from Outlook: ${title}${tos.length ? ', to ' + tos.join(', ') : ' (own calendar)'}${r.got.length ? ', with ' + r.got.join(' and ') : ''}`); save();
+      toast(tos.length ? `Invite sent${r.got.length ? ' with ' + r.got.join(' and ') : ''}${r.skip.length ? `. ${r.skip.join(' and ')} too big or missing: add by hand` : ''}` : 'In your Outlook calendar'); })
+      .catch(e => { toast(`Outlook didn't take it (${e.message}). Opening the invite instead`); calOpen(a, title, teams, em, { ...invite, noGraph: true }); if (invite.attach) ivDownloads(a); }); return; }
   const url = teams ? `https://teams.microsoft.com/l/meeting/new?subject=${E(title)}&startTime=${E(st.toISOString())}&endTime=${E(en.toISOString())}${em ? '&attendees=' + E(em) : ''}${invite && invite.body ? '&content=' + E(invite.body) : ''}`
     : `https://outlook.office.com/calendar/0/deeplink/compose?path=${E('/calendar/action/compose')}&rru=addevent&subject=${E(title)}&startdt=${E(st.toISOString())}&enddt=${E(en.toISOString())}${invite && em ? '&to=' + E(em) : ''}&body=${E(esc(invite && invite.body ? invite.body : [roleName(a), p.phone ? 'Phone: ' + p.phone : '', p.email ? 'Email: ' + p.email : '', p.linkedin || ''].filter(Boolean).join('\n')).replace(/\r?\n/g, '<br>'))}`;
   calGo(url); addLog(a, 'system', `Calendar invite: ${title}${teams ? ` (Teams${em ? ', sent to ' + em : ''})` : invite ? (em ? ', sent to ' + em : '') : ' (phone call)'}`); }
@@ -11523,7 +11567,7 @@ const ACT = {
           const isT = a.nextHow === 'teams', ttl = (ct && (ct.value || '').trim()) || '', fw = M.fwdOn && clientContacts(clientOf(a) || {}).find(c => c.id === M.fwd); title = !ttl || (ct && ttl === ct.dataset.def) ? ivTitle(M, a) : ttl;
           const body = M.bodyEdited ? (((document.getElementById('ask_body') || {}).value || '').trim() || ivBody(M, a, ws)) : ivBody(M, a, ws);
           if (M.cinv) { if (M.own !== false) calOpen(a, title, false, '', { body, own: true }); }
-          else { if (M.fwdOn && !fw) { toast('Pick the contact who forwards the invite'); return; } const tos = fw ? [fw.email] : [em || candEmail(personOf(a)), ...ws.map(w => w.email)].filter(Boolean); calOpen(a, title, isT, tos.join(','), { body }); ivDownloads(a);
+          else { if (M.fwdOn && !fw) { toast('Pick the contact who forwards the invite'); return; } const tos = fw ? [fw.email] : [em || candEmail(personOf(a)), ...ws.map(w => w.email)].filter(Boolean); calOpen(a, title, isT, tos.join(','), { body, attach: true }); if (!(msCfg().client && msOn())) ivDownloads(a);
             const miss = fw ? [] : ws.filter(w => !w.email).map(w => firstName(w.name)); if (miss.length) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${miss.join(', ')}: add them in the invite`; } }
         else if (MODAL && MODAL.scPlan) { const M = MODAL, isT = scHow(M, a) === 'teams', pp = personOf(a); a.nextDur = scDur(M, a); a.nextHow = isT ? 'teams' : 'phone'; const phv = ((document.getElementById('ask_ph') || {}).value || '').trim(); if (phv && phv !== pp.phone) pp.phone = phv;
           const ttl = (ct && (ct.value || '').trim()) || ''; title = ttl || calTitle(a, a.screenBy); const body = M.bodyEdited ? (((document.getElementById('ask_body') || {}).value || '').trim() || scBody(M, a)) : scBody(M, a), emC = em || candEmail(pp), inv = M.send !== false && !!emC;

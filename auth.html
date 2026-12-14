@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nimble · Outlook sign-in</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:15px system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0;color:#333}</style></head>
+<body><p id="m">Signed in. You can close this window.</p>
+<script>
+try { localStorage.setItem('nimble.msAuth', location.search.slice(1)); } catch (e) { document.getElementById('m').textContent = 'Could not finish the sign-in. Close this window and try again.'; }
+history.replaceState(null, '', location.pathname);
+setTimeout(function () { window.close(); }, 300);
+</script></body></html>
