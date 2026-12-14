@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ghqryVT14eaBlsr6LqsYm524pnCFLnDAN/mFoKYXgWY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-57POrk4DtFHdBFlaZCQR09n6aD5nmW8uE2CV8CQNyE4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13888,6 +13888,11 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'hn_q'
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && HUNT && !MODAL) { HUNT = null; HADD = null; render(); } });
 /* a click outside the top panel closes it: the contact over a hunt closes when you click the hunt behind it */
 document.addEventListener('click', e => { if (!BDD || !HUNT || MODAL) return; const t = e.target; if (!t.closest || t.closest('.bdpanel') || t.closest('.modal') || !t.closest('.hn-card')) return; e.preventDefault(); e.stopPropagation(); BDD = null; BDSTACK = []; render(); }, true);
+/* typing a date (15, 12, 2027) must flow: while you're still in a date field nothing redraws; the change lands when you leave the field or press Enter */
+window.addEventListener('change', e => { const t = e.target; if (!t || t.tagName !== 'INPUT' || !/^(date|time|datetime-local|month)$/.test(t.type) || t.dataset.dtGo) return; if (document.activeElement === t) { t.dataset.dtPend = '1'; e.stopImmediatePropagation(); } }, true);
+const dtFlush = t => { if (!t || !t.dataset || !t.dataset.dtPend) return; delete t.dataset.dtPend; if (t.type === 'date' && t.value && !/^(19|20)\d\d-/.test(t.value)) return; t.dataset.dtGo = '1'; t.dispatchEvent(new Event('change', { bubbles: true })); delete t.dataset.dtGo; };
+document.addEventListener('focusout', e => { const t = e.target; if (!t || !t.dataset || !t.dataset.dtPend) return; const to = e.relatedTarget; if (to && to.closest && to.closest('button,[data-act],a')) { let done = false; const go = () => { if (done) return; done = true; document.removeEventListener('click', after, true); setTimeout(() => dtFlush(t), 0); }, after = () => setTimeout(go, 0); document.addEventListener('click', after, true); setTimeout(go, 700); return; } dtFlush(t); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.dtPend) dtFlush(e.target); }, true);
 document.addEventListener('change', e => { if (e.target && e.target.id === 'ask_nocal') { const c = document.getElementById('ask_cal'); if (c) c.checked = !e.target.checked; document.querySelectorAll('.calhow-o').forEach(b => b.classList.toggle('dim', e.target.checked)); } });
 /* "follow up in 3 months" typed as your own next step sets the date by itself */
 const WHEN_N = { een: 1, one: 1, a: 1, an: 1, un: 1, una: 1, uno: 1, two: 2, twee: 2, dos: 2, three: 3, drie: 3, tres: 3, four: 4, vier: 4, cuatro: 4, five: 5, vijf: 5, cinco: 5, six: 6, zes: 6, seis: 6 };
