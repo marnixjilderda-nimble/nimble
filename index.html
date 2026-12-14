@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T4PzseNNPobjFmgeCO/FuxqztN5ExsnY8gMR5mAfxOA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uBj3RLWbWs2oBe/ZdSHjkpYQfNrD3y4eeyEemZm8vgw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5787,7 +5787,10 @@ function todayHTML(tm) {
   /* a short briefing in plain sentences, read from the pipelines */
   const brief = (() => { const nT = today.length + todayBd.length, we = addDays(weekStart(TODAY), 6), nW = later.filter(a => a.nextInterview <= we).length + bdMeet.filter(d => d.meetOn > TODAY && d.meetOn <= we).length, out = [];
     const ivT = today.filter(a => stageOf(a).kind === 'interview').length, callT = nT - ivT, first = today.slice().sort((x, y) => (tm0(x) || '99').localeCompare(tm0(y) || '99'))[0];
+    const offers = live.filter(a => stageOf(a).kind === 'offer'), oL = a => `<button class="br-l" data-act="open" data-p="${a.personId}" data-a="${a.id}">${esc(personOf(a).name)}</button> at ${esc((clientOf(a) || {}).name || '')}`;
+    out.push(offers.length ? `${offers.length === 1 ? 'One offer is' : offers.length + ' offers are'} pending: ${offers.slice(0, 3).map(oL).join(', ')}${offers.length > 3 ? ` and ${offers.length - 3} more` : ''}.` : 'No offers pending.');
     out.push(nT ? `You have ${[callT ? `${callT} call${callT === 1 ? '' : 's'}` : '', ivT ? `${ivT} interview${ivT === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ')} today${first && tm0(first) ? `, starting with <b>${esc(firstName(personOf(first).name))}</b> at ${esc(tm0(first))}` : ''}${nW ? `, and ${nW} more later this week` : ''}.` : nW ? `No calls or interviews today; ${nW} later this week.` : 'No calls or interviews planned today or later this week.');
+    if (dueT) out.push(`<button class="br-l" data-act="view" data-v="tasks">${dueT} task${dueT === 1 ? '' : 's'}</button> on your to-do list for today.`);
     if (src.length) { const nm = x => `<button class="br-l" data-act="selrole" data-r="${x.r.id}" data-go="1">${esc(MC.get(x.r.clientId).name)} ${esc(x.r.title)}</button>`, top = src.slice(0, 2); out.push(`The pipeline is thin on ${top.map(nm).join(' and ')}${src.length > 2 ? ` (and ${src.length - 2} more)` : ''}: time to source.`); }
     if (ready.length) out.push(`${ready.length} candidate${ready.length === 1 ? ' is' : 's are'} ready to introduce.`);
     return out.join(' '); })();
