@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w6m4d8Y5cAJ2dm0Se3vVfPbqv3Y9EgfJMkNKvrG76Nw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x+bw5Hx6Zh/dsFUIjhfnOYrSAMb9o0YKrT6s6ErLiNU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3726,6 +3726,16 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .msbar{margin-right:auto;align-self:center;font:500 12px var(--body);color:var(--muted);background:none;border:1px dashed var(--cardline);border-radius:999px;padding:5px 12px;cursor:pointer}.msbar:hover{color:var(--cl);border-color:var(--cl)}.msbar.on{border-style:solid;cursor:default;color:var(--win)}.msbar.on::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--win);margin-right:7px;vertical-align:1px}
 .srcall .col.drop{outline:2px dashed var(--cl);outline-offset:-4px}.srcall .xcard{cursor:grab}.srcall .xcard.dragging{opacity:.45}
 .srcall .xcard .xrl{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:1px}.srcall .xcard .xrl .tn-who{transform:scale(.85)}
+.rte{display:block;overflow:auto;cursor:text;white-space:normal;word-break:break-word;outline:none;line-height:1.5}
+.rte:empty::before{content:attr(data-ph);color:var(--muted);opacity:.75;pointer-events:none}
+.rte:focus{outline:2px solid color-mix(in oklch,var(--cl) 45%,transparent);outline-offset:1px}
+.rte h3{font:650 1.12em/1.3 var(--display);margin:.35em 0 .15em}.rte h4{font:650 1em/1.3 var(--display);margin:.3em 0 .1em}
+.rte ul,.rte ol{margin:.15em 0;padding-left:1.4em}.rte li{margin:.05em 0}.rte a{color:var(--cl);text-decoration:underline}
+.rtebar{position:fixed;z-index:9999;display:none;align-items:center;gap:2px;padding:4px;border-radius:10px;background:var(--panel);border:1px solid var(--cardline);box-shadow:0 6px 22px rgba(20,30,50,.16);backdrop-filter:blur(14px)}
+.rtebar.on{display:flex}.rtebar .rtg{display:flex;gap:1px;padding:0 3px;border-right:1px solid var(--cardline)}.rtebar .rtg:last-of-type{border-right:0}
+.rtebar button{all:unset;cursor:pointer;min-width:26px;height:26px;display:grid;place-items:center;border-radius:6px;color:var(--ink);font:600 13px var(--body)}.rtebar button:hover{background:color-mix(in oklch,var(--cl) 14%,transparent)}
+.rtebar .rtc button{min-width:18px}.rtebar .rtc i{width:12px;height:12px;border-radius:50%;background:var(--rc);display:block}.rtebar .rt0 i{background:none;border:1.5px solid var(--muted);position:relative}.rtebar .rt0 i::after{content:'';position:absolute;left:-1px;top:4.5px;width:12px;height:1.5px;background:var(--muted);transform:rotate(-45deg)}
+.rtebar .rtlink{display:none;gap:4px;padding:0 3px}.rtebar.linking .rtg{display:none}.rtebar.linking .rtlink{display:flex}.rtebar .rtlink input{border:1px solid var(--cardline);background:var(--input);color:var(--ink);border-radius:6px;padding:3px 8px;font:13px var(--body);width:220px}.rtebar .rtlink button{padding:0 8px;background:var(--btn);color:#fff}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3748,7 +3758,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:5e818a7ef4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:1a6fa965b4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -3769,6 +3779,90 @@ const fmtDate = iso => iso ? new Date(iso + 'T12:00:00').toLocaleDateString('en-
 const longDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 const uid = p => p + '_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* ---------- Rich text: every box you write in keeps bold, italic, underline, headings, lists, links and colour.
+   Stored as light markdown (plain text stays valid), shown as formatted text, sent as HTML where the target takes it ---------- */
+const RT_COL = { red: '#C8423B', orange: '#C9741F', green: '#2E8B57', blue: '#2F6FD6', purple: '#7B4FC9' };
+const RT_PLAIN = new Set(['acc_paste', 'hn_carpaste', 'bulk_txt', 'hn_vacs', 'svc_list', 'aiq']);
+const rtHas = s => /(\*\*|__|\{\{\w+:|\]\(|^#{1,2} |^- |^\d+\. |(^|\s)\*\S)/m.test(String(s || ''));
+function rtInline(t) { let x = esc(t);
+  x = x.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g, (m, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
+  for (let i = 0; i < 3; i++) x = x.replace(/\{\{(red|orange|green|blue|purple):(.+?)\}\}/g, (m, c, v) => `<span style="color:${RT_COL[c]}">${v}</span>`);
+  x = x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/(^|[^*\w])\*(?=\S)(.+?)(?<=\S)\*(?!\*)/g, '$1<i>$2</i>'); return x; }
+function mdHTML(s) { const L = String(s ?? '').replace(/\r/g, '').split('\n'), out = []; let list = '';
+  const close = () => { if (list) { out.push(`</${list}>`); list = ''; } };
+  for (const ln of L) { let m;
+    if ((m = ln.match(/^\s*(?:-|•)\s+(.*)$/))) { if (list !== 'ul') { close(); out.push('<ul>'); list = 'ul'; } out.push(`<li>${rtInline(m[1])}</li>`); continue; }
+    if ((m = ln.match(/^\s*\d+[.)]\s+(.*)$/))) { if (list !== 'ol') { close(); out.push('<ol>'); list = 'ol'; } out.push(`<li>${rtInline(m[1])}</li>`); continue; }
+    close();
+    if ((m = ln.match(/^(#{1,3})\s+(.*)$/))) { out.push(m[1].length === 1 ? `<h3>${rtInline(m[2])}</h3>` : `<h4>${rtInline(m[2])}</h4>`); continue; }
+    out.push(ln.trim() ? `<div>${rtInline(ln)}</div>` : '<div><br></div>'); }
+  close(); return out.join(''); }
+function mdText(s) { return String(s ?? '').replace(/\r/g, '').split('\n').map(l => l.replace(/^#{1,3}\s+/, '').replace(/^\s*-\s+/, '• ')).join('\n')
+  .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g, (m, a, u) => a === u ? u : `${a} (${u})`).replace(/\{\{(?:red|orange|green|blue|purple):(.+?)\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/(^|[^*\w])\*(?=\S)(.+?)(?<=\S)\*(?!\*)/g, '$1$2'); }
+const mdEnc = s => encodeURIComponent(mdText(s));
+function rtColName(c) { if (!c) return ''; let r, g, b, m; c = String(c).trim().toLowerCase();
+  if ((m = c.match(/^#([0-9a-f]{6})$/))) { r = parseInt(m[1].slice(0, 2), 16); g = parseInt(m[1].slice(2, 4), 16); b = parseInt(m[1].slice(4), 16); }
+  else if ((m = c.match(/^#([0-9a-f]{3})$/))) { [r, g, b] = [...m[1]].map(h => parseInt(h + h, 16)); }
+  else if ((m = c.match(/rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/))) { r = +m[1]; g = +m[2]; b = +m[3]; }
+  else return ({ red: 'red', orange: 'orange', green: 'green', blue: 'blue', purple: 'purple', darkred: 'red', navy: 'blue', teal: 'green' })[c] || '';
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn < 60) return ''; let h; const d = mx - mn;
+  if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h = (h * 60 + 360) % 360;
+  return h < 18 || h >= 330 ? 'red' : h < 50 ? 'orange' : h < 170 ? 'green' : h < 255 ? 'blue' : 'purple'; }
+function htmlMd(root) { const lines = []; let cur = ''; const flush = () => { lines.push(cur.replace(/[ \t]+$/, '')); cur = ''; };
+  const BLK = /^(DIV|P|SECTION|ARTICLE|HEADER|FOOTER|BLOCKQUOTE|TABLE|TBODY|THEAD|TR|PRE|FIGURE|CENTER|DL|DD|DT)$/;
+  const wrap = (x, a, b) => { const m = x.match(/^(\s*)([\s\S]*?)(\s*)$/); return m[2] ? m[1] + a + m[2] + b + m[3] : x; };
+  function walk(n) { for (const c of n.childNodes) {
+    if (c.nodeType === 3) { cur += c.nodeValue.replace(/ /g, ' ').replace(/\s*\n\s*/g, ' '); continue; } if (c.nodeType !== 1) continue; const t = c.tagName;
+    if (/^(STYLE|SCRIPT|META|TITLE|HEAD|O:P|XML)$/.test(t)) continue; if (t === 'BR') { flush(); continue; }
+    if (t === 'UL' || t === 'OL') { if (cur.trim()) flush(); let i = 0; for (const li of c.children) { if (li.tagName !== 'LI') { walk(li); continue; } i++; cur = t === 'UL' ? '- ' : i + '. '; walk(li); flush(); } continue; }
+    if (t === 'LI') { if (cur.trim()) flush(); cur = '- '; walk(c); flush(); continue; }
+    if (/^H[1-6]$/.test(t)) { if (cur.trim()) flush(); const st = cur.length; walk(c); const x = cur.slice(st).replace(/\*\*/g, '').trim(); cur = cur.slice(0, st); if (x) { cur = (+t[1] <= 3 ? '# ' : '## ') + x; flush(); } continue; }
+    if (BLK.test(t)) { if (cur !== '') flush(); walk(c); if (cur !== '') flush(); continue; }
+    if (t === 'TD' || t === 'TH') { walk(c); cur += '  '; continue; }
+    const st = cur.length; walk(c); let x = cur.slice(st); cur = cur.slice(0, st); if (!x.trim() || x.includes('\n')) { cur += x; continue; }
+    const sty = c.style || {}, fw = String(sty.fontWeight || ''), it = sty.fontStyle === 'italic', ud = /underline/.test((sty.textDecoration || '') + (sty.textDecorationLine || ''));
+    const bold = ((t === 'B' || t === 'STRONG') && !(fw === 'normal' || (+fw && +fw < 600))) || fw === 'bold' || +fw >= 600;
+    if (bold && !/^\s*\*\*[\s\S]*\*\*\s*$/.test(x)) x = wrap(x, '**', '**'); if ((t === 'I' || t === 'EM' || it) && !/^\s*\*[^*][\s\S]*\*\s*$/.test(x)) x = wrap(x, '*', '*'); if (t === 'U' || (ud && t !== 'A')) x = wrap(x, '__', '__');
+    const cn = t === 'A' ? '' : rtColName(c.getAttribute('color') || sty.color); if (cn && !x.includes('{{')) x = wrap(x, `{{${cn}:`, '}}');
+    const hr = t === 'A' ? (c.getAttribute('href') || '') : ''; if (/^(https?:|mailto:)/i.test(hr)) x = wrap(x, '[', `](${hr})`); cur += x; } }
+  walk(root); flush(); while (lines.length && !lines[lines.length - 1].trim()) lines.pop(); while (lines.length && !lines[0].trim()) lines.shift(); return lines.join('\n').replace(/\n{3,}/g, '\n\n'); }
+/* the editor: each writing box becomes a formatted field; the textarea stays underneath, so everything that reads it keeps working */
+let RTE_ON = null, RTE_RANGE = null;
+function rteBarEl() { let b = document.getElementById('rtebar'); if (b) return b; b = document.createElement('div'); b.id = 'rtebar'; b.className = 'rtebar'; b.setAttribute('role', 'toolbar');
+  const ic = { b: '<b>B</b>', i: '<i>I</i>', u: '<u>U</u>', h: 'H', ul: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 4h8M6 8h8M6 12h8"/><circle cx="2.5" cy="4" r=".9" fill="currentColor"/><circle cx="2.5" cy="8" r=".9" fill="currentColor"/><circle cx="2.5" cy="12" r=".9" fill="currentColor"/></svg>', ol: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M7 4h7M7 8h7M7 12h7"/><text x="0.5" y="5.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">1</text><text x="0.5" y="9.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">2</text><text x="0.5" y="13.6" font-size="5" fill="currentColor" stroke="none" font-family="sans-serif">3</text></svg>', a: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 9.5l3-3M7 4.5l1-1a3 3 0 014.2 4.2l-1 1M9 11.5l-1 1a3 3 0 01-4.2-4.2l1-1"/></svg>' };
+  b.innerHTML = `<span class="rtg"><button data-rt="b" title="Bold (Ctrl+B)">${ic.b}</button><button data-rt="i" title="Italic (Ctrl+I)">${ic.i}</button><button data-rt="u" title="Underline (Ctrl+U)">${ic.u}</button></span><span class="rtg"><button data-rt="h" title="Heading">${ic.h}</button><button data-rt="ul" title="Bullets">${ic.ul}</button><button data-rt="ol" title="Numbered list">${ic.ol}</button></span><span class="rtg"><button data-rt="a" title="Link">${ic.a}</button></span><span class="rtg rtc">${Object.entries(RT_COL).map(([k, v]) => `<button data-rt="c" data-c="${k}" title="${k[0].toUpperCase() + k.slice(1)}" style="--rc:${v}"><i></i></button>`).join('')}<button data-rt="c" data-c="" title="No colour" class="rt0"><i></i></button></span><span class="rtlink"><input placeholder="Paste a link, then Enter"><button data-rt="ok">Add</button></span>`;
+  b.addEventListener('mousedown', e => { if (!e.target.closest('input')) e.preventDefault(); });
+  b.addEventListener('click', e => { const x = e.target.closest('[data-rt]'); if (!x || !RTE_ON) return; const k = x.dataset.rt, ed = RTE_ON; ed.focus();
+    if (k === 'b') document.execCommand('bold'); else if (k === 'i') document.execCommand('italic'); else if (k === 'u') document.execCommand('underline');
+    else if (k === 'ul') document.execCommand('insertUnorderedList'); else if (k === 'ol') document.execCommand('insertOrderedList');
+    else if (k === 'h') { const blk = (document.queryCommandValue('formatBlock') || '').toLowerCase(); document.execCommand('formatBlock', false, blk === 'h3' ? 'div' : 'h3'); }
+    else if (k === 'c') { if (x.dataset.c) document.execCommand('foreColor', false, RT_COL[x.dataset.c]); else document.execCommand('removeFormat'); }
+    else if (k === 'a') { const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) { toast('Select the words that should become the link first'); return; } RTE_RANGE = sel.getRangeAt(0).cloneRange(); b.classList.add('linking'); const inp = b.querySelector('.rtlink input'); inp.value = ''; setTimeout(() => inp.focus(), 0); return; }
+    else if (k === 'ok') { rteLinkDone(); return; }
+    ed.dispatchEvent(new Event('input', { bubbles: true })); });
+  b.querySelector('.rtlink input').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); rteLinkDone(); } else if (e.key === 'Escape') { b.classList.remove('linking'); RTE_ON && RTE_ON.focus(); } });
+  document.body.appendChild(b); return b; }
+function rteLinkDone() { const b = rteBarEl(), inp = b.querySelector('.rtlink input'); let u = inp.value.trim(); b.classList.remove('linking'); const ed = RTE_ON; if (!ed || !RTE_RANGE) return; ed.focus(); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(RTE_RANGE); RTE_RANGE = null;
+  if (!u) return; if (!/^(https?:|mailto:)/i.test(u)) u = (/@/.test(u) && !/\//.test(u) ? 'mailto:' : 'https://') + u; document.execCommand('createLink', false, u); ed.dispatchEvent(new Event('input', { bubbles: true })); }
+function rteBar(ed) { const b = rteBarEl(); if (ed) RTE_ON = ed; if (!ed) { if (!b.classList.contains('linking')) b.classList.remove('on'); return; }
+  const r = ed.getBoundingClientRect(); b.classList.add('on'); const bw = b.offsetWidth || 330, top = r.top - 38; b.style.left = Math.max(8, Math.min(window.innerWidth - bw - 8, r.left)) + 'px'; b.style.top = (top < 6 ? r.bottom + 6 : top) + 'px'; }
+function rteUpgrade(root) { (root || document).querySelectorAll('textarea:not([data-rte]):not([data-plain])').forEach(ta => {
+  if (RT_PLAIN.has(ta.id) || ta.readOnly || ta.closest('.mono,[data-plain]')) { ta.dataset.plain = '1'; return; } ta.dataset.rte = '1';
+  const ed = document.createElement('div'); ed.className = 'rte ' + (ta.className || ''); ed.contentEditable = 'true'; ed.spellcheck = true; ed.setAttribute('role', 'textbox'); ed.setAttribute('aria-multiline', 'true'); if (ta.getAttribute('aria-label')) ed.setAttribute('aria-label', ta.getAttribute('aria-label'));
+  ed.dataset.ph = ta.placeholder || ''; ed.style.cssText = ta.style.cssText; const rows = +ta.getAttribute('rows') || 3; ed.style.minHeight = `calc(${rows * 1.5}em + 14px)`; if (ta.disabled) ed.contentEditable = 'false';
+  ed.innerHTML = ta.value ? mdHTML(ta.value) : ''; ta.parentNode.insertBefore(ed, ta); ta.style.display = 'none'; ta.tabIndex = -1;
+  const D = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value'); let own = false;
+  Object.defineProperty(ta, 'value', { configurable: true, get() { return D.get.call(ta); }, set(v) { D.set.call(ta, v); if (!own) ed.innerHTML = v ? mdHTML(v) : ''; } });
+  ta.focus = () => ed.focus(); ta.select = () => { const r = document.createRange(); r.selectNodeContents(ed); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); ed.focus(); };
+  const sync = () => { if (!ed.textContent.trim() && !ed.querySelector('li,img')) { if (ed.innerHTML) ed.innerHTML = ''; } own = true; D.set.call(ta, htmlMd(ed)); own = false; ta.dispatchEvent(new Event('input', { bubbles: true })); };
+  ed.addEventListener('input', sync); ed.addEventListener('focus', () => rteBar(ed)); ed.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== ed && !(document.activeElement && document.activeElement.closest('#rtebar'))) rteBar(null); }, 120); ta.dispatchEvent(new Event('change', { bubbles: true })); });
+  ed.addEventListener('paste', e => { const cd = e.clipboardData; if (!cd) return; const h = cd.getData('text/html'), t = cd.getData('text/plain'); e.preventDefault(); let md = t; if (h) { try { md = htmlMd(new DOMParser().parseFromString(h, 'text/html').body) || t; } catch (er) { } } document.execCommand('insertHTML', false, mdHTML(md)); });
+  ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key)) return; const ev = new KeyboardEvent('keydown', { key: e.key, code: e.code, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey, bubbles: true, cancelable: true }); ta.dispatchEvent(ev); if (ev.defaultPrevented) e.preventDefault(); });
+  ed.addEventListener('click', e => { const a = e.target.closest('a'); if (a && (e.ctrlKey || e.metaKey)) { window.open(a.href, '_blank', 'noopener'); e.preventDefault(); } }); }); }
+const typingNow = () => { const a = document.activeElement; return !!a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable); };
+window.addEventListener('scroll', () => RTE_ON && document.activeElement === RTE_ON && rteBar(RTE_ON), true); window.addEventListener('resize', () => RTE_ON && document.activeElement === RTE_ON && rteBar(RTE_ON));
+new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.tagName === 'TEXTAREA' || n.querySelector && n.querySelector('textarea:not([data-rte]):not([data-plain])'))))) rteUpgrade(); }).observe(document.documentElement, { childList: true, subtree: true });
+
 const firstName = n => (n || '').trim().split(/\s+/)[0] || '';
 const isISO = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
 const nowHour = () => HOUR ?? new Date().getHours();
@@ -3911,7 +4005,7 @@ const SCOPE_UI = ['pipeView', 'nav', 'railCollapsed', 'treeHidden', 'treeW', 'th
 function scopeLook(d, keep) { for (const k of SCOPE_UI) { if (keep.settings[k] === undefined) delete d.settings[k]; else d.settings[k] = keep.settings[k]; } return d; }
 function scopeExit() { if (!VIEWAS || !VIEWAS.scope) return; S = VIEWAS.keep; VIEWAS = null; UNDO = null; reindex(); DRAWER = null; BDD = null; MODAL = null; CTX = null; SEL = {}; scheduleTeam(); }
 setInterval(async () => { try { if (!VIEWAS || !VIEWAS.scope || !TEAM.handle || TEAM.state !== 'on') return; const who = VIEWAS;
-  const busy = () => VIEWAS !== who || MODAL || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || ''); let fresh = null, eds = false; who.edT = who.edT || {};
+  const busy = () => VIEWAS !== who || MODAL || typingNow(); let fresh = null, eds = false; who.edT = who.edT || {};
   for await (const [n, h] of TEAM.handle.entries()) { if (h.kind !== 'file') continue;
     if (/^pipetree-edits-.+\.json$/.test(n) && !n.endsWith('-' + String(who.scope.me).slice(-4) + '.json')) { const f = await h.getFile(); if (who.edT[n] && f.lastModified <= who.edT[n]) continue; if (busy()) return; who.edT[n] = f.lastModified; try { const j = JSON.parse(await f.text()); if (j.kind === 'pipetree-peer') { TEAM.peerIn = [...(TEAM.peerIn || []).filter(x => x.fromId !== j.fromId), j]; eds = true; } } catch (e) { } continue; }
     if (!/^pipetree-team-.+\.json$/.test(n)) continue; const f = await h.getFile(); if (who.fileTime && f.lastModified <= who.fileTime) continue; const j = JSON.parse(await f.text()); if (j.userId !== who.userId) continue; if (busy()) return; who.fileTime = f.lastModified; if ((j.publishedAt || '') > (who.at || '')) fresh = j; }
@@ -3959,7 +4053,7 @@ const fbRows = () => fbAll().map(f => ({ Date: (f.at || '').slice(0, 10), From: 
 function viewasPlace() { const ui = (S.settings && S.settings.ui) || {}; VIEW = ui.view || (S.settings.space === 'bd' ? 'bdtoday' : 'today'); if (['team', 'teamsettings', 'settings'].includes(VIEW)) VIEW = 'today'; SEL = { ...(ui.sel || {}) }; if (SEL.role && !MR.get(SEL.role)) SEL = {}; }
 async function refreshViewed() { if (!VIEWAS || !TEAM.handle || TEAM.state !== 'on' || !VIEWAS.folder) return; const who = VIEWAS;
   try { const d = await teamSub(TEAM.handle, VIEWAS.folder); for await (const [n, h] of d.entries()) { if (h.kind !== 'file' || !/^pipetree-team-.+\.json$/.test(n)) continue; const f = await h.getFile(); if (VIEWAS.fileTime && f.lastModified <= VIEWAS.fileTime) continue; const j = JSON.parse(await f.text()); if (!VIEWAS || j.userId !== VIEWAS.userId) continue; VIEWAS.fileTime = f.lastModified;
-      if (VIEWAS !== who) return; if ((j.publishedAt || '') > (VIEWAS.at || '')) { VIEWAS.at = j.publishedAt; S = mgrOverlay(prepForeign(j.data), (j.data || {}).mgrApplied); reindex(); VIEWAS.prev = JSON.stringify(mgrSlice(S)); UNDO = null; if (VIEWAS.follow) { viewasPlace(); DRAWER = null; BDD = null; } if (!MODAL && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) render(); } } } catch (e) { } }
+      if (VIEWAS !== who) return; if ((j.publishedAt || '') > (VIEWAS.at || '')) { VIEWAS.at = j.publishedAt; S = mgrOverlay(prepForeign(j.data), (j.data || {}).mgrApplied); reindex(); VIEWAS.prev = JSON.stringify(mgrSlice(S)); UNDO = null; if (VIEWAS.follow) { viewasPlace(); DRAWER = null; BDD = null; } if (!MODAL && !typingNow()) render(); } } } catch (e) { } }
 setInterval(refreshViewed, 15000);
 function save() {
   if (!S || VIEWAS) return;
@@ -6150,7 +6244,7 @@ const careersCfg = () => { S.settings.careers = S.settings.careers || { company:
 const pubRoles = () => S.roles.filter(r => r.pub && rOn(r)).sort((x, y) => (x.region || '').localeCompare(y.region || '') || x.title.localeCompare(y.title));
 function careersApplyHref(r) { const c = careersCfg(), label = `${r.title}${r.location ? ' (' + r.location + ')' : r.region ? ' (' + r.region + ')' : ''}`;
   if (/^(https:\/\/|mailto:)/i.test((c.apply || '').trim())) return c.apply.includes('{role}') ? c.apply.replace(/\{role\}/g, encodeURIComponent(label)) : c.apply;
-  return `mailto:${encodeURIComponent(c.contact || '')}?subject=${encodeURIComponent('Application: ' + label)}&body=${encodeURIComponent('Hi,\n\nI would like to apply for ' + label + '. My CV is attached.\n\nName:\nPhone:\nLinkedIn:\n')}`; }
+  return `mailto:${encodeURIComponent(c.contact || '')}?subject=${encodeURIComponent('Application: ' + label)}&body=${mdEnc('Hi,\n\nI would like to apply for ' + label + '. My CV is attached.\n\nName:\nPhone:\nLinkedIn:\n')}`; }
 function jdToHtml(t) { const ls = String(t || '').split(/\r?\n/).map(l => l.trim()); let out = '', ul = false;
   for (const l of ls) { const b = l.match(/^[-•*·▪●]\s*(.+)/); if (b) { if (!ul) { out += '<ul>'; ul = true; } out += `<li>${esc(b[1])}</li>`; continue; } if (ul) { out += '</ul>'; ul = false; } if (!l) continue; out += (l.length < 60 && !/[.:;,]$/.test(l) && /^[A-Z]/.test(l) ? `<h4>${esc(l)}</h4>` : `<p>${esc(l)}</p>`); }
   return out + (ul ? '</ul>' : ''); }
@@ -6774,7 +6868,7 @@ const AI_ACT = {
   aicopy: el => { const n = +el.dataset.n, i = +el.dataset.i, d = AIX.thread[n].res.drafts[i], b = document.querySelector(`[data-ai-d="${n}:${i}"]`), body = b ? b.innerText.trim() : d.body; d.body = body; copyText((d.subject && d.channel !== 'linkedin' ? 'Subject: ' + d.subject + '\n\n' : '') + body); toast('Copied'); },
   aicopyp: el => { copyText(AIX.thread[+el.dataset.n].copy); toast('Copied. Paste it into Copilot or Claude.'); },
   aimail: el => { const n = +el.dataset.n, i = +el.dataset.i, d = AIX.thread[n].res.drafts[i], b = document.querySelector(`[data-ai-d="${n}:${i}"]`), body = b ? b.innerText.trim() : d.body; d.body = body;
-    location.href = `mailto:${encodeURIComponent(el.dataset.to || '')}?subject=${encodeURIComponent(d.subject || '')}&body=${encodeURIComponent(body)}`; },
+    location.href = `mailto:${encodeURIComponent(el.dataset.to || '')}?subject=${encodeURIComponent(d.subject || '')}&body=${mdEnc(body)}`; },
   ailog: el => { const x = AIX, d = x.thread[+el.dataset.n].res.drafts[+el.dataset.i], ch = d.channel === 'linkedin' ? 'LinkedIn message' : 'Email', what = d.subject ? `: ${d.subject}` : '', id = String(d.id || '');
     if (id.startsWith('co:') || x.k === 'co' || x.k === 'deal') { const dd = dealById(x.id), c = dd && coById(dd.accountId, id.startsWith('co:') ? id.slice(3) : x.co || dd.contactId); if (!c) { toast('Could not tell who this went to'); return; }
       snapshot(); const t = `${ch} sent${what}`; coOnUpdate(dd, c, t); (c.log = c.log || []).unshift({ id: uid('l'), date: TODAY, type: 'contact', text: t, dealId: dd.id }); bdLog(dd, 'contact', `${t} (${firstName(c.name || '')})`); commit(); toast(`Logged on ${c.name}`, true); return; }
@@ -7070,7 +7164,7 @@ const fileB64 = f => new Promise((res, rej) => { const fr = new FileReader(); fr
 async function msFiles(a) { const p = personOf(a), r = roleOf(a) || {}, ext = n => (String(n || '').match(/\.[a-z0-9]+$/i) || [''])[0], out = [];
   try { const f = p.cv && !isLinkedInCv(p.cv.text) ? await cvGet(p.id) : null; if (f && f.data) out.push({ name: `${p.name} - CV${ext(f.name || p.cv.name)}`, f, k: 'CV' }); } catch (e) { }
   try { const j = r.jdFile ? await kvGet('jd:' + r.id) : null; if (j && j.data) out.push({ name: `${r.title} - Job description${ext(j.name || r.jdFile.name)}`, f: j, k: 'JD' }); } catch (e) { } return out; }
-async function msInvite(a, o) { const html = esc(o.body || '').replace(/\r?\n/g, '<br>'), u = d => d.toISOString().slice(0, 19);
+async function msInvite(a, o) { const html = mdHTML(o.body || ''), u = d => d.toISOString().slice(0, 19);
   const ev = await msApi('/me/events', 'POST', { subject: o.title, body: { contentType: 'HTML', content: html }, start: { dateTime: u(o.st), timeZone: 'UTC' }, end: { dateTime: u(o.en), timeZone: 'UTC' }, ...(o.where ? { location: { displayName: o.where } } : {}), ...(o.teams ? { isOnlineMeeting: true, onlineMeetingProvider: 'teamsForBusiness' } : {}) });
   const got = [], skip = []; if (o.attach) for (const x of await msFiles(a)) { const size = x.f.data.byteLength || x.f.data.size || x.f.data.length || 0;
     if (size > 3e6) { skip.push(x.k); continue; } try { await msApi(`/me/events/${ev.id}/attachments`, 'POST', { '@odata.type': '#microsoft.graph.fileAttachment', name: x.name, contentType: x.f.type || 'application/octet-stream', contentBytes: await fileB64(x.f) }); got.push(x.k); } catch (e) { skip.push(x.k); } }
@@ -7086,8 +7180,8 @@ function calOpen(a, title, teams, em, invite) { const p = personOf(a), d = a.nex
     run.then(r => { addLog(a, 'system', `Calendar invite sent from Outlook: ${title}${tos.length ? ', to ' + tos.join(', ') : ' (own calendar)'}${r.got.length ? ', with ' + r.got.join(' and ') : ''}`); save();
       toast(tos.length ? `Invite sent${r.got.length ? ' with ' + r.got.join(' and ') : ''}${r.skip.length ? `. ${r.skip.join(' and ')} too big or missing: add by hand` : ''}` : 'In your Outlook calendar'); })
       .catch(e => { toast(`Outlook didn't take it (${e.message}). Opening the invite instead`); calOpen(a, title, teams, em, { ...invite, noGraph: true }); if (invite.attach) ivDownloads(a); }); return; }
-  const url = teams ? `https://teams.microsoft.com/l/meeting/new?subject=${E(title)}&startTime=${E(st.toISOString())}&endTime=${E(en.toISOString())}${em ? '&attendees=' + E(em) : ''}${invite && invite.body ? '&content=' + E(invite.body) : ''}`
-    : `https://outlook.office.com/calendar/0/deeplink/compose?path=${E('/calendar/action/compose')}&rru=addevent&subject=${E(title)}&startdt=${E(st.toISOString())}&enddt=${E(en.toISOString())}${invite && em ? '&to=' + E(em) : ''}&body=${E(esc(invite && invite.body ? invite.body : [roleName(a), p.phone ? 'Phone: ' + p.phone : '', p.email ? 'Email: ' + p.email : '', p.linkedin || ''].filter(Boolean).join('\n')).replace(/\r?\n/g, '<br>'))}`;
+  const url = teams ? `https://teams.microsoft.com/l/meeting/new?subject=${E(title)}&startTime=${E(st.toISOString())}&endTime=${E(en.toISOString())}${em ? '&attendees=' + E(em) : ''}${invite && invite.body ? '&content=' + E(mdText(invite.body)) : ''}`
+    : `https://outlook.office.com/calendar/0/deeplink/compose?path=${E('/calendar/action/compose')}&rru=addevent&subject=${E(title)}&startdt=${E(st.toISOString())}&enddt=${E(en.toISOString())}${invite && em ? '&to=' + E(em) : ''}&body=${E(mdHTML(invite && invite.body ? invite.body : [roleName(a), p.phone ? 'Phone: ' + p.phone : '', p.email ? 'Email: ' + p.email : '', p.linkedin || ''].filter(Boolean).join('\n')))}`;
   calGo(url); addLog(a, 'system', `Calendar invite: ${title}${teams ? ` (Teams${em ? ', sent to ' + em : ''})` : invite ? (em ? ', sent to ' + em : '') : ' (phone call)'}`); }
 function icsEvent(a) {
   const p = personOf(a), c = clientOf(a), r = roleOf(a), st = stageOf(a), d = a.nextInterview, t = a.nextTime;
@@ -7596,7 +7690,7 @@ async function syncTeam(readAll) { if (!CV_BACKFILL) setTimeout(() => { cvBackfi
   /* say what just came in from colleagues, right away */
   const fresh = (S.inNotes || []).filter(x => !notes0.has(x.id) && !x.gone && x.byId !== myUid());
   if (fresh.length && !(typeof PDRAG !== 'undefined' && PDRAG.on)) { AUTOMSG = ''; liveToast(fresh); }
-  if ((changed || ['team', 'projects'].includes(VIEW)) && !MODAL && !(typeof PDRAG !== 'undefined' && PDRAG.on) && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) render();
+  if ((changed || ['team', 'projects'].includes(VIEW)) && !MODAL && !(typeof PDRAG !== 'undefined' && PDRAG.on) && !typingNow()) render();
 }
 /* what the screen shows from the team: when this changes after a sync, redraw at once */
 function teamViewSig() { try { const sh = TEAM.shared || {}; return [S.apps.length, S.apps.reduce((n, a) => n + a.stage.length + (a.since || '').length + (a.cOwnerId || '').length + (a.outcome || '').length, 0), (S.inNotes || []).length, S.tasks.length, JSON.stringify(sh.roles || []).length, JSON.stringify(sh.all || []).length, TEAM.members.map(m => m.publishedAt).join()].join('|'); } catch (e) { return ''; } }
@@ -8488,7 +8582,7 @@ function saveAs(name, text, type) { const u = URL.createObjectURL(new Blob([text
 function inviteText(i) { const me = firstName(S.settings.userName) || '';
   if (i.link) return { subj: 'Your Nimble is ready', body: `Hi ${firstName(i.name)}, hope you're doing well!\n\nYour own Nimble is ready, the tool we use to keep track of our recruitment and BD. Your name and our team are already set up in it.\n\nTo get started (5 minutes):\n1. I've shared the folder "Nimble team" with you in OneDrive. Open OneDrive on the web, go to Shared, right-click "Nimble team" and choose "Add shortcut to My files". Check that it shows in File Explorer under OneDrive - H&Co.\n2. Open this link in Edge: ${i.link}\n3. Install it: click the install icon in the address bar (or the ... menu, Apps, Install Nimble). Then open the Nimble app.\n4. Click "Join the team folder", pick "Nimble team" and click Select folder, then Allow.\n\nFrom then on, just open the Nimble app. Updates arrive by themselves.\n\nLooking forward,\n${me}` };
   return { subj: 'Your Nimble is ready', body: `Hi ${firstName(i.name)}, hope you're doing well!\n\nAttached is your own Nimble, the tool we use to keep track of our recruitment and BD. Your name and our team are already set up in it.\n\nTo get started (2 minutes):\n1. Save the attached file "${i.file}" and open it in Edge or Chrome.\n2. Click "Connect my folder", click "OneDrive - H&Co" and then "Select folder". Nimble makes your folder "${i.folder}" there by itself.\n3. Share that folder with me: right-click it in File Explorer, Share, ${i.leadEmail || 'my email'}, "Can edit".\n\nFrom then on, open Nimble from that folder. Updates arrive there automatically.\n\nLooking forward,\n${me}` }; }
-function inviteMail(i) { const t = inviteText(i), a = document.createElement('a'); a.href = `mailto:${encodeURIComponent(i.email || '')}?subject=${encodeURIComponent(t.subj)}&body=${encodeURIComponent(t.body)}`; document.body.appendChild(a); a.click(); a.remove(); }
+function inviteMail(i) { const t = inviteText(i), a = document.createElement('a'); a.href = `mailto:${encodeURIComponent(i.email || '')}?subject=${encodeURIComponent(t.subj)}&body=${mdEnc(t.body)}`; document.body.appendChild(a); a.click(); a.remove(); }
 let STARTCLASH = null;
 function applyStart(inv) { applyInvite(inv); S.settings.myInvite = inv; if (inv.v2) delete S.settings.sharedBack; if (inv.folder) S.settings.myFolder = inv.folder; S.settings.userEmail = inv.email || ''; VIEW = 'today'; MODAL = { kind: 'start', inv }; }
 function applyInvite(inv) {
@@ -8629,7 +8723,7 @@ function applyTeamSettings(f) { if (!f || !f.settings || (S.settings.teamSetFrom
 /* a team member's Nimble reloads itself when the team lead has a newer version */
 function checkVersion(f) { if (WEB) { TEAM.newVer = null; return; } if (!f || !f.v || !APP_V || f.v === APP_V) { TEAM.newVer = null; return; } TEAM.newVer = f; safetyCopy('before-update');
   let tried = ''; try { tried = sessionStorage.getItem('ptReloadFor') || ''; } catch (e) { }
-  if (tried === f.v) { TEAM.newVer.stuck = true; return; } const go = () => { if (MODAL || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) { setTimeout(go, 5000); return; } try { sessionStorage.setItem('ptReloadFor', f.v); } catch (e) { } persistNow(); toast(`Nimble was updated by ${firstName(f.from || 'your team lead')}. Loading the new version…`); setTimeout(() => location.reload(), 1500); };
+  if (tried === f.v) { TEAM.newVer.stuck = true; return; } const go = () => { if (MODAL || typingNow()) { setTimeout(go, 5000); return; } try { sessionStorage.setItem('ptReloadFor', f.v); } catch (e) { } persistNow(); toast(`Nimble was updated by ${firstName(f.from || 'your team lead')}. Loading the new version…`); setTimeout(() => location.reload(), 1500); };
   setTimeout(go, 1000); }
 function poolPeople() { const me = S.settings.userId;
   if ((S.settings.teamRole || '') === 'lead') { const out = []; for (const m of TEAM.members) withData(m.ds, () => S.people.forEach(p => { const st = personStatus(p); out.push({ n: p.name, t: p.title || '', e: p.employer || '', l: p.location || '', tags: p.tags || [], sec: p.sector || '', owner: m.member, ownerId: m.userId, st: st.label, live: st.k === 'cl', txt: personText(p) }); })); return out; }
@@ -10805,7 +10899,7 @@ const ACT = {
   rfpdeptadd: el => { const v = el.value.trim(); if (!v) return; snapshot(); const d = [...rfpDepts()]; if (!d.some(x => x.toLowerCase() === v.toLowerCase())) d.push(v); S.settings.rfpDepts = d; commit(); setTimeout(() => { const i = document.getElementById('rfpdeptnew'); i && i.focus(); }, 30); },
   rfpdeptdel: el => { const d = el.dataset.d, n = (S.rfps || []).reduce((k, r) => k + (r.tasks || []).filter(t => t.dept === d).length, 0); const go = () => { snapshot(); S.settings.rfpDepts = rfpDepts().filter(x => x !== d); commit(); toast(`${d} removed${n ? '. Its tasks stay visible until you move or delete them' : ''}`, true); }; if (n) confirmBox(`Remove ${d}?`, `${n} task${n === 1 ? '' : 's'} belong to ${d}. They stay, shown under their old department, until you remove them.`, 'Remove', go); else go(); },
   rfpdeptren: el => { const d = el.dataset.d, v = (prompt(`Rename "${d}" to:`, d) || '').trim(); if (!v || v === d) return; snapshot(); S.settings.rfpDepts = rfpDepts().map(x => x === d ? v : x); (S.rfps || []).forEach(r => (r.tasks || []).forEach(t => { if (t.dept === d) t.dept = v; })); commit(); },
-  obmail: el => { RENDER_N++; const x = obFind(el.dataset.id); if (!x) return; const ctx = x.a ? tplCtx(x.a) : {}; const l = document.createElement('a'); l.href = `mailto:${encodeURIComponent(obTo(x))}?subject=${encodeURIComponent(obSubject(x.tpl, x.a, ctx))}&body=${encodeURIComponent(obText(x))}`; document.body.appendChild(l); l.click(); l.remove(); obMarkSent(x, 'email'); },
+  obmail: el => { RENDER_N++; const x = obFind(el.dataset.id); if (!x) return; const ctx = x.a ? tplCtx(x.a) : {}; const l = document.createElement('a'); l.href = `mailto:${encodeURIComponent(obTo(x))}?subject=${encodeURIComponent(obSubject(x.tpl, x.a, ctx))}&body=${mdEnc(obText(x))}`; document.body.appendChild(l); l.click(); l.remove(); obMarkSent(x, 'email'); },
   obli: el => { RENDER_N++; const x = obFind(el.dataset.id); if (!x) return; copyText(obText(x)); window.open(x.p.linkedin, '_blank', 'noopener'); obMarkSent(x, 'LinkedIn'); },
   obcopy: el => { RENDER_N++; const x = obFind(el.dataset.id); if (!x) return; copyText(obText(x)); toast(`Copied the message for ${x.toClient ? ((clientOf(x.a) || {}).contact || 'the client') : firstName(x.p.name)}. Click Sent once it is out.`); },
   obdone: el => { RENDER_N++; const x = obFind(el.dataset.id); if (x) obMarkSent(x, ''); },
@@ -10957,7 +11051,7 @@ const ACT = {
   introclaude: () => { introClaude(); },
   introopenmail: async () => { introRead(); const m = MODAL, sel = introPool(m.c, m.r).filter(a => m.sel.includes(a.id)); if (!sel.length) { toast('Tick at least one candidate'); return; }
     const tos = introRecips(m, true), tx = introText(m), body = m.body ?? tx.body, subj = m.subj ?? tx.subj, to = tos.map(t => t.email).filter(Boolean).join(';');
-    await copyRich(body); const E = encodeURIComponent; let url = `mailto:${to}?subject=${E(subj)}&body=${E(body)}`, inBody = true; if (url.length > 1900) { url = `mailto:${to}?subject=${E(subj)}`; inBody = false; }
+    await copyRich(body); const E = encodeURIComponent; let url = `mailto:${to}?subject=${E(subj)}&body=${E(mdText(body))}`, inBody = true; if (url.length > 1900) { url = `mailto:${to}?subject=${E(subj)}`; inBody = false; }
     const l = document.createElement('a'); l.href = url; document.body.appendChild(l); l.click(); l.remove();
     const hasCv = sel.some(a => personOf(a).cv); if (hasCv) setTimeout(() => ACT.introcvs(), 700);
     m.made = true; save(); render(); toast(`Outlook opens a new email${to ? ' to ' + tos.map(t => firstName(t.name)).join(', ') : ''}. ${inBody ? 'The message is in it; for the formatted version, select all and paste (Ctrl+V).' : 'Click in the message and paste (Ctrl+V): it is copied with formatting.'}${hasCv ? ' Drag the downloaded CV' + (sel.length > 1 ? 's' : '') + ' in from your Downloads.' : ''}`); },
@@ -11035,7 +11129,7 @@ const ACT = {
   msglater: () => { const m = MODAL, t = m && S.tasks.find(x => x.id === m.task); if (!t) return; snapshot(); t.due = dueIn(1); MODAL = null; commit(); toast('Moved to tomorrow', true); },
   msgsend: el => { const m = MODAL, a = m && appById(m.a); if (!a) return; const p = personOf(a), how = el.dataset.how, txt = document.getElementById('msgtext').value, subj = (document.getElementById('msgsubj') || {}).value || '', toC = TPL[m.tpl] && TPL[m.tpl].to === 'client';
     const c = clientOf(a), cc = clientContacts(c)[0], mail = toC ? ((cc && cc.email) || '') : (p.email || '');
-    if (how === 'email') { const l = document.createElement('a'); l.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}`; document.body.appendChild(l); l.click(); l.remove(); }
+    if (how === 'email') { const l = document.createElement('a'); l.href = `mailto:${encodeURIComponent(mail)}?subject=${encodeURIComponent(subj)}&body=${mdEnc(txt)}`; document.body.appendChild(l); l.click(); l.remove(); }
     else { copyText(txt); if (how === 'LinkedIn' && p.linkedin) window.open(p.linkedin, '_blank', 'noopener'); }
     const ob = m.ob && obFind(m.ob); MODAL = null;
     if (ob && ob.kind !== 'task') { obMarkSent(ob, how === 'copy' ? '' : how); return; }
@@ -11184,7 +11278,7 @@ const ACT = {
   rprole: el => { const id = el.dataset.r, c = RPT.client; if (!id) { RPT.roles = null; render(); return; } const all = S.roles.filter(r => r.clientId === c && S.apps.some(a => a.roleId === r.id)).map(r => r.id); let cur = RPT.roles && RPT.rolesFor === c ? RPT.roles.slice() : all.slice(); cur = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id]; RPT.roles = cur.length && cur.length < all.length ? cur : (cur.length ? null : [id]); RPT.rolesFor = c; render(); },
   rpnames: el => { RPT.names = !!el.checked; render(); },
   rpcopy: () => { const R = rpCurrent(); if (!R) return; copyText(R.text); toast(RPT.k === 'client' ? `Copied the report for ${R.c.name}` : RPT.k === 'oneonone' ? 'Copied your 1:1 report' : 'Copied the weekly update'); },
-  rpmail: () => { const R = rpCurrent(); if (!R) return; const l = document.createElement('a'); l.href = `mailto:${encodeURIComponent(R.to || '')}?subject=${encodeURIComponent(R.subject)}&body=${encodeURIComponent(R.text)}`; document.body.appendChild(l); l.click(); l.remove(); },
+  rpmail: () => { const R = rpCurrent(); if (!R) return; const l = document.createElement('a'); l.href = `mailto:${encodeURIComponent(R.to || '')}?subject=${encodeURIComponent(R.subject)}&body=${mdEnc(R.text)}`; document.body.appendChild(l); l.click(); l.remove(); },
   rpcsv: () => { const R = rpStatus(); if (!R) return; saveAs(`${R.c.name} - pipeline status ${TODAY}.csv`, statusCSV(R), 'text/csv;charset=utf-8'); toast('Saved to your Downloads. It opens in Excel'); },
   ballset: el => { const a = appById(el.dataset.a); if (!a) return; const c = clientOf(a) || {}, cur = stBall(a, c).w, nx = { client: 'us', us: 'cand', cand: 'client' }[cur]; snapshot(); a.ball = { w: nx, st: a.stage, on: TODAY }; addLog(a, 'system', `Next move with: ${stBall(a, c).who}`); commit(); },
   pcset: el => { const c = MC.get(el.dataset.c); if (!c) return; snapshot(); c.pipeContact = el.value; commit(); },
@@ -11824,7 +11918,7 @@ function applyStages(alsoDefault) {
   if (alsoDefault) S.settings.defaultStages = cloneStages(draft);
   MODAL = null; commit(); toast(`Stages saved${targets.length > 1 ? ` for ${targets.length} roles` : ''}${moved ? `. ${moved} candidate${moved > 1 ? 's' : ''} moved` : ''}`, true);
 }
-function copyText(t) { let ok = false; try { ok = fallbackCopy(t); } catch (e) { } if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => { if (!ok) toast('Copy did not work here. Select the text and press Ctrl+C.'); }); }
+function copyText(t) { if (rtHas(t) && navigator.clipboard && window.ClipboardItem) { navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([mdHTML(t)], { type: 'text/html' }), 'text/plain': new Blob([mdText(t)], { type: 'text/plain' }) })]).catch(() => copyText(mdText(t))); return; } let ok = false; try { ok = fallbackCopy(t); } catch (e) { } if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => { if (!ok) toast('Copy did not work here. Select the text and press Ctrl+C.'); }); }
 function fallbackCopy(t) { const ta = document.createElement('textarea'), act = document.activeElement; ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:-1000px;opacity:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { } ta.remove(); if (act && act.focus) try { act.focus({ preventScroll: true }); } catch (e) { } return ok; }
 
 
@@ -14658,7 +14752,7 @@ document.addEventListener('input', e => {
   if (t.dataset.mbind !== undefined && MODAL && MODAL.d) { MODAL.d[t.dataset.mbind] = t.value; if (t.dataset.mbind === 'name') updateExisting(); }
 });
 document.addEventListener('keydown', e => {
-  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  const typing = typingNow();
   if (JUMP) {
     if (e.key === 'ArrowDown') { e.preventDefault(); JUMP.i = Math.min(JUMP.i + 1, (JUMP.n || 1) - 1); render(); return; }
     if (e.key === 'ArrowUp') { e.preventDefault(); JUMP.i = Math.max(JUMP.i - 1, 0); render(); return; }
@@ -14784,7 +14878,7 @@ document.addEventListener('drop', e => {
   }
 });
 document.addEventListener('paste', e => {
-  if (!S || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if (!S || typingNow()) return;
   const t = (e.clipboardData || {}).getData ? e.clipboardData.getData('text') : '';
   if (/linkedin\.com\/in\//i.test(t)) { e.preventDefault(); openAddCandidate({ d: { linkedin: t.trim(), name: nameFromLinkedIn(t) } }); render(); }
 });
@@ -14935,7 +15029,7 @@ if (WEB) { try { if ('serviceWorker' in navigator) navigator.serviceWorker.regis
 /* a new day while Nimble stays open: move "today" along, so "in 2 days" counts from the real today */
 function dayCheck(quiet) { if (FIXED_DAY) return false; const n = localISO(new Date()); if (n === TODAY) return false; const was = TODAY; TODAY = n; OB_CACHE = null;
   if (!S) return true; try { sweepStaleTasks(); } catch (e) { } try { noWeekendTasks(); } catch (e) { } try { coachTick(); } catch (e) { } save();
-  if (!quiet) { const busy = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName); if (!busy) render(); toast(`It's ${DOW[new Date(n + 'T12:00:00').getDay()]} ${fmtDate(n)} now: Nimble moved to today`); }
+  if (!quiet) { const busy = typingNow(); if (!busy) render(); toast(`It's ${DOW[new Date(n + 'T12:00:00').getDay()]} ${fmtDate(n)} now: Nimble moved to today`); }
   return true; }
 setInterval(() => dayCheck(), 30 * 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) dayCheck(); });
