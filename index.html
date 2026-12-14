@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SSCmZUSBqitydrxaCyD7D4XflcGTVQu2wlUTsSv7Vio=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e4Zx4eP1vyw1tL8SReWVDrkhElpWKER+K2ybv+A/tnk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7037,7 +7037,7 @@ var CAL_URL = '', CAL_Q = '';
 function planMissMark(miss) { setTimeout(() => { for (const [id] of miss) { let el = document.getElementById(id); if (!el && id === 'ivp-add') el = document.querySelector('.ivp-add'); if (!el && /^iv-mail-/.test(id)) el = document.getElementById('ask_we_' + id.slice(8)); if (el) el.classList.add('plmiss-f'); } const f = document.querySelector('.plmiss-f'); f && f.focus && f.focus({ preventScroll: false }); }, 30); }
 function calOpen(a, title, teams, em, invite) { const p = personOf(a), d = a.nextInterview, t = a.nextTime, st = new Date(`${d}T${t}:00`), mins = a.nextDur || (stageOf(a).kind === 'interview' ? 60 : 30), en = new Date(st.getTime() + mins * 60000), E = encodeURIComponent;
   const url = teams ? `https://teams.microsoft.com/l/meeting/new?subject=${E(title)}&startTime=${E(st.toISOString())}&endTime=${E(en.toISOString())}${em ? '&attendees=' + E(em) : ''}${invite && invite.body ? '&content=' + E(invite.body) : ''}`
-    : `https://outlook.office.com/calendar/0/deeplink/compose?path=${E('/calendar/action/compose')}&rru=addevent&subject=${E(title)}&startdt=${E(st.toISOString())}&enddt=${E(en.toISOString())}${invite && em ? '&to=' + E(em) : ''}&body=${E(invite && invite.body ? invite.body : [roleName(a), p.phone ? 'Phone: ' + p.phone : '', p.email ? 'Email: ' + p.email : '', p.linkedin || ''].filter(Boolean).join('\n'))}`;
+    : `https://outlook.office.com/calendar/0/deeplink/compose?path=${E('/calendar/action/compose')}&rru=addevent&subject=${E(title)}&startdt=${E(st.toISOString())}&enddt=${E(en.toISOString())}${invite && em ? '&to=' + E(em) : ''}&body=${E(esc(invite && invite.body ? invite.body : [roleName(a), p.phone ? 'Phone: ' + p.phone : '', p.email ? 'Email: ' + p.email : '', p.linkedin || ''].filter(Boolean).join('\n')).replace(/\r?\n/g, '<br>'))}`;
   calGo(url); addLog(a, 'system', `Calendar invite: ${title}${teams ? ` (Teams${em ? ', sent to ' + em : ''})` : invite ? (em ? ', sent to ' + em : '') : ' (phone call)'}`); }
 function icsEvent(a) {
   const p = personOf(a), c = clientOf(a), r = roleOf(a), st = stageOf(a), d = a.nextInterview, t = a.nextTime;
