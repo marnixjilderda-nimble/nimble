@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vMYwycpcg35iVwHhy/cFLWHwMfdMVW/3wf9w8MP0iWM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LgQb0Ber0Qd5P/BTwx4+UhHbyUM7buZrIKgXXrFSpsw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -268,7 +268,7 @@ h2 .count{font-size:14px;color:var(--muted);font-weight:600;font-family:var(--bo
 [data-theme^=glass] :is(.main > .head,.main .thead,.main .phead,.main .ptop,.main .stats,.main .section-head,.main h2.shr-o,.main h2.bt-acc-h,.main .mk-priv > summary,.main .oppbar .fltr,.main .rp-acts,.main > p.small,.main > .small,.main .backbtn){text-shadow:var(--halo);--muted:var(--mutedwall)}
 /* the left menu: the same frosted glass as the panels, a shade deeper so it frames the page */
 [data-theme=glass-dark] .rail{background:linear-gradient(to bottom,color-mix(in srgb,var(--rail) 86%,#000 14%),color-mix(in srgb,var(--rail) 92%,#000 8%));-webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);border-right:1px solid color-mix(in srgb,#fff 8%,transparent)}
-[data-theme=glass-light] .rail{background:linear-gradient(to bottom,color-mix(in srgb,var(--rail) 88%,var(--ink) 8%),color-mix(in srgb,var(--rail) 93%,var(--ink) 5%));-webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);border-right:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+[data-theme=glass-light] .rail{background:linear-gradient(to bottom,color-mix(in srgb,var(--rail) 97%,var(--ink) 2%),color-mix(in srgb,var(--rail) 98%,var(--ink) 1%));-webkit-backdrop-filter:blur(28px) saturate(150%);backdrop-filter:blur(28px) saturate(150%);border-right:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
 /* text on a photo wallpaper: the photo stays sharp and whole. A faint shade at the very top,
    a soft glow in the photo's own tone around the letters, and clean pills for buttons. No frosted bands. */
 [data-theme^=glass] main.main{position:relative;isolation:isolate}
@@ -677,13 +677,13 @@ h2{font-size:15.5px;font-weight:650}
 [data-theme=glass-dark]{
  --me:color-mix(in oklch,#E6C08E 90%,var(--tint));--cl:color-mix(in oklch,#A3C4E8 88%,var(--tint));--ca:color-mix(in oklch,#C6B8EA 88%,var(--tint));
  --win:color-mix(in oklch,#A4D6B8 90%,var(--tint));--hot:color-mix(in oklch,#E9A797 92%,var(--tint));
- --panel:color-mix(in srgb,color-mix(in oklch,var(--tint) 34%,#0d1118) 74%,transparent);--rail:color-mix(in srgb,color-mix(in oklch,var(--tint) 32%,#0b0f15) 64%,transparent);
+ --panel:color-mix(in srgb,color-mix(in oklch,var(--tint) 34%,#0d1118) 74%,transparent);--rail:color-mix(in srgb,color-mix(in oklch,var(--tint) 34%,#0b0f15) 64%,transparent);
  --card:color-mix(in oklch,var(--tint) 26%,#171c25);--colbg:color-mix(in srgb,color-mix(in oklch,var(--tint) 40%,#ffffff) 7%,transparent);--input:color-mix(in srgb,color-mix(in oklch,var(--tint) 20%,#080b10) 55%,transparent);
  --navon:color-mix(in srgb,rgba(255,255,255,.14) 70%,var(--tint) 30%)}
 [data-theme=glass-light]{
  --me:color-mix(in oklch,#A87A3E 92%,var(--tint));--cl:color-mix(in oklch,#4E76AC 88%,var(--tint));--ca:color-mix(in oklch,#7E68B6 88%,var(--tint));
  --win:color-mix(in oklch,#3F8762 92%,var(--tint));--hot:color-mix(in oklch,#B65A48 94%,var(--tint));
- --panel:color-mix(in srgb,rgba(255,255,255,.76) 82%,var(--tint) 18%);--rail:color-mix(in srgb,rgba(255,255,255,.62) 80%,var(--tint) 20%);
+ --panel:color-mix(in srgb,rgba(255,255,255,.76) 82%,var(--tint) 18%);--rail:color-mix(in srgb,rgba(255,255,255,.62) 82%,var(--tint) 18%);
  --card:color-mix(in oklch,#fff 94%,var(--tint));--colbg:color-mix(in srgb,rgba(255,255,255,.42) 85%,var(--tint) 15%);
  --btn:color-mix(in oklch,#1E2738 82%,var(--tint));--navon:color-mix(in oklch,#1E2738 80%,var(--tint))}
 [data-theme^=glass] body,[data-theme^=glass] .glass,[data-theme^=glass] .card,[data-theme^=glass] .col,[data-theme^=glass] .rail{transition:background-color 1.2s ease}
@@ -2705,7 +2705,7 @@ main .tkc .tro{margin-top:10px!important}main .tkc .tro-h{font-size:12.5px;color
 main .tkc .tro-h .metal{transform:scale(.85)}
 
 /* ---------- pipeline phases: each phase is one frosted panel holding its columns, the name small in its top-left corner ---------- */
-.board .phg{padding:8px!important;border-radius:16px!important;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.45);box-shadow:0 4px 16px rgba(20,30,50,.06)}
+.board .phg{padding:8px!important;border-radius:16px!important;background:color-mix(in srgb,var(--panel) 78%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.45);box-shadow:0 4px 16px rgba(20,30,50,.06)}
 :root[data-theme=glass-dark] .board .phg,:root[data-theme=night] .board .phg{background:rgba(16,22,34,.38);border-color:rgba(255,255,255,.08)}
 .board .phg-h{display:block!important;margin:0 0 7px 4px!important;padding:0!important;border:0!important;background:none!important;color:var(--ink)!important}
 .board .phg-h::after,.board .phg-h::before{display:none!important;content:none!important}
@@ -3776,7 +3776,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:43aabbd5f5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:1437de6aee*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
