@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XclB7k33nuwFUdaszWyvCTbPqTKIFN2sRtAuSu9/ah4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b3So0XhHXxBTMc6i7/XTv5vLpQ92dQCfloDRKwVxCnk=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13403,14 +13403,20 @@ function hDraft(kind, p, d, lang) { const c = p.c || coById(d.accountId, p.co) |
   const T = { en: { req: `Hi ${fn}, ${role ? `saw ${a.name} is looking for a ${role}${ct ? ' in ' + ct : ''}` : `following ${a.name}'s growth${ct ? ' in ' + ct : ''}`}. We help companies like yours land hard-to-find profiles. Happy to connect.\n${me}`,
       first: `Hi ${fn}, thanks for connecting.\n\n${role ? `A ${role} is the kind of profile that rarely sits on the job boards. My read: the strong ones need to be approached.` : `From what I see in the market, the strongest people in your space aren't actively looking.`}\n\nHappy to share how we'd go about it, no cure no pay. Open to a short call next week?\n\nLooking forward,\n${me}`,
       fu: `Hi ${fn}, just bringing this back to the top of your inbox.\n\nAll the best,\n${me}`,
+      resp: `Hi ${fn}, thanks for getting back to me.\n\nHappy to walk you through how we'd approach it. Would a short call next week work?\n\nLooking forward,\n${me}`,
+      meet: `Hi ${fn}, great to connect. Would Tuesday or Wednesday afternoon work for a 30-minute call? Happy to send an invite.\n\nLooking forward,\n${me}`,
       ref: `Hi ${fn}, ${p.refBy || 'a colleague'} pointed me your way. Happy to connect and share what we see in the market for your team.\n\nLooking forward,\n${me}` },
     nl: { req: `Hoi ${fn}, ${role ? `ik zag dat ${a.name} een ${role} zoekt` : `ik volg de groei van ${a.name}`}. Wij helpen bedrijven als het jouwe aan lastig te vinden profielen. Leuk om te connecten.\n${me}`,
       first: `Hoi ${fn}, dank voor het connecten.\n\n${role ? `Een ${role} vind je zelden via de vacaturesites. De sterke kandidaten moet je benaderen.` : `Wat ik in de markt zie: de beste mensen in jullie vak zoeken niet actief.`}\n\nIk vertel je graag hoe wij dat aanpakken, op no cure no pay basis. Zin in een kort gesprek volgende week?\n\nGroet,\n${me}`,
       fu: `Hoi ${fn}, even dit bericht weer bovenaan je inbox.\n\nGroet,\n${me}`,
+      resp: `Hoi ${fn}, dank voor je reactie.\n\nIk licht graag toe hoe we het zouden aanpakken. Past een kort gesprek volgende week?\n\nGroet,\n${me}`,
+      meet: `Hoi ${fn}, leuk dat we contact hebben. Past dinsdag- of woensdagmiddag voor een gesprek van 30 minuten? Ik stuur graag een uitnodiging.\n\nGroet,\n${me}`,
       ref: `Hoi ${fn}, ${p.refBy || 'een collega'} verwees me naar jou. Leuk om te connecten en te delen wat we in de markt zien voor jouw team.\n\nGroet,\n${me}` },
     es: { req: `Hola ${fn}, ${role ? `vi que ${a.name} busca un ${role}` : `sigo el crecimiento de ${a.name}`}. Ayudamos a empresas como la tuya con perfiles difíciles de encontrar. Encantado de conectar.\n${me}`,
       first: `Hola ${fn}, gracias por conectar.\n\n${role ? `Un ${role} rara vez está en los portales de empleo. A los buenos hay que buscarlos.` : `Lo que veo en el mercado: los mejores perfiles de tu sector no buscan activamente.`}\n\nEncantado de contarte cómo lo hacemos, sin coste si no hay contratación. ¿Te va una llamada corta la semana que viene?\n\nUn saludo,\n${me}`,
       fu: `Hola ${fn}, solo para volver a poner esto arriba en tu bandeja.\n\nUn saludo,\n${me}`,
+      resp: `Hola ${fn}, gracias por tu respuesta.\n\nEncantado de contarte cómo lo abordaríamos. ¿Te va una llamada corta la semana que viene?\n\nUn saludo,\n${me}`,
+      meet: `Hola ${fn}, encantado de conectar. ¿Te va bien el martes o el miércoles por la tarde para una llamada de 30 minutos? Te envío la invitación.\n\nUn saludo,\n${me}`,
       ref: `Hola ${fn}, ${p.refBy || 'un compañero'} me recomendó hablar contigo. Encantado de conectar y compartir lo que vemos en el mercado para tu equipo.\n\nUn saludo,\n${me}` } };
   return ((T[lang] || T.en)[kind]) || ''; }
 const hDraftKind = next => /connection request|try linkedin/i.test(next) ? 'req' : /first message|message the person/i.test(next) ? 'first' : /follow/i.test(next) ? 'fu' : '';
