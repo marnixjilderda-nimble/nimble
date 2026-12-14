@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j9/nWGtwabxNih2FthSOMN2C7eSwb9KSE4CZ3ztZX5A=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-euYUeUogfxBSANPM7t5MiNfjsx+JKJT0ZIlzUfYbMlE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3751,6 +3751,8 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .hw-blk{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);background:color-mix(in srgb,var(--ink) 3%,transparent)}.hw-bh{font-weight:650;font-size:14px;margin-bottom:4px}
 .hw-row{display:flex;gap:8px;align-items:center}
 .hu-more{all:unset;cursor:pointer;display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.hu-more:hover{color:var(--cl)}.hu-gt{font-size:11.5px;font-weight:650;color:var(--muted);margin:6px 0 4px}.hu-gt:first-child{margin-top:0}
+.hu-more,.hu-dl{display:block!important;width:max-content}
+.hu-more{margin-bottom:8px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3773,7 +3775,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:cfae8b08d4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:465ca4f4e2*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -13565,7 +13567,8 @@ function huBoxHTML(d, sel, u) { if (!sel.length) return '<div class="hn-empty">T
   const hap = u.hap ? `<div class="hu-done"><span>✓ ${esc(u.hap)}</span><button class="hn-link" data-act="huhap" data-v="">change</button></div>`
     : `<div class="hn-chips">${lg.map(l => chip('huhap', l, false, l)).join('')}</div><button class="hu-more" data-act="hugrp" data-v="all">${u.grp ? 'Fewer options ▴' : 'More options ▾'}</button>${u.grp ? `<div class="hu-sub">${grps.filter(g => g[1].length).map(([t, L]) => `<div class="hu-gt">${esc(t)}</div><div class="hn-chips">${L.map(l => chip('huhap', l, false, l)).join('')}</div>`).join('')}</div>` : ''}`;
   const oth = u.hap ? hNextFor(u.hap, sel).filter(([l]) => l !== u.nx) : [];
-  const next = u.hap ? `<div class="hn-uh">What's next</div><div class="hn-chips">${HU_NX.map(([k, l]) => chip('hunx', k, u.nxc === k, l)).join('')}</div>${oth.length ? `<button class="hu-more" data-act="huoth">${u.oth ? 'Fewer options ▴' : 'More options ▾'}</button>` : ''}
+  if (!u.hap && !u.nxc && p0 && p0.next) { /* show where this person stands: the current next step lit up */ }
+  const next = true ? `<div class="hn-uh">What's next</div><div class="hn-chips">${HU_NX.map(([k, l]) => chip('hunx', k, u.nxc === k, l)).join('')}</div>${oth.length ? `<button class="hu-more" data-act="huoth">${u.oth ? 'Fewer options ▴' : 'More options ▾'}</button>` : ''}
     ${u.oth && oth.length ? `<div class="hn-chips hu-sub">${oth.map(([l, n]) => `<button class="hn-chip ${u.nx === l ? 'on' : ''}" data-act="hunxo" data-v="${esc(l)}" data-n="${n == null ? '' : n}">${esc(l)}</button>`).join('')}</div>` : ''}
     ${u.nx && !/^Respond$/.test(u.nx) && huMap(u.nx) !== u.nxc ? '' : ''}
     <div class="hu-when"><span class="hn-uh">When</span><select class="inp sm" data-act-change="hudue">${HU_DUE.map(([n, l]) => `<option value="${n}" ${u.due === addDays(TODAY, n) ? 'selected' : ''}>${l}</option>`).join('')}${u.due && !HU_DUE.some(([n]) => u.due === addDays(TODAY, n)) ? '<option selected>Other date</option>' : ''}</select><input type="date" class="inp sm" data-act-change="hudate" value="${esc(u.due || '')}"></div>
@@ -13577,7 +13580,7 @@ function huBoxHTML(d, sel, u) { if (!sel.length) return '<div class="hn-empty">T
   const ang = outr ? (u.angOpen ? `<div class="hn-chips hu-sub">${[['', 'No specific angle'], ...(d.angles || []).map(x => [x.id, x.t])].map(([v, l]) => chip('huang', v, angId === v, l)).join('')}</div>` : `<span class="hu-ang">Angle: ${esc(angT)} · <button class="hn-link" data-act="huangopen">change</button></span>`) : '';
   return `<div class="hn-for">For <b>${esc(sel.map(p => firstName((p.c || {}).name || '')).join(', '))}</b>${p0 && !u.hap && p0.next ? ` <span class="hu-now">· now: ${esc(p0.next)}${p0.due ? ', ' + esc(fmtDate(p0.due)) : ''}</span>` : ''}</div>
     <div class="hn-uh">What happened</div>${hap}${next}${draft}
-    ${u.hap ? `<div class="hu-foot">${ang || '<span></span>'}<button class="btn primary" data-act="husave">Save${sel.length > 1 ? ' for ' + sel.length + ' people' : ''}</button></div>` : ''}`; }
+    <div class="hu-foot">${ang || '<span></span>'}<button class="btn primary" data-act="husave">Save${sel.length > 1 ? ' for ' + sel.length + ' people' : ''}</button></div>`; }
 
 /* ---------- the hunt card ---------- */
 const H_PSORT = [['progress', 'Progress'], ['senior', 'Seniority'], ['recent', 'Most recent engagement']];
@@ -13849,16 +13852,16 @@ const HUNT_ACT = {
   hcadd: el => { const d = dealById(HUNT); if (!d) return; const ag = (d.angles || []).find(x => x.id === el.dataset.a), p = MP.get(el.dataset.p); if (!ag || !p) return; snapshot(); ag.cands = [...new Set([...(ag.cands || []), p.id])]; bdLog(d, 'system', `${p.name} added as a target candidate for ${ag.t}`); commit(); },
   hcdel: el => { const d = dealById(HUNT); if (!d) return; const ag = (d.angles || []).find(x => x.id === el.dataset.a), p = MP.get(el.dataset.p); if (!ag) return; snapshot(); ag.cands = (ag.cands || []).filter(id => id !== el.dataset.p); bdLog(d, 'system', `${p ? p.name : 'Candidate'} removed as a target candidate for ${ag.t}`); commit(); },
   hlink: el => { const d = dealById(HUNT); if (!d) return; const p = (d.ppl || []).find(x => x.co === el.dataset.c); if (!p) return; snapshot(); const a = el.dataset.a, on = el.type === 'checkbox' ? !el.checked : (p.links || []).includes(a); p.links = on ? p.links.filter(x => x !== a) : [...(p.links || []), a]; const ag = (d.angles || []).find(x => x.id === a), c = coById(d.accountId, p.co); bdLog(d, 'system', `${(c || {}).name || 'Stakeholder'} ${on ? 'unlinked from' : 'linked to'} ${ag ? ag.t : 'an angle'}`); commit(); },
-  huhap: el => { const x = huCtx(el); if (!x.d) return; const u = x.u; u.hap = el.dataset.v; u.grp = ''; u.oth = 0; u.draft = null; u.ang = undefined; u.angOpen = 0; if (!u.hap) { u.nx = ''; u.nxc = ''; u.due = null; render(); return; } const o = hNextFor(u.hap, x.sel)[0]; u.nxc = o ? huMap(o[0]) : 'fu'; const t = huNx(u.nxc, u.hap, x.sel); u.nx = t[0]; u.due = t[1] == null ? null : addDays(TODAY, t[1]); if (u.nxc === 'hold' && !u.due) u.due = addDays(TODAY, 30); render(); },
+  huhap: el => { const x = huCtx(el); if (!x.d) return; const u = x.u; u.hap = el.dataset.v; u.grp = ''; u.oth = 0; u.draft = null; u.ang = undefined; u.angOpen = 0; if (!u.hap) { u.nx = ''; u.nxc = ''; u.due = null; render(); return; } const keep = u.nxPicked && u.nxc, o = hNextFor(u.hap, x.sel)[0]; if (!keep) u.nxc = o ? huMap(o[0]) : 'fu'; const t = huNx(u.nxc, u.hap, x.sel); u.nx = t[0]; if (!keep || !u.due) u.due = t[1] == null ? null : addDays(TODAY, t[1]); if (u.nxc === 'hold' && !u.due) u.due = addDays(TODAY, 30); render(); },
   hugrp: el => { const u = huCtx(el).u; u.grp = u.grp === el.dataset.v ? '' : el.dataset.v; render(); },
-  hunx: el => { const x = huCtx(el), u = x.u; u.nxc = el.dataset.v; const t = huNx(u.nxc, u.hap, x.sel); u.nx = t[0]; u.due = addDays(TODAY, t[1] == null ? 30 : t[1]); u.draft = null; render(); },
+  hunx: el => { const x = huCtx(el), u = x.u; u.nxc = el.dataset.v; u.nxPicked = 1; const t = huNx(u.nxc, u.hap, x.sel); u.nx = t[0]; u.due = addDays(TODAY, t[1] == null ? 30 : t[1]); u.draft = null; render(); },
   hunxo: el => { const u = huCtx(el).u; u.nx = el.dataset.v; u.nxc = huMap(u.nx); u.due = el.dataset.n === '' ? null : addDays(TODAY, +el.dataset.n); render(); },
   huoth: el => { const u = huCtx(el).u; u.oth = !u.oth; render(); },
   huang: el => { const u = huCtx(el).u; u.ang = el.dataset.v; u.angOpen = 0; render(); },
   huangopen: el => { huCtx(el).u.angOpen = 1; render(); },
   hudraft: el => { const x = huCtx(el), u = x.u, open = u.draft != null ? u.draft : (u.hap ? (u.nxc === 'resp' || u.nxc === 'fu') : false); u.draft = !open; render(); },
   hucopy: el => { const b = el.closest('[data-hubox]'), t = b && b.querySelector('.hu-txt'); if (!t) return; copyText(t.value); toast('Draft copied', true); },
-  husave: el => { const x = huCtx(el); if (!x.d || !x.u.hap) return; snapshot(); const mt = x.box && x.box.querySelector('.hu-meet'), keepS = HSEL, keepU = HUPD; if (x.c) { HSEL = new Set([x.u.co]); HUPD = x.u; } let r;
+  husave: el => { const x = huCtx(el); if (!x.d) return; if (!x.u.hap) { toast('Pick what happened first'); return; } snapshot(); const mt = x.box && x.box.querySelector('.hu-meet'), keepS = HSEL, keepU = HUPD; if (x.c) { HSEL = new Set([x.u.co]); HUPD = x.u; } let r;
     try { r = hApply(x.d, x.u.hap, x.u.nx, x.u.due); if (x.u.nxc === 'hold' && x.u.due) for (const p of (x.d.ppl || []).filter(p => HSEL.has(p.co))) p.parked = x.u.due; } finally { if (x.c) { HSEL = keepS; HUPD = keepU; } }
     if (x.u.hap === 'Meeting booked' && mt && mt.value) x.d.meetOn = mt.value; const who = x.sel.map(p => firstName((p.c || {}).name || '')).join(' and ');
     if (x.c) HUPDC = { ...HU_FRESH(), d: x.u.d, co: x.u.co }; else { HUPD = HU_FRESH(); HSEL = new Set(); } commit(); if (r === 'signed') { MODAL = { kind: 'hsigned', d: x.d.id }; render(); return; } toast(`Saved for ${who}`, true); },
