@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-euYUeUogfxBSANPM7t5MiNfjsx+JKJT0ZIlzUfYbMlE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eMjKxzyzpgnepX94+6X7qxYmJJLOsG7Mi/yqBFDWv/M=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3753,6 +3753,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .hu-more{all:unset;cursor:pointer;display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}.hu-more:hover{color:var(--cl)}.hu-gt{font-size:11.5px;font-weight:650;color:var(--muted);margin:6px 0 4px}.hu-gt:first-child{margin-top:0}
 .hu-more,.hu-dl{display:block!important;width:max-content}
 .hu-more{margin-bottom:8px}
+.tscope{display:inline-flex;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);gap:2px;margin-right:6px}.tscope button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font:600 13px var(--body);color:var(--muted);display:inline-flex;align-items:center;gap:6px}.tscope button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}.tsc-n{font-size:11px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--cl) 18%,transparent);color:var(--cl)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3775,7 +3776,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:465ca4f4e2*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:5af314fbf0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6492,7 +6493,18 @@ function xTaskDone(k, aid, tid) { const c = xCard(k), a = c && c.apps.find(x => 
 function xTasksHTML() { const L = xTasks(); if (!L.length) return '';
   return `<section class="glass tcl xtk"><header class="tcl-h"><span class="tcl-name">On colleagues' roles</span><span class="tcl-n">${L.length} task${L.length === 1 ? '' : 's'} on your candidates</span></header>${L.map(({ c, a, t }) => { const k = esc(c.owner + '|' + c.roleId), late = isISO(t.due) && t.due < TODAY;
     return `<div class="xtk-r"><button class="tcheck" data-act="xtaskdone" data-k="${k}" data-a="${esc(a.id)}" data-t="${esc(t.id)}" title="Done"></button><div class="lx-m"><div class="lx-n">${esc(t.text)}</div><div class="lx-s"><button class="name" data-act="xopen" data-k="${k}" data-a="${esc(a.id)}">${esc(a.n)}</button> · ${esc(c.title)}${c.client ? ' at ' + esc(c.client) : ''}</div></div><span class="tt-due2 ${late ? 'late' : ''}">${isISO(t.due) ? (t.due === TODAY ? 'today' : late ? daysBetween(t.due, TODAY) + 'd late' : esc(fmtDate(t.due))) : ''}</span></div>`; }).join('')}</section>`; }
+function xTasksByClientHTML(L) { if (!L.length) return '<div class="glass empty">No tasks on colleagues\' roles. Tasks on candidates you source for a colleague show up here.</div>';
+  const cl = new Map(); for (const x of L) { const ck = x.c.owner + '|' + (x.c.client || ''); if (!cl.has(ck)) cl.set(ck, new Map()); const rk = x.c.owner + '|' + x.c.roleId; if (!cl.get(ck).has(rk)) cl.get(ck).set(rk, []); cl.get(ck).get(rk).push(x); }
+  return [...cl.values()].map(roles => { const all = [...roles.values()].flat(), c0 = all[0].c, late = all.filter(x => isISO(x.t.due) && x.t.due < TODAY).length, mg = c0.mgrId && c0.mgrId !== c0.owner ? nameOf(c0.mgrId) : c0.ownerName;
+    return `<section class="tcl glass"><header class="tcl-h"><span class="tcl-name">${esc(c0.client || 'Client')}</span><span class="tcl-n">${all.length} task${all.length === 1 ? '' : 's'}${late ? ` · <b class="hotn">${late} late</b>` : ''} · ${esc(firstName(mg || ''))}'s role${roles.size > 1 ? 's' : ''}</span></header>
+      ${[...roles.values()].map(xs => { const c = xs[0].c, k = esc(c.owner + '|' + c.roleId);
+        return `<div class="tro"><div class="tro-h"><button data-act="selxrole" data-k="${k}" title="Open this role">${esc(c.title)}</button><span class="tro-n">${xs.length}</span></div><div class="ttgrid">${xs.map(({ a, t }) => { const lt = isISO(t.due) && t.due < TODAY;
+          return `<div class="tt tg ${lt ? 'late' : ''}"><button class="tcheck" data-act="xtaskdone" data-k="${k}" data-a="${esc(a.id)}" data-t="${esc(t.id)}" title="Done" aria-label="Mark done"></button><div class="tt-line"><span class="tt-who"><button class="tname" data-act="xopen" data-k="${k}" data-a="${esc(a.id)}">${esc(a.n)}</button></span><span class="tt-dot">·</span><span class="tt-task">${esc(t.text)}</span>${isISO(t.due) ? `<span class="tt-due2 ${lt ? 'late' : ''}">${t.due === TODAY ? 'today' : lt ? daysBetween(t.due, TODAY) + 'd late' : esc(fmtDate(t.due))}</span>` : ''}</div></div>`; }).join('')}</div></div>`; }).join('')}</section>`; }).join(''); }
 function tasksHTML() {
+  const xL = xTasks(), mineSc = TF.scope !== 'src', scopeSw = `<div class="tscope"><button class="${mineSc ? 'on' : ''}" data-act="tfset" data-k="scope" data-v="mine">My roles</button><button class="${!mineSc ? 'on' : ''}" data-act="tfset" data-k="scope" data-v="src">Sourcing for${xL.length ? ` <span class="tsc-n">${xL.length}</span>` : ''}</button></div>`;
+  if (!mineSc) { const lateN = xL.filter(x => isISO(x.t.due) && x.t.due < TODAY).length, q = TF.q.trim().toLowerCase(), dOk = t => TF.due === 'all' ? true : !isISO(t.due) ? false : TF.due === 'week' ? t.due <= addDays(TODAY, 7) : t.due <= TODAY, L = xL.filter(x => dOk(x.t) && (!q || (x.t.text + ' ' + x.a.n + ' ' + x.c.title + ' ' + (x.c.client || '')).toLowerCase().includes(q))), sg = `<div class="segc">${[['now', 'Due now'], ['week', 'This week'], ['all', 'All']].map(([v, l]) => `<button class="${TF.due === v ? 'on' : ''}" data-act="tfset" data-k="due" data-v="${v}">${l}</button>`).join('')}</div>`;
+    return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">${lateN ? `<b class="hotn">${lateN} late</b> · ` : ''}${xL.length} on candidates you source for colleagues</div></div></div>
+      <div class="tbar">${scopeSw}${sg}<input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div><div class="tkc">${L.length || !xL.length ? xTasksByClientHTML(L) : '<div class="glass empty">Nothing due in this window. Switch to "This week" or "All" to look ahead.</div>'}</div>`; }
   const all = myTasks().filter(t => !t.done), q = TF.q.trim().toLowerCase();
   const dueOk = t => TF.due === 'all' ? true : !isISO(t.due) ? false : TF.due === 'week' ? t.due <= addDays(TODAY, 7) : t.due <= TODAY;
   const match = t => { if (TF.grade && taskGrade(t) !== TF.grade) return false; if (!dueOk(t)) return false; if (!q) return true; const a = appOfT(t); return (t.text + ' ' + (a ? personOf(a).name + ' ' + roleName(a) : 'general')).toLowerCase().includes(q); };
@@ -6514,10 +6526,10 @@ function tasksHTML() {
       <div class="thead-l"><h1>Tasks</h1><div class="sub">${overN ? `<b class="hotn">${overN} overdue</b> · ` : ''}${dueNow} due now · ${all.length} open in total</div></div>
       <div class="tprog" title="Ticked off today"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="tr-bg"/><circle cx="18" cy="18" r="15.5" class="tr-fg" style="stroke-dasharray:${pct * 0.974} 100"/></svg><div><b>${doneToday}</b> done today<span>${dueNow} still due</span></div></div>
       <button class="btn primary big" data-act="addtask">Add task</button></div>
-    <div class="tbar">${seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']])}${seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']])}
+    <div class="tbar">${xL.length || TF.scope ? scopeSw : ''}${seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']])}${seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']])}
       <span class="tbar-g">${gchip('', 'All')}${gchip('A', 'High priority')}${gchip('B', 'Medium')}${gchip('C', 'Low')}</span>
       <input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div>
-    ${givenHTML()}<div class="tkc">${body}</div>${xTasksHTML()}`;
+    ${givenHTML()}<div class="tkc">${body}</div>`;
 }
 /* tasks you gave to colleagues: open ones, and the ones they finished this week */
 function givenHTML() { const L = (S.given || []).filter(x => !x.gone && (!x.done || x.done >= addDays(TODAY, -7))); if (!L.length) return ''; const open = L.filter(x => !x.done);
