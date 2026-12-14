@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-csPxKwkSl9o9K20vHXUywzvOGIOdmVP47ObuY6ax7ME=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pD5RDYMbn6eXZorcLStcNedHGiD2ww0xM0zXtg/yPC0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6186,7 +6186,9 @@ function rfpStatusText(r) { const p = rfpProg(r), it = rfpItems(r).filter(t => t
 
 /* ===== Security: password lock, idle lock, encrypted backups ===== */
 let LOCKED = false, LAST_ACT = Date.now(), SECMSG = '';
-const lockOn = () => !!(S && S.settings.lock && S.settings.lock.hash);
+/* the lock is always yours: while you work in a colleague's role, S is their data, so the lock reads your own */
+const LK = () => (VIEWAS && VIEWAS.keep) || S;
+const lockOn = () => { const o = LK(); return !!(o && o.settings.lock && o.settings.lock.hash); };
 const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
 const unb64 = t => { const b = atob(t); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 const rndB64 = n => b64(crypto.getRandomValues(new Uint8Array(n)));
@@ -6196,25 +6198,26 @@ async function pwKey(pw, salt, iter) { const k = await pwBits(pw); return crypto
 async function encryptText(text, pw) { const salt = rndB64(16), iv = crypto.getRandomValues(new Uint8Array(12)), iter = 310000, key = await pwKey(pw, salt, iter);
   const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(text)); return JSON.stringify({ kind: 'nimble-encrypted', v: 1, alg: 'AES-GCM-256/PBKDF2-SHA256', iter, salt, iv: b64(iv), data: b64(new Uint8Array(ct)) }); }
 async function decryptText(obj, pw) { const key = await pwKey(pw, obj.salt, obj.iter || 310000); const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(obj.iv) }, key, unb64(obj.data)); return new TextDecoder().decode(pt); }
-async function checkPw(pw) { const l = S.settings.lock; return !!l && (await pwHash(pw, l.salt, l.iter)) === l.hash; }
+async function checkPw(pw) { const l = LK().settings.lock; return !!l && (await pwHash(pw, l.salt, l.iter)) === l.hash; }
 let LOCKFAIL = 0, LOCKWAIT = 0, LOCKMODE = 'code', RKSHOW = null;
-const isPin = () => !!(S.settings.lock && S.settings.lock.kind === 'pin');
+const isPin = () => !!(LK().settings.lock && LK().settings.lock.kind === 'pin');
 function newRecoveryKey() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(16)); let k = ''; for (let i = 0; i < 16; i++) { k += A[r[i] % A.length]; if (i % 4 === 3 && i < 15) k += '-'; } return k; }
 const normRk = k => String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 async function setLockCode(code, idle) { const salt = rndB64(16), iter = 310000, rk = newRecoveryKey(), rkSalt = rndB64(16);
-  S.settings.lock = { kind: 'pin', salt, iter, hash: await pwHash(code, salt, iter), len: code.length, idle: idle || (S.settings.lock || {}).idle || 15, rkSalt, rkHash: await pwHash(normRk(rk), rkSalt, iter), on: TODAY }; return rk; }
-async function checkRk(k) { const l = S.settings.lock; return !!(l && l.rkHash) && (await pwHash(normRk(k), l.rkSalt, l.iter)) === l.rkHash; }
+  LK().settings.lock = { kind: 'pin', salt, iter, hash: await pwHash(code, salt, iter), len: code.length, idle: idle || (LK().settings.lock || {}).idle || 15, rkSalt, rkHash: await pwHash(normRk(rk), rkSalt, iter), on: TODAY }; return rk; }
+async function checkRk(k) { const l = LK().settings.lock; return !!(l && l.rkHash) && (await pwHash(normRk(k), l.rkSalt, l.iter)) === l.rkHash; }
 const codeOk = c => /^\d{6}$/.test(c);
-const needsSetup = () => !!S && !LOCKED && (!(S.settings.lock && S.settings.lock.kind === 'pin' && S.settings.lock.len === 6) || !!RKSETUP);
+const needsSetup = () => !!S && !LOCKED && (!(LK().settings.lock && LK().settings.lock.kind === 'pin' && LK().settings.lock.len === 6) || !!RKSETUP);
 let RKSETUP = false;
-function lockHTML() { const l = S.settings.lock || {}, wait = Math.max(0, Math.ceil((LOCKWAIT - Date.now()) / 1000));
+function lockToSelf() { if (!VIEWAS) return; const k = VIEWAS.keep; clearInterval(xroleOpen.t); VIEWAS = null; S = k; UNDO = null; reindex(); DRAWER = null; BDD = null; MODAL = null; CTX = null; SEL = {}; VIEW = VIEW || 'today'; }
+function lockHTML() { const l = LK().settings.lock || {}, wait = Math.max(0, Math.ceil((LOCKWAIT - Date.now()) / 1000));
   const head = `<div class="logo" style="margin:0 0 6px">${LOGO}</div>`;
   if (LOCKMODE === 'reset') return `<div class="lockscr"><div class="glass lockbox">${head}<h2 style="margin:0">Reset your code</h2><p class="small muted" style="margin:0">Type the recovery key you saved when you set the code (like ABCD-EFGH-JKLM-NPQR), then choose a new code.</p>
     <input class="inp" id="rk_in" placeholder="Recovery key" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.06em" aria-label="Recovery key"><input class="inp pinin" id="rk_c1" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="New 6-digit code" autocomplete="new-password" type="password" aria-label="New code"><input class="inp pinin" id="rk_c2" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="New code again" autocomplete="new-password" type="password" data-enter="lockreset" aria-label="New code again">
     <div class="small lockerr">${esc(SECMSG)}</div><button class="btn primary" data-act="lockreset">Set new code</button><button class="btn quiet" data-act="lockmode" data-v="code">Back</button>
     <p class="small muted" style="margin:6px 0 0">Lost the recovery key too? Ask your team lead for your latest backup, or restore your own, in a new browser profile.</p></div></div>`;
   const pin = isPin();
-  return `<div class="lockscr"><div class="glass lockbox">${head}<h2 style="margin:0">Locked</h2><p class="small muted" style="margin:0">${esc(firstName(S.settings.userName || ''))}${S.settings.userName ? ', type' : 'Type'} your ${pin ? 'code' : 'password'} to continue.</p>
+  return `<div class="lockscr"><div class="glass lockbox">${head}<h2 style="margin:0">Locked</h2><p class="small muted" style="margin:0">${esc(firstName(LK().settings.userName || ''))}${LK().settings.userName ? ', type' : 'Type'} your ${pin ? 'code' : 'password'} to continue.</p>
     <input type="password" class="inp ${pin ? 'pinin big' : ''}" id="lockpw" ${pin ? `inputmode="numeric" pattern="[0-9]*" maxlength="${l.len || 6}" data-pinlen="${l.len || ''}"` : ''} autocomplete="current-password" placeholder="${pin ? '• '.repeat(l.len || 6).trim() : 'Password'}" data-enter="unlock" ${wait ? 'disabled' : ''} aria-label="${pin ? 'Code' : 'Password'}">
     <div class="small lockerr">${wait ? `Too many tries. Wait ${wait} seconds.` : esc(SECMSG)}</div><button class="btn primary" data-act="unlock" ${wait ? 'disabled' : ''}>Unlock</button>
     ${l.rkHash ? '<button class="btn quiet" data-act="lockmode" data-v="reset">Forgot your code?</button>' : ''}<p class="small muted" style="margin:6px 0 0">Locks by itself after ${l.idle || 15} minutes without activity.</p></div></div>`; }
@@ -6241,7 +6244,7 @@ function securityHTML() { const l = S.settings.lock;
     ${SECMSG && !LOCKED ? `<div class="small" style="margin-top:8px;color:var(--hot)">${esc(SECMSG)}</div>` : ''}</div>`; }
 function encDownload(text, name) { const blob = new Blob([text], { type: 'application/json' }), url = URL.createObjectURL(blob), link = document.createElement('a'); link.href = url; link.download = name; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 ['mousemove', 'keydown', 'click', 'scroll', 'touchstart'].forEach(ev => document.addEventListener(ev, () => { LAST_ACT = Date.now(); }, { passive: true, capture: true }));
-setInterval(() => { if (!lockOn() || LOCKED) return; if (Date.now() - LAST_ACT > (+S.settings.lock.idle || 15) * 60000) { try { persistNow(); } catch (e) { } LOCKED = true; MODAL = null; DRAWER = null; CTX = null; JUMP = null; SECMSG = ''; render(); } }, 20000);
+setInterval(() => { if (!lockOn() || LOCKED) return; if (Date.now() - LAST_ACT > (+LK().settings.lock.idle || 15) * 60000) { lockToSelf(); try { persistNow(); } catch (e) { } LOCKED = true; MODAL = null; DRAWER = null; CTX = null; JUMP = null; SECMSG = ''; render(); } }, 20000);
 
 /* ===== Careers page: public jobs from your roles, applications back into Nimble ===== */
 const careersCfg = () => { S.settings.careers = S.settings.careers || { company: S.settings.orgName || 'H&Co', headline: 'Join the companies we work with', intro: 'We recruit for leading organisations across Europe and the US. Find a role that fits and apply in two minutes.', accent: '#2F6BFF', apply: '', privacy: '', contact: S.settings.userEmail || '' }; return S.settings.careers; };
@@ -7551,7 +7554,7 @@ function withData(ds, fn) {
   const keep = S; S = ds; reindex();
   try { return fn(); } finally { S = keep; reindex(); }
 }
-function prepForeign(d) { const x = upgrade(JSON.parse(JSON.stringify(d))); x.settings.wallImage = null; return x; }
+function prepForeign(d) { const x = upgrade(JSON.parse(JSON.stringify(d))); x.settings.wallImage = null; delete x.settings.lock; delete x.settings.lockHash; return x; }
 async function initTeam() {
   try {
     TEAM.manual = (await kvGet('teamManual')) || [];
@@ -7640,7 +7643,7 @@ function peerShare(base) { const me = myUid(), peers = TEAM.hubPeers || []; base
 async function leaveTeamDir() { await kvSet('teamDir', null); TEAM.handle = null; TEAM.state = 'off'; TEAM.folder = []; rebuildMembers(); render(); }
 /* what this Nimble sees of the team, so the team lead can check the connection from their side */
 function teamDiag() { try { return { role: S.settings.teamRole || '', folder: TEAM.handle ? TEAM.handle.name : '', state: TEAM.state, hub: TEAM.hub ? TEAM.hub.name : '', hubState: TEAM.hubState || '', hubAuto: !!TEAM.hubAuto, sharedAt: (TEAM.shared || {}).at || '', sharedFrom: TEAM.sharedFrom || '', mgrAt: TEAM.mgrAt || '', mgrApplied: Object.keys(S.mgrApplied || {}).length, forSeen: TEAM.forSeen || [], synced: TEAM.loadedAt ? TEAM.loadedAt.toISOString() : '', err: TEAM.err || '', hubErr: TEAM.hubErr || '', web: WEB, id4: myUid().slice(-4) }; } catch (e) { return { err: String(e) }; } }
-function mySnapshot() { const d = JSON.parse(JSON.stringify(S)); d.settings.wallImage = null; const w = fileWhere(); return { kind: 'pipetree-team', member: S.settings.userName || 'Me', userId: S.settings.userId, publishedAt: new Date().toISOString(), v: APP_V, sharedSeen: (TEAM.shared && TEAM.shared.at) || '', sharedRoles: ((TEAM.shared && TEAM.shared.roles) || []).length, web: !!WEB, openedFrom: WEB ? 'the web link' : [w.nice, w.path ? w.path.split('/').pop() : ''].filter(Boolean).join(' › '), openedCopy: !!w.copy || !w.inOneDrive, diag: teamDiag(), data: d }; }
+function mySnapshot() { const S = LK(); const d = JSON.parse(JSON.stringify(S)); d.settings.wallImage = null; delete d.settings.lock; delete d.settings.lockHash; const w = fileWhere(); return { kind: 'pipetree-team', member: S.settings.userName || 'Me', userId: S.settings.userId, publishedAt: new Date().toISOString(), v: APP_V, sharedSeen: (TEAM.shared && TEAM.shared.at) || '', sharedRoles: ((TEAM.shared && TEAM.shared.roles) || []).length, web: !!WEB, openedFrom: WEB ? 'the web link' : [w.nice, w.path ? w.path.split('/').pop() : ''].filter(Boolean).join(' › '), openedCopy: !!w.copy || !w.inOneDrive, diag: teamDiag(), data: d }; }
 let teamTimer = null, teamBusy = false;
 function scheduleTeam() { if (TEAM.state !== 'on') return; clearTimeout(teamTimer); teamTimer = setTimeout(() => syncTeam(false), 250); }
 /* CV files live in the team folder too (cvs/), so everyone in the team sees the original PDF or Word file, with its layout, on any computer */
@@ -10781,7 +10784,7 @@ const ACT = {
       S.tasks.push({ id: uid('t'), appId: a.id, text: 'Review the application', due: TODAY, done: false, created: TODAY }); n++; }
     MODAL = null; commit(); toast(n ? `${n} applicant${n === 1 ? '' : 's'} added to Sourced, each with a review task for today` : 'Nobody added', true); },
   unlock: async () => { if (Date.now() < LOCKWAIT || ACT._ub) return; ACT._ub = 1; setTimeout(() => { ACT._ub = 0; }, 600); const i = document.getElementById('lockpw'), pw = i ? i.value : ''; if (!pw) return;
-    if (await checkPw(pw)) { LOCKED = false; LOCKFAIL = 0; SECMSG = ''; LAST_ACT = Date.now(); render(); return; }
+    if (await checkPw(pw)) { lockToSelf(); LOCKED = false; LOCKFAIL = 0; SECMSG = ''; LAST_ACT = Date.now(); render(); return; }
     LOCKFAIL++; if (LOCKFAIL >= 5) { LOCKWAIT = Date.now() + Math.min(300, 30 * 2 ** (LOCKFAIL - 5)) * 1000; setTimeout(render, 1000); const t = setInterval(() => { if (Date.now() >= LOCKWAIT) clearInterval(t); if (LOCKED) render(); }, 1000); }
     SECMSG = `That ${isPin() ? 'code' : 'password'} is not right.`; render(); },
   lockmode: el => { LOCKMODE = el.dataset.v; SECMSG = ''; render(); setTimeout(() => { const i = document.getElementById(LOCKMODE === 'reset' ? 'rk_in' : 'lockpw'); i && i.focus(); }, 30); },
@@ -10789,7 +10792,7 @@ const ACT = {
     if (Date.now() < LOCKWAIT) return; if (!(await checkRk(k))) { LOCKFAIL++; if (LOCKFAIL >= 5) LOCKWAIT = Date.now() + 60000; SECMSG = 'That recovery key is not right.'; render(); return; }
     if (!codeOk(c1)) { SECMSG = 'The new code must be 6 digits.'; render(); return; } if (c1 !== c2) { SECMSG = 'The two codes are not the same.'; render(); return; }
     RKSHOW = await setLockCode(c1); LOCKED = false; LOCKMODE = 'code'; LOCKFAIL = 0; SECMSG = ''; save(); VIEW = 'settings'; render(); toast('New code set. Save your new recovery key: the old one no longer works.'); },
-  locknow: () => { if (!lockOn()) return; persistNow(); LOCKED = true; LOCKMODE = 'code'; SECMSG = ''; MODAL = null; DRAWER = null; render(); },
+  locknow: () => { if (!lockOn()) return; lockToSelf(); persistNow(); LOCKED = true; LOCKMODE = 'code'; SECMSG = ''; MODAL = null; DRAWER = null; render(); },
   lockset: async () => { const p1 = document.getElementById('sec_p1').value, p2 = document.getElementById('sec_p2').value, idle = +document.getElementById('sec_idle').value || 15;
     if (!codeOk(p1)) { SECMSG = 'The code must be 6 digits.'; render(); return; } if (p1 !== p2) { SECMSG = 'The two codes are not the same.'; render(); return; }
     RKSHOW = await setLockCode(p1, idle); SECMSG = ''; save(); render(); toast('Code lock is on. Save your recovery key.'); },
@@ -10804,7 +10807,7 @@ const ACT = {
   rkcopy: () => { if (RKSHOW) { copyText(RKSHOW); toast('Recovery key copied'); } },
   rkdl: () => { if (!RKSHOW) return; const t = `Nimble recovery key for ${S.settings.userName || 'my Nimble'}\n\n${RKSHOW}\n\nUse it on the lock screen (Forgot your code?) to set a new code. Created ${longDate(TODAY)}.`; if (HOSTED) { hostedSave('nimble-recovery-key.txt', t); return; } encDownload(t, 'nimble-recovery-key.txt'); },
   rkdone: () => { RKSHOW = null; render(); },
-  lockidle: el => { if (!S.settings.lock) return; S.settings.lock.idle = +el.value; save(); toast(`Locks after ${el.value} minutes without activity`); },
+  lockidle: el => { if (!LK().settings.lock) return; LK().settings.lock.idle = +el.value; save(); toast(`Locks after ${el.value} minutes without activity`); },
   encexport: () => { MODAL = { kind: 'encexp' }; render(); setTimeout(() => { const i = document.getElementById('enc_p1'); i && i.focus(); }, 30); },
   encexportgo: async () => { const p1 = document.getElementById('enc_p1').value, p2 = document.getElementById('enc_p2').value; if (p1.length < 8) { toast('Use at least 8 characters'); return; } if (p1 !== p2) { toast('The two passwords are not the same'); return; }
     const txt = await encryptText(JSON.stringify(S), p1); S.settings.lastExport = TODAY; MODAL = null; save();
