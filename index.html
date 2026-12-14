@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kkXLlZHDLMzLy5SFxmbzdCN73P2QinlfkcbE/3Sv7Dw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cXJvCJB34JuPLwP+Dhoy95rGyBhhInAEMZifha+jEEs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3786,7 +3786,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 
 .wt-l{cursor:pointer;color:inherit;font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:2px}.wt-l:hover{text-decoration-color:currentColor}
 .wt-lr2{font-weight:500}
-.wt-ccs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}@media(max-width:1100px){.wt-ccs{grid-template-columns:1fr}}
+.wt-ccs{display:grid;grid-template-columns:1fr;gap:12px}
 .wt-cc{padding:12px 14px;border-radius:14px;background:var(--card)!important;display:flex;flex-direction:column}
 .wt-cch{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.wt-cch b{font-family:var(--display);font-size:15px}.wt-ccf{display:inline-flex;gap:3px}.wt-cch .small{margin-left:auto}
 .wt-rr{padding:10px 0;border-top:1px solid var(--line)}.wt-cch+.wt-rr{border-top:0}
@@ -3819,6 +3819,21 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .ti-t td{padding:6px 4px;border-top:1px solid var(--line)}.ti-t td.num{font-weight:700;font-size:14px}.ti-t td.z{color:color-mix(in srgb,var(--ink) 25%,transparent);font-weight:400}
 .ti-who b{display:block;font-weight:600}.ti-who small{color:var(--muted);font-size:11px}.ti-team td{background:color-mix(in srgb,var(--cl) 10%,transparent)}.ti-last{white-space:nowrap;color:var(--muted)}
 .wt-cc.wt-wide{grid-column:1/-1}.ti-who b{white-space:nowrap}.ti-t td.ti-who{min-width:150px}
+
+.wt-cc{padding:6px 16px 8px}.wt-cch{padding:8px 0}
+.wt-row{display:grid;grid-template-columns:minmax(180px,1.3fr) minmax(200px,1.5fr) minmax(200px,1.3fr) 96px 56px auto;column-gap:14px;row-gap:0;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.wt-cch+.wt-row{border-top:0}
+.wt-c1{display:flex;align-items:center;gap:8px;min-width:0}.wt-c1 .wt-rt{font-size:14.5px}.wt-sub{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:1px}
+.wt-lab{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.wt-bar{display:inline-flex;border-radius:8px;overflow:hidden;font-size:12.5px}.wt-bar span{padding:3px 9px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.wt-bar span+span{border-left:2px solid var(--card)}.wt-bar b{font-weight:700}
+.wt-c3 .wt-k{display:inline-block;font-size:12.5px;margin-right:10px}.wt-k b{font-size:15px;font-weight:700}.wt-k.z{opacity:.45}
+.wt-c4{display:flex;flex-direction:column;align-items:center;padding:4px 6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 4%,transparent);line-height:1.15}.wt-c4 b{font-size:17px;font-weight:700}.wt-c4 span{font-size:11px;color:var(--muted);text-align:center}
+.wt-c4.on{background:color-mix(in srgb,var(--me) 30%,transparent)}.wt-c4:not(.on) b{opacity:.35}
+.wt-c6{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+@media(max-width:1250px){.wt-row{grid-template-columns:minmax(160px,1fr) minmax(180px,1.2fr) minmax(170px,1fr) 86px;row-gap:8px}.wt-c5{display:none}.wt-c6{grid-column:1/-1;justify-content:flex-start}}
+.tt-h{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.tt-t{width:100%;border-collapse:collapse;font-size:13px}.tt-t th{font-size:11.5px;font-weight:600;color:var(--muted);padding:6px 6px;border-bottom:1px solid var(--line)}.tt-t th.num,.tt-t td.num{text-align:center}
+.tt-t td{padding:8px 6px;border-top:1px solid var(--line)}.tt-t td.num b{display:block;font-size:17px;font-weight:700}.tt-t td.num b.z{opacity:.3}.tt-t td.num small{color:var(--muted);font-size:11px}
+.tt-who b{display:block;font-weight:600;white-space:nowrap}.tt-who small{color:var(--muted);font-size:11.5px}.tt-team td{background:color-mix(in srgb,var(--cl) 10%,transparent)}.tt-conv{font-weight:700}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3841,7 +3856,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:3da441d8e6*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:8d0a3d2df8*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8563,13 +8578,18 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
       return `<div class="ti"><div class="ti-h"><b>Team input</b>${quietOnes.length ? `<span class="ti-nudge">Nothing yet this week from ${esc(quietOnes.join(', '))}</span>` : ''}<span class="ti-acts"><a class="wt-l" data-act="mkview" data-k="${esc(c.mine ? myUid() + '|' + c.roleId : c.owner + '|' + c.roleId)}">Role card</a></span></div>
         <div class="ti-scroll"><table class="ti-t"><thead><tr class="ti-grp"><th></th><th colspan="5">This week</th><th class="ti-gap"></th><th colspan="5">In total</th><th></th></tr><tr><th></th>${W.map(([, l]) => `<th class="num">${l}</th>`).join('')}<th class="ti-gap"></th>${T.map(([, l]) => `<th class="num">${l}</th>`).join('')}<th>Last move</th></tr></thead>
         <tbody>${row('', 'Team', stat(c.apps || []), 'ti-team')}${people.map(([id, st]) => row(id, nm(id), st)).join('')}</tbody></table></div></div>`; };
-    const roleRowW = c => { const k = c.owner + '|' + c.roleId, open = TOGETHER_OPEN.has(k), w = wk7(c), f = Object.fromEntries(statOf.get(c).f), helpers = (c.helpers || []).filter(h => h.id !== c.mgrId);
-      const tile = (n, l, cls) => `<span class="wt-n ${n ? '' : 'z'} ${cls || ''}"><b>${n}</b><small>${l}</small></span>`;
-      const ppl = `<span class="wt-pp"><span class="wt-ppl">RM</span><span class="wt-av rm">${esc(c.mgrId === me ? 'You' : firstName(c.mgrName || c.ownerName || ''))}</span><span class="wt-ppl">Sourcing</span>${helpers.length ? helpers.map(h => `<span class="wt-av" title="${esc(h.id === me ? 'You' : h.name)}">${esc(h.id === me ? 'You' : firstName(h.name || '?'))}</span>`).join('') : '<span class="muted">nobody yet</span>'}${c.mine ? `<a class="wt-l wt-mg" data-act="rsopen" data-r="${esc(c.roleId)}" title="Who can see this role and source on it">Manage</a>` : ''}</span>`;
-      return `<div class="wt-rr ${open ? 'on' : ''}" draggable="true" data-wtdrag="${esc(k)}" data-wtsec="${esc(tab + '|' + c.client)}"><div class="wt-rh"><span class="wt-grip" title="Drag to reorder">⋮⋮</span>${roleLink2(c)}${c.region ? `<span class="wt-rc">${flagHTML(c.region)}${esc(c.region)}</span>` : ''}${goalP(c)}</div>
-        <div class="wt-nums"><span class="wt-nk">This week</span>${tile(w.add, 'added')}${tile(w.screen, 'screens')}${tile(w.cv, 'CVs')}${tile(w.intro, 'intro')}${tile(w.iv, 'interviews')}
-          <span class="wt-nk">Now</span>${tile(f['In sourcing'] || 0, 'sourcing', 'now')}${tile(f['With client'] || 0, 'with client', 'now')}${tile(f['Interviews'] || 0, 'interview', 'now')}${tile(f['Offer'] || 0, 'offer', 'now')}${tile(f['Placed'] || 0, 'placed', 'now')}</div>
-        <div class="wt-rf">${ppl}<button class="wt-l wt-tg" data-act="wttoggle" data-k="${esc(k)}">${open ? 'Hide team input ▴' : 'Team input ▾'}</button></div>${open ? teamInput(c) : ''}</div>`; };
+    const roleRowW = c => { const k = c.owner + '|' + c.roleId, w = wk7(c), f = Object.fromEntries(statOf.get(c).f), helpers = (c.helpers || []).filter(h => h.id !== c.mgrId);
+      const wait = (c.apps || []).filter(a => a.o === 'active' && a.k === 'cvwait').length;
+      const now = [[f['In sourcing'], 'sourcing'], [f['With client'], 'client'], [f['Interviews'], 'interview'], [f['Offer'], 'offer'], [f['Placed'], 'placed']].filter(x => x[0]);
+      const ppl = `<span class="wt-pp"><span class="wt-av rm" title="Role manager">${esc(c.mgrId === me ? 'You' : firstName(c.mgrName || c.ownerName || ''))}</span>${helpers.map(h => `<span class="wt-av" title="${esc(h.id === me ? 'You' : h.name)}, sourcing">${esc(h.id === me ? 'You' : initials(h.name || '?'))}</span>`).join('')}${c.mine ? `<a class="wt-l wt-mg" data-act="rsopen" data-r="${esc(c.roleId)}" title="Who can see this role and source on it">Manage</a>` : ''}</span>`;
+      const n = (v, l) => `<span class="wt-k ${v ? '' : 'z'}"><b>${v}</b> ${l}</span>`;
+      return `<div class="wt-row" draggable="true" data-wtdrag="${esc(k)}" data-wtsec="${esc(tab + '|' + c.client)}">
+        <div class="wt-c1"><span class="wt-grip" title="Drag to reorder">⋮⋮</span><div>${roleLink2(c)}<div class="wt-sub">${c.region ? flagHTML(c.region) + esc(c.region) : 'No country'}${tab === 'src' ? ' · ' + esc(firstName(c.mgrName || c.ownerName || '')) + "'s role" : ''}</div></div></div>
+        <div class="wt-c2"><span class="wt-lab">Now</span>${now.length ? `<span class="wt-bar">${now.map(([v, l]) => `<span><b>${v}</b> ${l}</span>`).join('')}</span>` : '<span class="muted small">nobody in the pipeline</span>'}</div>
+        <div class="wt-c3"><span class="wt-lab">This week</span>${n(w.screen, w.screen === 1 ? 'screen planned' : 'screens planned')}${n(w.cv, w.cv === 1 ? 'CV received' : 'CVs received')}</div>
+        <div class="wt-c4 ${wait ? 'on' : ''}" title="Candidates waiting for their CV"><b>${wait}</b><span>waiting for CV</span></div>
+        <div class="wt-c5">${goalP(c)}</div>
+        <div class="wt-c6">${ppl}<button class="btn sm" data-act="wtteam" data-k="${esc(k)}">Team input</button></div></div>`; };
     const roleLink2 = c => `<a class="wt-rt" ${c.mine ? `data-act="selrole" data-r="${esc(c.roleId)}"` : `data-act="selxrole" data-k="${esc(c.owner + '|' + c.roleId)}"`} data-go="1" title="Open the pipeline">${esc(c.title)}</a>`;
     /* left: countries -> clients, or clients -> countries */
     const grp = (xs, f) => { const m = new Map(); for (const c of xs) { const v = f(c); if (!m.has(v)) m.set(v, []); m.get(v).push(c); } return [...m.entries()]; };
@@ -8584,7 +8604,7 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
     const co = S.settings.wtCOrd || [], cix = n => { const i = co.indexOf(n); return i < 0 ? 1e6 : i; };
     const cmp = { own: (a, b) => cix(a[0]) - cix(b[0]) || a[0].localeCompare(b[0]), az: (a, b) => a[0].localeCompare(b[0]), pri: (a, b) => pri(a[1]) - pri(b[1]) || a[0].localeCompare(b[0]), roles: (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]), act: (a, b) => act7(b[1]) - act7(a[1]) || a[0].localeCompare(b[0]) }[ord] || ((a, b) => a[0].localeCompare(b[0]));
     const blocks = grp(rest, c => c.client).sort(cmp).map(([cl, xs]) => { const cts = [...new Set(xs.map(c => c.region).filter(Boolean))];
-      return `<section class="glass wt-cc ${xs.some(c => TOGETHER_OPEN.has(c.owner + '|' + c.roleId)) ? 'wt-wide' : ''}" draggable="true" data-wtcdrag="${esc(cl)}"><div class="wt-cch"><span class="wt-grip" title="Drag to reorder clients">⋮⋮</span><b>${esc(cl)}</b><span class="wt-ccf">${cts.map(k => flagHTML(k)).join('')}</span><span class="small muted">${xs.length} role${xs.length === 1 ? '' : 's'}</span></div>${xs.map(roleRowW).join('')}</section>`; }).join('');
+      return `<section class="glass wt-cc" draggable="true" data-wtcdrag="${esc(cl)}"><div class="wt-cch"><span class="wt-grip" title="Drag to reorder clients">⋮⋮</span><b>${esc(cl)}</b><span class="wt-ccf">${cts.map(k => flagHTML(k)).join('')}</span><span class="small muted">${xs.length} role${xs.length === 1 ? '' : 's'}</span></div>${xs.map(roleRowW).join('')}</section>`; }).join('');
     const behind = list0.filter(c => { const gp = goalProgress(c); return gp && !gp.done && (gp.behind || gp.days < 0); }).length, newWk = list0.reduce((n, c) => n + wk7(c).add, 0);
     const empty = tab === 'own' ? 'None of your roles has colleagues on it yet. Open a role to the team, or give someone access, and it shows here.' : 'You don\'t source on colleagues\' roles yet. Find roles to help on in the Marketplace.';
     return `<div class="opp-top mp-top"><div class="ot-r1"><h1>Working together</h1><div class="segc wt-sw"><button class="${tab === 'own' ? 'on' : ''}" data-act="wttab" data-v="own">My roles <span>${mineL.length}</span></button><button class="${tab === 'src' ? 'on' : ''}" data-act="wttab" data-v="src">Sourcing for <span>${theirL.length}</span></button></div>
@@ -8600,6 +8620,28 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
     ${freshBox}${cards.length ? `<div class="wt-tools"><span class="small muted">The big number is what happened <b>this week</b> so far; the number in brackets is the <b>total</b>. Team is everyone together. Click a role for who does what.</span><div class="segc"><button class="${(S.settings.wtView || 'table') === 'table' ? 'on' : ''}" data-act="wtview" data-v="table">Overview</button><button class="${S.settings.wtView === 'cards' ? 'on' : ''}" data-act="wtview" data-v="cards">Cards</button></div><button class="btn sm quiet" data-act="wtall" data-v="open">Open all</button><button class="btn sm quiet" data-act="wtall" data-v="close">Close all</button>${(S.settings.wtOrder || []).length ? '<button class="btn sm quiet" data-act="wtreset">Automatic order</button>' : ''}</div>` : ''}
     ${cards.length ? (tab => `<div class="wt-tabs"><button class="${tab === 'own' ? 'on' : ''}" data-act="wttab" data-v="own">Roles you own <span>${mine.length}</span></button><button class="${tab === 'src' ? 'on' : ''}" data-act="wttab" data-v="src">Roles you source for <span>${theirs.length}</span></button></div>
       ${tab === 'own' ? (mine.length ? view(mine) : '<div class="glass empty">None of your roles has colleagues sourcing on it yet. Open a role to the team, or give someone access, and it shows here.</div>') : (theirs.length ? view(theirs) : '<div class="glass empty">You don\'t source on colleagues\' roles yet. Find roles to help on in the Marketplace.</div>')}`)(S.settings.wtTab || (mine.length || !theirs.length ? 'own' : 'src')) : `<div class="glass empty">${none}</div>`}`; }
+
+/* Team input: per person, what went into each sourcing step and how it converts, for the chosen period */
+function wtTeamHTML(m) { const me = myUid(), c = togetherCards().find(x => x.owner + '|' + x.roleId === m.k); if (!c) return '<div class="mh"><h2>Team input</h2></div><p class="muted">This role is no longer shared with you.</p><div class="acts"><button class="btn" data-act="close">Close</button></div>';
+  const ws = weekStart(TODAY), P = { wk: [ws, '9999'], lwk: [addDays(ws, -7), addDays(ws, -1)], d30: [addDays(TODAY, -30), '9999'], all: ['', '9999'] }[m.p || 'wk'], inP = d => !!d && d >= P[0] && d <= P[1];
+  const st = (c.stages || []).filter(x => PRE.has(x.kind) || x.kind === 'review'), idx = Object.fromEntries((c.stages || []).map((x, i) => [x.id, i])), ownerOf = a => a.ownerId || c.owner;
+  const far = a => Math.max(idx[a.stId] ?? -1, ...(a.ds || []).map(id => idx[id] ?? -1));
+  const reach = (a, x, i) => i === 0 || far(a) >= idx[x.id], when = (a, x, i) => i === 0 ? a.c : ((a.dd || {})[x.id] || '');
+  const cell = (list, x, i) => { const r = list.filter(a => reach(a, x, i)), p = r.filter(a => inP(when(a, x, i))).length; return { p, t: r.length }; };
+  const cvIx = st.findIndex(x => x.kind === 'cv');
+  const rowOf = (lbl, sub, list, cls) => { const cs = st.map((x, i) => cell(list, x, i)), conv = cs[0] && cs[0].t && cvIx > 0 ? Math.round(cs[cvIx].t / cs[0].t * 100) : null;
+    return `<tr class="${cls || ''}"><td class="tt-who"><b>${esc(lbl)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</td>${cs.map(v => `<td class="num"><b class="${v.p ? '' : 'z'}">${m.p === 'all' ? v.t : v.p}</b>${m.p === 'all' ? '' : `<small>of ${v.t}</small>`}</td>`).join('')}<td class="num tt-conv">${conv == null ? '–' : conv + '%'}</td></tr>`; };
+  const ids = [...new Set([c.mgrId, ...(c.helpers || []).map(h => h.id), ...(c.apps || []).map(ownerOf)].filter(Boolean))], since = id => ((c.helpers || []).find(h => h.id === id) || {}).since || '';
+  const nm = id => id === me ? 'You' : nameOf(id), mine = id => (c.apps || []).filter(a => ownerOf(a) === id);
+  const quiet = ids.filter(id => id !== c.mgrId && !mine(id).some(a => st.some((x, i) => reach(a, x, i) && inP(when(a, x, i))))).map(id => firstName(nm(id)));
+  const per = { wk: 'this week', lwk: 'last week', d30: 'in the last 30 days', all: 'so far' }[m.p || 'wk'];
+  return `<div class="mh tt-h"><div><div class="small muted">Team input</div><h2 style="margin:2px 0 0">${esc(c.client)} ${esc(c.title)}</h2><div class="small muted">${c.region ? flagHTML(c.region) + esc(c.region) + ' · ' : ''}RM ${esc(c.mgrId === me ? 'you' : c.mgrName || '')}</div></div>
+    <div class="segc">${[['wk', 'This week'], ['lwk', 'Last week'], ['d30', '30 days'], ['all', 'All time']].map(([v, l]) => `<button class="${(m.p || 'wk') === v ? 'on' : ''}" data-act="wtteamp" data-v="${v}">${l}</button>`).join('')}</div></div>
+    ${quiet.length && m.p !== 'all' ? `<div class="ti-nudge" style="display:inline-block;margin:4px 0 10px">Nothing ${per} from ${esc(quiet.join(', '))}</div>` : ''}
+    <div class="ti-scroll"><table class="tt-t"><thead><tr><th></th>${st.map(x => `<th class="num">${esc(x.label)}</th>`).join('')}<th class="num" title="Of everyone sourced, how many reached CV received (all time)">Sourced → CV</th></tr></thead>
+    <tbody>${rowOf('Team', 'everyone together', c.apps || [], 'tt-team')}${ids.map(id => rowOf(nm(id), (id === c.mgrId ? 'role manager' : 'sourcing') + (since(id) ? ' · since ' + fmtDate(since(id)) : ''), mine(id))).join('')}</tbody></table></div>
+    <p class="small muted" style="margin:10px 0 0">${m.p === 'all' ? 'Everyone who reached each step, all time.' : `Big: reached that step ${per}. Small: in total.`} Sourced → CV is the share of everyone they sourced that reached CV received.</p>
+    <div class="acts"><button class="btn" data-act="mkview" data-k="${esc(c.mine ? me + '|' + c.roleId : m.k)}">Role card</button><button class="btn" ${c.mine ? `data-act="selrole" data-r="${esc(c.roleId)}"` : `data-act="selxrole" data-k="${esc(m.k)}"`} data-go="1">Pipeline</button><button class="btn primary" data-act="close">Close</button></div>`; }
 const TOGETHER_OPEN = new Set(), TOGETHER_INFO = new Set(); const WTF = { q: '', ct: '', cl: '' };
 let XDRAG = null;
 document.addEventListener('dragstart', e => { const el = e.target.closest && e.target.closest('[data-xdrag]'); if (!el) return; XDRAG = { a: el.dataset.xdrag, k: el.dataset.xk }; e.dataTransfer.setData('application/x-pt-x', XDRAG.a); e.stopImmediatePropagation(); }, true);
@@ -8621,9 +8663,9 @@ document.addEventListener('drop', e => { if (!WTDRAG) return; const g = WTDRAG; 
 document.addEventListener('dragend', () => { if (WTDRAG) { WTDRAG = null; document.querySelectorAll('.wt-card.dropb,.wt-card.dropa,.wt-card.dragging').forEach(x => x.classList.remove('dropb', 'dropa', 'dragging')); } }, true);
 let WTCDRAG = null;
 document.addEventListener('dragstart', e => { if (WTDRAG) return; const c = e.target.closest && e.target.closest('[data-wtcdrag]'); if (!c || e.target.closest('[data-wtdrag]')) return; WTCDRAG = c.dataset.wtcdrag; e.dataTransfer.setData('application/x-pt-wtc', WTCDRAG); c.classList.add('dragging'); e.stopImmediatePropagation(); }, true);
-document.addEventListener('dragover', e => { if (!WTCDRAG) return; const t = e.target.closest && e.target.closest('[data-wtcdrag]'); document.querySelectorAll('.wt-cc.dropb,.wt-cc.dropa').forEach(x => x.classList.remove('dropb', 'dropa')); if (!t || t.dataset.wtcdrag === WTCDRAG) return; e.preventDefault(); e.stopImmediatePropagation(); const b = t.getBoundingClientRect(); t.classList.add(e.clientX < b.left + b.width / 2 ? 'dropb' : 'dropa'); }, true);
+document.addEventListener('dragover', e => { if (!WTCDRAG) return; const t = e.target.closest && e.target.closest('[data-wtcdrag]'); document.querySelectorAll('.wt-cc.dropb,.wt-cc.dropa').forEach(x => x.classList.remove('dropb', 'dropa')); if (!t || t.dataset.wtcdrag === WTCDRAG) return; e.preventDefault(); e.stopImmediatePropagation(); const b = t.getBoundingClientRect(); t.classList.add(e.clientY < b.top + b.height / 2 ? 'dropb' : 'dropa'); }, true);
 document.addEventListener('drop', e => { if (!WTCDRAG) return; const g = WTCDRAG; WTCDRAG = null; const t = e.target.closest && e.target.closest('[data-wtcdrag]'); document.querySelectorAll('.wt-cc.dropb,.wt-cc.dropa,.wt-cc.dragging').forEach(x => x.classList.remove('dropb', 'dropa', 'dragging')); if (!t || t.dataset.wtcdrag === g) return; e.preventDefault(); e.stopImmediatePropagation();
-  const all = [...document.querySelectorAll('[data-wtcdrag]')].map(x => x.dataset.wtcdrag).filter(n => n !== g), b = t.getBoundingClientRect(); let at = all.indexOf(t.dataset.wtcdrag); if (e.clientX >= b.left + b.width / 2) at++; all.splice(at, 0, g); S.settings.wtCOrd = [...all, ...(S.settings.wtCOrd || []).filter(n => !all.includes(n))]; S.settings.wtOrd = 'own'; save(); render(); toast('Order saved', true); }, true);
+  const all = [...document.querySelectorAll('[data-wtcdrag]')].map(x => x.dataset.wtcdrag).filter(n => n !== g), b = t.getBoundingClientRect(); let at = all.indexOf(t.dataset.wtcdrag); if (e.clientY >= b.top + b.height / 2) at++; all.splice(at, 0, g); S.settings.wtCOrd = [...all, ...(S.settings.wtCOrd || []).filter(n => !all.includes(n))]; S.settings.wtOrd = 'own'; save(); render(); toast('Order saved', true); }, true);
 document.addEventListener('dragend', () => { if (WTCDRAG) { WTCDRAG = null; document.querySelectorAll('.wt-cc.dropb,.wt-cc.dropa,.wt-cc.dragging').forEach(x => x.classList.remove('dropb', 'dropa', 'dragging')); } }, true);
 document.addEventListener('toggle', e => { const d = e.target; if (!d.classList || !d.classList.contains('wt-info')) return; if (d.open) TOGETHER_INFO.add(d.dataset.k); else TOGETHER_INFO.delete(d.dataset.k); }, true);
 /* the team lead's admin: members, invites, targets */
@@ -10056,6 +10098,7 @@ function modalHTML() {
   const m = MODAL; let inner = '', wide = '';
   if (m.kind === 'rfpchase') { inner = rfpChaseHTML(m); }
   else if (m.kind === 'xdetail') { inner = xDetailHTML(m); }
+  else if (m.kind === 'wtteam') { wide = 'wide'; inner = wtTeamHTML(m); }
   else if (m.kind === 'deal') { const a = S.apps.find(x => x.id === m.a); if (!a) { MODAL = null; return ''; } const p = personOf(a) || {}, r = roleOf(a) || {}, cl = MC.get(r.clientId) || {};
     const kv = (k, v) => `<div class="dl-kv"><span>${k}</span><b>${v}</b></div>`;
     inner = `<h3>${esc(p.name || 'Placement')}</h3><p class="small muted" style="margin-top:-6px">Placed at ${esc(cl.name || '')}</p>
@@ -14790,6 +14833,8 @@ const BD_ACT = {
   wttab: el => { S.settings.wtTab = el.dataset.v; WTF.ct = ''; WTF.cl = ''; save(); render(); },
   wtsel: el => { const ct = el.dataset.ct || '', cl = el.dataset.cl || ''; if (!cl && ct && WTF.ct === ct && !WTF.cl) WTF.ct = ''; else if (!ct && cl && WTF.cl === cl && !WTF.ct) WTF.cl = ''; else { WTF.ct = ct; WTF.cl = cl; } render(); },
   wtord: el => { S.settings.wtOrd = el.value; save(); render(); },
+  wtteam: el => { MODAL = { kind: 'wtteam', k: el.dataset.k, p: (MODAL && MODAL.kind === 'wtteam' && MODAL.p) || 'wk' }; render(); },
+  wtteamp: el => { if (MODAL && MODAL.kind === 'wtteam') { MODAL.p = el.dataset.v; render(); } },
   wtnav: el => { S.settings.wtNav = el.dataset.v; WTF.ct = ''; WTF.cl = ''; save(); render(); },
   wtview: el => { S.settings.wtView = el.dataset.v; save(); render(); },
   treeside: el => { S.settings.treeSide = el.dataset.v; SEL = {}; VIEW = 'pipeline'; save(); render(); },
