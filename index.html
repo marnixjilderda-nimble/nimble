@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-x+bw5Hx6Zh/dsFUIjhfnOYrSAMb9o0YKrT6s6ErLiNU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-csPxKwkSl9o9K20vHXUywzvOGIOdmVP47ObuY6ax7ME=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3788,16 +3788,19 @@ function rtInline(t) { let x = esc(t);
   x = x.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g, (m, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
   for (let i = 0; i < 3; i++) x = x.replace(/\{\{(red|orange|green|blue|purple):(.+?)\}\}/g, (m, c, v) => `<span style="color:${RT_COL[c]}">${v}</span>`);
   x = x.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/__(.+?)__/g, '<u>$1</u>').replace(/(^|[^*\w])\*(?=\S)(.+?)(?<=\S)\*(?!\*)/g, '$1<i>$2</i>'); return x; }
-function mdHTML(s) { const L = String(s ?? '').replace(/\r/g, '').split('\n'), out = []; let list = '';
-  const close = () => { if (list) { out.push(`</${list}>`); list = ''; } };
+function mdHTML(s) { const L = String(s ?? '').replace(/\r/g, '').replace(/\t/g, '    ').split('\n'), out = [], stack = [];
+  const lvl = ind => ind === 0 ? 0 : ind <= 4 ? 1 : ind <= 8 ? 2 : 3;
+  const close = () => { while (stack.length) out.push(`</li></${stack.pop()}>`); };
+  const item = (lv, T, c) => { while (stack.length > lv + 1) out.push(`</li></${stack.pop()}>`); if (stack.length === lv + 1 && stack[lv] !== T) out.push(`</li></${stack.pop()}>`);
+    if (stack.length === lv + 1) out.push(`</li><li>${c}`); else { while (stack.length < lv + 1) { stack.push(T); out.push(`<${T}><li>`); } out.push(c); } };
   for (const ln of L) { let m;
-    if ((m = ln.match(/^\s*(?:-|•)\s+(.*)$/))) { if (list !== 'ul') { close(); out.push('<ul>'); list = 'ul'; } out.push(`<li>${rtInline(m[1])}</li>`); continue; }
-    if ((m = ln.match(/^\s*\d+[.)]\s+(.*)$/))) { if (list !== 'ol') { close(); out.push('<ol>'); list = 'ol'; } out.push(`<li>${rtInline(m[1])}</li>`); continue; }
-    close();
+    if ((m = ln.match(/^(\s*)(?:[-*•·▪◦‣]|o(?=\s{2,}))\s+(.*)$/))) { item(lvl(m[1].length), 'ul', rtInline(m[2])); continue; }
+    if ((m = ln.match(/^(\s*)\d+[.)]\s+(.*)$/))) { item(lvl(m[1].length), 'ol', rtInline(m[2])); continue; }
+    if (stack.length && !ln.trim()) continue; close();
     if ((m = ln.match(/^(#{1,3})\s+(.*)$/))) { out.push(m[1].length === 1 ? `<h3>${rtInline(m[2])}</h3>` : `<h4>${rtInline(m[2])}</h4>`); continue; }
     out.push(ln.trim() ? `<div>${rtInline(ln)}</div>` : '<div><br></div>'); }
   close(); return out.join(''); }
-function mdText(s) { return String(s ?? '').replace(/\r/g, '').split('\n').map(l => l.replace(/^#{1,3}\s+/, '').replace(/^\s*-\s+/, '• ')).join('\n')
+function mdText(s) { return String(s ?? '').replace(/\r/g, '').split('\n').map(l => l.replace(/^#{1,3}\s+/, '').replace(/^(\s*)[-*]\s+/, '$1• ')).join('\n')
   .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^\s)]+)\)/g, (m, a, u) => a === u ? u : `${a} (${u})`).replace(/\{\{(?:red|orange|green|blue|purple):(.+?)\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/(^|[^*\w])\*(?=\S)(.+?)(?<=\S)\*(?!\*)/g, '$1$2'); }
 const mdEnc = s => encodeURIComponent(mdText(s));
 function rtColName(c) { if (!c) return ''; let r, g, b, m; c = String(c).trim().toLowerCase();
@@ -3811,21 +3814,22 @@ function rtColName(c) { if (!c) return ''; let r, g, b, m; c = String(c).trim().
 function htmlMd(root) { const lines = []; let cur = ''; const flush = () => { lines.push(cur.replace(/[ \t]+$/, '')); cur = ''; };
   const BLK = /^(DIV|P|SECTION|ARTICLE|HEADER|FOOTER|BLOCKQUOTE|TABLE|TBODY|THEAD|TR|PRE|FIGURE|CENTER|DL|DD|DT)$/;
   const wrap = (x, a, b) => { const m = x.match(/^(\s*)([\s\S]*?)(\s*)$/); return m[2] ? m[1] + a + m[2] + b + m[3] : x; };
-  function walk(n) { for (const c of n.childNodes) {
-    if (c.nodeType === 3) { cur += c.nodeValue.replace(/ /g, ' ').replace(/\s*\n\s*/g, ' '); continue; } if (c.nodeType !== 1) continue; const t = c.tagName;
-    if (/^(STYLE|SCRIPT|META|TITLE|HEAD|O:P|XML)$/.test(t)) continue; if (t === 'BR') { flush(); continue; }
-    if (t === 'UL' || t === 'OL') { if (cur.trim()) flush(); let i = 0; for (const li of c.children) { if (li.tagName !== 'LI') { walk(li); continue; } i++; cur = t === 'UL' ? '- ' : i + '. '; walk(li); flush(); } continue; }
-    if (t === 'LI') { if (cur.trim()) flush(); cur = '- '; walk(c); flush(); continue; }
-    if (/^H[1-6]$/.test(t)) { if (cur.trim()) flush(); const st = cur.length; walk(c); const x = cur.slice(st).replace(/\*\*/g, '').trim(); cur = cur.slice(0, st); if (x) { cur = (+t[1] <= 3 ? '# ' : '## ') + x; flush(); } continue; }
-    if (BLK.test(t)) { if (cur !== '') flush(); walk(c); if (cur !== '') flush(); continue; }
-    if (t === 'TD' || t === 'TH') { walk(c); cur += '  '; continue; }
-    const st = cur.length; walk(c); let x = cur.slice(st); cur = cur.slice(0, st); if (!x.trim() || x.includes('\n')) { cur += x; continue; }
+  const onlyMark = () => /^\s*(-|\d+\.)\s$/.test(cur);
+  function walk(n, dp) { for (const c of n.childNodes) {
+    if (c.nodeType === 3) { let v = c.nodeValue.replace(/ /g, ' ').replace(/\s*\n\s*/g, ' '); if (onlyMark()) v = v.replace(/^\s+/, ''); cur += v; continue; } if (c.nodeType !== 1) continue; const t = c.tagName;
+    if (/^(STYLE|SCRIPT|META|TITLE|HEAD|O:P|XML)$/.test(t)) continue; if (t === 'BR') { if (!onlyMark()) flush(); continue; }
+    if (t === 'UL' || t === 'OL') { if (cur.trim() && !onlyMark()) flush(); else cur = ''; let i = 0; for (const li of c.children) { if (li.tagName !== 'LI') { walk(li, dp + 1); continue; } i++; cur = '    '.repeat(dp) + (t === 'UL' ? '- ' : i + '. '); walk(li, dp + 1); if (cur.trim() && !onlyMark()) flush(); else cur = ''; } continue; }
+    if (t === 'LI') { if (cur.trim()) flush(); cur = '    '.repeat(Math.max(0, dp - 1)) + '- '; walk(c, dp); if (cur.trim() && !onlyMark()) flush(); else cur = ''; continue; }
+    if (/^H[1-6]$/.test(t)) { if (cur.trim()) flush(); const st = cur.length; walk(c, dp); const x = cur.slice(st).replace(/\*\*/g, '').trim(); cur = cur.slice(0, st); if (x) { cur = (+t[1] <= 3 ? '# ' : '## ') + x; flush(); } continue; }
+    if (BLK.test(t)) { if (cur !== '' && !onlyMark()) flush(); walk(c, dp); if (cur !== '' && !onlyMark()) flush(); continue; }
+    if (t === 'TD' || t === 'TH') { walk(c, dp); cur += '  '; continue; }
+    const st = cur.length; walk(c, dp); let x = cur.slice(st); cur = cur.slice(0, st); if (!x.trim() || x.includes('\n')) { cur += x; continue; }
     const sty = c.style || {}, fw = String(sty.fontWeight || ''), it = sty.fontStyle === 'italic', ud = /underline/.test((sty.textDecoration || '') + (sty.textDecorationLine || ''));
     const bold = ((t === 'B' || t === 'STRONG') && !(fw === 'normal' || (+fw && +fw < 600))) || fw === 'bold' || +fw >= 600;
     if (bold && !/^\s*\*\*[\s\S]*\*\*\s*$/.test(x)) x = wrap(x, '**', '**'); if ((t === 'I' || t === 'EM' || it) && !/^\s*\*[^*][\s\S]*\*\s*$/.test(x)) x = wrap(x, '*', '*'); if (t === 'U' || (ud && t !== 'A')) x = wrap(x, '__', '__');
     const cn = t === 'A' ? '' : rtColName(c.getAttribute('color') || sty.color); if (cn && !x.includes('{{')) x = wrap(x, `{{${cn}:`, '}}');
     const hr = t === 'A' ? (c.getAttribute('href') || '') : ''; if (/^(https?:|mailto:)/i.test(hr)) x = wrap(x, '[', `](${hr})`); cur += x; } }
-  walk(root); flush(); while (lines.length && !lines[lines.length - 1].trim()) lines.pop(); while (lines.length && !lines[0].trim()) lines.shift(); return lines.join('\n').replace(/\n{3,}/g, '\n\n'); }
+  walk(root, 0); flush(); while (lines.length && !lines[lines.length - 1].trim()) lines.pop(); while (lines.length && !lines[0].trim()) lines.shift(); return lines.join('\n').replace(/\n{3,}/g, '\n\n'); }
 /* the editor: each writing box becomes a formatted field; the textarea stays underneath, so everything that reads it keeps working */
 let RTE_ON = null, RTE_RANGE = null;
 function rteBarEl() { let b = document.getElementById('rtebar'); if (b) return b; b = document.createElement('div'); b.id = 'rtebar'; b.className = 'rtebar'; b.setAttribute('role', 'toolbar');
@@ -3857,7 +3861,7 @@ function rteUpgrade(root) { (root || document).querySelectorAll('textarea:not([d
   const sync = () => { if (!ed.textContent.trim() && !ed.querySelector('li,img')) { if (ed.innerHTML) ed.innerHTML = ''; } own = true; D.set.call(ta, htmlMd(ed)); own = false; ta.dispatchEvent(new Event('input', { bubbles: true })); };
   ed.addEventListener('input', sync); ed.addEventListener('focus', () => rteBar(ed)); ed.addEventListener('blur', () => { setTimeout(() => { if (document.activeElement !== ed && !(document.activeElement && document.activeElement.closest('#rtebar'))) rteBar(null); }, 120); ta.dispatchEvent(new Event('change', { bubbles: true })); });
   ed.addEventListener('paste', e => { const cd = e.clipboardData; if (!cd) return; const h = cd.getData('text/html'), t = cd.getData('text/plain'); e.preventDefault(); let md = t; if (h) { try { md = htmlMd(new DOMParser().parseFromString(h, 'text/html').body) || t; } catch (er) { } } document.execCommand('insertHTML', false, mdHTML(md)); });
-  ed.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key)) return; const ev = new KeyboardEvent('keydown', { key: e.key, code: e.code, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey, bubbles: true, cancelable: true }); ta.dispatchEvent(ev); if (ev.defaultPrevented) e.preventDefault(); });
+  ed.addEventListener('keydown', e => { if (e.key === 'Tab') { const sl = getSelection(), n = sl.anchorNode && (sl.anchorNode.nodeType === 1 ? sl.anchorNode : sl.anchorNode.parentElement); if (n && n.closest('li') && ed.contains(n)) { e.preventDefault(); document.execCommand(e.shiftKey ? 'outdent' : 'indent'); sync(); return; } } if ((e.ctrlKey || e.metaKey) && /^[biu]$/i.test(e.key)) return; const ev = new KeyboardEvent('keydown', { key: e.key, code: e.code, ctrlKey: e.ctrlKey, metaKey: e.metaKey, shiftKey: e.shiftKey, altKey: e.altKey, bubbles: true, cancelable: true }); ta.dispatchEvent(ev); if (ev.defaultPrevented) e.preventDefault(); });
   ed.addEventListener('click', e => { const a = e.target.closest('a'); if (a && (e.ctrlKey || e.metaKey)) { window.open(a.href, '_blank', 'noopener'); e.preventDefault(); } }); }); }
 const typingNow = () => { const a = document.activeElement; return !!a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable); };
 window.addEventListener('scroll', () => RTE_ON && document.activeElement === RTE_ON && rteBar(RTE_ON), true); window.addEventListener('resize', () => RTE_ON && document.activeElement === RTE_ON && rteBar(RTE_ON));
