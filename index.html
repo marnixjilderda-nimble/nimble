@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R4Z0t3mqb2k716TH88X8n2Q46UrmjibyDijeeboz6QM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X2Qkbi9J5Geb3alPl1jLPp6a5U8bNIPzzVj6oiy6b5I=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3966,6 +3966,8 @@ async function load() {
     try { await kvSet('rescue-' + Date.now(), pick); } catch (e3) { } try { console.error('Nimble could not open the saved data', e); } catch (e4) { } }
   if (S && S.settings.ui) { VIEW = params.get('view') || S.settings.ui.view || 'today'; SEL = { ...SEL, ...(S.settings.ui.sel || {}), sub: null }; }
   if (params.get('view')) VIEW = params.get('view');
+  /* the code belongs to this computer: kept apart from the data, so a synced file, a backup or a colleague's data can never remove or replace it */
+  if (S) { const dl = devLock(); if (dl && dl.hash) S.settings.lock = dl; else if (S.settings.lock && S.settings.lock.hash) devLockSave(S.settings.lock); }
   if (S && S.settings.lock && S.settings.lock.hash) { let keep = false; try { keep = +sessionStorage.getItem('ptUpd') > Date.now(); sessionStorage.removeItem('ptUpd'); } catch (e) { } LOCKED = !keep; }
 }
 let saveTimer = null, saveWarned = false;
@@ -3977,8 +3979,11 @@ function dataSig(o) {
   let h = 5381; for (let i = 0; i < txt.length; i++) h = ((h << 5) + h + txt.charCodeAt(i)) | 0; return txt.length + ':' + (h >>> 0).toString(36);
 }
 let LASTSIG = null;
+function devLock() { try { return JSON.parse(localStorage.getItem('nimble.lock') || 'null'); } catch (e) { return null; } }
+function devLockSave(l) { try { if (l && l.hash) localStorage.setItem('nimble.lock', JSON.stringify(l)); } catch (e) { } }
 function persistNow() {
   clearTimeout(saveTimer); saveTimer = null; if (!S || VIEWAS) return;
+  { const dl = devLock(); if (dl && dl.hash && !(S.settings.lock && S.settings.lock.hash)) S.settings.lock = dl; else if (S.settings.lock && S.settings.lock.hash && JSON.stringify(dl) !== JSON.stringify(S.settings.lock)) devLockSave(S.settings.lock); }
   const sig = dataSig(S); if (LASTSIG !== null && sig !== LASTSIG) S.settings.dataAt = new Date().toISOString(); LASTSIG = sig;
   const txt = JSON.stringify(S);
   kvSet('state', txt).catch(() => { if (!saveWarned) { saveWarned = true; toast('Could not save to this browser. Download a backup now and check your browser storage settings.'); } });
@@ -7317,7 +7322,7 @@ function syncDecide(r) {
 }
 function adoptRemote(remote) {
   const keep = S ? { ui: S.settings.ui, uiScale: S.settings.uiScale } : {};
-  S = upgrade(remote); Object.assign(S.settings, keep); reindex(); SYNC.base = dataSig(S); LASTSIG = SYNC.base; SYNC.last = new Date();
+  S = upgrade(remote); Object.assign(S.settings, keep); { const dl = devLock(); if (dl && dl.hash) S.settings.lock = dl; } reindex(); SYNC.base = dataSig(S); LASTSIG = SYNC.base; SYNC.last = new Date();
   clearTimeout(saveTimer); saveTimer = null; const txt = JSON.stringify(S); kvSet('state', txt).catch(() => { }); try { if (txt.length < 4e6) localStorage.setItem(KEY, txt); } catch (e) { }
   render(); toast('Updated with the latest changes from your other computer');
 }
