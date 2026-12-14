@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F90HGMou01LYyV5VSnJ/zl908/f8aMtTzaOsqpBk+zo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rynOeax6J7JvBNnSztXIMp7D5V8Jk+lq8RW7wbvgxBw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15177,7 +15177,7 @@ function freshReload() { try { const u = new URL(location.href); u.searchParams.
 if (WEB) { try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js'); } catch (e) { }
   /* a new version updates itself while Nimble is open, at a quiet moment: nothing open, nothing being typed, no click for a while */
   const quiet = () => !MODAL && !DRAWER && !VIEWAS && !JUMP && !teamBusy && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement && document.activeElement.isContentEditable) && (document.hidden || Date.now() - LAST_ACT > 20000);
-  const upd = () => { if (!WEBNEW) return; try { const pv = JSON.parse(sessionStorage.getItem('ptUpdFor') || 'null'); if (pv && pv.v === NEWV && Date.now() - pv.at < 120000) return; } catch (e) { } if (!S || LOCKED || (!lockOn() && quiet())) { try { if (S) persistNow(); } catch (e) { } try { sessionStorage.setItem('ptUpdDone', '1'); sessionStorage.setItem('ptUpdFor', JSON.stringify({ v: NEWV, at: Date.now() })); } catch (e) { } WEBNEW = false; setTimeout(freshReload, 300); } };
+  const upd = () => { if (!WEBNEW) return; try { const pv = JSON.parse(sessionStorage.getItem('ptUpdFor') || 'null'); if (pv && pv.v === NEWV && Date.now() - pv.at < 120000) return; } catch (e) { } if (!S || LOCKED || quiet()) { try { if (S) persistNow(); } catch (e) { } try { sessionStorage.setItem('ptUpdDone', '1'); sessionStorage.setItem('ptUpdFor', JSON.stringify({ v: NEWV, at: Date.now() })); } catch (e) { } WEBNEW = false; setTimeout(freshReload, 300); } };
   const chk = async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json(); if (j && j.v && j.v !== APP_V) { NEWV = j.v; if (!WEBNEW) { WEBNEW = true; render(); } upd(); } } catch (e) { } };
   setInterval(upd, 15000);
   try { if (sessionStorage.getItem('ptUpdDone')) { sessionStorage.removeItem('ptUpdDone'); setTimeout(() => toast('Nimble updated itself to the newest version', true), 1500); } } catch (e) { }
