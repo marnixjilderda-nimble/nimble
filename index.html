@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VnTKEgIXNOQNyi8N7V7WLGU/l7lExe+np216KHFFE3U=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2T27qvs4il3BgGNkhdLVJ/kmS79EmQQvyUYU+S43d5U=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3838,6 +3838,19 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .wt-bar{white-space:nowrap;flex-wrap:nowrap}.wt-bar span{white-space:nowrap}.wt-c2,.wt-c3{min-width:0}.wt-c3{white-space:nowrap}.wt-c1>div{min-width:0}.wt-c1 .wt-rt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wt-cn{font-family:var(--display);font-size:15px;font-weight:700;cursor:pointer}.wt-cn:hover{text-decoration:underline}
 .wt-cn{color:var(--ink)}.wt-hn{margin:8px 0 0}.wt-hn .wt-k{font-size:12.5px;margin-right:8px}
+
+/* Today in bands: Money, Team, Today, Follow up. One calm colour per band, the same grid and header height everywhere */
+.tdb{--bc:#7d8aa0;margin:0 0 18px}.tdb[data-band=money]{--bc:#B08A3E}.tdb[data-band=team]{--bc:#8170C4}.tdb[data-band=today],.tdb[data-band=follow]{--bc:#3D8AA6}
+.tdb-h{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--ink) 75%,transparent);margin:0 0 8px 4px;letter-spacing:.01em}.tdb:first-of-type .tdb-h,.head+* .tdb-h{margin-top:6px}.tdb[data-band=money]{margin-top:14px}.tdb-h i{width:8px;height:8px;border-radius:50%;background:var(--bc)}
+.tdb .stint{--sc:var(--bc)!important}.tdb .pf-l.stint,.tdb .pf-r.stint{background-image:none!important}
+:root main .tdb .tdcx.tdcx>.tbar{background:color-mix(in srgb,var(--bc) 6%,transparent)!important;height:54px;min-height:54px;flex-wrap:nowrap;overflow:hidden}
+.tdb .ln-chip{color:color-mix(in srgb,var(--lc,var(--bc)) 70%,var(--ink));background:color-mix(in srgb,var(--lc,var(--bc)) 10%,transparent)}
+.tdb .pf2,.tdb .tu2,.tdb .td-main{margin-bottom:0!important}
+@media (min-width:1101px){.tdb .tk-duo{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr)!important;gap:14px!important}}
+.tdb .tk-duo{margin-top:0!important;align-items:stretch}.tdb .tk-duo.tk-one{grid-template-columns:1fr!important}
+.tdb[data-band=money] .pf2-split>section{height:300px}.tdb[data-band=team] .tu-col.tdcx{height:300px;max-height:300px}
+.tdb[data-band=today] .td-main .tdc{height:460px;max-height:460px}:root main .tdb[data-band=follow] .tk-duo>.rjbox.tdcx{height:340px;max-height:340px}
+.tdb .mny-sort{margin-left:auto}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3860,7 +3873,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:cfd779cb64*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:e6e7cc9107*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5761,10 +5774,10 @@ function todayHTML(tm) {
   return `<div class="head"><div><h1>${longDate(TODAY)}</h1><div class="sub">${hello} ${summary.charAt(0).toUpperCase() + summary.slice(1)}.</div></div>
     <div class="acts"><button class="btn" data-act="addtask">Add task</button><button class="btn primary big" data-act="addcand">Add candidate</button></div></div>
     <div class="stats"><span><b class="num">${live.length}</b> live processes</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'interview').length}</b> in interviews</span><span><b class="num">${live.filter(a => stageOf(a).kind === 'offer').length}</b> at offer</span>${dueT ? `<button class="tlink" data-act="view" data-v="tasks"><b class="num">${dueT}</b> tasks due → Tasks</button>` : ''}${rem ? `<span><b class="num">${rem}</b> reconnects and check-ins</span>` : ''}</div>
-    ${perfCardHTML()}${teamUpdatesHTML()}<div class="td-main">${planHTML(tm)}<section class="glass plan tdc td-ag"><div class="cardh"><h2 title="Calls, phone screens and interviews">Agenda <span class="hcount">(${today.length + todayBd.length})</span></h2></div>
+    ${(p => p ? `<div class="tdb" data-band="money"><div class="tdb-h"><i></i>Money</div>${p}</div>` : '')(perfCardHTML())}<div class="tdb" data-band="team"><div class="tdb-h"><i></i>Team</div>${teamUpdatesHTML()}</div><div class="tdb" data-band="today"><div class="tdb-h"><i></i>Today</div><div class="td-main">${planHTML(tm)}<section class="glass plan tdc td-ag"><div class="cardh"><h2 title="Calls, phone screens and interviews">Agenda <span class="hcount">(${today.length + todayBd.length})</span></h2></div>
       <div class="ag-sec"><div class="ag-sh">Today</div>${(today.map(agendaRow).join('') + todayBd.map(bdRow).join('')) || '<div class="td-empty">Nothing planned today.</div>'}</div>
       <div class="ag-sec"><div class="ag-sh">Next 7 days <span class="muted">${later.length + bdMeet.filter(d => d.meetOn > TODAY).length}</span></div>${week || '<div class="td-empty">Nothing planned yet.</div>'}</div></section></div>
-    ${(() => { const k = kwBoxHTML(), r = rejBoxHTML(); return k && r ? `<div class="tk-duo">${r}${k}</div>` : (k || r) ? `<div class="tk-duo tk-one">${r}${k}</div>` : ''; })()}`;
+    </div>${(() => { const k = kwBoxHTML(), r = rejBoxHTML(); return (k || r) ? `<div class="tdb" data-band="follow"><div class="tdb-h"><i></i>Follow up</div><div class="tk-duo ${k && r ? '' : 'tk-one'}">${r}${k}</div></div>` : ''; })()}`;
 }
 
 /* ---------- Pipeline: tree, path, board ---------- */
@@ -8204,7 +8217,7 @@ function perfCardHTML() { const pf = myPerf(); if (!pf || !pf.target) return '';
   return `<div class="pf2 pf2-split"><section class="glass plan pf pf-l"><div class="td-h"><h2>Your target</h2><span class="small muted">${money(pf.ytd)} of ${money(pf.target)} this year${pf.start ? ` (from ${esc(fmtDate(pf.start))})` : ''} · ${money(x.left)} to go</span></div>${perfBar(pf)}
     <div class="pf-row"><div><b class="${x.gap > 0 ? 'pf-neg' : 'pf-pos'}">${x.gap > 0 ? money(x.gap) + ' behind' : money(Math.abs(x.gap) || 0) + ' ahead'}</b><span class="small muted">${x.gap > 0 ? `to be on track by the end of ${MONTHS_L[x.m - 1]}` : `of where you need to be by the end of ${MONTHS_L[x.m - 1]}`}</span></div><div><b>${money(x.month)}</b><span class="small muted">earned in ${MONTHS_L[x.m - 1]}</span></div><div><b>${money(pf.pot ?? 0)}</b><span class="small muted">potential in offers and finals</span></div><div><b>${money(need)}</b><span class="small muted">needed a month to hit the year${avg != null ? ` (so far ${money(avg)} a month)` : ''}</span></div></div>
     <details class="pf-deals" ${PFDEALS_SHUT ? '' : 'open'}><summary class="rv-k">Deals closed this quarter <span class="hcount">(${dq.length})</span></summary>${dq.length ? `<table class="rp-t pf-dt">${dq.map(d => `<tr><td class="small muted" style="white-space:nowrap">${esc(fmtDate(d.date))}</td><td><b>${esc(d.cand)}</b> <span class="small muted">${esc(d.client)} · ${esc(d.role)}</span></td><td class="num">${money(d.amt)}</td><td class="pf-da">${appById(d.appId) ? `<button class="ib" data-act="dealedit" data-a="${esc(d.appId)}" title="Edit the date, salary and fee">✎</button><button class="ib" data-act="dealout" data-a="${esc(d.appId)}" title="Not a placement: take it out">×</button>` : ''}</td></tr>`).join('')}</table>` : '<div class="small muted">No placements yet this quarter.</div>'}</details>
-    </section><section class="glass plan pf pf-r"><div class="td-h"><h2>Closest to money <span class="hcount">(${moneyGroups(pf.pipe).length})</span></h2><div class="mny-sort" title="Order the deals">${[['odds', 'Best odds'], ['soon', 'Soonest']].map(([v, l]) => `<button class="${(S.settings.moneySort || 'odds') === v ? 'on' : ''}" data-act="moneysort" data-v="${v}">${l}</button>`).join('')}</div><span class="small muted">${pf.pipe.length ? `${money(pf.pot || 0)} if all close: ${x.gap > 0 ? ((pf.pot || 0) >= x.gap ? 'enough to close the gap' : `${money(Math.max(0, x.gap - (pf.pot || 0)))} short of the gap`) : 'keeps you ahead'}` : ''}</span></div>${pf.pipe.length ? `<div class="pf-list">${moneyListHTML(pf.pipe)}</div>` : '<div class="small muted">No offers or final rounds yet.</div>'}</section></div>`; }
+    </section><section class="glass plan pf pf-r"><div class="td-h"><h2>Closest to money <span class="hcount">(${moneyGroups(pf.pipe).length})</span></h2><div class="mny-sort" title="Order the deals">${[['odds', 'Best odds'], ['soon', 'Soonest']].map(([v, l]) => `<button class="${(S.settings.moneySort || 'odds') === v ? 'on' : ''}" data-act="moneysort" data-v="${v}">${l}</button>`).join('')}</div></div>${pf.pipe.length ? `<div class="pf-list">${moneyListHTML(pf.pipe)}</div>` : '<div class="small muted">No offers or final rounds yet.</div>'}</section></div>`; }
 const MONTHS_L = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /* updates in two boxes: on the left what is for you (asks, tasks, edits on your work), on the right what happened on the team's roles, day by day.
    Team news clears itself after 3 days; you tick a day off as seen. Your own updates stay until you tick them off. */
