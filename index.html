@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vj29XGZ71c6zc28kfquJVIMyintZKyw4hSq318E0Lr4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w6m4d8Y5cAJ2dm0Se3vVfPbqv3Y9EgfJMkNKvrG76Nw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1956,7 +1956,7 @@ body.treers-drag{cursor:col-resize;user-select:none}}
 .tsw{display:flex;align-items:center;gap:6px;margin-bottom:8px}.tsw-seg{flex:1;display:flex;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent)}.tsw-seg button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;font-weight:650;padding:6px 6px;border-radius:8px;color:var(--muted);cursor:pointer;white-space:nowrap}.tsw-seg button.on{background:var(--card,#fff);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}.tsw-seg span{opacity:.65;margin-left:2px}
 .tsw-l{flex:1;font-size:12.5px;font-weight:650;color:var(--muted);padding-left:4px}.tsw-m{border:1px solid var(--line);background:none;border-radius:8px;width:28px;height:28px;display:grid;place-items:center;color:var(--muted);cursor:pointer}.tsw-m:hover{color:var(--ink)}
 .tn .bul.xb{background:#2FB7A0!important}.xcountry .tn.region{color:var(--ink)}
-.board.srcall{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:10px}.srcall .col{min-height:300px}.srcall .colh{display:flex;justify-content:space-between;padding:8px 10px;font-weight:650;font-size:13px}.srcall .cards{display:grid;gap:6px;padding:0 6px 8px}.xcard{cursor:pointer;padding:8px 10px;display:grid;gap:3px}.xcard .xtask{color:var(--cl)}
+.board.xcard .xtask{color:var(--cl)}
 .tn-who{display:inline-grid;place-items:center;min-width:18px;height:16px;padding:0 4px;border-radius:8px;font-size:9.5px;font-weight:800;background:color-mix(in srgb,var(--ink) 12%,transparent);vertical-align:1px}.tn-who.h{background:color-mix(in srgb,#2FB7A0 26%,transparent)}
 .xbox .tsec{margin-bottom:2px}.tn.xrole .lab{opacity:.92}
 .c-own{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:9.5px;font-weight:800;background:color-mix(in srgb,#E8A33D 30%,transparent);margin-right:4px}
@@ -3725,6 +3725,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .u3-foot{flex-wrap:wrap!important;row-gap:8px;min-width:0}.u3-foot .ux-move{flex-wrap:wrap;justify-content:flex-end}
 .msbar{margin-right:auto;align-self:center;font:500 12px var(--body);color:var(--muted);background:none;border:1px dashed var(--cardline);border-radius:999px;padding:5px 12px;cursor:pointer}.msbar:hover{color:var(--cl);border-color:var(--cl)}.msbar.on{border-style:solid;cursor:default;color:var(--win)}.msbar.on::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--win);margin-right:7px;vertical-align:1px}
 .srcall .col.drop{outline:2px dashed var(--cl);outline-offset:-4px}.srcall .xcard{cursor:grab}.srcall .xcard.dragging{opacity:.45}
+.srcall .xcard .xrl{font-size:11.5px;color:var(--muted);line-height:1.3;margin-top:1px}.srcall .xcard .xrl .tn-who{transform:scale(.85)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3747,7 +3748,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:5d4b1b2332*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:5e818a7ef4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5542,9 +5543,13 @@ function srcAllHTML() { const me = myUid(), xr = (teamShared().roles || []).filt
   for (const c of xr) { const cc = xCard(c.owner + '|' + c.roleId) || c, pend = xPending(cc); for (const a0 of cc.apps || []) if (a0.o === 'active' && (a0.ownerId === me || a0.byId === me)) { const ps = (pend.filter(it => (it.appId === a0.id || (!!a0.sid && it.appId === a0.sid)) && it.op === 'stage').pop() || {}).stage, st = ps && (cc.stages || []).find(z => z.id === ps), a = st ? { ...a0, stId: st.id, k: st.kind, st: st.label } : a0; mine.push({ c: cc, a }); } }
   const cols = [['source', 'Sourced'], ['planning', 'Planning call'], ['screen', 'Phone screen'], ['cvwait', 'Waiting for CV'], ['cv', 'CV received'], ['client', 'With the client']];
   const colOf = x => { const k = x.a.k, st = (x.c.stages || []).find(z => z.id === x.a.stId) || {}; if (k === 'source') return /plan|call/i.test(st.label || x.a.st || '') ? 'planning' : 'source'; if (['screen', 'cvwait', 'cv'].includes(k)) return k; return 'client'; };
-  const card = x => { const t = (x.a.tasks || [])[0]; return `<div class="card xcard" draggable="true" data-sadrag="${esc(x.a.id)}" data-sak="${esc(x.c.owner + '|' + x.c.roleId)}" data-act="xopenapp" data-k="${esc(x.c.owner + '|' + x.c.roleId)}" data-a="${esc(x.a.id)}"><div class="cn"><b>${esc(x.a.n)}</b></div><div class="small muted">${esc(x.c.client)} ${esc(x.c.title)} <span class="tn-who x">${esc(initials(x.c.ownerName))}</span></div>${x.a.k === 'client' || colOf(x) === 'client' ? `<div class="small">${esc(x.a.st)}</div>` : ''}${t ? `<div class="small xtask">${esc(t.text)}${t.due ? ' · ' + esc(dueLabel(t.due)) : ''}</div>` : ''}</div>`; };
+  const card = x => { const t = (x.a.tasks || [])[0], late = t && t.due && t.due < TODAY, k = x.c.owner + '|' + x.c.roleId, mg = x.c.mgrId || x.c.owner;
+    return `<div class="card s-me xcard" draggable="true" data-sadrag="${esc(x.a.id)}" data-sak="${esc(k)}" data-act="xopenapp" data-k="${esc(k)}" data-a="${esc(x.a.id)}" title="${esc(x.a.n)}${t ? ' · ' + esc(t.text) : ''}"><div class="r1"><span class="nm">${esc(x.a.n)}</span>${t && t.due ? `<span class="q ${late ? 'late' : ''}">${t.due === TODAY ? 'today' : late ? 'late' : esc(fmtDate(t.due))}</span>` : ''}</div><div class="xrl">${esc(x.c.client)} · ${esc(x.c.title)}${mg !== me ? ` <span class="tn-who x" title="Role manager: ${esc(x.c.mgrId && x.c.mgrId !== x.c.owner ? nameOf(x.c.mgrId) : x.c.ownerName)}">${esc(initials(x.c.mgrId && x.c.mgrId !== x.c.owner ? nameOf(x.c.mgrId) : x.c.ownerName))}</span>` : ''}</div>${colOf(x) === 'client' ? `<div class="xrl">${esc(x.a.st)}</div>` : ''}</div>`; };
+  const col = ([k, l]) => { const L = mine.filter(x => colOf(x) === k); return L.length ? `<div class="col s-me" data-sabucket="${k}"><div class="ch"><span class="ch-l"><span class="dot"></span><span class="t">${l}</span></span><span class="num muted">${L.length}</span></div>${L.map(card).join('')}</div>` : `<div class="col slim s-me" data-sabucket="${k}" title="${l}: drop a candidate here"><span class="vl">${l}</span></div>`; };
+  const pre = cols.slice(0, 5), post = cols.slice(5);
   return `<div class="head"><div><h1>Sourcing for</h1><div class="sub">Your candidates on ${xr.length} colleague role${xr.length === 1 ? '' : 's'}: ${mine.length} in play. Drag a candidate to move them, click to open.</div></div></div>
-    <div class="board srcall">${cols.map(([k, l]) => { const L = mine.filter(x => colOf(x) === k); return `<div class="col" data-sabucket="${k}"><div class="colh"><span>${l}</span><span class="cnt">${L.length}</span></div><div class="cards">${L.map(card).join('') || '<div class="small muted" style="padding:6px 8px">·</div>'}</div></div>`; }).join('')}</div>`; }
+    <div class="board srcall"><div class="phg" style="flex:${Math.max(1, pre.filter(([k]) => mine.some(x => colOf(x) === k)).length)} 1 0"><div class="phg-h"><span class="phn">Sourcing</span></div><div class="phg-c">${pre.map(col).join('')}</div></div>
+      <div class="phg" style="flex:${mine.some(x => colOf(x) === 'client') ? '1 1 0' : '0 1 auto'}"><div class="phg-h"><span class="phn">With the client</span></div><div class="phg-c">${post.map(col).join('')}</div></div></div>`; }
 const whoChip = (id, what, cls) => !id || id === myUid() ? '' : ` <span class="tn-who ${cls || ''}" title="${esc(what)}: ${esc(nameOf(id))}">${esc(initials(nameOf(id)))}</span>`;
 const treeLegend = () => rosterAll().length > 1 ? `<div class="tleg" title="Initials show who runs it, only when it isn't you"><span><span class="tn-who cl">AB</span>client</span><span><span class="tn-who">AB</span>role manager</span></div>` : '';
 function treeHTML() {
