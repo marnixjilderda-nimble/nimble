@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hIoMwBUsbQtlhNJFc28BXpArbKi3vAdc77EmxJLnErA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rX50kkqt30uEdfw8mynyQpxyAOrvm5AwbQZRVNQ7O/s=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3913,6 +3913,9 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .bp-w{font-size:12.5px;font-weight:600;white-space:nowrap}.bp-w.on{color:color-mix(in srgb,#3D8AA6 80%,var(--ink))}.bp-w.q{font-weight:400;color:var(--muted)}
 .bp-a{display:flex;gap:6px;justify-content:flex-end}
 .bt-d{display:flex!important;gap:6px;align-items:baseline}.bt-dt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bt-more{flex:none}
+
+.bp-sh{font-size:12px;font-weight:700;color:var(--muted);padding:12px 4px 4px;border-bottom:1px solid var(--line)}.bp-sh span{margin-left:4px;opacity:.7}.bp-e{padding:8px 4px}
+.bp-av.late{background:color-mix(in srgb,#c0392b 18%,transparent);color:#c0392b}.bp-w.late{color:#c0392b;font-weight:600}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3935,7 +3938,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:dc65940cce*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:3dd4d56f19*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5846,11 +5849,12 @@ function todayHTML(tm) {
     const of0 = B.offer[0], iv0 = B.iv.find(a => isISO(a.nextInterview)), ps0 = B.ps.find(a => isISO(a.nextInterview)), cv0 = B.cv[0], sr0 = B.src[0];
     const ivT2 = B.iv.filter(a => a.nextInterview === TODAY).length, psT2 = B.ps.filter(a => a.nextInterview === TODAY).length;
     out.push(t2('m', I.off, 'offer', B.offer.length, pl(B.offer.length, 'offer pending', 'offers pending'), of0 ? `<span class="bt-dt">${nm(of0)} <span class="muted">(${esc((clientOf(of0) || {}).name || '')})</span></span>${more('offer', B.offer.length - 1)}` : 'Nothing at offer stage'));
-    out.push(t2('t', I.cal, 'iv', ivT2, pl(ivT2, 'interview today', 'interviews today'), iv0 ? `<span class="bt-dt">${iv0.nextInterview === TODAY ? 'First' : 'Next'} ${nm(iv0)} ${when(iv0)}</span>${more('iv', B.iv.length - 1)}` : B.iv.length ? `<span class="bt-dt">None planned yet</span><button class="br-l bt-more" data-act="brief" data-k="iv">See all ${B.iv.length}</button>` : 'Nobody in interviews'));
-    out.push(t2('t', I.ph, 'ps', psT2, pl(psT2, 'phone screen today', 'phone screens today'), ps0 ? `<span class="bt-dt">${ps0.nextInterview === TODAY ? 'First' : 'Next'} ${nm(ps0)} ${when(ps0)}</span>${more('ps', B.ps.length - 1)}` : B.ps.length ? `<span class="bt-dt">None planned yet</span><button class="br-l bt-more" data-act="brief" data-k="ps">See all ${B.ps.length}</button>` : 'None planned'));
+    out.push(t2('t', I.cal, 'iv', ivT2, pl(ivT2, 'interview today', 'interviews today'), iv0 ? `<span class="bt-dt">${iv0.nextInterview === TODAY ? 'First' : 'Next'} ${nm(iv0)} ${when(iv0)}</span>${more('iv', B.iv.length - 1)}`  : 'None planned this week'));
+    out.push(t2('t', I.ph, 'ps', psT2, pl(psT2, 'phone screen today', 'phone screens today'), ps0 ? `<span class="bt-dt">${ps0.nextInterview === TODAY ? 'First' : 'Next'} ${nm(ps0)} ${when(ps0)}</span>${more('ps', B.ps.length - 1)}`  : 'None planned this week'));
     out.push(t2('t', I.intro, 'cv', B.cv.length, pl(B.cv.length, 'CV to review', 'CVs to review'), cv0 ? `<span class="bt-dt">${nm(cv0)} <span class="muted">(${esc(roleOf(cv0).title)})</span></span>${more('cv', B.cv.length - 1)}` : 'No new CVs to look at'));
     out.push(t2('t', I.src, 'src', B.src.length, pl(B.src.length, 'role needs sourcing', 'roles need sourcing'), sr0 ? `<span class="bt-dt">${esc(MC.get(sr0.r.clientId).name)} ${esc(sr0.r.title)}</span>${more('src', B.src.length - 1)}` : 'Every pipeline is healthy'));
-    out.push(tile('t', I.todo, dueT, pl(dueT, 'task today', 'tasks today'), dueT ? `<button class="br-l" data-act="view" data-v="tasks">Open Tasks</button>` : 'All clear', ''));
+    const tk0 = B.tasks[0];
+    out.push(t2('t', I.todo, 'tasks', dueT, pl(dueT, 'task today', 'tasks today'), tk0 ? `<span class="bt-dt">${esc(tk0.title || tk0.text || 'Task')}</span>${more('tasks', B.tasks.length - 1)}` : 'All clear'));
     return `<div class="bt-g">${out.join('')}</div>`; })();
   return `<div class="head"><div><h1>${longDate(TODAY)}</h1><div class="sub td-hl"><b>${hello}</b> <span class="muted">${live.length} live processes · ${live.filter(a => stageOf(a).kind === 'interview').length} in interviews${rem ? ` · ${rem} reconnects and check-ins` : ''}</span></div></div>
     <div class="acts"><button class="btn" data-act="addtask">Add task</button><button class="btn primary big" data-act="addcand">Add candidate</button></div></div>
@@ -8759,24 +8763,30 @@ function wtTeamHTML(m) { const me = myUid(), c = togetherCards().find(x => x.own
 
 /* the lists behind the Today tiles */
 function briefLists(tm) { const live = (tm || todayModel()).live, k = a => stageOf(a).kind, t = a => (a.nextInterview || '9999') + (a.nextTime || '99'), sd = a => (a.dates || {})[a.stage] || a.created || '';
+  const we = addDays(weekStart(TODAY), 6), inWk = a => isISO(a.nextInterview) && a.nextInterview >= TODAY && a.nextInterview <= we;
   const offK = a => (a.offer && (a.offer.by || a.offer.on)) || (isISO(a.nextInterview) ? a.nextInterview : '') || sd(a);
   return { offer: live.filter(a => k(a) === 'offer').sort((x, y) => offK(x).localeCompare(offK(y))),
-    iv: live.filter(a => k(a) === 'interview').sort((x, y) => t(x).localeCompare(t(y))),
-    ps: live.filter(a => k(a) === 'screen' || (isISO(a.nextInterview) && a.nextInterview >= TODAY && !['interview', 'offer', 'placed'].includes(k(a)))).sort((x, y) => t(x).localeCompare(t(y))),
+    iv: live.filter(a => k(a) === 'interview' && inWk(a)).sort((x, y) => t(x).localeCompare(t(y))),
+    ps: live.filter(a => !['interview', 'offer', 'placed'].includes(k(a)) && inWk(a)).sort((x, y) => t(x).localeCompare(t(y))),
+    tasks: ((tm || todayModel()).tasks || []).slice(),
     cv: live.filter(a => k(a) === 'cv').sort((x, y) => sd(x).localeCompare(sd(y))),
     src: S.roles.filter(r => rOn(r)).map(r => ({ r, h: roleHealth(r) })).filter(x => !x.h.healthy).sort((x, y) => (PRI[MC.get(x.r.clientId).priority] ?? 1) - (PRI[MC.get(y.r.clientId).priority] ?? 1) || y.h.gap - x.h.gap) }; }
 function briefHTML(m) { const B = briefLists(), k = m.k, ini = n => esc((n || '?').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase());
-  const T = { offer: ['Offers pending', 'm', 'Candidates at offer stage, the closest decision first'], iv: ['Interviews', 't', 'Everyone in an interview stage, planned ones first'], ps: ['Phone screens', 't', 'Phone screens and calls coming up, and who still needs one'], cv: ['CVs to review', 't', 'CVs received that you still need to look at: introduce or reject'], src: ['Roles that need sourcing', 't', 'Roles where the pipeline is below its sourcing level'] }[k] || ['', 't', ''];
+  const T = { offer: ['Offers pending', 'm', 'Candidates at offer stage right now'], iv: ['Interviews this week', 't', 'Today and the rest of the week'], ps: ['Phone screens this week', 't', 'Today and the rest of the week'], tasks: ['Tasks today', 't', 'Due today, and anything overdue'], cv: ['CVs to review', 't', 'CVs received that you still need to look at: introduce or reject'], src: ['Roles that need sourcing', 't', 'Roles where the pipeline is below its sourcing level'] }[k] || ['', 't', ''];
   const when = a => isISO(a.nextInterview) ? `<span class="bp-w ${a.nextInterview === TODAY ? 'on' : ''}">${a.nextInterview === TODAY ? 'Today' : esc(DOW[new Date(a.nextInterview + 'T12:00:00').getDay()] + ' ' + fmtDate(a.nextInterview))}${a.nextTime ? ' · ' + esc(a.nextTime) : ''}</span>` : '<span class="bp-w q">Not planned</span>';
   const since = a => { const d = (a.dates || {})[a.stage]; return d ? `<span class="bp-w q">${d === TODAY ? 'Today' : 'since ' + esc(fmtDate(d))}</span>` : ''; };
   const row = a => { const p = personOf(a), r = roleOf(a), c = clientOf(a) || {};
     return `<div class="bp-r"><span class="bp-av">${ini(p.name)}</span><div class="bp-m"><button class="bp-n" data-act="bopen" data-p="${a.personId}" data-a="${a.id}">${esc(p.name)}</button><div class="bp-s">${esc(r.title)} · ${esc(c.name || '')}</div></div><span class="bp-st">${esc(a.nextLabel || stageOf(a).label)}</span>${k === 'cv' || k === 'offer' ? since(a) : when(a)}<span class="bp-a"><button class="btn sm" data-act="bopen" data-p="${a.personId}" data-a="${a.id}">Open</button><button class="btn sm quiet" data-act="bgo" data-r="${a.roleId}">Pipeline</button></span></div>`; };
   const srow = x => { const r = x.r, c = MC.get(r.clientId) || {}, live = S.apps.filter(a => a.roleId === r.id && a.outcome === 'active').length;
     return `<div class="bp-r"><span class="bp-av sq">${ini(c.name)}</span><div class="bp-m"><button class="bp-n" data-act="bgo" data-r="${r.id}">${esc(r.title)}</button><div class="bp-s">${esc(c.name || '')}${r.region ? ' · ' + esc(r.region) : ''}</div></div><span class="bp-st">${live} live</span><span class="bp-w q">${x.h.gap > 0 ? x.h.gap + ' more needed' : 'below level'}</span><span class="bp-a"><button class="btn sm" data-act="bgo" data-r="${r.id}">Pipeline</button><button class="btn sm quiet" data-act="bmatch" data-r="${r.id}">Find matches</button></span></div>`; };
-  const L = k === 'src' ? B.src.map(srow) : (B[k] || []).map(row);
-  return `<div class="mh bp-h"><span class="bp-hi ${T[1]}">${{ offer: '✓', iv: '◷', ps: '☏', cv: '→', src: '⌕' }[k] || ''}</span><div><h2 style="margin:0">${T[0]} <span class="hcount">(${L.length})</span></h2><div class="small muted">${T[2]}</div></div></div>
-    <div class="bp-l">${L.length ? L.join('') : '<div class="muted small" style="padding:14px 4px">Nothing here right now.</div>'}</div>
-    <div class="acts">${k === 'src' ? '<button class="btn" data-act="bview" data-v="sourcing">Open Sourcing</button>' : ''}<button class="btn primary" data-act="close">Close</button></div>`; }
+  const trow = t => { const a = t.appId && appById(t.appId), late = t.due < TODAY;
+    return `<div class="bp-r"><span class="bp-av ${late ? 'late' : ''}">${late ? '!' : '✓'}</span><div class="bp-m"><div class="bp-n" style="cursor:default">${esc(t.title || t.text || 'Task')}</div><div class="bp-s">${a ? esc(personOf(a).name) + ' · ' + esc(roleOf(a).title) + ' · ' + esc((clientOf(a) || {}).name || '') : t.clientId && MC.get(t.clientId) ? esc(MC.get(t.clientId).name) : 'General'}</div></div><span class="bp-st">${late ? 'Overdue' : 'Today'}</span><span class="bp-w ${late ? 'late' : 'q'}">${late ? 'since ' + esc(fmtDate(t.due)) : esc(fmtDate(t.due))}</span><span class="bp-a">${a ? `<button class="btn sm" data-act="bopen" data-p="${a.personId}" data-a="${a.id}">Open</button>` : ''}<button class="btn sm quiet" data-act="taskdone" data-t="${esc(t.id)}">Done</button></span></div>`; };
+  const sect = (xs, f) => { const td = xs.filter(a => a.nextInterview === TODAY), rest = xs.filter(a => a.nextInterview !== TODAY); return (td.length ? `<div class="bp-sh">Today <span>${td.length}</span></div>${td.map(f).join('')}` : '<div class="bp-sh">Today <span>0</span></div><div class="muted small bp-e">Nothing today.</div>') + (rest.length ? `<div class="bp-sh">Rest of the week <span>${rest.length}</span></div>${rest.map(f).join('')}` : ''); };
+  const L = k === 'src' ? B.src.map(srow) : k === 'tasks' ? B.tasks.map(trow) : (B[k] || []).map(row);
+  const body = (k === 'iv' || k === 'ps') && L.length ? sect(B[k], row) : L.join('');
+  return `<div class="mh bp-h"><span class="bp-hi ${T[1]}">${{ offer: '✓', iv: '◷', ps: '☏', cv: '→', src: '⌕', tasks: '☑' }[k] || ''}</span><div><h2 style="margin:0">${T[0]} <span class="hcount">(${L.length})</span></h2><div class="small muted">${T[2]}</div></div></div>
+    <div class="bp-l">${L.length ? body : '<div class="muted small" style="padding:14px 4px">Nothing here right now.</div>'}</div>
+    <div class="acts">${k === 'src' ? '<button class="btn" data-act="bview" data-v="sourcing">Open Sourcing</button>' : k === 'tasks' ? '<button class="btn" data-act="bview" data-v="tasks">Open Tasks</button>' : ''}<button class="btn primary" data-act="close">Close</button></div>`; }
 const TOGETHER_OPEN = new Set(), TOGETHER_INFO = new Set(); const WTF = { q: '', ct: '', cl: '' };
 let XDRAG = null;
 document.addEventListener('dragstart', e => { const el = e.target.closest && e.target.closest('[data-xdrag]'); if (!el) return; XDRAG = { a: el.dataset.xdrag, k: el.dataset.xk }; e.dataTransfer.setData('application/x-pt-x', XDRAG.a); e.stopImmediatePropagation(); }, true);
