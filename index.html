@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j4kHqDL5BiVYot5reINXjCu3CaPmOfVWo+Y3iNurr80=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pSK0Unej0H4aDDixMdL7GCnmPwZa7h3WO+H5HmK2zGE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4028,6 +4028,15 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .dl-p{font-size:12px;font-weight:700;text-align:center;padding:3px 0;border-radius:7px}.dl-p.h{background:color-mix(in srgb,#3F8F5E 20%,transparent)}.dl-p.m{background:color-mix(in srgb,#C9A227 22%,transparent)}.dl-p.l{background:color-mix(in srgb,#C0533D 18%,transparent)}
 .dl-m{display:flex;flex-direction:column;min-width:0}.dl-n{all:unset;font-weight:650;font-size:13px}button.dl-n{cursor:pointer}button.dl-n:hover{text-decoration:underline}.dl-m span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl-m span b{color:var(--ink);font-weight:600}
 .dl-x{min-width:0;font-size:12px}.dl-x span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dl-x .late{color:#C0533D;font-weight:600}.dl-f{font-size:13px}
+
+.nclick{cursor:pointer;transition:transform .12s}.nclick:hover{transform:translateY(-1px)}.nclick .nl2{display:flex;justify-content:space-between}.n2-go{font-size:11px;font-weight:600;opacity:0;color:var(--muted)}.nclick:hover .n2-go{opacity:1}
+.ns-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}.ns-h .n-ic{width:38px;height:38px;font-size:16px;border-radius:10px}
+.ns-warn{font-size:13px;font-weight:600;padding:8px 12px;border-radius:9px;margin-bottom:10px;background:color-mix(in srgb,#C0533D 12%,transparent);color:color-mix(in srgb,#C0533D 85%,var(--ink))}
+.ns-l{display:flex;flex-direction:column;max-height:60vh;overflow:auto;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.ns-r{display:grid;grid-template-columns:minmax(0,1.6fr) 56px 70px 70px 70px minmax(0,1.6fr);gap:10px;align-items:center;padding:8px 12px;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px}.ns-r:first-child{border-top:0}
+.ns-hd{font-size:11px;font-weight:700;color:var(--muted);background:color-mix(in srgb,var(--ink) 3%,transparent);position:sticky;top:0}.ns-r.fl{background:color-mix(in srgb,#C0533D 7%,transparent)}.ns-r.z .num{color:var(--muted)}
+.ns-t{display:flex;flex-direction:column;min-width:0}.ns-t button,.ns-c button{all:unset;cursor:pointer;font-weight:600}.ns-t button:hover,.ns-c button:hover{text-decoration:underline}.ns-t small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ns-t small b{color:var(--ink);font-weight:600}
+.ns-hot{font-style:normal;color:#C0533D;font-weight:650}.ns-c{font-size:12.5px;min-width:0}.ns-c .late{color:#C0533D;font-style:normal;font-weight:600}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4050,7 +4059,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:2199b7cec4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:59ed9322e5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -7867,7 +7876,7 @@ function barsSVG(vals, weeks, sel, color, label) {
       return `<g data-tip="<b>${v}</b> ${esc(label.toLowerCase())}<br>week of ${fmtDate(weeks[i])}"><rect x="${x}" y="0" width="${bw}" height="${H}" fill="transparent"/>${path ? `<path d="${path}" fill="${color}" opacity="${i === sel ? 1 : .38}"/>` : ''}${i === sel ? `<text x="${x + bw / 2}" y="${Math.max(10, y - 4)}" text-anchor="middle" class="bl">${v}</text>` : ''}</g>`; }).join('')}
     <text x="0" y="${H + 13}" class="ax">${fmtDate(weeks[0])}</text><text x="${W}" y="${H + 13}" text-anchor="end" class="ax">${fmtDate(weeks[n - 1])}</text></svg>`;
 }
-let NUMSC = 'me', NUMOPEN = new Set(), NUMRS = 'on', NUMQ = '';
+let NUMSC = 'me', NUMOPEN = new Set(), NUMRS = 'on', NUMQ = '', NUMFP = 'w';
 /* events for me, or for the whole team (leads), each with who and a plain person name */
 function numSets(sc) { const all = teamDataSets().filter(m => m.ds); return sc === 'team' ? all : sc && sc !== 'me' ? all.filter(m => m.userId === sc) : [all[0]]; }
 function numEvents(sc) { const out = [];
@@ -7881,7 +7890,7 @@ function numbersHTML() {
   for (const e of ev) { const i = weeks.indexOf(weekStart(e.d)); if (i >= 0) by[e.m][i]++; }
   const end = addDays(cur, 6), col = k => `var(--${{ me: 'me', client: 'cl', candidate: 'ca', win: 'win' }[k]})`;
   const tiles = METRICS.map(([m, l, k]) => { const v = by[m][12], prev = by[m][11], avg = by[m].slice(0, 12).reduce((s0, x) => s0 + x, 0) / 12, d = v - prev, da = v - avg;
-    return `<div class="ntile n2 glass" style="--c:${col(k)}"><div class="nl2">${l}</div><div class="n2-v"><b class="num">${v}</b><span class="n2-d ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + -d : '='}</span></div>
+    return `<div class="ntile n2 glass nclick" style="--c:${col(k)}" data-act="numstep" data-m="${m}" title="See across which roles"><div class="nl2">${l}<span class="n2-go">Roles ›</span></div><div class="n2-v"><b class="num">${v}</b><span class="n2-d ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + -d : '='}</span></div>
       <div class="n2-c"><span>Last week <b>${prev}</b></span><span>12-wk avg <b>${avg.toFixed(1)}</b>${Math.abs(da) >= 0.5 ? ` <i class="${da > 0 ? 'up' : 'down'}">${da > 0 ? 'above' : 'below'}</i>` : ''}</span></div>
       ${barsSVG2(by[m].slice(1), weeks.slice(1), col(k), l)}</div>`; }).join('');
   const wev = ev.filter(e => weekStart(e.d) === cur);
@@ -7890,8 +7899,8 @@ function numbersHTML() {
   const table = clients.length ? `<table class="tbl nwk"><thead><tr><th>Client</th>${cm.map(([, l]) => `<th class="num">${l.replace('Candidates added', 'Added').replace('Sent to client', 'Sent').replace('Placements', 'Placed')}</th>`).join('')}</tr></thead><tbody>${clients.map(c => `<tr><td><b>${esc(c)}</b></td>${cm.map(([m]) => { const n = wev.filter(e => e.client === c && e.m === m).length; return `<td class="num ${n ? '' : 'muted'}">${n || '·'}</td>`; }).join('')}</tr>`).join('')}</tbody></table>` : '<div class="n-empty">Nothing logged this week yet.</div>';
   const who = METRICS.filter(([m]) => m !== 'added').map(([m, l, k]) => { const list = wev.filter(e => e.m === m); return list.length ? `<div class="whoblk"><div class="wb-h" style="--c:${col(k)}"><i></i>${l} <span class="muted">${list.length}</span></div><div class="wm-l">${list.map(e => `<div class="wm-r">${e.me ? `<button class="wm-n" data-act="open" data-p="${e.pid}" data-a="${e.aid}">${esc(e.pn)}</button>` : `<span class="wm-n">${esc(e.pn)}</span>`}<span class="wm-c"><b>${esc(e.client)}</b>${e.rt ? ` · ${esc(e.rt)}` : ''}</span>${team ? `<span class="wm-w">${esc(firstName(e.who))}</span>` : ''}</div>`).join('')}</div></div>` : ''; }).join('');
   const people = team ? (() => { const P = [...new Map(teamDataSets().map(m => [m.userId, m.member])).entries()]; return `<section class="glass n-card"><div class="n-ch"><b>Per person this week</b><span class="muted small">vs last week</span></div><table class="tbl nwk"><thead><tr><th>Who</th>${cm.map(([, l]) => `<th class="num">${l.replace('Candidates added', 'Added').replace('Sent to client', 'Sent').replace('Placements', 'Placed')}</th>`).join('')}</tr></thead><tbody>${P.map(([id, n]) => `<tr><td><b>${esc(n)}</b></td>${cm.map(([m]) => { const t = wev.filter(e => e.uid === id && e.m === m).length, l2 = ev.filter(e => e.uid === id && e.m === m && weekStart(e.d) === lw).length; return `<td class="num ${t ? '' : 'muted'}">${t || '·'}<small class="n-lw">${l2 !== t ? (t > l2 ? '▲' : '▼') : ''}</small></td>`; }).join('')}</tr>`).join('')}</tbody></table></section>`; })() : '';
-  const since = weeks[1], fun = ['added', 'screened', 'sent', 'interviews', 'offers', 'placed'];
-  const fv = fun.map(m => m === 'interviews' ? new Set(ev.filter(e => e.m === m && e.d >= since).map(e => e.aid + e.uid)).size : ev.filter(e => e.m === m && e.d >= since).length), fmax = Math.max(1, fv[0]);
+  const since = weeks[1], fun = ['added', 'screened', 'sent', 'interviews', 'offers', 'placed'], inF = e => NUMFP === 'w' ? weekStart(e.d) === cur : NUMFP === 'lw' ? weekStart(e.d) === lw : e.d >= since && e.d <= end;
+  const fv = fun.map(m => m === 'interviews' ? new Set(ev.filter(e => e.m === m && inF(e)).map(e => e.aid + e.uid)).size : ev.filter(e => e.m === m && inF(e)).length), fmax = Math.max(1, ...fv);
   const funnel = fun.map((m, i) => { const [, l, k] = METRICS.find(x => x[0] === m); return `<div class="frow"><span class="fl">${l}</span><span class="fb"><i style="width:${fv[i] / fmax * 100}%;background:${col(k)}"></i></span><span class="num fv">${fv[i]}</span><span class="small muted fp">${i ? (fv[i - 1] ? Math.round(fv[i] / fv[i - 1] * 100) + '%' : '') : ''}</span></div>`; }).join('');
   const DL = []; const pv = (() => { let pot = 0, wtd = 0, off = 0, fin = 0, any = false; for (const m of numSets(NUMSC)) withData(m.ds, () => { const L = S.apps.filter(a => isLive(a) && roleOf(a) && moneyStage(a)); if (!L.length) return; any = true; for (const a of L) { const t = S.tasks.filter(x => !x.done && x.appId === a.id).sort((x, y) => (x.due || '9').localeCompare(y.due || '9'))[0]; DL.push({ me: !!m.me, who: m.member, pid: a.personId, aid: a.id, n: (personOf(a) || {}).name || '?', role: roleOf(a).title, cl: (clientOf(a) || {}).name || '', st: stageOf(a).label, ms: moneyStage(a), fee: feeOf(a), p: Math.round(appProb(a) * 100), t: t ? t.text : '', due: t ? t.due : '', plan: isISO(a.nextInterview) && a.nextInterview >= TODAY ? `${a.nextLabel || 'Next step'} ${fmtDate(a.nextInterview)}` : '' }); } const G = moneyGroups(L.map(a => ({ roleKey: a.roleId, appId: a.id, ms: moneyStage(a), openings: +(roleOf(a).openings) || 1, amt: feeOf(a), prob: appProb(a) }))); pot += G.reduce((x, g) => x + g.amt, 0); wtd += G.reduce((x, g) => x + g.amt * g.p, 0); off += L.filter(a => moneyStage(a) === 'offer').length; fin += L.filter(a => moneyStage(a) === 'final').length; }); return any ? { pot, wtd, off, fin } : null; })();
   if (pv && NUMWEEK === 0 && NUMSC === 'me') { const h = S.settings.pvHist = S.settings.pvHist || {}; const k = weekStart(TODAY); if (!h[k] || h[k].pot !== pv.pot || h[k].wtd !== pv.wtd) { h[k] = { pot: pv.pot, wtd: pv.wtd }; Object.keys(h).sort().slice(0, -26).forEach(x => delete h[x]); } }
@@ -7905,9 +7914,21 @@ function numbersHTML() {
       <div class="ntiles n2g">${tiles}</div>
       <div class="n-two"><section class="glass n-card"><div class="n-ch"><b>Who moved ${NUMWEEK ? 'that' : 'this'} week</b></div>${who || '<div class="n-empty">No moves yet.</div>'}</section><section class="glass n-card"><div class="n-ch"><b>${NUMWEEK ? 'That' : 'This'} week by client</b><span class="muted small">only clients with movement</span></div>${table}</section></div>
       ${people}</section>
-    <div class="n-two">${pvBox}<section class="glass n-card"><div class="n-ch"><span class="n-ic" style="--c:#4F7FC2"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 4h12M4 8h8M6 12h4"/></svg></span><b>Last 12 weeks, step by step</b><span class="muted small">% of the step before</span></div><div class="funnel">${funnel}</div></section></div>
+    <div class="n-two">${pvBox}<section class="glass n-card"><div class="n-ch"><span class="n-ic" style="--c:#4F7FC2"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 4h12M4 8h8M6 12h4"/></svg></span><b>Step by step</b><span class="muted small">% of the step before</span><div class="segc" style="margin-left:auto"><button class="${NUMFP === 'w' ? 'on' : ''}" data-act="numfp" data-v="w">${NUMWEEK ? 'That week' : 'This week'}</button><button class="${NUMFP === 'lw' ? 'on' : ''}" data-act="numfp" data-v="lw">Last week</button><button class="${NUMFP === '12' ? 'on' : ''}" data-act="numfp" data-v="12">12 weeks</button></div></div><div class="funnel">${funnel}</div></section></div>
     ${rnGroupedHTML(ev, cur, lw, multi)}`;
 }
+function numStepHTML(m) { const M = METRICS.find(x => x[0] === m.m) || METRICS[0], cur = addDays(weekStart(TODAY), -7 * NUMWEEK), lw = addDays(cur, -7), ev = numEvents(NUMSC).filter(e => e.m === M[0]), multi = NUMSC !== 'me';
+  const rows = new Map();
+  for (const s0 of numSets(NUMSC)) withData(s0.ds, () => { for (const r of S.roles.filter(rOn)) { let need = null; try { need = srcNeed(r); } catch (e) { } rows.set((s0.me ? '' : s0.userId + ':') + r.id, { id: r.id, me: !!s0.me, who: s0.member, t: r.title, c: (MC.get(r.clientId) || {}).name || '', g: r.priority || 'B', hot: !!r.hot, gap: need ? need.gap : 0, needs: need ? need.g === 'now' : false, tw: [], lw: 0 }); } });
+  for (const e of ev) { const k = e.rk; let r = rows.get(k); if (!r) { if (weekStart(e.d) !== cur) continue; rows.set(k, r = { id: e.rid, me: e.me, who: e.who, t: e.rt, c: e.client, g: '', hot: false, gap: 0, needs: false, tw: [], lw: 0, closed: true }); } if (weekStart(e.d) === cur) r.tw.push(e); else if (weekStart(e.d) === lw) r.lw++; }
+  const L = [...rows.values()], flag = r => !r.tw.length && (r.hot || (M[0] === 'added' && (r.needs || (r.g === 'A' && r.gap > 0))));
+  L.sort((x, y) => (flag(y) - flag(x)) || (y.hot - x.hot) || (x.g || 'Z').localeCompare(y.g || 'Z') || y.tw.length - x.tw.length || x.c.localeCompare(y.c));
+  const tot = L.reduce((a0, r) => a0 + r.tw.length, 0), totL = L.reduce((a0, r) => a0 + r.lw, 0), nF = L.filter(flag).length;
+  return `<div class="ns-h"><span class="n-ic" style="--c:var(--${{ me: 'me', client: 'cl', candidate: 'ca', win: 'win' }[M[2]]})">${tot}</span><div><h3 style="margin:0">${esc(M[1])} ${NUMWEEK ? 'that' : 'this'} week, per role</h3><div class="small muted">${tot} vs ${totL} last week · across ${L.filter(r => r.tw.length).length} of ${L.length} roles${multi ? ' · ' + (NUMSC === 'team' ? 'whole team' : esc((TEAM.members.find(x => x.userId === NUMSC) || {}).member || '')) : ''}</div></div></div>
+    ${nF ? `<div class="ns-warn">${nF} urgent or understaffed role${nF === 1 ? '' : 's'} got nothing this week. Worth a conversation.</div>` : ''}
+    <div class="ns-l"><div class="ns-r ns-hd"><span>Role</span><span>Grade</span><span>Need</span><span class="num">This week</span><span class="num">Last week</span><span>Candidates</span></div>
+    ${L.map(r => `<div class="ns-r ${flag(r) ? 'fl' : ''} ${r.tw.length ? '' : 'z'}"><span class="ns-t">${r.me && !r.closed ? `<button data-act="nsrole" data-r="${r.id}">${esc(r.t)}</button>` : `<b>${esc(r.t)}</b>`}<small><b>${esc(r.c)}</b>${multi ? ' · ' + esc(firstName(r.who)) : ''}${r.hot ? ' · <i class="ns-hot">urgent</i>' : ''}${r.closed ? ' · closed' : ''}</small></span><span>${r.g ? gradeTag(r.g) : ''}</span><span>${r.gap > 0 ? `needs ${r.gap}` : '<span class="muted">ok</span>'}</span><b class="num">${r.tw.length || '·'}</b><span class="num muted">${r.lw || '·'}</span><span class="ns-c">${r.tw.length ? r.tw.map(e => e.me ? `<button data-act="open" data-p="${e.pid}" data-a="${e.aid}">${esc(e.pn)}</button>` : `<span>${esc(e.pn)}</span>`).join(', ') : flag(r) ? '<i class="late">Nothing this week</i>' : ''}</span></div>`).join('')}</div>
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Close</button></div>`; }
 function barsSVG2(vals, weeks, color, label) {
   const W = 300, H = 56, gap = 4, n = vals.length, bw = (W - gap * (n - 1)) / n, max = Math.max(1, ...vals);
   return `<svg viewBox="0 0 ${W} ${H + 14}" class="bars" role="img" aria-label="${esc(label)} per week">
@@ -10527,6 +10548,7 @@ function modalHTML() {
   else if (m.kind === 'wtteam') { wide = 'wide'; inner = wtTeamHTML(m); }
   else if (m.kind === 'brief') { wide = 'wide'; inner = briefHTML(m); }
   else if (m.kind === 'pxadd') { inner = pxAddHTML(m); }
+  else if (m.kind === 'numstep') { wide = 'wide'; inner = numStepHTML(m); }
   else if (m.kind === 'psave') { inner = `<div class="mh"><h2 style="margin:0">Save this search</h2><div class="small muted">Run it again with one click. It shows how many new people match since you last ran it.</div></div><label class="field" style="margin-top:12px">Name<input class="inp" id="psv_n" value="${esc(m.name || '')}" placeholder="e.g. Java Amersfoort senior"></label><div class="acts"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="psavego">Save search</button></div>`; }
   else if (m.kind === 'deal') { const a = S.apps.find(x => x.id === m.a); if (!a) { MODAL = null; return ''; } const p = personOf(a) || {}, r = roleOf(a) || {}, cl = MC.get(r.clientId) || {};
     const kv = (k, v) => `<div class="dl-kv"><span>${k}</span><b>${v}</b></div>`;
@@ -12133,6 +12155,9 @@ const ACT = {
   numrs: el => { NUMRS = el.dataset.v; render(); },
   numcl: el => { const c = el.dataset.c; NUMOPEN.has(c) ? NUMOPEN.delete(c) : NUMOPEN.add(c); render(); },
   numall: () => { const all = [...document.querySelectorAll('tr.rn-cl')].map(x => x.dataset.c); const open = all.every(c => NUMOPEN.has(c)); all.forEach(c => open ? NUMOPEN.delete(c) : NUMOPEN.add(c)); render(); },
+  numstep: el => { MODAL = { kind: 'numstep', m: el.dataset.m }; render(); },
+  numfp: el => { NUMFP = el.dataset.v; render(); },
+  nsrole: el => { MODAL = null; VIEW = 'pipeline'; SEL = { role: el.dataset.r }; render(); },
   numsend: el => { RPT.k = el.dataset.k; RPT.who = NUMSC; RPT.per = NUMWEEK === 0 ? 'week' : NUMWEEK === 1 ? 'lweek' : 'week'; RPT.oper = NUMWEEK === 1 ? 'lweek' : 'week'; const R = rpCurrent(); if (!R) return; if (el.dataset.mail) { const l = document.createElement('a'); l.href = `mailto:?subject=${encodeURIComponent(R.subject)}&body=${mdEnc(R.text)}`; document.body.appendChild(l); l.click(); l.remove(); } else { copyText(R.text); toast(el.dataset.k === 'oneonone' ? 'Copied the 1:1 report' : 'Copied the weekly update'); } },
   numweek: el => { NUMWEEK = Math.max(0, NUMWEEK + +el.dataset.d); render(); },
   weeksummary: () => { copyText(weekSummaryText()); toast('Weekly summary copied'); },
