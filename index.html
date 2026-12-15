@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NRhkwitGsyFA5yN57gTn96a5yxCtmq6j7p1gJqvH7b8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hx7whSss/lE1Bj3SJw5uzOAmRhInkTmJtI/puvzSyDs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3891,6 +3891,14 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .bt.q .bt-n b{opacity:.4}.bt.q .bt-i{opacity:.55}
 @media(max-width:1250px){.bt-g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 :root main .bt .br-l{all:unset;cursor:pointer;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:2px}
+
+/* briefing tiles, aligned: icon and number on one line, detail lined up under the label */
+.bt-g{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;margin:16px 0 8px!important}
+.bt{display:grid!important;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:10px;row-gap:4px;align-items:center;height:92px;padding:13px 14px!important;border-radius:16px!important;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important;box-sizing:border-box}
+.bt-i{grid-row:1;grid-column:1;width:30px!important;height:30px!important}.bt-m{display:contents}
+.bt-n{grid-row:1;grid-column:2;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px!important}.bt-n b{font-size:22px!important;line-height:1;margin:0!important}
+.bt-d{grid-row:2;grid-column:2;align-self:start;margin:0!important;-webkit-line-clamp:2}
+@media(max-width:1400px){.bt-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3913,7 +3921,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:271aaec556*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d3a93122ac*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5817,9 +5825,13 @@ function todayHTML(tm) {
     const offers = live.filter(a => stageOf(a).kind === 'offer'), oL = a => `<button class="br-l" data-act="open" data-p="${a.personId}" data-a="${a.id}">${esc(firstName(personOf(a).name))}</button> <span class="muted">(${esc((clientOf(a) || {}).name || '')})</span>`;
     const pl = (n, one, many) => n === 1 ? one : many;
     const tile = (cls, ico, n, lbl, detail, act) => `<div class="bt ${cls} ${n ? '' : 'q'}" ${act || ''}><span class="bt-i">${ico}</span><div class="bt-m"><div class="bt-n"><b>${n}</b> ${lbl}</div><div class="bt-d">${detail}</div></div></div>`;
-    const I = { off: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', cal: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg>', todo: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5.5 8l2 2 3-4"/></svg>', src: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>', intro: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>' };
+    const I = { off: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4.5"/></svg>', cal: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="3.5" width="11" height="10" rx="2"/><path d="M2.5 7h11M5.5 2v3M10.5 2v3"/></svg>', todo: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="11" height="11" rx="2.5"/><path d="M5.5 8l2 2 3-4"/></svg>', src: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>', intro: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>', ph: '<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2.5h2l1 3-1.5 1a7 7 0 0 0 4 4l1-1.5 3 1v2a1.5 1.5 0 0 1-1.5 1.5A10.5 10.5 0 0 1 2.5 4 1.5 1.5 0 0 1 4 2.5z"/></svg>' };
     out.push(tile('m', I.off, offers.length, pl(offers.length, 'offer pending', 'offers pending'), offers.length ? offers.slice(0, 2).map(oL).join(', ') + (offers.length > 2 ? ` +${offers.length - 2}` : '') : 'Nothing at offer stage'));
-    out.push(tile('t', I.cal, nT, nT ? (callT && ivT ? `today · ${callT} ${pl(callT, 'call', 'calls')}, ${ivT} ${pl(ivT, 'interview', 'interviews')}` : ivT ? pl(ivT, 'interview today', 'interviews today') : pl(callT, 'call today', 'calls today')) : 'calls or interviews today', [first && tm0(first) ? `First ${esc(firstName(personOf(first).name))} at ${esc(tm0(first))}` : '', nW ? `${nW} more this week` : ''].filter(Boolean).join(' · ') || 'Nothing planned this week'));
+    const tIv = today.filter(a => stageOf(a).kind === 'interview'), tPs = today.filter(a => stageOf(a).kind !== 'interview'), byT = xs => xs.slice().sort((x, y) => (tm0(x) || '99').localeCompare(tm0(y) || '99'));
+    const wIv = later.filter(a => a.nextInterview <= we && stageOf(a).kind === 'interview').length, wPs = later.filter(a => a.nextInterview <= we && stageOf(a).kind !== 'interview').length;
+    const whoT = xs => { const f = byT(xs)[0]; return f ? `First <button class="br-l" data-act="open" data-p="${f.personId}" data-a="${f.id}">${esc(firstName(personOf(f).name))}</button>${tm0(f) ? ' at ' + esc(tm0(f)) : ''}` : ''; };
+    out.push(tile('t', I.cal, tIv.length, pl(tIv.length, 'interview today', 'interviews today'), [whoT(tIv), wIv ? `${wIv} more this week` : ''].filter(Boolean).join(' · ') || 'None planned this week'));
+    out.push(tile('t', I.ph, tPs.length, pl(tPs.length, 'phone screen today', 'phone screens today'), [whoT(tPs), wPs ? `${wPs} more this week` : ''].filter(Boolean).join(' · ') || 'None planned this week'));
     out.push(tile('t', I.todo, dueT, pl(dueT, 'task today', 'tasks today'), dueT ? `<button class="br-l" data-act="view" data-v="tasks">Open Tasks</button>` : 'All clear', ''));
     out.push(tile('t', I.src, src.length, pl(src.length, 'role needs sourcing', 'roles need sourcing'), src.length ? src.slice(0, 2).map(x => `<button class="br-l" data-act="selrole" data-r="${x.r.id}" data-go="1">${esc(MC.get(x.r.clientId).name)} ${esc(x.r.title)}</button>`).join(', ') + (src.length > 2 ? ` +${src.length - 2}` : '') : 'Every pipeline is healthy'));
     out.push(tile('t', I.intro, ready.length, pl(ready.length, 'ready to introduce', 'ready to introduce'), ready.length ? ready.slice(0, 3).map(a => `<button class="br-l" data-act="open" data-p="${a.personId}" data-a="${a.id}">${esc(firstName(personOf(a).name))}</button>`).join(', ') + (ready.length > 3 ? ` +${ready.length - 3}` : '') : 'No CVs waiting to go out'));
