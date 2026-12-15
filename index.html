@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HCeYlhR2HTerWF68tjDBmqqELAE6GeIpesdTki5afXY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JnSxRnOBbQIXssJcz43hdrGb06G3DELc+oc/Ivh5Y6c=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3964,8 +3964,14 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 
 .pg-pp .pg-ic{background:color-mix(in srgb,#C0628C 20%,transparent);color:color-mix(in srgb,#C0628C 80%,var(--ink))}
 .pp-qrow{display:flex;align-items:center;gap:8px;position:relative;margin-top:2px}.pp-qi{position:absolute;left:11px;opacity:.5;display:flex}.pp-qrow #ppq{flex:1;padding-left:32px!important;height:38px;font-size:14px}
-.pp-left{display:flex;flex-direction:column;gap:8px}.pf-h{font-size:11.5px;font-weight:700;color:var(--muted);margin:6px 2px 0}.pf{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600}.pf .inp{font-weight:400}
-.pf-sc{margin-top:-3px}.pf-sc button{font-size:11.5px!important;padding:3px 8px!important}
+.pp-left{display:flex;flex-direction:column;gap:14px}.pf-h{font-size:12px;font-weight:700;color:var(--muted);margin:2px 2px -6px}
+.pf-top{display:flex;align-items:center;gap:8px;padding:0 2px}.pf-saved+.pf-top{margin-top:6px}.pf-top b{font-size:14px}.pf-n{font-size:11px;font-weight:700;min-width:18px;height:18px;display:grid;place-items:center;border-radius:99px;background:var(--ink);color:var(--bg,#fff)}.pf-top .mp-clr{margin-left:auto}
+.pf-g{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}.pf-gh{font-size:11.5px;font-weight:650;color:var(--muted);margin-bottom:-2px}
+.pf{display:flex;flex-direction:column;gap:4px}.pf-l{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:20px}.pf-l label{font-size:12.5px;font-weight:600}
+.pf .inp{font-weight:400;height:32px}.pf .inp.pf-on{border-color:color-mix(in srgb,var(--ink) 35%,transparent);background:color-mix(in srgb,var(--card) 92%,transparent)}
+.pf-sc{display:inline-flex;padding:2px;border-radius:7px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.pf-sc button{all:unset;cursor:pointer;font-size:11px;font-weight:600;padding:2px 7px;border-radius:5px;color:var(--muted)}.pf-sc button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.pf-ch{display:flex;flex-wrap:wrap;gap:5px}.pf-ch button{all:unset;cursor:pointer;font-size:12px;font-weight:550;padding:4px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);background:color-mix(in srgb,var(--card) 55%,transparent)}.pf-ch button.on{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
+.pf-ch button:focus-visible,.pf-sc button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .pf-saved{display:flex;flex-direction:column;gap:4px}.pf-sv{display:flex;gap:4px}.pf-sv>button:first-child{all:unset;cursor:pointer;flex:1;font-size:13px;font-weight:600;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--card) 60%,transparent);display:flex;justify-content:space-between;gap:6px}.pf-new{font-size:11px;font-weight:700;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,#3FA66B 22%,transparent)}.pf-x{all:unset;cursor:pointer;opacity:.5;padding:0 6px}
 .pp-head{display:flex;align-items:center;gap:6px;margin:2px 2px 10px;font-size:13.5px}.pp-bulk{margin-left:auto;display:flex;align-items:center;gap:8px}
 .pp-list{border-radius:14px;background:var(--card);border:1px solid var(--line);overflow:hidden}
@@ -4001,7 +4007,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:438ca4a1a5*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:0395d3e306*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -9870,27 +9876,31 @@ function peopleHTML() { const me = myUid(), all = pplAll(), res = pplFilter(all,
       <div class="pp-c4"><span class="pp-st ${s0[1]}">${s0[0]}</span>${x.proc ? `<small title="${esc(x.proc)}">${esc(x.proc)}</small>` : ''}</div>
       <div class="pp-c5">${x.touch ? esc(rel(x.touch)) : '<span class="muted">never</span>'}<small>${x.own && x.owner === 'You' ? 'yours' : esc(firstName(x.owner || ''))}</small></div>
       <div class="pp-c6"><button class="btn sm" data-act="pxadd" data-k="${esc(x.key)}">Add to role</button>${x.li ? `<a class="btn sm quiet" href="${esc(x.li)}" target="_blank" rel="noopener">LinkedIn</a>` : '<span class="pp-ph"></span>'}</div></div>`; };
-  const fin = (id, label, ph, v) => `<label class="pf"><span>${label}</span><input class="inp sm" id="${id}" placeholder="${ph}" value="${esc(v)}" autocomplete="off"></label>`;
-  const scope = (k, v) => `<div class="segc pf-sc"><button class="${v === 'cur' ? 'on' : ''}" data-act="psf" data-k="${k}" data-v="cur">Current</button><button class="${v === 'any' ? 'on' : ''}" data-act="psf" data-k="${k}" data-v="any">Current or past</button></div>`;
-  const sel = (k, label, opts) => `<label class="pf"><span>${label}</span><select class="inp sm" data-act-change="psfsel" data-k="${k}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${F[k] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+  const scope = (k, v) => `<span class="pf-sc"><button class="${v === 'cur' ? 'on' : ''}" data-act="psf" data-k="${k}" data-v="cur">Current</button><button class="${v === 'any' ? 'on' : ''}" data-act="psf" data-k="${k}" data-v="any">+ past</button></span>`;
+  const fin = (id, label, ph, v, sc) => `<div class="pf"><div class="pf-l"><label for="${id}">${label}</label>${sc || ''}</div><input class="inp sm ${v ? 'pf-on' : ''}" id="${id}" placeholder="${ph}" value="${esc(v)}" autocomplete="off"></div>`;
+  const sel = (k, label, opts) => `<div class="pf"><div class="pf-l"><label>${label}</label></div><select class="inp sm ${F[k] ? 'pf-on' : ''}" data-act-change="psfsel" data-k="${k}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${F[k] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const chips = (k, opts) => `<div class="pf-ch">${opts.map(([v, l]) => `<button class="${F[k] === v ? 'on' : ''}" data-act="psf" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   const nF = Object.entries(F).filter(([k, v]) => v && !['tsc', 'csc'].includes(k)).length, shown = res.slice(0, PSN), allSel = shown.length && shown.every(x => PSEL.has(x.key));
   const newFor = sv => { const r = pplFilter(all, { ...PSF0(), ...sv.f }); return r.filter(x => (x.added || '') > (sv.at || '')).length; };
   return `<div class="opp-top mp-top pg-pp"><div class="ot-r1"><span class="pg-ic"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="5.5" r="2.6"/><path d="M3 13.5c.6-2.6 2.6-4 5-4s4.4 1.4 5 4"/></svg></span><div class="pg-tt"><h1>People</h1><div class="pg-sub">One shared candidate database for the whole team</div></div>
       <div class="opp-stats"><button tabindex="-1"><b>${all.length}</b> people</button><button tabindex="-1"><b>${all.filter(x => x.sk === 'process').length}</b> in process</button><button tabindex="-1"><b>${all.filter(x => !x.own).length}</b> from colleagues</button></div>
       <span style="margin-left:auto"><button class="btn primary" data-act="addcand">Add candidate</button></span></div>
-    <div class="pp-qrow"><span class="pp-qi"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span><input class="inp" id="ppq" placeholder='Boolean search: (java OR kotlin) AND "spring boot" NOT junior' value="${esc(F.q)}" autocomplete="off"><button class="btn sm" data-act="psave" ${nF ? '' : 'disabled'}>Save search</button>${nF ? '<button class="mp-clr" data-act="pclr">Clear all</button>' : ''}</div></div>
+    <div class="pp-qrow"><span class="pp-qi"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg></span><input class="inp" id="ppq" placeholder='Boolean search: (java OR kotlin) AND "spring boot" NOT junior' value="${esc(F.q)}" autocomplete="off"><button class="btn sm" data-act="psave" ${nF ? '' : 'disabled'}>Save search</button></div></div>
     <div class="opp-frame mp-frame"><div class="of-left pp-left">
       ${saved.length ? `<div class="pf-h">Saved searches</div><div class="pf-saved">${saved.map((sv, i) => { const nn = newFor(sv); return `<div class="pf-sv"><button data-act="prun" data-i="${i}">${esc(sv.name)}${nn ? `<span class="pf-new">${nn} new</span>` : ''}</button><button class="pf-x" data-act="pdel" data-i="${i}" title="Delete">×</button></div>`; }).join('')}</div>` : ''}
-      <div class="pf-h">Filters</div>
+      <div class="pf-top"><b>Filters</b>${nF ? `<span class="pf-n">${nF}</span><button class="mp-clr" data-act="pclr">Clear</button>` : ''}</div>
+      <div class="pf-g"><div class="pf-gh">Candidate</div>
       ${fin('pf_name', 'Name', 'Candidate name', F.name)}
-      ${fin('pf_title', 'Job title', 'e.g. Java developer', F.title)}${scope('tsc', F.tsc)}
-      ${fin('pf_co', 'Company', 'e.g. Capgemini', F.co)}${scope('csc', F.csc)}
-      ${fin('pf_loc', 'Location', 'City or country', F.loc)}
-      ${fin('pf_sk', 'Skills and keywords', 'Comma separated: azure, intune', F.skills)}
-      ${fin('pf_lang', 'Languages', 'e.g. Dutch', F.lang)}
-      ${sel('st', 'Status', [['', 'Anyone'], ['process', 'In process'], ['pool', 'Talent pool'], ['placed', 'Placed']])}
+      ${fin('pf_title', 'Job title', 'e.g. Java developer', F.title, scope('tsc', F.tsc))}
+      ${fin('pf_co', 'Company', 'e.g. Capgemini', F.co, scope('csc', F.csc))}
+      ${fin('pf_loc', 'Location', 'City or country', F.loc)}</div>
+      <div class="pf-g"><div class="pf-gh">Profile</div>
+      ${fin('pf_sk', 'Skills and keywords', 'azure, intune', F.skills)}
+      ${fin('pf_lang', 'Languages', 'e.g. Dutch', F.lang)}</div>
+      <div class="pf-g"><div class="pf-gh">With us</div>
+      <div class="pf"><div class="pf-l"><label>Status</label></div>${chips('st', [['', 'Anyone'], ['process', 'In process'], ['pool', 'Talent pool'], ['placed', 'Placed']])}</div>
       ${sel('last', 'Last contact', [['', 'Any time'], ['m1', 'Last month'], ['m3', '1 to 3 months ago'], ['old', 'Over 3 months ago'], ['never', 'Never']])}
-      ${sel('by', 'Added by', [['', 'Anyone'], ['me', 'Me'], ...by.map(([id, n]) => [id, n])])}</div>
+      ${sel('by', 'Added by', [['', 'Anyone'], ['me', 'Me'], ...by.map(([id, n]) => [id, n])])}</div></div>
     <div class="of-right mp-right"><div class="pp-head"><b>${res.length}</b> ${res.length === 1 ? 'person' : 'people'}${nF ? ' match' : ''}${PSEL.size ? `<span class="pp-bulk"><b>${PSEL.size}</b> selected <button class="btn sm primary" data-act="pxadd" data-k="__sel">Add to role</button><button class="btn sm quiet" data-act="pselclr">Clear</button></span>` : ''}</div>
       ${res.length ? `<div class="pp-list"><div class="pp-r pp-hd"><label class="pp-ck"><input type="checkbox" data-act="pselall" ${allSel ? 'checked' : ''} title="Select all shown"></label><div>Candidate</div><div>Location</div><div>${words.length ? 'Matches' : 'Skills'}</div><div>Status</div><div>Last contact</div><div></div></div>${shown.map(row).join('')}</div>${res.length > PSN ? `<button class="btn" style="margin:12px auto;display:block" data-act="pmore">Show ${Math.min(100, res.length - PSN)} more</button>` : ''}` : `<div class="mp-none">${all.length ? 'Nobody matches. Try fewer filters or an OR in your search.' : 'No people yet. Add a candidate to start your database.'}</div>`}</div></div>`; }
 /* add one or more people to a role, including colleagues' candidates (copied into your Nimble) */
