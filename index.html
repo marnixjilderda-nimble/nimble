@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hx7whSss/lE1Bj3SJw5uzOAmRhInkTmJtI/puvzSyDs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dQVopMKTl+HCElgONpG23W2eSc+LbGFiFqqR5hG+1As=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3899,6 +3899,9 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .bt-n{grid-row:1;grid-column:2;display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px!important}.bt-n b{font-size:22px!important;line-height:1;margin:0!important}
 .bt-d{grid-row:2;grid-column:2;align-self:start;margin:0!important;-webkit-line-clamp:2}
 @media(max-width:1400px){.bt-g{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+.bt-d{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset!important}
+.bt{height:80px!important;grid-template-rows:auto auto!important;align-content:center}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -3921,7 +3924,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:d3a93122ac*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:5903d4e6a4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5833,8 +5836,8 @@ function todayHTML(tm) {
     out.push(tile('t', I.cal, tIv.length, pl(tIv.length, 'interview today', 'interviews today'), [whoT(tIv), wIv ? `${wIv} more this week` : ''].filter(Boolean).join(' · ') || 'None planned this week'));
     out.push(tile('t', I.ph, tPs.length, pl(tPs.length, 'phone screen today', 'phone screens today'), [whoT(tPs), wPs ? `${wPs} more this week` : ''].filter(Boolean).join(' · ') || 'None planned this week'));
     out.push(tile('t', I.todo, dueT, pl(dueT, 'task today', 'tasks today'), dueT ? `<button class="br-l" data-act="view" data-v="tasks">Open Tasks</button>` : 'All clear', ''));
-    out.push(tile('t', I.src, src.length, pl(src.length, 'role needs sourcing', 'roles need sourcing'), src.length ? src.slice(0, 2).map(x => `<button class="br-l" data-act="selrole" data-r="${x.r.id}" data-go="1">${esc(MC.get(x.r.clientId).name)} ${esc(x.r.title)}</button>`).join(', ') + (src.length > 2 ? ` +${src.length - 2}` : '') : 'Every pipeline is healthy'));
-    out.push(tile('t', I.intro, ready.length, pl(ready.length, 'ready to introduce', 'ready to introduce'), ready.length ? ready.slice(0, 3).map(a => `<button class="br-l" data-act="open" data-p="${a.personId}" data-a="${a.id}">${esc(firstName(personOf(a).name))}</button>`).join(', ') + (ready.length > 3 ? ` +${ready.length - 3}` : '') : 'No CVs waiting to go out'));
+    out.push(tile('t', I.src, src.length, pl(src.length, 'role needs sourcing', 'roles need sourcing'), src.length ? `<button class="br-l" data-act="view" data-v="sourcing">Open Sourcing</button>` : 'Every pipeline is healthy'));
+    out.push(tile('t', I.intro, ready.length, pl(ready.length, 'CV to review', 'CVs to review'), ready.length ? ready.slice(0, 3).map(a => `<button class="br-l" data-act="open" data-p="${a.personId}" data-a="${a.id}">${esc(firstName(personOf(a).name))}</button>`).join(', ') + (ready.length > 3 ? ` +${ready.length - 3}` : '') : 'No new CVs to look at'));
     return `<div class="bt-g">${out.join('')}</div>`; })();
   return `<div class="head"><div><h1>${longDate(TODAY)}</h1><div class="sub td-hl"><b>${hello}</b> <span class="muted">${live.length} live processes · ${live.filter(a => stageOf(a).kind === 'interview').length} in interviews${rem ? ` · ${rem} reconnects and check-ins` : ''}</span></div></div>
     <div class="acts"><button class="btn" data-act="addtask">Add task</button><button class="btn primary big" data-act="addcand">Add candidate</button></div></div>
