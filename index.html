@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5w3dvwL1jAVAUqjJOuxfEbto71OT7lR5GjLzC2s3S6g=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xsGnk5vU/elS5kkZQBsXfd2q8d5kl+1mDgf9o2wKM6M=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4095,6 +4095,13 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 
 .cm-l{display:flex;flex-direction:column}.cm-r{display:grid;grid-template-columns:120px 150px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px}.cm-r:first-child{border-top:0}
 .cm-d{display:flex;flex-direction:column}.cm-d small,.cm-n small,.cm-f small{font-size:11.5px;color:var(--muted)}.cm-w{font-weight:600;color:#9A7630}.cm-n{display:flex;flex-direction:column;min-width:0}.cm-n button{all:unset;cursor:pointer;font-weight:650}.cm-n button:hover{text-decoration:underline}.cm-n small b{color:var(--ink);font-weight:600}.cm-f{text-align:right;font-weight:650}
+
+.n-pc>section{margin-bottom:0}
+details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webkit-details-marker{display:none}details.n-si>summary .n-h{margin-bottom:0!important}details.n-si[open]>summary .n-h{margin-bottom:12px!important}details.n-si>summary .n-h::after{content:'Show';margin-left:auto;font-size:12px;font-weight:650;color:var(--muted)}details.n-si[open]>summary .n-h::after{content:'Hide'}
+.wl-l{display:flex;flex-direction:column}.wl-r{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) 92px 64px 110px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px}.wl-r:first-child{border-top:0}.wl-r.on{font-weight:600}.wl-r small{font-size:11px;color:var(--muted);font-weight:400}
+.wl-b{position:relative;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 6%,transparent)}.wl-b i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,#8170C4 65%,transparent)}.wl-b em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.45}
+.wl-v{font-size:12px;font-weight:600;color:var(--muted)}.wl-v.hi{color:#C0533D}.wl-v.lo{color:#3F8F5E}
+.cv-t small{font-size:10.5px;color:var(--muted);font-weight:400}.cv-lo{color:#C0533D;font-weight:700}.cv-hi{color:#3F8F5E;font-weight:700}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4117,7 +4124,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:1f51fe0216*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d40916228a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -7954,9 +7961,18 @@ function numComingHTML() { const L = [], end = addDays(TODAY, 7);
     else if (ms === 'offer' && a.offer && isISO(a.offer.by) && a.offer.by >= TODAY && a.offer.by <= end) L.push({ ...base, d: a.offer.by, t: '', what: 'Offer decision due' }); } });
   L.sort((x, y) => (x.d + x.t).localeCompare(y.d + y.t)); const multi = NUMSC !== 'me';
   return `<section class="glass n-card n-wide">${nh('clock', '#B08A3E', 'Coming 7 days: finals and offers', 'The moments that decide the money')}${L.length ? `<div class="cm-l">${L.map(x => `<div class="cm-r"><span class="cm-d"><b>${esc(DOW[new Date(x.d + 'T12:00:00').getDay()])} ${esc(fmtDate(x.d))}</b>${x.t ? `<small>${esc(x.t)}</small>` : ''}</span><span class="cm-w">${esc(x.what)}</span><span class="cm-n">${x.me ? `<button data-act="open" data-p="${x.pid}" data-a="${x.aid}">${esc(x.n)}</button>` : `<b>${esc(x.n)}</b>`}<small><b>${esc(x.cl)}</b> · ${esc(x.rt)}${multi && !x.me ? ' · ' + esc(firstName(x.who)) : ''}</small></span><span class="cm-f">${money(x.fee)} <small>${x.p}%</small></span></div>`).join('')}</div>` : '<div class="n-empty">No final interviews or offer moments planned in the next 7 days.</div>'}</section>`; }
+function numLoadConvHTML() { const sets = teamDataSets().filter(m => m.ds); if (!sets.length) return '';
+  const since = addDays(weekStart(TODAY), -7 * 11), steps = [['added', 'screened', 'Sourced → screened'], ['screened', 'sent', 'Screened → introduced'], ['sent', 'interviews', 'Introduced → interview'], ['interviews', 'offers', 'Interview → offer'], ['offers', 'placed', 'Offer → placed']];
+  const P = sets.map(m => { let st = {}; try { st = personStats(m.ds, m.userId); } catch (e) { } const ev = numEvents(m.me ? 'me' : m.userId).filter(e => e.d >= since), c = {}; ['added', 'screened', 'sent', 'interviews', 'offers', 'placed'].forEach(k => c[k] = k === 'interviews' ? new Set(ev.filter(e => e.m === k).map(e => e.aid)).size : ev.filter(e => e.m === k).length); return { m, me: !!m.me, n: m.me ? 'You' : m.member, roles: st.roles || 0, live: st.live || 0, c }; });
+  const avg = f => P.length ? P.reduce((a0, x) => a0 + f(x), 0) / P.length : 0, aR = avg(x => x.roles), aL = avg(x => x.live), tot = {}; ['added', 'screened', 'sent', 'interviews', 'offers', 'placed'].forEach(k => tot[k] = P.reduce((a0, x) => a0 + x.c[k], 0));
+  const rate = (c, a0, b0) => c[a0] ? Math.round(c[b0] / c[a0] * 100) : null, tR = steps.map(([a0, b0]) => rate(tot, a0, b0));
+  const scope = NUMSC === 'team' ? P : P.filter(x => NUMSC === 'me' ? x.me : x.m.userId === NUMSC), mx = Math.max(1, ...P.map(x => x.live));
+  const load = `<section class="glass n-card">${nh('ppl', '#8170C4', 'Workload', `Live roles and candidates, against the team average (${aR.toFixed(1)} roles, ${Math.round(aL)} candidates)`)}<div class="wl-l">${P.map(x => `<div class="wl-r ${scope.includes(x) && NUMSC !== 'team' ? 'on' : ''}"><b>${esc(x.n)}</b><span class="wl-b"><i style="width:${x.live / mx * 100}%"></i><em style="left:${aL / mx * 100}%"></em></span><span class="num">${x.live} <small>candidates</small></span><span class="num">${x.roles} <small>roles</small></span><span class="wl-v ${x.live > aL * 1.3 ? 'hi' : x.live < aL * 0.7 ? 'lo' : ''}">${x.live > aL * 1.3 ? 'Busy' : x.live < aL * 0.7 ? 'Room for more' : 'Around average'}</span></div>`).join('')}</div><p class="rp-foot">The thin line is the team average.</p></section>`;
+  const cv = `<section class="glass n-card">${nh('chart', '#3D8AA6', 'Conversion against the team', 'Last 12 weeks. Red = clearly below the team average')}<div style="overflow-x:auto"><table class="rp-t cv-t"><thead><tr><th>Step</th>${scope.map(x => `<th class="num">${esc(firstName(x.n))}</th>`).join('')}<th class="num">Team</th></tr></thead><tbody>${steps.map(([a0, b0, l], i) => `<tr><td>${l}</td>${scope.map(x => { const r0 = rate(x.c, a0, b0), t = tR[i]; return `<td class="num ${r0 !== null && t !== null && r0 < t - 10 ? 'cv-lo' : r0 !== null && t !== null && r0 > t + 10 ? 'cv-hi' : ''}">${r0 === null ? '–' : r0 + '%'}${x.c[a0] ? ` <small>${x.c[b0]}/${x.c[a0]}</small>` : ''}</td>`; }).join('')}<td class="num"><b>${tR[i] === null ? '–' : tR[i] + '%'}</b></td></tr>`).join('')}</tbody></table></div></section>`;
+  return `<div class="n-two">${load}${cv}</div>`; }
 function numStepInHTML() { const sets = teamDataSets(), P = NUMSC === 'team' ? teamPeopleAll().filter(x => x.m && !x.me) : [numPerson()].filter(Boolean); if (!P.length) return '';
   const blocks = P.map(x => { const pf = perfFor(x.m.userId, sets), pm = perfMath(pf), st = personStats(x.m.ds, x.m.userId); return { x, h: stepInHTML(x, st, pf, pm) }; });
-  return `<section class="glass n-card n-wide n-si">${nh('warn', '#C0533D', P.length === 1 && P[0].me ? 'Where you need to act' : 'Where to step in', 'Put a point on the 1:1 list to follow it up next week')}${blocks.map(b => `${P.length > 1 ? `<div class="rp-sub2">${esc(b.x.name)}</div>` : ''}${b.h.replace(/<h3>[\s\S]*?<\/h3>/, '').replace('glass tdcard', 'si-in')}`).join('')}</section>`; }
+  return `<details class="glass n-card n-wide n-si"><summary>${nh('warn', '#C0533D', P.length === 1 && P[0].me ? 'Where you need to act' : 'Where to step in', 'Things that may need attention. Not all of it is urgent: unfold to check')}</summary>${blocks.map(b => `${P.length > 1 ? `<div class="rp-sub2">${esc(b.x.name)}</div>` : ''}${b.h.replace(/<h3>[\s\S]*?<\/h3>/, '').replace('glass tdcard', 'si-in')}`).join('')}</details>`; }
 const nh = (ic, col, t, hint, right) => `<div class="rp-ch n-h" style="--c:${col}"><span class="rp-ic"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${RP_IC[ic]}</svg></span><div><h2>${t}</h2>${hint ? `<small>${hint}</small>` : ''}</div>${right ? `<span class="n-hr">${right}</span>` : ''}</div>`;
 function numbersHTML() {
   if (!isLead() || (NUMSC !== 'me' && NUMSC !== 'team' && !TEAM.members.some(m => m.userId === NUMSC))) NUMSC = 'me';
@@ -7986,15 +8002,15 @@ function numbersHTML() {
   return `<div class="opp-top mp-top pg-num"><div class="ot-r1"><span class="pg-ic"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13V8M8 13V3M13 13V6"/></svg></span><div class="pg-tt"><h1>Team</h1><div class="pg-sub">${team ? 'Whole team' : NUMSC === 'me' ? 'Your numbers' : esc((TEAM.members.find(m => m.userId === NUMSC) || {}).member || '')} · week of ${fmtDate(cur)} to ${fmtDate(end)}${NUMWEEK === 0 ? ' · this week' : ''}</div></div>
       ${isLead() ? `<div class="segc" style="margin-left:18px"><button class="${team ? 'on' : ''}" data-act="numsc" data-v="team">Whole team</button><button class="${NUMSC === 'me' ? 'on' : ''}" data-act="numsc" data-v="me">Me</button>${TEAM.members.filter(m => m.ds).map(m => `<button class="${NUMSC === m.userId ? 'on' : ''}" data-act="numsc" data-v="${m.userId}">${esc(firstName(m.member))}</button>`).join('')}</div>` : ''}
       <span style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-act="numweek" data-d="1">‹ Previous week</button><button class="btn" data-act="numweek" data-d="-1" ${NUMWEEK ? '' : 'disabled'}>Next week ›</button><details class="menu"><summary class="btn primary">Send…</summary><div class="pop"><button data-act="numsend" data-k="team">Copy weekly update</button>${team ? '' : '<button data-act="numsend" data-k="oneonone">Copy 1:1 report</button>'}<button data-act="numsend" data-k="team" data-mail="1">Email weekly update</button><button data-act="weeksummary">Copy these numbers as text</button></div></details></span></div></div>
+    ${numTargetHTML()}
     <section class="glass n-card n-wide" style="--c:#4F7FC2">${nh('act', '#4F7FC2', `${NUMWEEK ? 'That week' : 'This week'} vs last week`, 'Click a number to see it per role. Bars: last 12 weeks, darkest is this week')}<div class="ntiles n2g">${tiles}</div></section>
-    ${pvBox}
-    ${numComingHTML()}
+    <div class="n-two n-pc">${pvBox.replace('n-wide', '')}${numComingHTML().replace('n-wide', '')}</div>
     <div class="n-two"><section class="glass n-card">${nh('ppl', '#3D8AA6', `Who moved ${NUMWEEK ? 'that' : 'this'} week`, 'Candidates who reached a new step')}${who || '<div class="n-empty">No moves yet.</div>'}</section>
       <section class="glass n-card">${nh('chart', '#3D8AA6', 'Step by step', '% = share of the step before', `<div class="segc"><button class="${NUMFP === 'w' ? 'on' : ''}" data-act="numfp" data-v="w">${NUMWEEK ? 'That week' : 'This week'}</button><button class="${NUMFP === 'lw' ? 'on' : ''}" data-act="numfp" data-v="lw">Last week</button><button class="${NUMFP === '12' ? 'on' : ''}" data-act="numfp" data-v="12">12 weeks</button></div>`)}<div class="funnel">${funnel}</div></section></div>
-    ${numTargetHTML()}
     ${people ? `<div class="n-wide">${people}</div>` : ''}
-    ${numStepInHTML()}
-    ${rnGroupedHTML(ev, cur, lw, multi)}`;
+    ${numLoadConvHTML()}
+    ${rnGroupedHTML(ev, cur, lw, multi)}
+    ${numStepInHTML()}`;
 }
 function numStepHTML(m) { const M = METRICS.find(x => x[0] === m.m) || METRICS[0], cur = addDays(weekStart(TODAY), -7 * NUMWEEK), lw = addDays(cur, -7), ev = numEvents(NUMSC).filter(e => e.m === M[0]), multi = NUMSC !== 'me';
   const rows = new Map();
