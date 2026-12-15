@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pSK0Unej0H4aDDixMdL7GCnmPwZa7h3WO+H5HmK2zGE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fYyD8K2PI6uaIsMCi7LD7EX/n5MUEvP5Hn+FUpPEru8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11084,7 +11084,7 @@ function rpCount(ev, from, to) { const o = {}; METRICS.forEach(([m]) => o[m] = 0
 const rpPerLabel = (k, from, to) => k === 'all' ? 'Since the start' : k === 'custom' ? (from === '0000-01-01' ? `Until ${fmtDate(to)}` : `${fmtDate(from)} – ${to === TODAY ? 'today' : fmtDate(to)}`) : `${(RP_PER.find(x => x[0] === k) || [, ''])[1]} (${fmtDate(from)}${to !== from ? ' – ' + fmtDate(to) : ''})`;
 /* one report = sections of {h, rows:[html], lines:[text]} */
 function rpDoc(title, sub, secs) {
-  return `<article class="rp-doc glass"><header class="rp-dh"><div class="rp-logo">${LOGO}</div><h1>${esc(title)}</h1><div class="small muted">${esc(sub)}</div></header>${secs.filter(x => x && (x.html || '').trim()).map(x => `<section class="rp-sec ${x.internal ? 'rp-int' : ''}"><h2>${esc(x.h)}</h2>${x.html}</section>`).join('')}</article>`; }
+  return `<article class="rp-doc glass"><header class="rp-dh"><h1>${esc(title)}</h1><div class="small muted">${esc(sub)}</div></header>${secs.filter(x => x && (x.html || '').trim()).map(x => `<section class="rp-sec ${x.internal ? 'rp-int' : ''}"><h2>${esc(x.h)}</h2>${x.html}</section>`).join('')}</article>`; }
 function rpText(title, sub, secs, intro, outro) { const L = []; if (intro) L.push(intro, ''); L.push(title, sub, ''); for (const x of secs) { if (!x || !(x.lines || []).length) continue; L.push(x.h.toUpperCase(), ...x.lines, ''); } if (outro) L.push(outro); return L.join('\n').replace(/\n{3,}/g, '\n\n').trim(); }
 const rpKpi = (l, v, prev) => `<div class="rp-k"><b>${v}</b><span>${esc(l)}</span>${prev === undefined ? '' : `<i class="${v > prev ? 'up' : v < prev ? 'down' : ''}">${v > prev ? '+' + (v - prev) : v < prev ? v - prev : '='} vs before</i>`}</div>`;
 function rpTeam() {
@@ -11368,10 +11368,10 @@ function reportsHTML() { RPT.k = 'client';
   const items = []; for (const c of S.clients.filter(c => S.roles.some(r => r.clientId === c.id))) { const regs = [...new Set(S.roles.filter(r => r.clientId === c.id).map(r => r.region).filter(Boolean))]; items.push({ key: c.id, client: c.name, region: regs.length ? regs : ['No country'] }); }
   const q = (CNF.q || '').trim().toLowerCase(), vis = items.filter(x => !q || x.client.toLowerCase().includes(q)).flatMap(x => x.region.map(rg => ({ ...x, region: rg })));
   if (CNF.cl) { const c = S.clients.find(z => z.name === CNF.cl); if (c) RPT.client = c.id; }
-  const R = rpClientBoth(); if (R && !CNF.cl) { CNF.cl = R.c.name; } if (R && !CNF.ct && !CNF.q) { const it = items.find(x => x.key === R.c.id); if (it) CNF.ct = it.region[0]; }
+  const R = rpClientBoth(); if (R && !CNF.cl) { CNF.cl = R.c.name; } if (R && !CNF.init && !CNF.q) { CNF.init = true; const it = items.find(x => x.key === R.c.id); if (it) CNF.ct = it.region[0]; }
   const seg = (k, v, l) => `<button class="${RPT[k] === v ? 'on' : ''}" data-act="rpset" data-k="${k}" data-v="${v}">${l}</button>`;
   const ctl = R ? `<label class="small rp-tog"><input type="checkbox" ${RPT.pNow !== false ? 'checked' : ''} data-act="rppart" data-k="pNow"> Where we are now</label><label class="small rp-tog"><input type="checkbox" ${RPT.pRes !== false ? 'checked' : ''} data-act="rppart" data-k="pRes"> What we did</label>
-      ${RPT.pRes !== false ? `<div class="segc">${seg('cper', 'all', 'Since the start')}${seg('cper', 'quarter', 'This quarter')}${seg('cper', 'd30', 'Last 30 days')}${seg('cper', 'week', 'This week')}${seg('cper', 'custom', 'Custom…')}</div>${RPT.cper === 'custom' ? rpCustomHTML() : ''}` : ''}
+      ${RPT.pRes !== false ? `<div class="segc">${seg('cper', 'week', 'This week')}${seg('cper', 'd30', 'Last 30 days')}${seg('cper', 'quarter', 'This quarter')}${seg('cper', 'all', 'Since the start')}${seg('cper', 'custom', 'Custom…')}</div>${RPT.cper === 'custom' ? rpCustomHTML() : ''}` : ''}
       <label class="small rp-tog"><input type="checkbox" ${RPT.names ? 'checked' : ''} data-act="rpnames"> Candidate names</label>
       ${R.allRoles.length > 1 ? `<div class="rp-roles"><span class="small muted">Roles</span>${R.allRoles.map(r => `<button class="qchip ${R.roles.includes(r) ? 'on' : ''}" data-act="rprole" data-r="${r.id}">${esc(r.title)}${rOn(r) ? '' : ' <small class="cd">closed</small>'}</button>`).join('')}${RPT.roles ? '<button class="btn sm quiet" data-act="rprole" data-r="">All roles</button>' : ''}</div>` : ''}
       ${R.hasNow && R.ctsN.length ? `<label class="small" style="display:flex;gap:6px;align-items:center">Their contact<select class="inp sm" data-act-change="pcset" data-c="${R.c.id}"><option value="">${esc(R.c.name)}</option>${R.ctsN.map(n => `<option ${n === (R.c.pipeContact || R.c.contact) ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>` : ''}` : '';
@@ -12069,7 +12069,7 @@ const ACT = {
     S.settings.termsOk = { v: TERMS_V, name: nm, at: TODAY, ts: new Date().toISOString() }; MODAL = null; commit(); scheduleTeam(); toast('Thanks! Welcome to Nimble', true); },
   termsdl: el => { const u = el.dataset.u ? TEAM.members.find(m => m.userId === el.dataset.u) : null; if (u) termsDownload(S.settings.userName, u.member, ((u.data || {}).settings || {}).termsOk); else termsDownload(termsDev(), S.settings.teamRole === 'member' ? S.settings.userName : '', S.settings.termsOk); },
   rprole: el => { const id = el.dataset.r, c = RPT.client; if (!id) { RPT.roles = null; render(); return; } const all = S.roles.filter(r => r.clientId === c && S.apps.some(a => a.roleId === r.id)).map(r => r.id); let cur = RPT.roles && RPT.rolesFor === c ? RPT.roles.slice() : all.slice(); cur = cur.includes(id) ? cur.filter(x => x !== id) : [...cur, id]; RPT.roles = cur.length && cur.length < all.length ? cur : (cur.length ? null : [id]); RPT.rolesFor = c; render(); },
-  cnnav: el => { CNF.ct = el.dataset.ct || ''; if (el.dataset.cl) { CNF.cl = el.dataset.cl; RPT.roles = null; RPT.focus = null; } render(); },
+  cnnav: el => { const ct = el.dataset.ct || '', cl = el.dataset.cl || ''; CNF.init = true; if (!cl && ct && CNF.ct === ct) CNF.ct = ''; else CNF.ct = ct; if (cl) { CNF.cl = cl; RPT.roles = null; RPT.focus = null; } render(); },
   rppart: el => { RPT[el.dataset.k] = !!el.checked; render(); },
   rpnames: el => { RPT.names = !!el.checked; render(); },
   rpcopy: () => { const R = rpCurrent(); if (!R) return; copyText(R.text); toast(RPT.k === 'client' ? `Copied the update for ${R.c.name}` : RPT.k === 'oneonone' ? 'Copied your 1:1 report' : 'Copied the weekly update'); },
