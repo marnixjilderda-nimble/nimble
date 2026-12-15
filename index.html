@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JnSxRnOBbQIXssJcz43hdrGb06G3DELc+oc/Ivh5Y6c=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SrSYuBI5aPnNm2Dr0n7DhCWNVVRva/g7fXYDJBPytF4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3985,6 +3985,11 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 .pp-p{background:color-mix(in srgb,var(--cl) 22%,transparent)}.pp-pl{background:color-mix(in srgb,#3FA66B 20%,transparent)}.pp-tp{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .pp-c5{font-size:12.5px}.pp-c6{display:grid;grid-template-columns:auto 68px;gap:6px;justify-content:end}.pp-ph{display:block}
 @media(max-width:1350px){.pp-r{grid-template-columns:28px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 172px}.pp-c2,.pp-c5,.pp-hd>div:nth-child(3),.pp-hd>div:nth-child(6){display:none}}
+
+.kit .kit-st{display:grid;grid-template-columns:22px 1fr;gap:10px;margin-top:12px}.kit-n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.kit-h{font-size:13px;font-weight:650;margin:1px 0 6px}.kit .chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.kit .kit-st .inp{margin-top:8px;width:100%}.kit .kit-d{width:auto!important;margin-top:0!important}
+.kit-f{display:flex;align-items:center;gap:10px;margin:14px 0 0 32px}.kit-due{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;padding:7px 10px;border-radius:9px;background:color-mix(in srgb,var(--card) 70%,transparent)}.kit-due.late b{color:var(--hot,#C0392B)}.kit-due .ux-link{margin-left:auto}
+.kit-log{margin:14px 0 0 32px;display:grid;gap:4px;font-size:12.5px}.kit-log>div{display:grid;grid-template-columns:62px 1fr;gap:8px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4007,7 +4012,7 @@ select.tzb-s{background-image:none!important;padding-right:0!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0395d3e306*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:c21e596f83*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4649,6 +4654,19 @@ function migrateV2(old) {
 }
 
 /* ================= data actions ================= */
+/* keep in touch: an Update for candidates without a live process (closed, placed or never in one) */
+let KIT = {};
+const KIT_W = [['call', 'Called'], ['msg', 'Messaged'], ['in', 'They checked in'], ['met', 'Met up'], ['other', 'Other']];
+const KIT_N = [['2w', 'In 2 weeks', 14], ['1m', 'In a month', 30], ['3m', 'In 3 months', 91], ['date', 'Pick a date'], ['none', 'Nothing planned']];
+function kitHTML(p) { const k = KIT[p.id] || (KIT[p.id] = { w: '', n: '1m' }), fn = esc(firstName(p.name)), due = isISO(p.keepWarm) ? p.keepWarm : '';
+  const ch = (act, cur, L) => L.map(([v, l]) => `<button class="qchip ${cur === v ? 'on' : ''}" data-act="${act}" data-p="${p.id}" data-v="${v}">${l}</button>`).join('');
+  const recent = (p.log || []).filter(l => l.type !== 'system').slice(0, 4);
+  return `<section class="dpart2 dupd ux-sec t-upd kit"><div class="dbh"><span class="dico">${ICO_DUPD}</span>Update <span class="dbh-h">Stay in touch with ${fn}: what happened, and what's next</span></div>
+    ${due ? `<div class="kit-due ${due <= TODAY ? 'late' : ''}"><span>Next check-in</span><b>${esc(fmtDate(due))}</b><span class="muted">${due < TODAY ? 'overdue' : due === TODAY ? 'today' : rel(due)}</span><button class="ux-link" data-act="kitclear" data-p="${p.id}">Clear</button></div>` : ''}
+    <div class="kit-st"><span class="kit-n">1</span><div><div class="kit-h">What happened</div><div class="chips">${ch('kitw', k.w, KIT_W)}</div><input class="inp sm" id="kit_t_${p.id}" placeholder="What did you talk about? e.g. Happy at Accenture, open to talk again after summer" value="${esc(k.t || '')}"></div></div>
+    <div class="kit-st"><span class="kit-n">2</span><div><div class="kit-h">What's next</div><div class="chips">${ch('kitn', k.n, KIT_N)}${k.n === 'date' ? `<input type="date" class="inp sm kit-d" id="kit_d_${p.id}" min="${TODAY}" value="${esc(k.d || '')}">` : ''}</div></div></div>
+    <div class="kit-f"><button class="btn primary" data-act="kitsave" data-p="${p.id}" ${k.w ? '' : 'disabled'}>Save update</button><span class="small muted">${k.w ? '' : 'Pick what happened first'}</span></div>
+    ${recent.length ? `<div class="kit-log">${recent.map(l => `<div><span class="muted">${esc(fmtDate(l.date))}</span>${esc(l.text)}</div>`).join('')}</div>` : ''}</section>`; }
 function addLog(a, type, text, date) { a.log.unshift({ id: uid('l'), date: date || TODAY, type, text }); }
 /* one automatic task for the weekly reject round: due Friday of this week (on a weekend: next Friday) */
 function fridayOf(iso) { const d = new Date(iso + 'T12:00:00').getDay(); return addDays(iso, d === 6 ? 6 : d === 0 ? 5 : 5 - d); }
@@ -10277,7 +10295,7 @@ function drawerHTML() {
       ${a.offer || (a.outcome === 'active' && stageOf(a).kind === 'offer') ? `<div class="offbox"><span class="ob-k">Offer</span><span class="ob-v">${a.offer ? esc(offerLine(a.offer)) || '<span class="muted">No details yet</span>' : '<span class="muted">No details yet</span>'}</span><button class="btn sm quiet" data-act="offopen" data-a="${a.id}">${a.offer ? 'Edit' : 'Add details'}</button></div>` : ''}
       <section class="dpart2 dstage">${track}
       ${ev}</section>
-      <div class="dp-cols"><div class="dp-main">      ${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec t-upd"><div class="dbh"><span class="dico">${ICO_DUPD}</span>Update <span class="dbh-h">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}${ai === 0 ? notesSec : ''}</div><div class="dp-side">
+      <div class="dp-cols"><div class="dp-main">      ${a.outcome !== 'active' && !apps.some(x => x.outcome === 'active') && apps.find(x => x.outcome !== 'active') === a ? kitHTML(p) : ''}${a.outcome === 'active' ? `<section class="dpart2 dupd ux-sec t-upd"><div class="dbh"><span class="dico">${ICO_DUPD}</span>Update <span class="dbh-h">What happened, and what's next</span></div>${recUpdHTML(a)}</section>` : ''}${ai === 0 ? notesSec : ''}</div><div class="dp-side">
       <section class="dpart2 dtodo t-todo"><div class="dbh"><span class="dico">${ICO_DTODO}</span>To do <span class="tdn">${tasks.length}</span><span class="dbh-h">Open tasks for this process</span>${live ? `<button class="ux-link" style="margin-left:auto" data-act="addtask" data-a="${a.id}">+ Task</button>` : ''}</div>
         ${tasks.map(taskRow).join('') || `<div class="dt-empty">${live ? 'Nothing planned. Log what happened above and pick the next step.' : 'Nothing open for this process.'}</div>`}
         </section>
@@ -10315,7 +10333,7 @@ function drawerHTML() {
       <div class="dcon">${(loc => loc ? `<span class="dc-i" title="Lives in">⌖ ${esc(loc)}</span>` : '')(p.location || (pr && pr.location) || '')}${p.email ? `<a class="dc-i" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}${p.phone ? `<a class="dc-i" href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : ''}${p.linkedin ? `<a class="dc-i" href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>` : ''}${!p.email || !p.phone || !p.linkedin ? `<button class="dc-add" data-act="ddopen" data-p="${p.id}">+ ${!p.email && !p.phone ? 'Add contact details' : 'Add ' + [!p.email && 'email', !p.phone && 'phone', !p.linkedin && 'LinkedIn'].filter(Boolean).join(', ')}</button>` : ''}</div></div><button class="btn quiet" data-act="closedrawer">Close</button></div>
     ${apps.map(appBlock).join('')}
     ${(p.cvExp || []).length ? `<div class="dsec"><h4><span>Experience</span><span class="small muted">from the CV</span></h4>${p.cvExp.map(x => `<div class="cvx"><span class="small muted">${esc(x.from)}–${esc(x.to)}</span><span><b>${esc(x.title)}</b>${x.company ? ` · ${esc(x.company)}` : ''}</span></div>`).join('')}${p.dob ? `<div class="small muted" style="margin-top:4px">Date of birth: ${esc(p.dob)}</div>` : ''}</div>` : (p.dob ? `<div class="small muted" style="margin:4px 0">Date of birth: ${esc(p.dob)}</div>` : '')}
-    ${apps.length ? '' : `<div class="dp-cols"><div class="dp-main">${notesSec}</div><div class="dp-side">${cvSec}</div></div>`}
+    ${apps.length ? '' : `<div class="dp-cols"><div class="dp-main">${kitHTML(p)}${notesSec}</div><div class="dp-side">${cvSec}</div></div>`}
     <div class="dsec t-kp"><h4><span class="dico">${ICO_KP}</span><span>Key points for the client</span><button class="btn sm quiet" data-act="kpgen" data-p="${p.id}" data-a="${(apps[0] || {}).id || ''}">${(p.kp || '').trim() ? 'Make again' : 'Make key points'}</button></h4>
       <textarea class="inp kpbox" data-bind="person|${p.id}|kp|text" rows="${Math.min(7, Math.max(2, (p.kp || '').split('\n').length + 1))}" placeholder="Max 6 short lines. Made from the CV, LinkedIn profile, transcript and notes. Used when you introduce ${esc(firstName(p.name))} to a client.">${esc(p.kp || '')}</textarea>
       <details class="ddet" data-k="tr_${p.id}" ${EXPANDED.has('tr_' + p.id) ? 'open' : ''}><summary class="small">${(p.transcript || '').trim() ? 'Meeting transcript or notes (' + (p.transcript || '').trim().split(/\s+/).length + ' words)' : '+ Add a meeting transcript or notes'}</summary><textarea class="inp" style="margin-top:6px" rows="6" data-bind="person|${p.id}|transcript|text" placeholder="Paste the Teams transcript or your notes from the call. Motivation, notice period, salary and location are picked up for the key points.">${esc(p.transcript || '')}</textarea></details></div>
@@ -12149,6 +12167,15 @@ const ACT = {
   clclose: () => { CLC = null; NAVBACK = true; render(); },
   clsub: el => { if (CLC) CLC.sub = el.dataset.v; render(); },
   clinact: el => { if (CLC) CLC.inact = el.checked; render(); },
+  kitw: el => { const k = KIT[el.dataset.p] || (KIT[el.dataset.p] = { n: '1m' }); const t = document.getElementById('kit_t_' + el.dataset.p); if (t) k.t = t.value; k.w = k.w === el.dataset.v ? '' : el.dataset.v; render(); },
+  kitn: el => { const k = KIT[el.dataset.p] || (KIT[el.dataset.p] = { w: '' }); const t = document.getElementById('kit_t_' + el.dataset.p); if (t) k.t = t.value; k.n = el.dataset.v; render(); },
+  kitclear: el => { const p = MP.get(el.dataset.p); if (!p) return; snapshot(); p.keepWarm = null; commit(); },
+  kitsave: el => { const p = MP.get(el.dataset.p), k = KIT[el.dataset.p]; if (!p || !k || !k.w) return; const t = ((document.getElementById('kit_t_' + p.id) || {}).value || '').trim(), dEl = document.getElementById('kit_d_' + p.id);
+    const opt = KIT_N.find(x => x[0] === k.n), due = k.n === 'none' ? null : k.n === 'date' ? (dEl && isISO(dEl.value) ? dEl.value : null) : addDays(TODAY, opt[2]);
+    if (k.n === 'date' && !due) { toast('Pick a date'); return; }
+    snapshot(); p.log = p.log || []; const what = KIT_W.find(x => x[0] === k.w)[1];
+    p.log.unshift({ id: uid('l'), date: TODAY, type: 'contact', text: what + (t ? ': ' + t : '') + (due ? ` · next check-in ${fmtDate(due)}` : '') });
+    p.keepWarm = due; delete KIT[p.id]; commit(); toast(due ? `Saved. Next check-in with ${firstName(p.name)} ${fmtDate(due)}` : 'Update saved', true); },
   clctdel: () => { const m = MODAL, c = MC.get(m.c); if (!c) return; const x = (c.contacts || []).find(y => y.id === m.id); if (!x) return; snapshot(); c.contacts = c.contacts.filter(y => y.id !== m.id); if (c.contact && x.name && c.contact.trim().toLowerCase() === x.name.trim().toLowerCase()) c.contact = (c.contacts[0] || {}).name || ''; c.ctHide = [...new Set([...(c.ctHide || []), (x.name || '').trim().toLowerCase()])]; MODAL = null; commit(); toast(`${x.name} deleted`, true); },
   clcthide: el => { const c = MC.get(CLC.c); if (!c) return; snapshot(); c.ctHide = [...new Set([...(c.ctHide || []), (el.dataset.n || '').trim().toLowerCase()])]; commit(); toast(`${el.dataset.n} removed`, true); },
   clct: el => { MODAL = { kind: 'clct', c: CLC.c, id: el.dataset.id || '' }; render(); },
