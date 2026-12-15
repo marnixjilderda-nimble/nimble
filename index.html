@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7FVQyGC6nohgaRFJeSJ26PC1sjh9+AL/j1YOS39Cnp0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T3+2QmA9SwFqwGpG9uCTXSjowHnsqHl/8joiSfI8I0A=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4112,7 +4112,7 @@ details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webki
 .st-right .st-card{padding:18px 20px!important;border-radius:16px;margin:0}.st-h2{font-size:16px;margin:0 0 10px!important;display:flex;align-items:center;gap:8px}
 .st-legal{margin-top:auto;padding:14px 6px 4px;font-size:11px;line-height:1.5;color:var(--muted)}.ts-nav{min-height:100%}
 
-.pl-nav{justify-content:space-between;padding:8px 12px!important}.pl-n{font-size:12px;font-weight:650;color:var(--muted);padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.pl-nav{justify-content:space-between;padding:8px 12px!important;gap:6px}.pl-nav>span:last-child{flex:none}.pl-n{font-size:12px;font-weight:650;color:var(--muted);padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .pl-extra{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:8px}.pl-add{border-radius:16px!important;padding:14px 16px!important}.pl-box{border-radius:16px!important;padding:16px 18px!important}
 .ts-right .fb-new,.ts-right .fb-list{border-radius:16px;padding:18px 20px}
 
@@ -4144,6 +4144,10 @@ main .tk2 .tkc .tt>.tt-ctx{margin-left:182px!important}
 
 .btm2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.btm2 .btm-sum{font-size:12px;color:var(--muted)}
 .pl-nav b{display:flex;align-items:center;gap:6px}
+
+.bk-l{display:flex;flex-direction:column}.bk-r{display:grid;grid-template-columns:22px minmax(0,220px) minmax(0,1fr) 80px auto;gap:12px;align-items:center;padding:8px 6px 8px 10px;border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);font-size:13px}.bk-r:first-child{border-top:0}
+.bk-r.late{box-shadow:inset 3px 0 0 #C0533D}.bk-r.tday0{box-shadow:inset 3px 0 0 #C9A227}.bk-who{display:flex;flex-direction:column;min-width:0}.bk-who>button{all:unset;cursor:pointer;font-weight:650}.bk-who small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk-who small button{all:unset;cursor:pointer}.bk-who button:hover{text-decoration:underline}
+.bk-d{font-size:12px;font-weight:650;color:var(--muted);text-align:right}.bk-d.late{color:#C0533D}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4166,7 +4170,7 @@ main .tk2 .tkc .tt>.tt-ctx{margin-left:182px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:b888c04fdf*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:10770e93f7*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -12410,6 +12414,7 @@ const ACT = {
   advadd: el => { const c = MC.get(el.dataset.c); if (!c) return; const R0 = rpClientBoth(), X = R0 && R0.secs.find(x => x.h === 'Our advice'), t = X && X.sug ? X.sug[+el.dataset.i] : ''; if (!t) return; c.rpAdvice = c.rpAdvice || {}; const cur = c.rpAdvice[el.dataset.k] || ''; if (cur.includes(t)) return; c.rpAdvice[el.dataset.k] = (cur ? cur.trimEnd() + '\n' : '') + t; save(); render(); },
   cksec: el => { CKSEC = el.dataset.v; render(); },
   fbsec: el => { FBSEC = el.dataset.s; if (FBSEC === 'list') FBF.st = el.dataset.v || ''; render(); },
+  btg: el => { BTG = el.dataset.v; render(); },
   tksec: el => { TKSEC = el.dataset.v; render(); },
   stsec: el => { STSEC = el.dataset.v; render(); window.scrollTo(0, 0); },
   tssec: el => { TSSEC = el.dataset.v; render(); },
@@ -13942,6 +13947,13 @@ let BTF = '', BTSHUT = new Set();
 /* BD tasks: one block per opportunity, the opportunity big on the left, the people and what to do with them on the right */
 /* colour = where the opportunity is in the BD flow, the same colours as the Opportunities board */
 const btStage = d => isHunt(d) ? hStage(d) : ({ lead: 0, contacted: 1, meeting: 3, proposal: 4, negotiation: 4 })[d.stage] ?? 1, btIni = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+let BTG = 'type';
+const BT_KINDS = [['follow', 'Follow ups', 'Messages to nudge people who have not answered yet. Do them in one go', /follow up|chase|no response|nudge|try again|reconnect|send a message/i, '#C0533D'], ['recap', 'Recaps and next steps', 'After a meeting: recap and agree the next step', /recap|next step/i, '#3D8AA6'], ['meet', 'Book and confirm meetings', 'Dates to propose or confirm', /meeting|availab|confirm|book|schedule|plan an? .*call/i, '#4F7FC2'], ['deal', 'Proposals and agreements', 'Terms, proposals and signatures', /proposal|t&c|terms|agreement|sign|contract|fee/i, '#B08A3E'], ['find', 'Find and reach out', 'New people to find and contact', /find|research|decision maker|reach out|connect|sequence/i, '#8170C4'], ['other', 'Other', 'Everything else', /./, '#6b7a90']];
+const btKind = t => (BT_KINDS.find(k => k[3].test(t.text || '')) || BT_KINDS[BT_KINDS.length - 1])[0];
+function btByType(ts) { const g = new Map(BT_KINDS.map(k => [k[0], []])); for (const t of ts) g.get(btKind(t)).push(t);
+  return BT_KINDS.filter(k => g.get(k[0]).length).map(([k, l, hint, , col]) => { const L = g.get(k).sort((p, q) => (p.due || '9').localeCompare(q.due || '9')), late = L.filter(t => t.due && t.due < TODAY).length;
+    return `<section class="glass ts-card bk-card" style="--c:${col}"><div class="rp-ch n-h"><span class="rp-ic"><b style="font-size:12px">${L.length}</b></span><div><h2>${l}${late ? ` <span class="pl-n late">${late} late</span>` : ''}</h2><small>${hint}</small></div></div><div class="bk-l">${L.map(t => { const d = dealById(t.dealId) || {}, a = accById(d.accountId) || {}, c = t.coId ? coById(a.id, t.coId) : null, lt = t.due && t.due < TODAY;
+      return `<div class="bk-r ${lt ? 'late' : t.due === TODAY ? 'tday0' : ''}"><button class="tcheck" data-act="bdtaskdone" data-t="${t.id}" title="Done"></button><span class="bk-who">${c ? `<button data-act="bdco" data-k="${a.id}:${c.id}">${esc(c.name)}</button>` : '<span class="muted">No contact</span>'}<small><button data-act="bdacc" data-id="${a.id}">${esc(a.name || '')}</button>${d.title && d.title !== a.name ? ` · <button data-act="bddeal" data-id="${d.id}">${esc(d.title)}</button>` : ''}</small></span><span class="bk-t">${esc(ttx(t))}</span><span class="bk-d ${lt ? 'late' : ''}">${t.due ? (lt ? daysBetween(t.due, TODAY) + 'd late' : t.due === TODAY ? 'today' : esc(fmtDate(t.due))) : ''}</span><button class="btn sm quiet" data-act="bddeal" data-id="${d.id}">Open</button></div>`; }).join('')}</div></section>`; }).join(''); }
 function btOppCards(ts) {
   const g = new Map(); for (const t of ts) { const d = dealById(t.dealId); if (!d) continue; if (!g.has(d.id)) g.set(d.id, { d, ts: [] }); g.get(d.id).ts.push(t); }
   const nm = d => (accById(d.accountId) || {}).name || '';
@@ -13977,8 +13989,8 @@ function bdTasksHTML() {
   const lateAll = n(t => t.due && t.due < TODAY), cNav = (v, label) => { const k = n(t => per(t) && fSt(t) && (!v || ctOf(t) === v)), late = n(t => per(t) && fSt(t) && (!v || ctOf(t) === v) && t.due && t.due < TODAY); return `<button class="rp-nav pl-nav ${BTCT === v ? 'on' : ''}" data-act="btct" data-v="${esc(v)}" style="--c:#B08A3E"><span><b>${v ? flagHTML(v) : ''}${esc(label)}</b></span><span style="display:flex;gap:4px">${k ? `<span class="pl-n">${k}</span>` : ''}${late ? `<span class="pl-n late">${late} late</span>` : ''}</span></button>`; };
   return pageHead('Tasks', `${lateAll ? `<b class="hotn">${lateAll} late</b> · ` : ''}${all.length} open on your opportunities`, '<path d="M3 4.5h1.5M3 8h1.5M3 11.5h1.5M7 4.5h6M7 8h6M7 11.5h6"/>', '#B08A3E', '<button class="btn primary" data-act="addtask">Add task</button>')
     + `<div class="opp-frame mp-frame"><div class="of-left ts-nav"><div class="pf-h">Countries</div>${cNav('', 'All countries')}${cts.map(c => cNav(c, c || 'No country')).join('')}</div>
-    <div class="of-right mp-right ts-right"><div class="tk-bar glass btm2"><span class="btm-l">When</span><div class="btm-g">${pB('', 'Today')}${pB('week', 'This week')}${pB('all', 'Everything')}</div><span class="btm-l" style="margin-left:8px">Stage</span><div class="btm-g">${H_ST.map((x, k) => sB(k)).join('')}</div><span class="btm-sum" style="margin-left:auto">${shown.length ? `${shown.length} task${shown.length === 1 ? '' : 's'} across ${opps} ${opps === 1 ? 'opportunity' : 'opportunities'}${BTF ? '' : ', late included'}` : ''}</span></div>
-    ${shown.length ? (BTCT ? `<div class="btgrid">${btOppCards(shown)}</div>` : btByCountry(shown)) : `<div class="glass empty">${all.length ? (BTF ? 'Nothing in this selection.' : 'Nothing due today in this selection. Nice.') : 'No open BD tasks. Log an update on an opportunity and set the next step.'}</div>`}</div></div>`;
+    <div class="of-right mp-right ts-right"><div class="tk-bar glass btm2"><div class="segc"><button class="${BTG === 'type' ? 'on' : ''}" data-act="btg" data-v="type">By type</button><button class="${BTG === 'opp' ? 'on' : ''}" data-act="btg" data-v="opp">By opportunity</button></div><span class="btm-l">When</span><div class="btm-g">${pB('', 'Today')}${pB('week', 'This week')}${pB('all', 'Everything')}</div><span class="btm-l" style="margin-left:8px">Stage</span><div class="btm-g">${H_ST.map((x, k) => sB(k)).join('')}</div><span class="btm-sum" style="margin-left:auto">${shown.length ? `${shown.length} task${shown.length === 1 ? '' : 's'} across ${opps} ${opps === 1 ? 'opportunity' : 'opportunities'}${BTF ? '' : ', late included'}` : ''}</span></div>
+    ${shown.length ? (BTG === 'type' ? `<div class="tkc">${btByType(shown)}</div>` : BTCT ? `<div class="btgrid">${btOppCards(shown)}</div>` : btByCountry(shown)) : `<div class="glass empty">${all.length ? (BTF ? 'Nothing in this selection.' : 'Nothing due today in this selection. Nice.') : 'No open BD tasks. Log an update on an opportunity and set the next step.'}</div>`}</div></div>`;
 }
 
 /* ---------- Contacts database ---------- */
