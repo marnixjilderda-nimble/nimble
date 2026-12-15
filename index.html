@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v3XLk3SBF85oILqK0h7c9esmj/DBCoDv02R/U0IljD8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zs6bYpiVLD/7RWAkDlWMMPbDa0yU6dHIvXIZ1HgRITI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4153,6 +4153,10 @@ main .tk2 .tkc .tt>.tt-ctx{margin-left:182px!important}
 .pl-cnt{display:grid;grid-template-columns:30px 30px;gap:4px;justify-items:center}.pl-cnt .pl-n{min-width:24px;text-align:center;padding:1px 6px}.pl-cnt .pl-n.z{visibility:hidden}
 
 .tk-nav{display:grid!important;grid-template-columns:28px minmax(0,1fr) auto;align-items:start!important}.tk-nav .pl-cnt{align-self:start;margin-top:1px}.tk-nav .pl-cnt:has(>.pl-n:only-child){grid-template-columns:30px}
+
+:root[data-theme=glass-dark],:root[data-theme=night]{color-scheme:dark}:root[data-theme=glass-light],:root[data-theme=signal],:root[data-theme=grove]{color-scheme:light}
+select option,select optgroup{background:var(--bg);color:var(--ink)}:root[data-theme=glass-dark] select option,:root[data-theme=night] select option,:root[data-theme=glass-dark] select optgroup,:root[data-theme=night] select optgroup{background:#1A2338;color:#EAF0FA}
+select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23778' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;padding-right:30px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4175,7 +4179,7 @@ main .tk2 .tkc .tt>.tt-ctx{margin-left:182px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:cca44cfd08*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:2e9da3a50b*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -16364,7 +16368,7 @@ function ctryDraw() { const inp = CTRYDD.inp; if (!inp || !document.body.contain
 const CTRY_TOP = ['Netherlands', 'Spain', 'United Kingdom', 'Germany', 'Belgium', 'France', 'United States', 'Portugal', 'Italy', 'Ireland', 'Switzerland'];
 const ctryQuick = (have, id) => { const L = CTRY_TOP.filter(x => !(have || []).includes(x)).slice(0, 8); return L.length ? `<div class="ctry-q"><span class="small muted">Quick pick</span>${L.map(x => `<button class="qchip" data-act="ctryq" data-id="${id}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>` : ''; };
 function ctryPick(n) { const inp = CTRYDD.inp; if (!inp) return; inp.value = n; inp.dataset.ctryOk = n; ctryClose(); CTRYDD.picking = true; try { inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } finally { CTRYDD.picking = false; } }
-document.addEventListener('focusin', e => { const t = e.target; if (!t.matches || !t.matches('input[data-ctry]')) return; CTRYDD.inp = t; CTRYDD.i = 0; CTRYDD.start = t.value; });
+document.addEventListener('focusin', e => { const t = e.target; if (t && t.tagName === 'INPUT' && (t.type === 'text' || t.type === 'search' || !t.type) && t.getAttribute('autocomplete') !== 'nimble-off') t.setAttribute('autocomplete', 'nimble-off'); if (!t.matches || !t.matches('input[data-ctry]')) return; CTRYDD.inp = t; CTRYDD.i = 0; CTRYDD.start = t.value; });
 document.addEventListener('mousedown', e => { const t = e.target; if (!t.matches || !t.matches('input[data-ctry]')) return; CTRYDD.inp = t; if (CTRYDD.start == null) CTRYDD.start = t.value; setTimeout(() => { if (document.activeElement === t) { if (t.value && t.dataset.ctryOk === t.value) t.select(); ctryDraw(); } }, 0); }, true);
 document.addEventListener('input', e => { if (CTRYDD.picking) return; if (e.target === CTRYDD.inp) { CTRYDD.i = 0; ctryDraw(); } else if (e.target.matches && e.target.matches('input[data-ctry]')) { CTRYDD.inp = e.target; ctryDraw(); } }, true);
 document.addEventListener('keydown', e => { const t = e.target; if (!t.matches || !t.matches('input[data-ctry]')) return; if (!CTRYDD.el) { if (e.key === 'ArrowDown') { CTRYDD.inp = t; ctryDraw(); e.preventDefault(); } return; }
