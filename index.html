@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uAGhx/xTHVckAME0GniJitRPwweqnYK8FnlCj2QrjW0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IpABVvFCQgYjLbA0A+f/JM6icwlrdPiEpjXtBr6bpys=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4108,6 +4108,9 @@ details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webki
 .ts-rows{display:flex;flex-direction:column}.ts-row{display:flex;flex-direction:column;gap:10px;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.ts-row:first-child{border-top:0;padding-top:0}.ts-row>div:first-child b{font-size:14px}.ts-row .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-start}
 .ts-folder>.glass,.ts-folder>section{max-width:none!important;width:auto!important;border-radius:16px}
 .tsm.ts-card{margin:0}
+
+.st-right .st-card{padding:18px 20px!important;border-radius:16px;margin:0}.st-h2{font-size:16px;margin:0 0 10px!important;display:flex;align-items:center;gap:8px}
+.st-legal{margin-top:auto;padding:14px 6px 4px;font-size:11px;line-height:1.5;color:var(--muted)}.ts-nav{min-height:100%}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4130,7 +4133,7 @@ details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webki
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:3a7d0a906f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:a922e001a3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5118,7 +5121,7 @@ function pickPhoto() {
   seen.push(pick.id); try { localStorage.setItem('nimble.wallSeen', JSON.stringify(seen.slice(-400))); } catch (e) { }
   WALL_PICK = { key, id: pick.id, used: 0 }; wallSave(); return pick;
 }
-setInterval(() => { if (!WALL_PICK || document.hidden || !document.hasFocus || !S || S.settings.theme !== 'living') return; WALL_PICK.used = (WALL_PICK.used || 0) + 15000; wallSave(); if (WALL_PICK.used >= WALL_MS) applyLook(); }, 15000);
+setInterval(() => { if (!WALL_PICK || document.hidden || !document.hasFocus() || !S || S.settings.theme !== 'living') return; WALL_PICK.used = (WALL_PICK.used || 0) + 15000; wallSave(); if (WALL_PICK.used >= WALL_MS) applyLook(); }, 15000);
 /* spread themes so the next wallpaper is rarely from the same theme, and show light ones 55% of the time */
 const LIGHT_SHARE = 0.55;
 function themeMix(list) {
@@ -10369,7 +10372,21 @@ const THEMES = [
   ['signal', 'Signal', 'Bright, bold colour', 'linear-gradient(160deg,#F3F5F8,#FFFFFF 60%,#2F6BFF)'],
   ['grove', 'Grove', 'Calm greens', 'linear-gradient(160deg,#E8EDE4,#17322A)']
 ];
-function settingsHTML() {
+let STSEC = 'look';
+const ST_GROUPS = [['look', 'Look and navigation', 'Theme, wallpaper, size and shortcuts', 'eye', '#8170C4', /^(look|getting around)/i], ['pipe', 'Pipeline and tasks', 'Stages, odds and automatic tasks', 'stage', '#4F7FC2', /^(pipeline|automatic tasks)/i], ['msg', 'Messages and AI', 'Templates and Nimble AI', 'ppl', '#3D8AA6', /(message templates|nimble ai)/i], ['bd', 'Business development', 'Services, stages and a healthy pipeline', 'role', '#B08A3E', /^bd/i], ['data', 'Data and sync', 'Backup, sync and calendar', 'chart', '#3F8F5E', /^data/i], ['sec', 'Security', 'Lock code and access', 'warn', '#C0533D', /^security/i]];
+function settingsHTML() { const raw = settingsHTML0(); let d; try { d = document.createElement('div'); d.innerHTML = raw; } catch (e) { return raw; }
+  const grid = d.querySelector('.grid2'), head = d.querySelector('.head'); if (!grid) return raw;
+  const blocks = [...grid.children].map(el => ({ el, t: ((el.querySelector('h2') || {}).textContent || '').trim() }));
+  const G = ST_GROUPS.map(g => ({ g, L: blocks.filter(b => g[5].test(b.t)) })).filter(x => x.L.length), rest = blocks.filter(b => !ST_GROUPS.some(g => g[5].test(b.t)));
+  if (rest.length) G.push({ g: ['other', 'Other', 'Everything else', 'act', '#6b7a90'], L: rest });
+  if (!G.some(x => x.g[0] === STSEC)) STSEC = G[0].g[0];
+  const ic = k => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${RP_IC[k]}</svg>`, cur = G.find(x => x.g[0] === STSEC);
+  const body = cur.L.map(b => { b.el.classList.add('st-card'); b.el.style.gridColumn = ''; const h = b.el.querySelector('h2'); if (h) { h.removeAttribute('style'); h.classList.add('st-h2'); } return b.el.outerHTML; }).join('');
+  const legal = head ? [...head.querySelectorAll('.small')].map(x => x.innerHTML).join('<br><br>') : '';
+  return `<div class="opp-top mp-top"><div class="ot-r1"><span class="pg-ic" style="background:color-mix(in srgb,#6b7a90 20%,transparent);color:color-mix(in srgb,#6b7a90 85%,var(--ink))"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.7M8 12.5v1.7M1.8 8h1.7M12.5 8h1.7M3.6 3.6l1.2 1.2M11.2 11.2l1.2 1.2M3.6 12.4l1.2-1.2M11.2 4.8l1.2-1.2"/></svg></span><div class="pg-tt"><h1>Settings</h1><div class="pg-sub">How Nimble looks and works for you. Everything is stored in this browser</div></div></div></div>
+    <div class="opp-frame mp-frame"><div class="of-left ts-nav">${G.map(({ g: [k, l, ds, i, col] }) => `<button class="rp-nav ${k === STSEC ? 'on' : ''}" data-act="stsec" data-v="${k}" style="--c:${col}"><span class="rp-ni">${ic(i)}</span><span><b>${l}</b><small>${ds}</small></span></button>`).join('')}${legal ? `<div class="st-legal">${legal}</div>` : ''}</div>
+    <div class="of-right mp-right ts-right st-right" style="--c:${cur.g[4]}">${body}</div></div>`; }
+function settingsHTML0() {
   const st = S.settings;
   const scenes = [['auto', 'Follow the time of day'], ['dawn', 'Dawn'], ['day', 'Day'], ['golden', 'Golden hour'], ['dusk', 'Dusk'], ['night', 'Night']];
   return `<div class="head"><div><h1>Settings</h1><div class="sub">Everything is stored in this browser. Download a backup now and then.</div><div class="small muted" style="margin-top:4px">Nimble © 2026 Marnix Jilderda. All rights reserved. · Version ${esc(String(APP_V).slice(0, 6))}</div><div class="small muted" style="margin-top:2px;max-width:640px">Nimble was conceived, designed and built by Marnix Jilderda on his own initiative, with his own accounts, tools and hosting. It is his property, not that of any employer or user. Teams use it under a pilot licence; their data stays theirs.</div></div></div>
@@ -10384,7 +10401,7 @@ function settingsHTML() {
         ${st.wallKind === 'illustrated' ? `<label class="field">Scene<select data-bind="settings|_|wall|text">${scenes.map(([k, l]) => `<option value="${k}" ${st.wall === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>` : ''}
         ${st.wallKind === 'own' ? `<label class="field">Panels<select data-bind="settings|_|photoGlass|text"><option value="dark" ${st.photoGlass !== 'light' ? 'selected' : ''}>Dark glass</option><option value="light" ${st.photoGlass === 'light' ? 'selected' : ''}>Light glass</option></select></label>
           <div class="wide acts" style="justify-content:flex-start"><button class="btn" data-act="pickwall">${st.wallImage ? 'Change photo' : 'Choose a photo'}</button>${st.wallImage ? '<button class="btn quiet" data-act="clearwall">Remove photo</button>' : ''}</div>` : ''}</div>
-        <p class="small muted">"Follow the time of day" picks sunrise scenes in the morning, bright landscapes during the day, golden hour in the late afternoon, city lights in the evening and space at night, with a new photo every day. A chosen collection changes every hour. Photos come from Unsplash and need an internet connection; offline you get the illustrated scenes.</p>` : ''}
+        <p class="small muted">"Follow the time of day" picks sunrise scenes in the morning, bright landscapes during the day, golden hour in the late afternoon, city lights in the evening and space at night, A new photo comes every 7½ minutes that you have Nimble open in front of you; time away does not count. Photos come from Unsplash and need an internet connection; offline you get the illustrated scenes.</p>` : ''}
     </div>
     <div class="glass" style="padding:18px 20px"><h2 style="margin-bottom:12px">Getting around</h2>
       ${[['both', 'Tree and path', 'Folding tree on the left plus the clickable path on top'], ['tree', 'Tree only', 'Regions, clients and roles fold open on the left, with pins'], ['path', 'Path only', 'Region / client / role dropdowns on top, full-width board']].map(([k, l, d]) => `<label class="check" style="margin:8px 0;align-items:flex-start"><input type="radio" name="nav" ${st.nav === k ? 'checked' : ''} data-bind="settings|_|nav|radio" value="${k}"><span><b>${l}</b><br><span class="small muted">${d}</span></span></label>`).join('')}
@@ -12310,6 +12327,7 @@ const ACT = {
   cnmode: el => { CNF.mode = el.dataset.v; if (CNF.mode === 'client') CNF.all = false; render(); },
   cnpick: el => { const c = S.clients.find(z => z.name === el.dataset.cl) || S.clients.find(z => teamCoNorm(z.name) === teamCoNorm(el.dataset.cl)); CNF.cl = c ? c.name : el.dataset.cl; CNF.all = false; RPT.roles = null; RPT.speedRole = ''; const it = c && S.roles.find(r => r.clientId === c.id); if (it && it.region) CNF.ct = it.region; render(); },
   advadd: el => { const c = MC.get(el.dataset.c); if (!c) return; const R0 = rpClientBoth(), X = R0 && R0.secs.find(x => x.h === 'Our advice'), t = X && X.sug ? X.sug[+el.dataset.i] : ''; if (!t) return; c.rpAdvice = c.rpAdvice || {}; const cur = c.rpAdvice[el.dataset.k] || ''; if (cur.includes(t)) return; c.rpAdvice[el.dataset.k] = (cur ? cur.trimEnd() + '\n' : '') + t; save(); render(); },
+  stsec: el => { STSEC = el.dataset.v; render(); window.scrollTo(0, 0); },
   tssec: el => { TSSEC = el.dataset.v; render(); },
   clpmode: el => { CLP.mode = el.dataset.v; render(); },
   cnnav: el => { const ct = el.dataset.ct || '', cl = el.dataset.cl || ''; CNF.init = true; if (!ct && !cl) { CNF.all = true; CNF.ct = ''; render(); return; } if (cl) { CNF.all = false; CNF.cl = cl; RPT.roles = null; RPT.speedRole = ''; render(); return; } if (!cl && ct && CNF.ct === ct) CNF.ct = ''; else CNF.ct = ct; if (cl) { CNF.cl = cl; RPT.roles = null; RPT.focus = null; } render(); },
