@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GnzhOn25v11EwqLw5CqUVQ87/QF5b9htiHw1Gc/kIZY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UotPbGZ/w8MCs5Rh3LrKkO8kd+7OTASZ6uyHbV9Dfns=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -2814,10 +2814,10 @@ main .tcl .tt.tg .tt-line>*{line-height:1.35}
 main .board .stgap{display:none!important}
 
 /* grades are priorities, not medals: A high, B medium, C low, in the same flat style as the grade tags in the tree */
-.mA{--g:#C8553D!important}.mB{--g:#C08A1E!important}.mC{--g:#5F7FA6!important}
+.mA{--g:var(--gold)!important}.mB{--g:var(--silver)!important}.mC{--g:var(--bronze)!important}
 .metal{background:color-mix(in srgb,var(--g) 30%,transparent)!important;color:color-mix(in srgb,var(--g) 70%,#000)!important;box-shadow:none!important;border-radius:5px!important;font-weight:800!important;font-size:10.5px!important;width:18px!important;height:18px!important;transform:none!important}
-.metal.mA{color:#A63F2A!important}.metal.mB{color:#8A6210!important}.metal.mC{color:#47668C!important}
-:root[data-theme=glass-dark] .metal.mA,:root[data-theme=night] .metal.mA{color:#F0A08E!important}:root[data-theme=glass-dark] .metal.mB,:root[data-theme=night] .metal.mB{color:#EBC46E!important}:root[data-theme=glass-dark] .metal.mC,:root[data-theme=night] .metal.mC{color:#A9C1DE!important}
+.metal.mA{color:color-mix(in oklch,var(--gold) 60%,#000)!important}.metal.mB{color:color-mix(in oklch,var(--silver) 45%,#000)!important}.metal.mC{color:color-mix(in oklch,var(--bronze) 60%,#000)!important}
+:root[data-theme=glass-dark] .metal.mA,:root[data-theme=night] .metal.mA{color:color-mix(in oklch,var(--gold) 55%,#fff)!important}:root[data-theme=glass-dark] .metal.mB,:root[data-theme=night] .metal.mB{color:color-mix(in oklch,var(--silver) 40%,#fff)!important}:root[data-theme=glass-dark] .metal.mC,:root[data-theme=night] .metal.mC{color:color-mix(in oklch,var(--bronze) 55%,#fff)!important}
 
 /* task pop-up: who does it */
 .tk-for{margin:-2px 0 12px}.tk-for>span{display:block;font-weight:650;margin-bottom:6px}
@@ -4163,7 +4163,7 @@ main .tk2 .tkc .tt>.tt-ctx{margin-left:182px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:1b2298b6e0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:83204f58e6*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
