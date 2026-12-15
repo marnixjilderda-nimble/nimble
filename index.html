@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BRH12acLZMVVWBKhpp7KcJF0rwo3qCNwg53dXNvwiFE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nZ/+ZvSSh6RGWMyftkUHXZxt7xTyVPL7Fuf0BnmuIhY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4216,13 +4216,15 @@ const BALL_LABEL = { me: 'On you', client: 'Waiting on clients', candidate: 'Wai
 /* a few clear reasons; the older, finer ones stay valid for past candidates and reports but aren't offered any more */
 const CLOSE_GROUPS = [
   ['Our decision', ['Rejected']],
-  ['Client said no', ['Client: not the right profile', 'Client: too expensive', 'Client: chose another candidate', 'Client: no fit on experience', 'Client: no fit on skills', 'Client: personality or culture fit', 'Client: language requirement', 'Client: no fit']],
-  ['Candidate not interested', ['Candidate: not interested', 'Candidate: salary or package', 'Candidate: took another offer', 'Candidate: not ready to move yet', 'Candidate: not interested in the role or job content', 'Candidate: not interested in the company', 'Candidate: work conditions don\'t fit (remote, hybrid, office days)', 'Candidate: location or commute', 'Candidate: accepted a counter-offer', 'Candidate: personal reasons']],
+  ['Client said no', ['Client: withdrew the offer', 'Client: not the right profile', 'Client: too expensive', 'Client: chose another candidate', 'Client: no fit on experience', 'Client: no fit on skills', 'Client: personality or culture fit', 'Client: language requirement', 'Client: no fit']],
+  ['Candidate not interested', ['Candidate: declined the offer', 'Candidate: not interested', 'Candidate: salary or package', 'Candidate: took another offer', 'Candidate: not ready to move yet', 'Candidate: not interested in the role or job content', 'Candidate: not interested in the company', 'Candidate: work conditions don\'t fit (remote, hybrid, office days)', 'Candidate: location or commute', 'Candidate: accepted a counter-offer', 'Candidate: personal reasons']],
   ['Other', ['No response', 'Role closed or paused', 'Other']]];
 const CLOSE_REASONS = CLOSE_GROUPS.flatMap(g => g[1]);
-const CLOSE_OLD = new Set(['Client: no fit on experience', 'Client: no fit on skills', 'Client: personality or culture fit', 'Client: language requirement', 'Client: no fit', 'Candidate: not interested in the role or job content', 'Candidate: not interested in the company', 'Candidate: work conditions don\'t fit (remote, hybrid, office days)', 'Candidate: location or commute', 'Candidate: accepted a counter-offer', 'Candidate: personal reasons', 'Other']);
+const CLOSE_OLD = new Set(['Client: no fit on experience', 'Client: no fit on skills', 'Client: personality or culture fit', 'Client: language requirement', 'Client: no fit', 'Candidate: not interested in the role or job content', 'Candidate: not interested in the company', 'Candidate: work conditions don\'t fit (remote, hybrid, office days)', 'Candidate: location or commute', 'Candidate: personal reasons', 'Other']);
+const OFFER_R = [['Candidate: declined the offer', 'Candidate declined the offer'], ['Client: withdrew the offer', 'Client withdrew the offer'], ['Candidate: accepted a counter-offer', 'Candidate accepted a counter-offer']], OFFER_RS = new Set(OFFER_R.map(x => x[0]));
+const atOffer = a => !!a && (!!a.offer || stageOf(a).kind === 'offer' || Object.entries(a.dates || {}).some(([sid, d]) => isISO(d) && (stagesFor(a.roleId).find(x => x.id === sid) || {}).kind === 'offer'));
 const NOT_READY = r => /not ready/i.test(r || '');
-function closeReasonOptions(sel, withEmpty) { return (withEmpty ? '<option value=""></option>' : '') + CLOSE_GROUPS.map(([g, rs]) => `<optgroup label="${esc(g)}">${rs.filter(r => !CLOSE_OLD.has(r) || r === sel).map(r => `<option value="${esc(r)}" ${sel === r ? 'selected' : ''}>${esc(r === 'Rejected' ? 'Not a fit (our call)' : r.replace(/^(Client|Candidate): /, ''))}</option>`).join('')}</optgroup>`).join('') + (sel && !CLOSE_REASONS.includes(sel) ? `<option selected>${esc(sel)}</option>` : ''); }
+function closeReasonOptions(sel, withEmpty, offer) { return (withEmpty ? '<option value=""></option>' : '') + (offer ? `<optgroup label="Offer">${OFFER_R.map(([v, l]) => `<option value="${esc(v)}" ${sel === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>` : '') + CLOSE_GROUPS.map(([g, rs]) => `<optgroup label="${esc(g)}">${rs.filter(r => (!CLOSE_OLD.has(r) || r === sel) && (!OFFER_RS.has(r) || (!offer && r === sel))).map(r => `<option value="${esc(r)}" ${sel === r ? 'selected' : ''}>${esc(r === 'Rejected' ? 'Not a fit (our call)' : r.replace(/^(Client|Candidate): /, ''))}</option>`).join('')}</optgroup>`).join('') + (sel && !CLOSE_REASONS.includes(sel) ? `<option selected>${esc(sel)}</option>` : ''); }
 const PRI = { A: 0, B: 1, C: 2 };
 const colorOf = st => st.kind === 'offer' || st.kind === 'placed' ? 'win' : st.ball;
 
@@ -10378,7 +10380,7 @@ function drawerHTML() {
           <label class="check"><input type="checkbox" ${a.competingOffer ? 'checked' : ''} data-bind="app|${a.id}|competingOffer|bool"> Other offers or processes</label>
           <label class="check"><input type="checkbox" ${a.onHold ? 'checked' : ''} data-act="${a.onHold ? 'holdoff' : 'holdopen'}" data-a="${a.id}"> On hold at the client</label>
           ${a.outcome === 'placed' ? `<label class="field">Start date<input type="date" value="${a.startDate || ''}" data-bind="app|${a.id}|startDate|date"></label>` : ''}`
-          : `<label class="field">Reason<select data-bind="app|${a.id}|closeReason|text">${closeReasonOptions(a.closeReason, true)}</select></label>
+          : `<label class="field">Reason<select data-bind="app|${a.id}|closeReason|text">${closeReasonOptions(a.closeReason, true, atOffer(a) || OFFER_RS.has(a.closeReason))}</select></label>
           <label class="field">Reconnect on<input type="date" value="${a.recontactOn || ''}" data-bind="app|${a.id}|recontactOn|date"></label>
           <label class="field wide">Detail<input value="${esc(a.closeNote)}" data-bind="app|${a.id}|closeNote|text"></label>`}</div>
 
@@ -10635,7 +10637,7 @@ function modalHTML() {
   } else if (m.kind === 'close') {
     const a = S.apps.find(x => x.id === m.a);
     inner = `<h3>Close ${esc(personOf(a).name)}'s process</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. They move to the talent pool with this reason.</p>
-      <div class="fgrid"><label class="field">Reason<select id="cr">${closeReasonOptions('Rejected')}</select></label><label class="field">Reconnect on (optional)<input type="date" id="crd"></label>
+      <div class="fgrid"><label class="field">Reason<select id="cr">${atOffer(a) ? closeReasonOptions('Candidate: declined the offer', false, true) : closeReasonOptions('Rejected')}</select></label><label class="field">Reconnect on (optional)<input type="date" id="crd"></label>
       <label class="field wide">Detail<input id="crn" placeholder="e.g. Wants more AI work than this role offers"></label></div>
       <div class="small muted" style="margin-top:8px">"Rejected" puts them in To be rejected first, so you can send all rejections in one go. Other reasons close the process now.</div>
       <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="delnr" data-a="${a.id}" style="margin-right:auto" title="No reason, no talent pool record. You can undo it">Delete without a reason</button><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="doclose" data-a="${a.id}">Close process</button></div>`;
