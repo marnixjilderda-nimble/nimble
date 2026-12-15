@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IpABVvFCQgYjLbA0A+f/JM6icwlrdPiEpjXtBr6bpys=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DcD/LBTf1CDF0Mnyv2f1pvJiFXlTQGRdsI3nb06bAoc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4111,6 +4111,12 @@ details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webki
 
 .st-right .st-card{padding:18px 20px!important;border-radius:16px;margin:0}.st-h2{font-size:16px;margin:0 0 10px!important;display:flex;align-items:center;gap:8px}
 .st-legal{margin-top:auto;padding:14px 6px 4px;font-size:11px;line-height:1.5;color:var(--muted)}.ts-nav{min-height:100%}
+
+.pl-nav{justify-content:space-between;padding:8px 12px!important}.pl-n{font-size:12px;font-weight:650;color:var(--muted);padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.pl-extra{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:8px}.pl-add{border-radius:16px!important;padding:14px 16px!important}.pl-box{border-radius:16px!important;padding:16px 18px!important}
+.ts-right .fb-new,.ts-right .fb-list{border-radius:16px;padding:18px 20px}
+
+.ck-l .row{border-radius:12px;margin:0 0 8px;background:color-mix(in srgb,var(--ink) 4%,transparent);padding:12px 14px}.ck-l .row:last-child{margin-bottom:0}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4133,7 +4139,7 @@ details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webki
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:a922e001a3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:190b9198b1*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4420,7 +4426,14 @@ function fbAll() { const out = [], votes = new Map(); for (const m of teamDataSe
 function fbBadge() { try { if (isLead()) return fbAll().filter(f => f.st === 'new' && f.byId !== myUid()).length; const seen = S.settings.fbSeen || ''; return fbAll().filter(f => f.byId === myUid() && f.stAt && f.stAt > seen).length; } catch (e) { return 0; } }
 function ftChipsHTML(t, a) { const k = a ? stageOf(a).kind : '', lastScreen = a && k === 'cv' ? S.apps.filter(x => x.roleId === a.roleId && x.id !== a.id && isLive(x) && ['source', 'screen', 'cvwait'].includes(stageOf(x).kind) && isISO(x.nextInterview) && x.nextInterview >= TODAY).map(x => x.nextInterview).sort().pop() : null, waitN = a && k === 'cv' ? S.apps.filter(x => x.roleId === a.roleId && x.id !== a.id && isLive(x) && ['screen', 'cvwait'].includes(stageOf(x).kind)).length : 0;
   return `<div class="chips">${[[0, 'Today'], [1, 'Tomorrow'], [7, 'Next week']].map(([n, l]) => `<button class="qchip ${t.due === dueIn(n) && !t.waitCvs ? 'on' : ''}" data-act="ftdue" data-t="${t.id}" data-n="${n}">${l}${chipDay(n)}</button>`).join('')}${k === 'cv' && waitN ? `<button class="qchip ${t.waitCvs ? 'on' : ''}" data-act="ftwait" data-t="${t.id}" data-d="${lastScreen ? addWorkdays(lastScreen, 1) : ''}">Wait for the other CVs${lastScreen ? ' <small class="cd">· day after the last phone screen, ' + fmtDate(addWorkdays(lastScreen, 1)) + '</small>' : ''}</button>` : ''}<input type="date" class="inp cu-date" min="${TODAY}" value="${esc(t.due || '')}" data-act-change="ftdate" data-t="${t.id}"><button class="qchip ft-skip" data-act="ftskip" data-t="${t.id}">Skip</button></div>`; }
-function feedbackHTML() { const lead = isLead(), all = fbAll(), me = myUid(), voted = new Set(S.fbVotes || []);
+let FBSEC = 'list';
+function feedbackHTML() { const raw = feedbackHTML0(); let d; try { d = document.createElement('div'); d.innerHTML = raw; } catch (e) { return raw; }
+  const nw = d.querySelector('.fb-new'), ls = d.querySelector('.fb-list'), acts = d.querySelector('.head .acts'), sub = d.querySelector('.head .sub'); if (!nw || !ls) return raw;
+  const all = fbAll(), lead = isLead(), cnt = k => all.filter(f => f.st === k).length;
+  const nav = (sec, st, l, n, col) => `<button class="rp-nav pl-nav ${FBSEC === sec && (sec !== 'list' || (FBF.st || '') === st) ? 'on' : ''}" data-act="fbsec" data-s="${sec}" data-v="${st}" style="--c:${col}"><span><b>${l}</b></span>${n ? `<span class="pl-n">${n}</span>` : ''}</button>`;
+  [nw, ls].forEach(x => { x.classList.remove('card'); x.classList.add('ts-card'); });
+  return pageHead('Feedback', sub ? sub.innerHTML : '', '<path d="M3 4h10v7H7l-3 2.5V11H3z"/>', '#3D8AA6', acts ? acts.innerHTML : '') + `<div class="opp-frame mp-frame"><div class="of-left ts-nav">${nav('new', '', 'Share feedback', 0, '#3D8AA6')}<div class="pf-h">${lead ? 'Everyone’s feedback' : 'Team feedback'}</div>${nav('list', '', 'All', all.length, '#3D8AA6')}${FB_ST.map(([k, l]) => nav('list', k, l, cnt(k), '#3D8AA6')).join('')}</div><div class="of-right mp-right ts-right">${FBSEC === 'new' ? nw.outerHTML : ls.outerHTML}</div></div>`; }
+function feedbackHTML0() { const lead = isLead(), all = fbAll(), me = myUid(), voted = new Set(S.fbVotes || []);
   if (!lead) { const now = new Date().toISOString(); if ((S.settings.fbSeen || '') < now.slice(0, 16)) { S.settings.fbSeen = now; setTimeout(save, 0); } }
   const L = all.filter(f => (!FBF.type || f.type === FBF.type) && (!FBF.st || f.st === FBF.st) && (!FBF.who || f.byId === FBF.who));
   const people = [...new Map(all.map(f => [f.byId, f.by])).entries()];
@@ -5000,7 +5013,7 @@ function computeChecks() {
   for (const a of S.apps) if (isLive(a) && !PRE.has(stageOf(a).kind) && !feeOf(a) && !(roleOf(a) || {}).noFee) noFee.set(a.roleId, (noFee.get(a.roleId) || 0) + 1);
   for (const [rid, n] of noFee) { const key = rid + ':fee'; if (!ign[key]) out.push({ kind: 'fee', key, role: MR.get(rid), n, text: `${roleLabel(MR.get(rid))}: ${n} candidate${n > 1 ? 's are' : ' is'} with the client, but there's no fee on the role yet. Add it so Numbers and the pipeline value are right.` }); }
   /* the safety net that used to be Review: someone in play, with nothing planned */
-  for (const a of S.apps) { if (!isLive(a) || a.onHold || !roleOf(a)) continue; if (S.tasks.some(t => t.appId === a.id && !t.done) || (isISO(a.nextInterview) && a.nextInterview >= TODAY)) continue;
+  for (const a of S.apps) { if (!isLive(a) || a.onHold || !roleOf(a) || a.outcome === 'placed' || stageOf(a).kind === 'placed') continue; if (S.tasks.some(t => t.appId === a.id && !t.done) || (isISO(a.nextInterview) && a.nextInterview >= TODAY)) continue;
     const key = a.id + ':nonext:' + a.stage; if (ign[key]) continue; out.push({ kind: 'nonext', key, a, text: `${personOf(a).name} (${roleName(a)}, ${stageOf(a).label}) is in play with no next step planned.` }); }
   return out;
 }
@@ -7024,7 +7037,15 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'tq') 
 /* ---------- Personal to-do list ---------- */
 let PF = { list: '' };
 const PLISTS_DEFAULT = ['Home', 'Errands', 'Health', 'Money', 'Family & friends', 'Learning'];
-function personalHTML() {
+function pageHead(t, sub, icon, col, acts) { return `<div class="opp-top mp-top"><div class="ot-r1"><span class="pg-ic" style="background:color-mix(in srgb,${col} 20%,transparent);color:color-mix(in srgb,${col} 80%,var(--ink))"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></span><div class="pg-tt"><h1>${t}</h1><div class="pg-sub">${sub}</div></div>${acts ? `<span style="margin-left:auto;display:flex;gap:8px;align-items:center">${acts}</span>` : ''}</div></div>`; }
+function personalHTML() { const raw = personalHTML0(); let d; try { d = document.createElement('div'); d.innerHTML = raw; } catch (e) { return raw; }
+  const add = d.querySelector('.padd'), bar = d.querySelector('.tbar'), box = d.querySelector('.pbox'); if (!add || !box) return raw;
+  const lists = [...new Set([...(S.settings.plists || PLISTS_DEFAULT), ...S.personal.map(t => t.list).filter(Boolean)])], open = S.personal.filter(t => !t.done);
+  const navB = (v, l, n) => `<button class="rp-nav pl-nav ${(PF.list || '') === v ? 'on' : ''}" data-act="pfilter" data-v="${esc(v)}" style="--c:#C0628C"><span><b>${esc(l)}</b></span>${n ? `<span class="pl-n">${n}</span>` : ''}</button>`;
+  const extra = bar ? [...bar.querySelectorAll('button')].filter(b => b.dataset.act !== 'pfilter').map(b => { b.className = 'btn sm quiet'; return b.outerHTML; }).join('') : '';
+  add.classList.add('pl-add'); box.classList.add('pl-box');
+  return pageHead('Personal', 'Your own life, next to work. Only you see this', RP_IC.check, '#C0628C', '') + `<div class="opp-frame mp-frame"><div class="of-left ts-nav"><div class="pf-h">Lists</div>${navB('', 'Everything', open.length)}${lists.map(l => navB(l, l, open.filter(t => t.list === l).length)).join('')}${extra ? `<div class="pl-extra">${extra}</div>` : ''}</div><div class="of-right mp-right ts-right">${add.outerHTML}${box.outerHTML}</div></div>`; }
+function personalHTML0() {
   const lists = [...new Set([...(S.settings.plists || PLISTS_DEFAULT), ...S.personal.map(t => t.list).filter(Boolean)])];
   const open = S.personal.filter(t => !t.done && (!PF.list || t.list === PF.list));
   const done = S.personal.filter(t => t.done && t.doneOn && daysBetween(t.doneOn, TODAY) <= 7 && (!PF.list || t.list === PF.list));
@@ -10342,7 +10363,18 @@ function clientCardHTML() { const c = CLC.acc ? clVirtual(CLC.acc) : MC.get(CLC.
   return out; }
 
 /* ---------- Checks ---------- */
-function checksHTML(list) {
+let CKSEC = '';
+const CK_KINDS = [['nonext', 'No next step', 'Candidates in play with nothing planned', 'clock', '#C0533D'], ['fee', 'Missing fees', 'Roles with candidates at the client but no fee', 'money', '#B08A3E'], ['order', 'Dates out of order', 'Stage dates that do not follow each other', 'stage', '#4F7FC2'], ['future', 'Dates in the future', 'A stage reached on a date still to come', 'stage', '#8170C4'], ['planned', 'Planned dates', 'A future date that may be a plan, not a step', 'clock', '#3D8AA6']];
+function checksHTML(list) { const raw = checksHTML0(list); let d; try { d = document.createElement('div'); d.innerHTML = raw; } catch (e) { return raw; }
+  const rows = [...d.querySelectorAll('.list.glass > .row')], rep = d.querySelector('section.section');
+  const G = CK_KINDS.map(k => ({ k, idx: list.map((c, i) => c.kind === k[0] ? i : -1).filter(i => i >= 0) })).filter(x => x.idx.length);
+  const other = list.map((c, i) => CK_KINDS.some(k => k[0] === c.kind) ? -1 : i).filter(i => i >= 0); if (other.length) G.push({ k: ['other', 'Other', 'Everything else', 'warn', '#6b7a90'], idx: other });
+  if (rep) G.push({ k: ['import', 'Import report', 'What the import fixed', 'check', '#3F8F5E'], idx: [] });
+  if (!G.some(x => x.k[0] === CKSEC)) CKSEC = G.length ? G[0].k[0] : '';
+  const ic = k => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${RP_IC[k]}</svg>`, cur = G.find(x => x.k[0] === CKSEC);
+  const body = !cur ? '<div class="glass empty">Everything adds up.</div>' : cur.k[0] === 'import' ? rep.outerHTML : `<section class="glass ts-card" style="--c:${cur.k[4]}"><div class="rp-ch n-h"><span class="rp-ic">${ic(cur.k[3])}</span><div><h2>${cur.k[1]} <span class="muted" style="font-weight:500">${cur.idx.length}</span></h2><small>${cur.k[2]}. One click fixes each; Ignore if it's fine as it is</small></div></div><div class="ck-l">${cur.idx.map(i => rows[i] ? rows[i].outerHTML : '').join('')}</div></section>`;
+  return pageHead('Checks', 'Things in your data that don\'t add up, grouped by kind', RP_IC.warn, '#C0533D', '') + `<div class="opp-frame mp-frame"><div class="of-left ts-nav">${G.length ? G.map(({ k: [kk, l, ds, i, col], idx }) => `<button class="rp-nav ${kk === CKSEC ? 'on' : ''}" data-act="cksec" data-v="${kk}" style="--c:${col}"><span class="rp-ni">${ic(i)}</span><span><b>${l}${idx.length ? ` <span class="pl-n">${idx.length}</span>` : ''}</b><small>${ds}</small></span></button>`).join('') : '<div class="small muted" style="padding:8px">Nothing to check.</div>'}</div><div class="of-right mp-right ts-right">${body}</div></div>`; }
+function checksHTML0(list) {
   const m = S.migration;
   const rep = m ? `<section class="section"><div class="section-head"><h2>What the import fixed</h2><span class="note">${fmtDate(m.on)}</span></div><div class="list glass" style="padding:6px 18px">
     ${m.restored.length ? `<p><b>${m.restored.length} stages restored.</b> The old dashboard reset everyone to Sourced when a role was paused.</p><details><summary class="small muted" style="cursor:pointer">Show who</summary><ul class="report small">${m.restored.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
@@ -12327,6 +12359,8 @@ const ACT = {
   cnmode: el => { CNF.mode = el.dataset.v; if (CNF.mode === 'client') CNF.all = false; render(); },
   cnpick: el => { const c = S.clients.find(z => z.name === el.dataset.cl) || S.clients.find(z => teamCoNorm(z.name) === teamCoNorm(el.dataset.cl)); CNF.cl = c ? c.name : el.dataset.cl; CNF.all = false; RPT.roles = null; RPT.speedRole = ''; const it = c && S.roles.find(r => r.clientId === c.id); if (it && it.region) CNF.ct = it.region; render(); },
   advadd: el => { const c = MC.get(el.dataset.c); if (!c) return; const R0 = rpClientBoth(), X = R0 && R0.secs.find(x => x.h === 'Our advice'), t = X && X.sug ? X.sug[+el.dataset.i] : ''; if (!t) return; c.rpAdvice = c.rpAdvice || {}; const cur = c.rpAdvice[el.dataset.k] || ''; if (cur.includes(t)) return; c.rpAdvice[el.dataset.k] = (cur ? cur.trimEnd() + '\n' : '') + t; save(); render(); },
+  cksec: el => { CKSEC = el.dataset.v; render(); },
+  fbsec: el => { FBSEC = el.dataset.s; if (FBSEC === 'list') FBF.st = el.dataset.v || ''; render(); },
   stsec: el => { STSEC = el.dataset.v; render(); window.scrollTo(0, 0); },
   tssec: el => { TSSEC = el.dataset.v; render(); },
   clpmode: el => { CLP.mode = el.dataset.v; render(); },
