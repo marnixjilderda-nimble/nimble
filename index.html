@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DcD/LBTf1CDF0Mnyv2f1pvJiFXlTQGRdsI3nb06bAoc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YQDqmgFL1cjnT7eZ6KUKFxH+3usyLWtCMxgec3bLdAo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4117,6 +4117,30 @@ details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webki
 .ts-right .fb-new,.ts-right .fb-list{border-radius:16px;padding:18px 20px}
 
 .ck-l .row{border-radius:12px;margin:0 0 8px;background:color-mix(in srgb,var(--ink) 4%,transparent);padding:12px 14px}.ck-l .row:last-child{margin-bottom:0}
+
+.tk-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px!important;border-radius:14px}.tk-bar #tq{flex:1;min-width:200px}
+.pl-n.late{background:color-mix(in srgb,#C0533D 16%,transparent);color:#C0533D}.tk-sub{font-size:12.5px;font-weight:700;color:var(--muted);margin:6px 2px -4px}
+.tprog.sm{padding:4px 10px!important;gap:8px}.tprog.sm svg{width:26px;height:26px}.tprog.sm div{font-size:12px}
+.tq{display:inline-flex;gap:4px;align-items:center;margin-right:4px}.tq button{all:unset;cursor:pointer;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:7px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:color-mix(in srgb,var(--ink) 75%,transparent)}.tq button:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.tq .tq-st{background:color-mix(in srgb,#4F7FC2 14%,transparent)}.tq .tq-adv{background:color-mix(in srgb,#3F8F5E 16%,transparent);color:color-mix(in srgb,#3F8F5E 90%,var(--ink))}.tq-from{font-size:11.5px;color:var(--muted);margin-right:4px}
+.tt.late{box-shadow:inset 3px 0 0 #C0533D}.tt.tday0{box-shadow:inset 3px 0 0 #C9A227}
+.tkc{display:flex;flex-direction:column;gap:12px}.tkc .tcl{margin:0}
+
+main .tk2 .tkc .ttgrid{display:flex!important;flex-direction:column!important;gap:0!important}
+main .tk2 .tkc .tt{display:grid!important;grid-template-columns:22px minmax(0,1fr) auto!important;grid-template-rows:auto auto;column-gap:12px!important;row-gap:2px!important;padding:9px 10px 9px 14px!important;min-height:0!important}
+main .tk2 .tkc .tt>.tcheck{grid-column:1;grid-row:1/span 2;align-self:center}
+main .tk2 .tkc .tt>.tt-line{grid-column:2;grid-row:1;display:flex!important;align-items:baseline!important;gap:8px;flex-wrap:wrap;min-width:0}
+main .tk2 .tkc .tt>.tt-line .tt-who{display:inline!important}main .tk2 .tkc .tt-task{font-weight:500}main .tk2 .tkc .tt-due2{margin-left:auto}
+main .tk2 .tkc .tt>.tt-ctx{grid-column:2;grid-row:2;margin:0!important}
+main .tk2 .tkc .tt>.ttacts{grid-column:3;grid-row:1/span 2;position:static!important;opacity:1!important;display:flex!important;align-items:center;gap:4px;flex-wrap:nowrap}
+main .tk2 .tcl{padding:14px 16px!important;border-radius:16px!important}
+.rp-nav b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+main .tk2 .tkc{display:flex!important;flex-direction:column!important;gap:12px!important;grid-template-columns:none!important}
+main .tk2 .tkc .tt>.tt-line{display:grid!important;grid-template-columns:170px minmax(0,1fr) auto!important;align-items:baseline!important;column-gap:12px!important}
+main .tk2 .tkc .tt-who{display:block!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}main .tk2 .tkc .tt-dot{display:none}
+main .tk2 .tkc .tt>.tt-ctx{margin-left:182px!important}
+.pl-n{white-space:nowrap}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4139,7 +4163,7 @@ details.n-si>summary{list-style:none;cursor:pointer}details.n-si>summary::-webki
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:190b9198b1*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:255fcac5f0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6911,11 +6935,11 @@ function dueChip(t) {
 function lastNote(a) { const n = (a.log || []).find(l => l.type === 'note'); return n ? n.text : ''; }
 function taskTile(t, showTrail, grouped) {
   const a = S.apps.find(x => x.id === t.appId), g = taskGrade(t), note = a ? lastNote(a) : '';
-  return `<div class="tt ${grouped ? 'tg' : ''} ${g ? 'm' + g : ''} ${isISO(t.due) && t.due < TODAY ? 'late' : ''}" data-ctx="${a ? 'card' : ''}" data-id="${a ? a.id : ''}">
+  return `<div class="tt ${grouped ? 'tg' : ''} ${g ? 'm' + g : ''} ${isISO(t.due) && t.due < TODAY ? 'late' : t.due === TODAY ? 'tday0' : ''}" data-ctx="${a ? 'card' : ''}" data-id="${a ? a.id : ''}">
     <button class="tcheck" data-act="taskdone" data-t="${t.id}" title="${isRejNR(t) ? 'Tick when they did not respond: they go to To be rejected' : 'Done'}${t.auto && +(S.settings.autoRepeat ?? 0) > 0 ? ': it comes back in ' + (S.settings.autoRepeat ?? 0) + ' working days until the candidate moves on' : ''}" aria-label="Mark done"></button>
     <div class="tt-line"><span class="tt-who">${a ? `<button class="tname" data-act="open" data-p="${a.personId}" data-a="${a.id}" title="Open ${esc(personOf(a).name)}'s card">${esc(personOf(a).name)}</button>` : (t.clientId && MC.get(t.clientId) ? `<button class="tname" data-act="goclient" data-c="${t.clientId}">${esc(MC.get(t.clientId).name)}</button><span class="tt-cl">Client</span>` : '<span class="tname">General</span>')}</span><span class="tt-dot">·</span><span class="tt-task">${esc(ttx(t))}</span>${isISO(t.due) && t.due !== TODAY ? `<span class="tt-due2 ${t.due < TODAY ? 'late' : ''}">${t.due < TODAY ? daysBetween(t.due, TODAY) + 'd late' : esc(fmtDate(t.due))}</span>` : ''}</span></div>
     ${a && grouped ? (isSchedTask(t) ? `<div class="tt-ctx">${schedBtn(t, a, 'tt-sch')}</div>` : '') : a ? `<div class="tt-ctx"><button data-act="goclient" data-c="${(clientOf(a) || {}).id || ''}" title="Open the client">${esc((clientOf(a) || {}).name || '')}</button><span>·</span><button data-act="gorole" data-r="${a.roleId}" title="Open the role in the pipeline">${esc((roleOf(a) || {}).title || '')}</button>${a && isSchedTask(t) ? `<span>·</span>${schedBtn(t, a, 'tt-sch')}` : ''}</div>` : ''}
-    <div class="ttacts">
+    <div class="ttacts">${TQUICK ? `<span class="tq">${a ? `<button class="tq-st" data-act="gorole" data-r="${a.roleId}" title="Open the role in the pipeline">${esc(stageOf(a).label)}</button>` : ''}${t.fromName ? `<span class="tq-from" title="Given to you by ${esc(t.fromName)}">from ${esc(firstName(t.fromName))}</span>` : ''}<button data-act="taskmove" data-t="${t.id}" data-d="1" title="Move to tomorrow">Tomorrow</button><button data-act="taskmon" data-t="${t.id}" title="Move to next Monday">Monday</button>${a && nextStageId(a) ? `<button class="tq-adv" data-act="advance" data-a="${a.id}" title="Move ${esc(personOf(a).name)} to the next stage">→ ${esc((stagesFor(a.roleId).find(x => x.id === nextStageId(a)) || {}).label || 'Next')}</button>` : ''}</span>` : ''}
       <details class="menu"><summary class="ib" title="Edit, move or remove">⋯</summary><div class="pop tpop">
         <label class="small muted">Task<input class="inp" value="${esc(t.text)}" data-bind="task|${t.id}|text|text"></label>
         <label class="small muted">Due<input class="inp" type="date" value="${t.due || ''}" data-bind="task|${t.id}|due|date"></label>
@@ -6969,7 +6993,28 @@ function xTasksByClientHTML(L) { if (!L.length) return '<div class="glass empty"
       ${[...roles.values()].map(xs => { const c = xs[0].c, k = esc(c.owner + '|' + c.roleId);
         return `<div class="tro"><div class="tro-h"><button data-act="selxrole" data-k="${k}" title="Open this role">${esc(c.title)}</button><span class="tro-n">${xs.length}</span></div><div class="ttgrid">${xs.map(({ a, t }) => { const lt = isISO(t.due) && t.due < TODAY;
           return `<div class="tt tg ${lt ? 'late' : ''}"><button class="tcheck" data-act="xtaskdone" data-k="${k}" data-a="${esc(a.id)}" data-t="${esc(t.id)}" title="Done" aria-label="Mark done"></button><div class="tt-line"><span class="tt-who"><button class="tname" data-act="xopen" data-k="${k}" data-a="${esc(a.id)}">${esc(a.n)}</button></span><span class="tt-dot">·</span><span class="tt-task">${esc(t.text)}</span>${isISO(t.due) ? `<span class="tt-due2 ${lt ? 'late' : ''}">${t.due === TODAY ? 'today' : lt ? daysBetween(t.due, TODAY) + 'd late' : esc(fmtDate(t.due))}</span>` : ''}</div></div>`; }).join('')}</div></div>`; }).join('')}</section>`; }).join(''); }
-function tasksHTML() {
+let TQUICK = false, TKSEC = 'own';
+function tasksHTML() { TQUICK = true; try { return tasksHTML2(); } finally { TQUICK = false; } }
+function tasksHTML2() { const xL = xTasks(), mine = myTasks().filter(t => !t.done), own = mine.filter(t => !t.fromId), got = mine.filter(t => t.fromId), given = (S.given || []).filter(x => !x.gone && !x.done), q = TF.q.trim().toLowerCase();
+  const dueOk = t => TF.due === 'all' ? true : !isISO(t.due) ? false : TF.due === 'week' ? t.due <= addDays(TODAY, 7) : t.due <= TODAY;
+  const match = t => { if (TF.grade && taskGrade(t) !== TF.grade) return false; if (!dueOk(t)) return false; if (!q) return true; const a = appOfT(t); return (t.text + ' ' + (a ? personOf(a).name + ' ' + roleName(a) : 'general') + ' ' + (t.fromName || '')).toLowerCase().includes(q); };
+  const xm = x => dueOk(x.t) && (!q || (x.t.text + ' ' + x.a.n + ' ' + x.c.title + ' ' + (x.c.client || '')).toLowerCase().includes(q));
+  if (!['own', 'from', 'given'].includes(TKSEC)) TKSEC = 'own';
+  const doneToday = myTasks().filter(t => t.done && t.doneOn === TODAY).length, dueNow = mine.filter(t => isISO(t.due) && t.due <= TODAY).length, overN = mine.filter(t => isISO(t.due) && t.due < TODAY).length, pct = Math.round(doneToday / Math.max(1, doneToday + dueNow) * 100);
+  const late = L => L.filter(t => isISO(t.due) && t.due < TODAY).length, nowN = L => L.filter(t => isISO(t.due) && t.due <= TODAY).length;
+  const nav = (k, l, d, n, lt, col, ic) => `<button class="rp-nav ${TKSEC === k ? 'on' : ''}" data-act="tksec" data-v="${k}" style="--c:${col}"><span class="rp-ni"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${RP_IC[ic]}</svg></span><span><b>${l} ${n ? `<span class="pl-n">${n}</span>` : ''}${lt ? ` <span class="pl-n late">${lt} late</span>` : ''}</b><small>${d}</small></span></button>`;
+  const seg = (k, opts) => `<div class="segc">${opts.map(([v, l]) => `<button class="${TF[k] === v ? 'on' : ''}" data-act="tfset" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const gchip = (g, l) => `<button class="tf ${TF.grade === g ? 'on' : ''} ${g ? 'm' + g : ''}" data-act="tfgrade" data-g="${g}">${g ? `<span class="metal m${g}">${g}</span>` : ''}${l}</button>`;
+  const bar = `<div class="tk-bar glass">${TKSEC !== 'given' ? seg('view', [['client', 'By client'], ['day', 'By day'], ['kind', 'By type']]) + seg('due', [['now', 'Due now'], ['week', 'This week'], ['all', 'All']]) + `<span class="tbar-g">${gchip('', 'All')}${gchip('A', 'A')}${gchip('B', 'B')}${gchip('C', 'C')}</span>` : ''}<input id="tq" class="inp" placeholder="Search a name, role or task" value="${esc(TF.q)}"></div>`;
+  const render0 = list => { if (!list.length) return ''; if (TF.view === 'kind') return byKindHTML(list); if (TF.view === 'day') { const days = [...new Set(list.map(t => !isISO(t.due) ? 'nodate' : t.due < TODAY ? 'over' : t.due))].sort((x, y) => (x === 'over' ? '0' : x === 'nodate' ? 'z' : x).localeCompare(y === 'over' ? '0' : y === 'nodate' ? 'z' : y)); return days.map(k => { const ts = list.filter(t => (!isISO(t.due) ? 'nodate' : t.due < TODAY ? 'over' : t.due) === k), lab = k === 'over' ? 'Overdue' : k === 'nodate' ? 'No date' : k === TODAY ? 'Today' : dayHead(k); return `<section class="tcl glass tk-day ${k === 'over' ? 'over' : ''}"><header class="tcl-h"><span class="tcl-name">${lab}</span><span class="tcl-n">${ts.length}</span></header><div class="ttgrid">${ts.sort(taskSort).map(t => taskTile(t, false, false)).join('')}</div></section>`; }).join(''); } return byClientHTML(list); };
+  let body = '';
+  if (TKSEC === 'own') { const L = own.filter(match); body = render0(L) || `<div class="glass empty">${own.length ? 'Nothing due in this window. Switch to "This week" or "All" to look ahead.' : 'No open tasks. Right-click a candidate, or use Later on Today, to set a follow-up.'}</div>`; }
+  else if (TKSEC === 'from') { const L = got.filter(match), X = xL.filter(xm); body = (L.length ? `<div class="tk-sub">Given to you by colleagues</div>${render0(L)}` : '') + (X.length ? `<div class="tk-sub">On candidates you source for colleagues' roles</div>${xTasksByClientHTML(X)}` : '') || `<div class="glass empty">${got.length + xL.length ? 'Nothing due in this window. Switch to "This week" or "All".' : 'Nothing from colleagues right now.'}</div>`; }
+  else body = givenHTML() || '<div class="glass empty">No open tasks given to colleagues. Done ones disappear by themselves.</div>';
+  return pageHead('Tasks', `${overN ? `<b class="hotn">${overN} overdue</b> · ` : ''}${dueNow} due now · ${mine.length + xL.length} open`, '<path d="M3 4.5h1.5M3 8h1.5M3 11.5h1.5M7 4.5h6M7 8h6M7 11.5h6"/>', '#3D8AA6', `<div class="tprog sm" title="Ticked off today"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="tr-bg"/><circle cx="18" cy="18" r="15.5" class="tr-fg" style="stroke-dasharray:${pct * 0.974} 100"/></svg><div><b>${doneToday}</b> done today</div></div><button class="btn primary" data-act="addtask">Add task</button>`)
+    + `<div class="opp-frame mp-frame"><div class="of-left ts-nav"><div class="pf-h">Tasks for you</div>${nav('own', 'Your own', 'Tasks you set for yourself', own.length, late(own), '#3D8AA6', 'check')}${nav('from', 'From colleagues', 'Given to you, and sourcing for their roles', got.length + xL.length, late(got) + xL.filter(x => isISO(x.t.due) && x.t.due < TODAY).length, '#8170C4', 'ppl')}<div class="pf-h">Tasks you gave</div>${nav('given', 'Given to colleagues', 'Open ones; done ones disappear', given.length, given.filter(x => isISO(x.due) && x.due < TODAY).length, '#B08A3E', 'act')}</div>
+    <div class="of-right mp-right ts-right tk2">${bar}<div class="tkc">${body}</div></div></div>`; }
+function tasksHTML_old() {
   const xL = xTasks(), mineSc = TF.scope !== 'src', scopeSw = `<div class="tscope"><button class="${mineSc ? 'on' : ''}" data-act="tfset" data-k="scope" data-v="mine">My roles</button><button class="${!mineSc ? 'on' : ''}" data-act="tfset" data-k="scope" data-v="src">Sourcing for${xL.length ? ` <span class="tsc-n">${xL.length}</span>` : ''}</button></div>`;
   if (!mineSc) { const lateN = xL.filter(x => isISO(x.t.due) && x.t.due < TODAY).length, q = TF.q.trim().toLowerCase(), dOk = t => TF.due === 'all' ? true : !isISO(t.due) ? false : TF.due === 'week' ? t.due <= addDays(TODAY, 7) : t.due <= TODAY, L = xL.filter(x => dOk(x.t) && (!q || (x.t.text + ' ' + x.a.n + ' ' + x.c.title + ' ' + (x.c.client || '')).toLowerCase().includes(q))), sg = `<div class="segc">${[['now', 'Due now'], ['week', 'This week'], ['all', 'All']].map(([v, l]) => `<button class="${TF.due === v ? 'on' : ''}" data-act="tfset" data-k="due" data-v="${v}">${l}</button>`).join('')}</div>`;
     return `<div class="thead"><div class="thead-l"><h1>Tasks</h1><div class="sub">${lateN ? `<b class="hotn">${lateN} late</b> · ` : ''}${xL.length} on candidates you source for colleagues</div></div></div>
@@ -7001,7 +7046,7 @@ function tasksHTML() {
     ${givenHTML()}<div class="tkc">${body}</div>`;
 }
 /* tasks you gave to colleagues: open ones, and the ones they finished this week */
-function givenHTML() { const L = (S.given || []).filter(x => !x.gone && (!x.done || x.done >= addDays(TODAY, -7))); if (!L.length) return ''; const open = L.filter(x => !x.done);
+function givenHTML() { const L = (S.given || []).filter(x => !x.gone && !x.done); if (!L.length) return ''; const open = L.filter(x => !x.done);
   const row = x => `<div class="gv-r ${x.done ? 'done' : ''}"><span class="gv-who" title="${esc(nameOf(x.to))}">${esc(firstName(nameOf(x.to)))}</span><span class="gv-t">${esc(x.text)}${x.about ? ` <span class="muted">· ${esc(x.about)}</span>` : ''}</span><span class="gv-s">${x.done ? `<span class="gv-ok">✓ Done ${esc(fmtDate(x.done))}</span>` : isISO(x.due) && x.due < TODAY ? `<span class="tt-due2 late">${daysBetween(x.due, TODAY)}d late</span>` : `<span class="tt-due2">${x.due === TODAY ? 'today' : esc(fmtDate(x.due))}</span>`}</span><button class="ib gv-x" data-act="givenhide" data-id="${esc(x.id)}" title="Remove from this list" aria-label="Remove">×</button></div>`;
   return `<details class="tcl glass gvbox" ${GVOPEN ? 'open' : ''}><summary class="tcl-h"><span class="tcl-name">Given to the team</span><span class="tcl-n">${open.length} open${L.length > open.length ? ` · ${L.length - open.length} done this week` : ''}</span></summary><div class="gv-list">${[...open, ...L.filter(x => x.done)].map(row).join('')}</div></details>`; }
 let GVOPEN = true;
@@ -12197,6 +12242,7 @@ const ACT = {
   tfgrade: el => { TF.grade = TF.grade === el.dataset.g ? '' : el.dataset.g; render(); },
   tfall: el => { document.querySelectorAll('details.tday').forEach(d => TOPEN.set(d.dataset.k, el.dataset.v === '1')); render(); },
   gocand: el => { const a = appById(el.dataset.a); if (!a || !roleOf(a)) return; goRole(a.roleId); setTimeout(() => { const c = document.querySelector(`#board .card[data-id="${a.id}"]`); if (c) { c.scrollIntoView({ block: 'center', inline: 'center', behavior: 'smooth' }); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 2400); } }, 60); },
+  taskmon: el => { const t = S.tasks.find(x => x.id === el.dataset.t); if (!t) return; snapshot(); const d = new Date(TODAY + 'T12:00:00'); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); t.due = localISO(d); t.fixed = false; commit(); toast('Moved to Monday', true); },
   taskmove: el => { const t = S.tasks.find(x => x.id === el.dataset.t); snapshot(); t.due = dueIn(+el.dataset.d); t.fixed = false; commit(); toast(`Moved to ${dueLabel(t.due)}`, true); },
   taskdel: el => { const t = S.tasks.find(x => x.id === el.dataset.t), a = t && appById(t.appId); snapshot(); if (t && String(t.auto || '').startsWith('reject@')) S.settings.rejectSkip = t.due; if (t && t.auto && a) a.autoSkip = [...new Set([...(a.autoSkip || []), String(t.auto).split('#')[0]])]; S.tasks = S.tasks.filter(x => x.id !== el.dataset.t); CTX = null; commit(); toast('Task removed', true); },
   addnote: el => { const a = appById(el.dataset.a); const tx = document.getElementById('ln_' + a.id).value.trim(); if (!tx) return; addLog(a, 'note', tx); commit(); },
@@ -12361,6 +12407,7 @@ const ACT = {
   advadd: el => { const c = MC.get(el.dataset.c); if (!c) return; const R0 = rpClientBoth(), X = R0 && R0.secs.find(x => x.h === 'Our advice'), t = X && X.sug ? X.sug[+el.dataset.i] : ''; if (!t) return; c.rpAdvice = c.rpAdvice || {}; const cur = c.rpAdvice[el.dataset.k] || ''; if (cur.includes(t)) return; c.rpAdvice[el.dataset.k] = (cur ? cur.trimEnd() + '\n' : '') + t; save(); render(); },
   cksec: el => { CKSEC = el.dataset.v; render(); },
   fbsec: el => { FBSEC = el.dataset.s; if (FBSEC === 'list') FBF.st = el.dataset.v || ''; render(); },
+  tksec: el => { TKSEC = el.dataset.v; render(); },
   stsec: el => { STSEC = el.dataset.v; render(); window.scrollTo(0, 0); },
   tssec: el => { TSSEC = el.dataset.v; render(); },
   clpmode: el => { CLP.mode = el.dataset.v; render(); },
