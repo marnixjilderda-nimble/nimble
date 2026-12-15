@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zs6bYpiVLD/7RWAkDlWMMPbDa0yU6dHIvXIZ1HgRITI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TYGJntvpw8nlOgyE53cFJCLZTeKf9xY86ZCtITqHOIw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16353,6 +16353,34 @@ function ctryMatches(q) { const l = ctryLow(q), all = ctryAll(); if (!l) { const
   Object.entries(CTRY_ALIAS).filter(([k]) => ctryLow(k).startsWith(l)).forEach(([k, n]) => add(n, k));
   all.filter(x => ctryLow(x).split(/[\s-]+/).some(w => w.startsWith(l))).forEach(x => add(x, CTRY_REG.includes(x) ? 'region' : ''));
   if (l.length > 2) all.filter(x => ctryLow(x).includes(l)).forEach(x => add(x, '')); return out; }
+
+/* datalists: Nimble's own glass dropdown instead of the browser's white one */
+const DLDD = { el: null, inp: null, i: 0, list: [] };
+function dlClose() { if (DLDD.el) DLDD.el.remove(); DLDD.el = null; DLDD.inp = null; }
+function dlOpts(inp) { const dl = document.getElementById(inp.dataset.dl); return dl ? [...new Set([...dl.querySelectorAll('option')].map(o => o.value || o.textContent).filter(Boolean))] : []; }
+function dlDraw() { const inp = DLDD.inp; if (!inp || !document.body.contains(inp)) { dlClose(); return; }
+  if (!DLDD.el) { DLDD.el = document.createElement('div'); DLDD.el.className = 'ctrydd'; DLDD.el.setAttribute('role', 'listbox'); DLDD.el.addEventListener('mousedown', e => { e.preventDefault(); e.stopPropagation(); const b = e.target.closest('button[data-n]'); if (b) dlPick(b.dataset.n); }); DLDD.el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); }); }
+  const q = inp.value.trim().toLowerCase(), all = dlOpts(inp);
+  const L = q ? [...all.filter(x => x.toLowerCase().startsWith(q)), ...all.filter(x => !x.toLowerCase().startsWith(q) && x.toLowerCase().includes(q))] : all;
+  DLDD.list = L.filter(x => x.toLowerCase() !== q || L.length > 1);
+  if (!DLDD.list.length) { if (DLDD.el.parentElement) DLDD.el.remove(); return; }
+  const flow = !!inp.closest('.modal'), par = inp.parentElement; DLDD.el.classList.toggle('flow', flow);
+  if (flow) { if (DLDD.el.previousElementSibling !== inp) inp.insertAdjacentElement('afterend', DLDD.el); Object.assign(DLDD.el.style, { left: '', top: '', width: '' }); }
+  else { if (getComputedStyle(par).position === 'static') par.style.position = 'relative'; if (DLDD.el.parentElement !== par) par.appendChild(DLDD.el); Object.assign(DLDD.el.style, { left: inp.offsetLeft + 'px', top: (inp.offsetTop + inp.offsetHeight + 4) + 'px', width: Math.max(inp.offsetWidth, 220) + 'px' }); }
+  if (DLDD.i >= DLDD.list.length) DLDD.i = 0;
+  DLDD.el.innerHTML = DLDD.list.slice(0, 200).map((x, i) => `<button type="button" role="option" data-n="${esc(x)}" class="${i === DLDD.i ? 'on' : ''}"><span>${esc(x)}</span></button>`).join('');
+  const on = DLDD.el.querySelector('.on'); if (on) { const t = on.offsetTop, b = t + on.offsetHeight; if (t < DLDD.el.scrollTop) DLDD.el.scrollTop = t - 4; else if (b > DLDD.el.scrollTop + DLDD.el.clientHeight) DLDD.el.scrollTop = b - DLDD.el.clientHeight + 4; } }
+function dlPick(n) { const inp = DLDD.inp; if (!inp) return; inp.value = n; dlClose(); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
+function dlAdopt(t) { if (t && t.tagName === 'INPUT' && t.hasAttribute('list') && !t.matches('[data-ctry]')) { t.dataset.dl = t.getAttribute('list'); t.removeAttribute('list'); } return t && t.dataset && t.dataset.dl && !t.matches('[data-ctry]'); }
+document.addEventListener('focusin', e => { const t = e.target; if (!dlAdopt(t)) { if (DLDD.inp && t !== DLDD.inp) dlClose(); return; } DLDD.inp = t; DLDD.i = 0; setTimeout(() => { if (document.activeElement === t) dlDraw(); }, 0); });
+document.addEventListener('mousedown', e => { const t = e.target; if (dlAdopt(t)) { DLDD.inp = t; setTimeout(() => { if (document.activeElement === t) dlDraw(); }, 0); } else if (DLDD.el && !DLDD.el.contains(t)) dlClose(); }, true);
+document.addEventListener('input', e => { if (e.target === DLDD.inp) { DLDD.i = 0; dlDraw(); } });
+document.addEventListener('focusout', e => { if (e.target === DLDD.inp) setTimeout(() => { if (document.activeElement !== DLDD.inp) dlClose(); }, 120); });
+document.addEventListener('keydown', e => { if (!DLDD.el || e.target !== DLDD.inp || !DLDD.el.parentElement) return; const n = DLDD.list.length;
+  if (e.key === 'ArrowDown') { e.preventDefault(); DLDD.i = (DLDD.i + 1) % n; dlDraw(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); DLDD.i = (DLDD.i - 1 + n) % n; dlDraw(); }
+  else if (e.key === 'Enter' && n) { e.preventDefault(); e.stopPropagation(); dlPick(DLDD.list[DLDD.i]); }
+  else if (e.key === 'Escape') { e.stopPropagation(); dlClose(); } }, true);
 const CTRYDD = { el: null, inp: null, i: 0, list: [], start: '' };
 function ctryClose() { if (CTRYDD.el) CTRYDD.el.remove(); CTRYDD.el = null; CTRYDD.inp = null; }
 function ctryDraw() { const inp = CTRYDD.inp; if (!inp || !document.body.contains(inp)) { ctryClose(); return; } const par = inp.parentElement;
