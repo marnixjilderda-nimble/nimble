@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TYGJntvpw8nlOgyE53cFJCLZTeKf9xY86ZCtITqHOIw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2YacH6a/Kyskef5+h/jAxjny7/J7M6SiIkynAUydXXE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4157,6 +4157,7 @@ main .tk2 .tkc .tt>.tt-ctx{margin-left:182px!important}
 :root[data-theme=glass-dark],:root[data-theme=night]{color-scheme:dark}:root[data-theme=glass-light],:root[data-theme=signal],:root[data-theme=grove]{color-scheme:light}
 select option,select optgroup{background:var(--bg);color:var(--ink)}:root[data-theme=glass-dark] select option,:root[data-theme=night] select option,:root[data-theme=glass-dark] select optgroup,:root[data-theme=night] select optgroup{background:#1A2338;color:#EAF0FA}
 select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23778' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 10px center!important;padding-right:30px!important}
+.nrjd-b{display:flex;gap:6px;flex-shrink:0}.modal .field .jd-file{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4179,7 +4180,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:2e9da3a50b*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:ec6bb3326f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -11157,6 +11158,7 @@ function modalHTML() {
       <label class="field">Area (optional, shown on the role only)<input id="nr_sub" placeholder="e.g. North Holland, London office"></label>
       <label class="field">Fee per hire<input id="nr_fee" type="number" min="0" step="500"></label>
       <label class="field">Priority<select id="nr_pri"><option>A</option><option selected>B</option><option>C</option></select></label>
+      <div class="field wide">Job description (optional)${m.jdF ? `<div class="jd-file"><span class="small"><b>${esc(m.jdF.name)}</b> · added when you save</span><span class="nrjd-b"><button class="btn sm quiet" data-act="nrjdpick">Replace</button><button class="btn sm quiet" data-act="nrjdclear">Remove</button></span></div>` : `<button class="cvdz jddz" data-act="nrjdpick" data-nrjd="1"><b>Upload the JD</b> or drop it here<span>PDF, Word (.docx) or text. You can also add it later.</span></button>`}</div>
       ${siblings.length ? `<label class="field wide">Stages<select id="nr_copy"><option value="">Default stages</option>${siblings.map(r => `<option value="${r.id}" selected>Same as ${esc(r.title)}</option>`).join('')}</select></label>` : ''}</div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saverole" data-c="${m.c || ''}">${m.kind === 'addclient' ? 'Add client and role' : 'Add role'}</button></div>`;
   } else if (m.kind === 'dupwarn') { const dp = m.dp, f = m.f, rc = dp.roles, who = dp.owners.map(o => firstName(o.name)).join(' and ');
@@ -12058,6 +12060,8 @@ const ACT = {
     commit(); toast('Follow-up planned for ' + dueLabel(due), true); },
   jdshow: el => { CTX = null; MODAL = { kind: 'jd', r: el.dataset.r }; render(); },
   jdpick: el => { JD_TARGET = el.dataset.r; document.getElementById('jdpick').click(); },
+  nrjdpick: () => { JD_TARGET = '__nr'; document.getElementById('jdpick').click(); },
+  nrjdclear: () => { nrKeep(); MODAL.jdF = null; render(); nrPut(); },
   jdopen: el => jdOpen(el.dataset.r),
   jdcopy: el => { const r = MR.get(el.dataset.r); copyText(r.jdText || ''); toast('JD copied'); },
   jddel: el => { const r = MR.get(el.dataset.r); confirmBox('Remove the JD?', `The job description of ${r.title} is removed from Nimble.`, 'Remove', () => { snapshot(); delete r.jdText; delete r.jdFile; kvSet('jd:' + r.id, null).catch(() => {}); MODAL = null; commit(); toast('JD removed', true); }, true); },
@@ -13023,14 +13027,15 @@ const ACT = {
     if (!title) { toast('Add a role title'); return; }
     let cid = el.dataset.c;
     { const cnm = cid ? (MC.get(cid) || {}).name : (document.getElementById('nr_client') || {}).value || '', g = id => ((document.getElementById(id) || {}).value || '').trim();
-      if (cnm && !(MODAL && MODAL.dupOk)) { const dp = teamDups(cnm, title); if (dp.roles.length || dp.owners.length || (dp.similar || []).length) { MODAL = { kind: 'dupwarn', back: { kind: MODAL.kind, c: MODAL.c, region: MODAL.region }, f: { cid: cid || '', cn: cnm, title, region: g('nr_region'), sub: g('nr_sub'), fee: g('nr_fee'), pri: g('nr_pri') || 'B', copy: g('nr_copy') }, dp }; render(); return; } } }
+      if (cnm && !(MODAL && MODAL.dupOk)) { const dp = teamDups(cnm, title); if (dp.roles.length || dp.owners.length || (dp.similar || []).length) { MODAL = { kind: 'dupwarn', back: { kind: MODAL.kind, c: MODAL.c, region: MODAL.region, jdF: MODAL.jdF }, jdF: MODAL.jdF, f: { cid: cid || '', cn: cnm, title, region: g('nr_region'), sub: g('nr_sub'), fee: g('nr_fee'), pri: g('nr_pri') || 'B', copy: g('nr_copy') }, dp }; render(); return; } } }
     if (!cid) { let cn = document.getElementById('nr_client').value.trim(); if (!cn) { toast('Add a client name'); return; } const ta = MODAL && MODAL.dupOk && MODAL.dupOk.acc; if (ta && ta.name) cn = ta.name; let c = S.clients.find(x => x.name.toLowerCase() === cn.toLowerCase() || teamCoSame(x.name, cn)); if (!c) { c = { id: uid('c'), name: cn, contact: '', notes: '', created: TODAY }; S.clients.push(c); } cid = c.id; }
     const copy = document.getElementById('nr_copy'), src = copy && copy.value && MR.get(copy.value);
     const r = { id: uid('r'), clientId: cid, region: document.getElementById('nr_region').value.trim() || 'Other', subregion: document.getElementById('nr_sub').value.trim(), title, openings: 1, status: 'active', pausedSince: null,
       priority: document.getElementById('nr_pri').value, fee: +document.getElementById('nr_fee').value || null, sourcingTarget: null, notes: '', stages: cloneStages(src ? src.stages : S.settings.defaultStages), owner: S.settings.userId, created: TODAY };
     const dl = MODAL && MODAL.dupOk; if (dl && dl.sales && dl.sales !== myUid()) { const cc = S.clients.find(x => x.id === cid); if (cc && !cc.salesId) cc.salesId = dl.sales; }
     if (dl) { S.shareOut = S.shareOut || []; for (const o of dl.owners || []) S.shareOut.push({ id: uid('sh'), type: 'op', op: 'dupinfo', owner: o, roleId: '', appId: '', by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title, client: (S.clients.find(x => x.id === cid) || {}).name || '' }); }
-    S.roles.push(r); MODAL = null; save(); reindex(); goRole(r.id); MODAL = { kind: 'jd', r: r.id, fresh: true }; render(); toast('Role added', true); if (dl) { scheduleTeam(); scheduleTeam(true); }
+    const jdF = (MODAL && MODAL.jdF) || (MODAL && MODAL.back && MODAL.back.jdF) || null;
+    S.roles.push(r); MODAL = null; save(); reindex(); goRole(r.id); if (jdF) { render(); jdFile(jdF, r.id); } else { MODAL = { kind: 'jd', r: r.id, fresh: true }; render(); } toast('Role added', true); if (dl) { scheduleTeam(); scheduleTeam(true); }
   },
   /* stages editor */
   stages: el => { CTX = null; const r = el.dataset.r; MODAL = { kind: 'stages', r, draft: cloneStages(r === '_default' ? S.settings.defaultStages : MR.get(r).stages) }; render(); },
@@ -16160,6 +16165,7 @@ document.addEventListener('drop', e => {
   e.preventDefault();
   const f = dt.files && dt.files[0];
   if (f && S && MODAL && MODAL.kind === 'jd') { jdFile(f, MODAL.r); return; }
+  if (f && S && MODAL && /^add(client|role)$/.test(MODAL.kind)) { nrJd(f); return; }
   if (f && S && VIEW === 'rfps' && RFPSEL && !MODAL) { rfpScan(RFPSEL, [...dt.files]); return; }
   if (f && S && VIEW === 'careers' && /\.csv$/i.test(f.name)) { f.text().then(carImportText); return; }
   if (f && S) { const z = e.target.closest && e.target.closest('[data-cvdrop]'); if (z || (DRAWER && !MODAL && /\.(docx?|rtf)$/i.test(f.name))) { cvFile(f, z ? z.dataset.cvdrop : DRAWER.p); return; } if (/\.(docx?|rtf)$/i.test(f.name) && S.settings.space !== 'bd' && (!MODAL || MODAL.kind === 'addcand')) { cvNewCandidate(f); return; } }
@@ -16224,7 +16230,10 @@ document.getElementById('rfppick').addEventListener('change', e => { const fs = 
 document.getElementById('rfppick1').addEventListener('change', async e => { const f = e.target.files[0]; e.target.value = ''; const u = RFP_UP; RFP_UP = null; if (!f || !u) return; const r = rfpById(u.id), t = r && rfpItems(r).find(x => x.id === u.t); if (!t) return;
   try { await kvSet('rfpd:' + t.id, { name: f.name, type: f.type || cvMime(f.name), data: await f.arrayBuffer() }); } catch (er) { toast('Could not store the file'); return; } snapshot(); t.doneFile = { name: f.name, size: f.size, on: TODAY }; t.status = 'done'; t.doneOn = TODAY; commit(); toast(`Completed version saved and ${itemName(t)} marked done`, true); });
 document.getElementById('carpick').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) f.text().then(carImportText); });
-document.getElementById('jdpick').addEventListener('change', e => { const f = e.target.files[0]; if (f && JD_TARGET) jdFile(f, JD_TARGET); JD_TARGET = null; e.target.value = ''; });
+function nrKeep() { const v = {}; ['nr_client', 'nr_title', 'nr_region', 'nr_sub', 'nr_fee', 'nr_pri', 'nr_copy'].forEach(id => { const el = document.getElementById(id); if (el) v[id] = el.value; }); MODAL.nrv = v; }
+function nrPut() { const v = (MODAL && MODAL.nrv) || {}; Object.entries(v).forEach(([id, x]) => { const el = document.getElementById(id); if (el && x != null) el.value = x; }); }
+function nrJd(f) { if (!MODAL || !/^add(client|role)$/.test(MODAL.kind)) return false; nrKeep(); MODAL.jdF = f; render(); nrPut(); toast('JD ready. It is added to the role when you save.', true); return true; }
+document.getElementById('jdpick').addEventListener('change', e => { const f = e.target.files[0]; if (f && JD_TARGET === '__nr') { nrJd(f); JD_TARGET = null; e.target.value = ''; return; } if (f && JD_TARGET) jdFile(f, JD_TARGET); JD_TARGET = null; e.target.value = ''; });
 let TR_TARGET = null;
 document.addEventListener('dragover', e => { const z = e.target && e.target.closest && e.target.closest('[data-hdrop]'); if (!z) return; e.preventDefault(); z.classList.add('over'); });
 document.addEventListener('dragleave', e => { const z = e.target && e.target.closest && e.target.closest('[data-hdrop]'); if (z) z.classList.remove('over'); });
