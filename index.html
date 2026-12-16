@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a/ek60b/YTJrHrJijXA3SGb7/LGzB7+vx5RfLuMUz0Y=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T21PIgIwyPj/v28LcCXHGeoA0/S61NKaC2IPH+R+FEU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -9845,7 +9845,7 @@ function roleScan(uid) { const Q = quietDays(), out = { own: [], help: [] }, RK 
     const band = a => { const ms = moneyStage(a), k = stageOf(a).kind; return ms === 'offer' ? 'offer' : ms === 'final' ? 'final' : k === 'interview' ? 'interview' : k === 'review' ? 'review' : 'early'; };
     const rows = apps.map(a => ({ n: personOf(a).name, st: stageOf(a).label, b: band(a), idle: idleDays(a), odds: oddsOf(a), own: candOwnerId(a), created: a.created })).sort((p, q) => RK[p.b] - RK[q.b] || q.idle - p.idle);
     const cnt = b => rows.filter(x => x.b === b).length, top = rows.length ? rows[0].b : 'none';
-    out[mine ? 'own' : 'help'].push({ key: m.userId + ':' + r.id, g: r.priority || c.priority || 'B', title: r.title, client: c.name || '', region: r.region || 'Other', cpri: c.priority || 'B', h: roleHealthCheck(r), mgr, rows, top, rank: RK[top], cnt: { offer: cnt('offer'), final: cnt('final'), interview: cnt('interview'), review: cnt('review'), early: cnt('early') },
+    out[mine ? 'own' : 'help'].push({ key: m.userId + ':' + r.id, g: r.priority || c.priority || 'B', title: r.title, rc: r.created || '', client: c.name || '', region: r.region || 'Other', cpri: c.priority || 'B', h: roleHealthCheck(r), mgr, rows, top, rank: RK[top], cnt: { offer: cnt('offer'), final: cnt('final'), interview: cnt('interview'), review: cnt('review'), early: cnt('early') },
       quiet: rows.filter(x => x.idle >= Q && x.b !== 'offer').length, src: srcDays(r, roleHealth(r)), mineN: rows.filter(x => x.own === uid).length,
       add14: apps.filter(a => candOwnerId(a) === uid && isISO(a.created) && a.created >= addDays(TODAY, -14)).length, helpers: (r.openTo || []).filter(h => h !== uid).map(h => ({ id: h, live: rows.filter(x => x.own === h).length })) }); } });
   const PG = { A: 0, B: 1, C: 2 }; out.own.sort((p, q) => (PG[p.g] ?? 1) - (PG[q.g] ?? 1) || p.rank - q.rank || q.quiet - p.quiet); out.help.sort((p, q) => (PG[p.g] ?? 1) - (PG[q.g] ?? 1) || p.mineN - q.mineN || p.add14 - q.add14);
@@ -9881,16 +9881,23 @@ function rolesGlanceHTML(x) { const uid = x.m.userId, sc = roleScan(uid), Q = qu
 /* ranked: revenue first, then what is closest to money, then interviews, then sourcing, then admin */
 const SI_GROUPS = ['Revenue', 'Closest to money', 'Interviews', 'Sourcing', 'Admin'];
 function stepInLines(x, st, pf, pm) { const sc = roleScan(x.m.userId), Q = quietDays(), L = [], add = (g, k, w, y, t, v) => L.push({ g, k, w, y, t, v: v || 0 }), wd = new Date(TODAY + 'T12:00:00').getDay();
-  if (pf.target && pm.gap > 0) add(0, 0, 'Target', `${money(pm.gap)} behind for the end of ${MONTHS_L[pm.m - 1]}, only ${money(pf.wtd || 0)} weighted in offers and finals`, pf.wtd < pm.gap ? 'needs more candidates in final rounds' : 'close what is there', pm.gap);
-  for (const p of pf.pipe || []) { if (false && p.low) add(1, 0, `${p.cand}, offer at ${p.client}`, `odds ${p.odds}%${p.why ? ': “' + p.why + '”' : ''}`, 'help close it', p.amt || p.fee || 0);
+  const mgr = !x.me;
+  /* closest to money: every offer, with its odds, so nothing lands as a surprise */
+  for (const p of pf.pipe || []) { if (p.ms === 'offer' && !p.placed) { const od = p.odds; add(1, 0, `${p.cand}, offer at ${p.client}`, `${od != null ? 'odds ' + od + '%' : 'odds not set'}${p.status ? ' · ' + p.status : ''}${p.why ? ': “' + p.why + '”' : ''}`, od == null ? 'set the odds' : od <= 50 ? 'help close it' : 'keep it close', (od == null || od <= 50 ? 1e9 : 0) + (p.amt || p.fee || 0)); }
     if (p.quiet) add(1, 1, `${p.cand}, final at ${p.client}`, `interview was ${daysBetween(p.ni, TODAY)} days ago, still no feedback`, 'chase the client', p.amt || p.fee || 0); }
-  if (st.unplanned.length) { const n = withData(x.m.ds, () => st.unplanned.map(a => firstName(personOf(a).name))); add(2, 0, n.slice(0, 3).join(', ') + (n.length > 3 ? ` +${n.length - 3}` : ''), `interview${n.length > 1 ? 's' : ''} not planned`, 'get slots', n.length); }
+  /* interviews */
+  { const late = withData(x.m.ds, () => st.unplanned.filter(a => idleDays(a) >= 5).map(a => firstName(personOf(a).name))); if (late.length) add(2, 0, late.slice(0, 3).join(', ') + (late.length > 3 ? ` +${late.length - 3}` : ''), `interview${late.length > 1 ? 's' : ''} not planned for 5+ days`, 'get slots', late.length); }
   if (st.clientWait.length) { const c = withData(x.m.ds, () => [...new Set(st.clientWait.map(a => (clientOf(a) || {}).name || ''))]); add(2, 1, `${st.clientWait.length} CV${st.clientWait.length > 1 ? 's' : ''} at ${c.slice(0, 2).join(', ')}`, 'with the client 5+ days without feedback', 'chase the client', st.clientWait.length); }
-  if (wd >= 3 || wd === 0) for (const [k, l, g, o] of [['interviews', 'Interviews', 2, 2], ['sent', 'Introductions', 2, 3], ['added', 'Sourcing', 3, 0]]) { const a = st.wk[k], b = st.lwk[k]; if (b >= 3 && a < b * .6) add(g, o, `${l} down`, `${a} this week vs ${b} last week`, 'ask what is blocking', b - a); }
+  if (mgr && (wd >= 3 || wd === 0)) for (const [k, l, g, o] of [['interviews', 'Interviews', 2, 2], ['sent', 'Introductions', 2, 3], ['added', 'Sourcing', 3, 0]]) { const a = st.wk[k], b = st.lwk[k]; if (b >= 3 && a < b * .6) add(g, o, `${l} down`, `${a} this week vs ${b} last week`, 'ask what is blocking', b - a); }
+  /* sourcing: what Joe steers on */
   const gv = { A: 3, B: 2, C: 1 };
-  for (const o of sc.own) { if (!o.rows.length) add(3, 1, `${o.title} (${o.g})`, 'no candidates in process', 'source or decide to drop it', gv[o.g] || 0); else if (o.stall) add(3, 2, `${o.title} (${o.g})`, `${o.quiet} of ${o.rows.length - o.cnt.offer} candidates quiet ${Q}+ days`, 'move them on or reject', gv[o.g] || 0); else if (o.src >= 10 && o.g !== 'C') add(3, 3, `${o.title} (${o.g})`, `no new candidates for ${o.src >= 99 ? 'a long time' : o.src + ' days'}`, 'source', gv[o.g] || 0); }
+  for (const o of sc.own) { const age = o.rc ? daysBetween(o.rc, TODAY) : 99;
+    if (!o.rows.length) { if (age >= 14) add(3, 1, `${o.title} (${o.g})`, `no candidates in process after ${age >= 99 ? '2+ weeks' : age + ' days'}`, 'source or decide to drop it', gv[o.g] || 0); }
+    else if (o.stall) { const moving = o.rows.some(r => r.idle < Q); add(3, 2, `${o.title} (${o.g})`, `${o.quiet} of ${o.rows.length - o.cnt.offer} candidates quiet ${Q}+ days${moving ? ', while another one moves' : ''}`, moving ? 'decide what happens with the others' : 'move them on or reject', gv[o.g] || 0); }
+    else if (o.src >= 10 && o.g !== 'C') add(3, 3, `${o.title} (${o.g})`, `no new candidates for ${o.src >= 99 ? 'a long time' : o.src + ' days'}`, 'source', gv[o.g] || 0); }
   for (const o of sc.help) if (o.weak) add(3, 4, `Sourcing on ${o.title}`, o.mineN ? 'only 1 candidate' : 'no candidates yet', 'add candidates or step off');
-  if (st.overdue.length) add(4, 0, 'Tasks', `${st.overdue.length} overdue`, 'clear or move them', st.overdue.length);
+  /* admin: only in your own view, a manager does not need to chase tasks */
+  if (!mgr && st.overdue.length) add(4, 0, 'Tasks', `${st.overdue.length} overdue`, 'clear or move them', st.overdue.length);
   return L.sort((a, b) => a.g - b.g || a.k - b.k || b.v - a.v); }
 /* 1:1 follow-up: turn a line into an agreement in one click, add a note only if you want, and see it again next week.
    A line that no longer shows up on its own is marked 'looks fixed'. Kept per team member in S.agree. */
