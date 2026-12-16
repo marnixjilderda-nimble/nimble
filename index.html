@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-touTWrqXUWRxd69BkedlOwtdjkOjsIAp7G39NmExuJI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1+7LWpJwujSjHUFAT7JGDwb0NSIyViJLKM0YoqhAYPc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4191,6 +4191,8 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 .hot-mine{margin-top:18px}.hot-ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 18px}.hot-mr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line)}
 .rs-urgt{cursor:pointer;font:inherit;border:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);background:transparent;color:var(--muted);opacity:.85}.rs-urgt:hover{opacity:1;color:#C0533D;border-color:#C0533D}.rs-urgt.on{border-style:solid}
 .rs-urgt.on{background:light-dark(rgba(200,85,61,.1),rgba(230,130,105,.15));color:light-dark(#A23B26,#FF9D85);border:1px solid transparent;opacity:1}.rs-urgt.on:hover{border-color:currentColor}
+.mp-uft{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}.mp-uft .mp-ppl{flex:0 1 auto;height:28px;display:inline-flex;align-items:center;gap:5px;padding:0 12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:12px;font-weight:600;color:var(--muted)}.mp-uft .mp-ppl b{color:var(--ink);font-weight:700}
+.mp-uft .mp-uact{margin-left:auto;display:flex;gap:6px;align-items:center}.mp-uft .mp-uact .btn,.mp-uft .mp-uact .mp-on{height:28px;min-height:28px;padding:0 14px;border-radius:99px;font-size:12px;display:inline-flex;align-items:center;box-sizing:border-box}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4213,7 +4215,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:4a4a743e27*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d27eebeeff*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -9018,7 +9020,7 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
     if (isMine(c)) return `<button class="btn sm primary" data-act="selrole" data-r="${esc(c.roleId)}" data-go="1">Open pipeline</button>${view}`;
     if (helps(c)) return `<span class="mp-on">✓ Sourcing</span>${view}`;
     return `<button class="btn sm ${c.hot ? 'primary' : ''}" data-act="mphelp" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}" data-hot="${c.hot ? 1 : ''}">${pend.has('join|' + k) ? 'Joining…' : 'Help sourcing'}</button>${view}`; };
-  const ppl = c => `<span class="mp-ppl" title="Role manager and sourcers">RM ${esc(isMine(c) ? 'you' : firstName(c.mgrName || c.ownerName || ''))}${(c.helpers || []).length ? ' · ' + c.helpers.slice(0, 4).map(h => esc(h.id === me ? 'You' : initials(h.name || '?'))).join(' ') + (c.helpers.length > 4 ? ' +' + (c.helpers.length - 4) : '') : ''}</span>`;
+  const ppl = c => `<span class="mp-ppl" title="Role manager: ${esc(c.mgrName || c.ownerName || '')}">RM <b>${esc(isMine(c) ? 'You' : firstName(c.mgrName || c.ownerName || ''))}</b></span>`;
   const nums = c => `<span class="mp-nm"><span class="${mkNeed(c) ? 'need' : ''}"><b>${c.cnt.pre}</b> sourcing</span><i>·</i><span><b>${c.cnt.client}</b> client</span><i>·</i><span><b>${c.cnt.iv}</b> interview</span>${c.cnt.offer ? `<i>·</i><span><b>${c.cnt.offer}</b> offer</span>` : ''}</span>`;
   const kview = c => esc(c.owner + '|' + c.roleId);
   const hotCard = c => `<article class="mp-u" data-ctx="mprole" data-id="${kview(c)}"><div class="mp-ucl">${mono(c.client, 'sm')}${esc(c.client)}${c.region ? ` · ${flagHTML(c.region)}${esc(c.region)}` : ''}</div>
