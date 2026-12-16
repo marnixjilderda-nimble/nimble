@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kBTIFvQDwUg7QHTlUmi0/GmMLetSFcjuucc9oIbgzx4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ndm/CtrAhb+dO3CalK8e7ilFd/kv+KfgURfzbsy0B4k=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4175,6 +4175,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 .pipeqbar{margin:0 0 10px}.pipeqbar .oppsearch{max-width:520px}.pipeq-n{align-self:center}
 .pipeqbar .oppsearch{padding:2px 10px;background:var(--fr-bg2,var(--panel));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}.pipeqbar .oppsearch input,.pipeqbar .oppsearch input:focus{border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;font-size:13.5px}.pipeqbar .oppsearch:focus-within{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
 .shell:not(.rc) .rail:not(.rc):not(.railc) .navg{display:flex;align-items:center;gap:10px;padding:18px 10px 7px;font-size:12px;font-weight:700;letter-spacing:.02em;color:color-mix(in srgb,var(--ink) 58%,transparent)}.shell:not(.rc) .rail:not(.rc):not(.railc) .navg::after{content:'';flex:1;height:1px;background:color-mix(in srgb,var(--ink) 14%,transparent)}.shell:not(.rc) .rail:not(.rc):not(.railc) .navg:first-of-type{padding-top:10px}
+.ptop .pipeqin{margin:0;flex:0 1 300px;min-width:200px;max-width:340px;padding:0 8px;height:32px;border-radius:10px;background:var(--fr-bg2,var(--panel));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--fr-line,var(--line))}.ptop .pipeqin input,.ptop .pipeqin input:focus{border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;font-size:13px;padding:4px 2px;min-width:0}.ptop .pipeqin:focus-within{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}.pipeqin .pipeq-n{font-size:11.5px;color:var(--muted);white-space:nowrap}.pipeqin .pipeq-n.none{color:#C0533D}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4197,7 +4198,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:719801a311*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:22a9d7c290*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6883,7 +6884,8 @@ function pipelineHTML() {
   }
   const rej = toRejectList(role);
   const closedN = 0;
-  { const pq = PIPEQ.trim(); head = `<div class="oppbar pipeqbar"><div class="oppsearch">${ICON.sourcing}<input id="pipeq" class="inp" placeholder="Search pipelines: candidate, client or role…" value="${esc(PIPEQ)}" autocomplete="off">${pq ? `<button class="ib" data-act="pipeqclear" title="Clear search">×</button>` : ''}</div>${pq ? `<span class="small muted pipeq-n">${apps.length ? `${apps.length} found${apps.length === 1 ? ', Enter opens the card' : ''}` : 'Nobody found in your live pipelines'}</span>` : ''}</div>` + head; }
+  { const pq = PIPEQ.trim(), sb = `<div class="oppsearch pipeqin" title="${pq && apps.length === 1 ? 'Enter opens the card' : 'Search all your live pipelines'}">${ICON.sourcing}<input id="pipeq" class="inp" placeholder="Search candidate, client or role…" value="${esc(PIPEQ)}" autocomplete="off">${pq ? `<span class="pipeq-n ${apps.length ? '' : 'none'}">${apps.length ? apps.length + ' found' : 'none found'}</span><button class="ib" data-act="pipeqclear" title="Clear search">×</button>` : ''}</div>`;
+    head = head.includes(toggle) ? head.replace(toggle, toggle + sb) : `<div class="ptop">${sb}</div>` + head; }
   return `<div class="pipe ${showTree ? '' : 'notree'}" style="--treew:${Math.max(160, Math.min(560, +S.settings.treeW || 208))}px">${showTree ? (VIEWAS && VIEWAS.scope ? withData(VIEWAS.keep, () => { const s0 = SEL; SEL = { xrole: VIEWAS.scope.k }; try { return treeHTML(); } finally { SEL = s0; } }) : treeHTML()) + '<div class="tree-rs" data-treers title="Drag to make the menu wider or narrower. Double-click to reset." aria-hidden="true"></div>' : ''}<div class="pmain" style="min-width:0">${head}${board}
     <div class="rejstrip glass" data-drop="__rej" title="Drop candidates here. Reject them all at once, for example every Friday."><span class="rj-h">To be rejected <b>${rej.length}</b></span><span class="rj-n">${rej.map(a => `<span class="tr"><button data-act="open" data-p="${a.personId}" data-a="${a.id}" title="${esc(role ? stageOf(a).label : roleName(a))}">${esc(personOf(a).name)}</button><button class="x rj-undo" data-act="unreject" data-a="${a.id}" title="Put back in the pipeline" aria-label="Put back in the pipeline"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3.5 2.5 7 6 10.5M3 7h6.5a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>`).join('') || '<span class="muted">Drag a card here. Reject everyone in one go when ready.</span>'}</span>${rej.length ? `<button class="btn danger rj-all" data-act="rejectall" data-r="${role ? role.id : ''}">Reject all ${rej.length}</button>` : ''}</div></div></div></div>`;
 }
