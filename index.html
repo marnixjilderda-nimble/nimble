@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iK7myLe15fB2UuYOgeZB7hckyU+3WIvSHJLq6cPH9LQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-alkUwtZZ0VXte16VHA4vr23q5sKQEldXfpb0yn5QvnM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7622,7 +7622,9 @@ function whenLabel(a, short) {
 function icsStamp(d, t) { return d.replace(/-/g, '') + (t ? 'T' + t.replace(':', '') + '00' : ''); }
 function icsEscape(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\;'); }
 /* calendar invite straight from the date: a Teams meeting sent to the candidate, or a phone call only in your own calendar */
-function fullMe() { const ok = n => n && /\S\s+\S/.test(String(n).trim()), u = realName(); if (ok(S.settings.fullName)) return S.settings.fullName.trim(); if (ok(u)) return u.trim();
+let MSME_TRY = false;
+function fullMe() { const ok = n => n && /\S\s+\S/.test(String(n).replace(/\u00a0/g, ' ').trim()), u = String(realName()).replace(/\u00a0/g, ' '); if (ok(S.settings.fullName)) return S.settings.fullName.trim(); if (ok(u)) return u.trim(); if (ok(S.settings.msName)) return S.settings.msName.trim();
+  if (!MSME_TRY && !VIEWAS && typeof msOn === 'function' && msOn()) { MSME_TRY = true; msApi('/me?$select=displayName,givenName,surname').then(r => { const n = (r && (r.displayName || [r.givenName, r.surname].filter(Boolean).join(' '))) || ''; if (ok(n)) { S.settings.msName = n.trim(); save(); } }).catch(() => {}); }
   const ro = (typeof teamRoster === 'function' ? teamRoster() : []).find(x => x.id === myUid() || x.id === realUid()); if (ro && ok(ro.name)) return ro.name.trim();
   const em = String(S.settings.userEmail || '').split('@')[0]; if (/^[a-z]+[._][a-z]+$/i.test(em)) return em.split(/[._]/).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
   return u; }
@@ -7732,8 +7734,7 @@ function scPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
     + F('Length', `<div class="pw-seg">${[15, 30, 45].map(n => sb('scdur', n, dur === n, n + ' min')).join('')}</div>`) + F('How', `<div class="pw-seg">${sb('schow', 'phone', how === 'phone', 'Phone')}${sb('schow', 'teams', how === 'teams', 'Teams')}</div>`)
     + (how === 'phone' ? F(`${fn}'s phone`, `<input class="inp ${ph ? '' : 'ivp-need'}" id="ask_ph" type="tel" value="${esc(ph)}" placeholder="Needed to call" data-act-change="scph">`) : '')
     + (team.length > 1 ? F('Who calls', `<select class="inp" id="ask_sb" data-act-change="scsb">${team.map(([id, n]) => `<option value="${esc(id)}" ${sbCur === id ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`) : ''), 'cal', 'var(--cl)');
-  const needFull = !/\S\s+\S/.test(fullMe());
-  const b2 = blk('The invite', (needFull ? F('Your full name', `<input class="inp ivp-need" id="ask_full" placeholder="e.g. ${esc(realName())} Jansen, used in the invite title" data-act-change="setfull">`) : '') + F('Send to', `<div class="pw-seg">${sb('scsend', '1', send, `${fn} and me`)}${sb('scsend', '0', !send, 'Only my calendar')}</div>`)
+  const b2 = blk('The invite', F('Send to', `<div class="pw-seg">${sb('scsend', '1', send, `${fn} and me`)}${sb('scsend', '0', !send, 'Only my calendar')}</div>`)
     + (send ? F(`${fn}'s email`, `<input class="inp ${em || m.ce ? '' : 'ivp-need'}" id="ask_ce" type="email" value="${esc(m.ce ?? em ?? '')}" placeholder="Needed for the invite" title="Change it here if it is wrong: it is saved on the candidate">`)
       + F('Language', `<div class="pw-seg">${[['en', 'English'], ['nl', 'Dutch'], ['es', 'Spanish']].map(([v, l]) => sb('ivlang', v, L === v, l)).join('')}</div>`)
       + F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`)
