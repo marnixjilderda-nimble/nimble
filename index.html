@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NqkPDHrMLPO9ru2A8HAojPCvotG5bgd+KYSA308yI5w=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YszIAIbomlxoAfgAkF3Sq2BGkM1skTV0XgVvI6dEr5A=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4188,6 +4188,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 .n-si2>details.n-si{margin-top:auto}
 .ptop .pipeqin{overflow:visible}.ptop .pipeqin .pq-res{top:calc(100% + 6px);left:0;right:0;min-width:320px}.pq-res .pq-h{font-size:11.5px;font-weight:700;color:var(--muted);padding:6px 10px 2px}@media (max-width:1400px){.ptop .pipeqin{position:relative}}
 .ptop{z-index:40}.pq-res{z-index:80}.pq-res .opp-r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left}.pq-res .opp-r>span:nth-child(2){grid-column:1;color:var(--muted);font-size:12px}.pq-res .opp-r .opp-tag{grid-column:2;grid-row:1/3;align-self:center;white-space:nowrap}
+.hot-mine{margin-top:18px}.hot-ml{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:0 18px}.hot-mr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4210,7 +4211,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:9b8cf517a8*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:bf35fb2df6*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8705,11 +8706,14 @@ function hotHTML() { const L = hotList().sort((x, y) => (y.hot.on || '').localeC
       <p class="hot-why">${esc(c.hot.why)}</p>
       <div class="hot-k"><span><b>${c.fee ? money(c.fee) : '—'}</b> per placement${c.openings > 1 ? ` · ${c.openings} openings · up to <b>${money(c.fee * c.openings)}</b>` : ''}</span><span><b>${pre}</b> in sourcing</span><span><b>${cnt('review')}</b> with the client</span><span><b>${cnt('interview') + cnt('offer')}</b> in interviews/offer</span></div>
       <div class="small muted">Sourcers: ${c.helpers.length ? c.helpers.map(h => esc(h.name)).join(', ') : 'nobody yet'}</div>
-      <div class="acts" style="justify-content:flex-start;margin-top:8px">${own ? `<span class="small muted">Your role.</span><button class="btn sm" data-act="hotopen" data-r="${esc(c.roleId)}">Edit why</button>`
+      <div class="acts" style="justify-content:flex-start;margin-top:8px">${own ? `<span class="small muted">Your role.</span><button class="btn sm" data-act="hotopen" data-r="${esc(c.roleId)}">Edit why</button><button class="btn sm quiet" data-act="hotoffr" data-r="${esc(c.roleId)}" title="It is no longer urgent: take it out of the marketplace">Not urgent anymore</button>`
         : on ? `<span class="tag ok" style="margin:0">✓ You source for this</span>${leaving ? '<span class="small muted">Leaving…</span>' : `<button class="btn sm quiet" data-act="hotleave" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}">Stop</button>`}<button class="btn sm primary" data-act="selxrole" data-k="${esc(k)}" data-go="1">Open pipeline</button>`
         : joining ? '<span class="small muted">Joining… reaches the role manager with the next team sync</span>' : `<button class="btn primary" data-act="hotjoin" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}">I'll source for this</button>`}</div></section>`; };
   return `<div class="head"><div><h1>Marketplace</h1><div class="sub">Urgent roles from the whole team. Pick one and you become a sourcer on it: it shows up in your pipeline, and the role manager is told.</div></div></div>
-    ${L.length ? `<div class="hot-grid">${L.map(card).join('')}</div>` : `<div class="glass empty">Nothing in the marketplace right now. Role managers put an urgent role here with right-click on the role → Put in the marketplace.</div>`}`; }
+    ${L.length ? `<div class="hot-grid">${L.map(card).join('')}</div>` : `<div class="glass empty">Nothing in the marketplace right now. Make one of your roles urgent below.</div>`}${hotMineHTML()}`; }
+/* your own roles that are not urgent yet, to put in the marketplace from here */
+function hotMineHTML() { if (VIEWAS) return ''; const me = myUid(), L = S.roles.filter(r => rOn(r) && !r.hot && !foreignRole(r) && (roleMgrId(r) === me || clientOwnerId(MC.get(r.clientId)) === me)).sort((a, b) => (a.priority || 'B').localeCompare(b.priority || 'B') || a.title.localeCompare(b.title)); if (!L.length) return '';
+  return `<section class="glass hot-mine">${nh('flag', '#C0533D', 'Your roles, not urgent', 'Make a role urgent and the whole team sees it here and can source for it.')}<div class="hot-ml">${L.map(r => { const c = MC.get(r.clientId) || {}, n = S.apps.filter(a => a.roleId === r.id && isLive(a)).length; return `<div class="hot-mr"><span>${gradeTag(r.priority || 'B')}</span><div><b>${esc(c.name || '')}</b> ${esc(r.title)}<div class="small muted">${esc(r.region || '')} · ${n} in process</div></div><button class="btn sm" data-act="hotopen" data-r="${r.id}">Make urgent</button></div>`; }).join('')}</div></section>`; }
 function cmergeOpts(c) { const L = S.clients.filter(x => x.id !== c.id && !x.moving).sort((a, b) => a.name.localeCompare(b.name)).map(x => ({ k: 'me|' + x.id, c: x }));
   if (amAdmin()) for (const mb of TEAM.members || []) { const ds = mb.ds || {}; if (!ds.clients || mb.userId === myUid()) continue; for (const x of ds.clients.slice().sort((a, b) => a.name.localeCompare(b.name))) if (!x.moving) L.push({ k: mb.userId + '|' + x.id, c: x, ds, uid: mb.userId, who: firstName(mb.member || '?') }); }
   return L; }
@@ -8946,6 +8950,7 @@ function mkViewHTML(m) { const c0 = teamRolesAll().find(x => x.owner + '|' + x.r
   const tools = [mine ? tool('selrole', 'Open pipeline', 'Work the role on your board', `data-r="${esc(c.roleId)}" data-go="1"`, 1) : onIt ? `<div class="rs-onit">✓ You're sourcing on this role</div>` + tool('selxrole', 'Open pipeline', 'The full board, as the role manager sees it', `data-k="${k}"`, 1) : tool('selxrole', 'Open pipeline', 'The full board, as the role manager sees it', `data-k="${k}"`) + tool('mphelp', 'Help sourcing', c.hot ? 'Join this urgent role' : 'Join the role as a sourcer', `data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}" data-hot="1"`, 1),
     mine ? tool('addcand', 'Add a candidate', 'Link, LinkedIn PDF or the database', `data-r="${esc(c.roleId)}"`) : (onIt || c.teamOpen) ? tool('shareadd', 'Add a candidate', 'Goes straight to ' + esc(firstName(c.mgrName || c.ownerName || 'the role manager')), `data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}"`) : '',
     mine ? tool('matches', 'Find matches', 'People in your database who fit', `data-r="${esc(c.roleId)}"`) : tool('mpmatch', 'Find matches', 'Search your database for this role', `data-q="${esc(c.title)}"`),
+    mine ? (c.hot ? tool('hotoffr', 'Not urgent anymore', 'Take it out of Urgent roles', `data-r="${esc(c.roleId)}"`) : tool('hotopen', 'Make urgent', 'The whole team sees it at the top', `data-r="${esc(c.roleId)}"`)) : '',
     mine ? tool('rsopen', 'Team access', 'Who can see and source', `data-r="${esc(c.roleId)}"`) : onIt ? tool('trleave', 'Stop sourcing', '', `data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}"`) : ''].join('');
   const cols = ph.map((p, i) => ({ p, i })).filter(({ p, i }) => i < 4 || p.n);
   const pipe = `<div class="rs-board" style="--n:${cols.length}">${cols.map(({ p, i }) => { const L = p.L.slice().sort((x, y) => sIx(y.stId) - sIx(x.stId)), open = (m.more || []).includes(i), show = open ? L : L.slice(0, 6);
@@ -9009,7 +9014,7 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
   const cnts = c => `<div class="mp-cnt"><span class="${mkNeed(c) ? 'need' : ''}"><b>${c.cnt.pre}</b> sourcing</span><span><b>${c.cnt.client}</b> client</span><span><b>${c.cnt.iv}</b> interview</span>${c.cnt.offer ? `<span><b>${c.cnt.offer}</b> offer</span>` : ''}</div>`;
   const meta = c => [c.region ? `${flagHTML(c.region)} ${esc(c.region)}` : '', (c.info || {}).salary ? esc(c.info.salary) : '', c.fee ? money(c.fee) + ' fee' : '', (c.openings || 1) > 1 ? c.openings + ' openings' : ''].filter(Boolean).join('<i class="mp-dot"></i>');
   const btns = c => { const k = c.owner + '|' + c.roleId, view = `<button class="btn sm" data-act="mkview" data-k="${esc(k)}">View</button>`;
-    if (isMine(c)) return `<button class="btn sm primary" data-act="selrole" data-r="${esc(c.roleId)}" data-go="1">Open pipeline</button>${view}`;
+    if (isMine(c)) return `<button class="btn sm primary" data-act="selrole" data-r="${esc(c.roleId)}" data-go="1">Open pipeline</button>${c.hot ? `<button class="btn sm quiet" data-act="hotoffr" data-r="${esc(c.roleId)}" title="Take it out of Urgent roles">Not urgent</button>` : `<button class="btn sm quiet" data-act="hotopen" data-r="${esc(c.roleId)}" title="Put it in Urgent roles for the whole team">Make urgent</button>`}${view}`;
     if (helps(c)) return `<span class="mp-on">✓ Sourcing</span>${view}`;
     return `<button class="btn sm ${c.hot ? 'primary' : ''}" data-act="mphelp" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}" data-hot="${c.hot ? 1 : ''}">${pend.has('join|' + k) ? 'Joining…' : 'Help sourcing'}</button>${view}`; };
   const ppl = c => `<span class="mp-ppl" title="Role manager and sourcers">RM ${esc(isMine(c) ? 'you' : firstName(c.mgrName || c.ownerName || ''))}${(c.helpers || []).length ? ' · ' + c.helpers.slice(0, 4).map(h => esc(h.id === me ? 'You' : initials(h.name || '?'))).join(' ') + (c.helpers.length > 4 ? ' +' + (c.helpers.length - 4) : '') : ''}</span>`;
@@ -12563,6 +12568,7 @@ const ACT = {
     MODAL = null; commit(); toast(`${personOf(a).name}: ${oddsOf(a)}% saved`, true); },
   hotsave: () => { const r = MR.get(MODAL && MODAL.r); if (!r) return; const why = ((document.getElementById('hot_why') || {}).value || '').trim(); if (!why) { toast('Add one line: why should people work on this?'); return; }
     snapshot(); r.hot = { why, on: (r.hot && r.hot.on) || TODAY, byId: myUid(), by: S.settings.userName || '' }; MODAL = null; commit(); scheduleTeam(); toast(`${r.title} is in the marketplace. The whole team sees it under Team, Marketplace`, true); },
+  hotoffr: el => { const r = MR.get(el.dataset.r); if (!r || !canHot(r)) return; snapshot(); delete r.hot; commit(); scheduleTeam(); toast(`${r.title} is out of the marketplace`, true); },
   hotoff: () => { const r = MR.get(MODAL && MODAL.r); if (!r) return; snapshot(); delete r.hot; MODAL = null; commit(); scheduleTeam(); toast(`${r.title} is out of the marketplace`); },
   hotjoin: el => { const c = hotList().find(x => x.owner === el.dataset.o && x.roleId === el.dataset.r); if (!c) return; snapshot(); S.shareOut = S.shareOut || [];
     S.shareOut.push({ id: uid('sh'), type: 'op', op: 'join', owner: c.owner, roleId: c.roleId, appId: '', by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title: c.title, client: c.client }); commit(); scheduleTeam(); scheduleTeam(true); toast(`You work on ${c.title} now. It's in your pipeline; ${firstName(c.mgrName)} is told`, true); },
