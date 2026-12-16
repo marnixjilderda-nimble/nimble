@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6VlA6GEtmww/Yrj2olc1zRTB9gF1wrsYbg7AtFOlYyM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fXl3L0JRllg+X+K0VzFobFp32CTymCbh0XpIUGQH6QY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4182,6 +4182,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 .ai-micw{display:flex;flex-direction:column;gap:4px;align-items:center;align-self:stretch;justify-content:center}.ai-mic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:color-mix(in srgb,var(--ink) 5%,transparent);cursor:pointer;color:var(--ink)}.ai-mic:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}.ai-mic.on{background:color-mix(in srgb,#C0533D 16%,transparent);border-color:#C0533D}.ai-rec{width:10px;height:10px;border-radius:3px;background:#C0533D;animation:aipulse 1.2s ease-in-out infinite}@keyframes aipulse{50%{opacity:.4}}@media (prefers-reduced-motion:reduce){.ai-rec{animation:none}}
 .ai-lang{all:unset;cursor:pointer;font-size:10.5px;font-weight:700;color:var(--muted);padding:1px 5px;border-radius:5px}.ai-lang:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
 .ai-fu{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.ai-fu input[type=checkbox]{width:14px;height:14px;margin:0}.ai-fu input.inp{flex:1 1 180px;min-width:0;padding:4px 8px!important;font-size:12.5px;color:var(--ink)}.ai-fu select.inp{width:auto;padding:4px 26px 4px 8px!important;font-size:12.5px}
+.n-btm{align-items:start;margin-top:14px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4204,7 +4205,7 @@ select.inp,select{appearance:none;-webkit-appearance:none;background-image:url("
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:f501d65558*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6aeda35842*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8102,7 +8103,7 @@ function numBdHTML() { const R = numBdRows(); if (!R.length) return ''; const te
   const btn = m => `<button class="btn sm" data-act="bdof" data-u="${esc(m.me ? 'me' : m.userId)}">${team ? 'Open BD' : m.me ? 'Open your BD' : 'Open BD of ' + esc(firstName(m.member))} →</button>`;
   const z = v => v ? `<b>${v}</b>` : '<span class="muted">0</span>';
   if (!team) { const { m, y } = R[0]; return `<section class="glass n-card n-wide nbd">${nh('flag', '#B07A1E', 'BD this week', (m.me ? 'Your' : 'Their') + ' business development, in short. The full picture is on the BD side.', btn(m))}<div class="nbd-s"><span>${z(y.meet)} meetings held</span><span>${z(y.booked)} meetings booked</span><span>${z(y.opp)} new opportunities</span><span>${z(y.touched)} contacts worked</span><span>${z(y.open)} open opportunities · <b>${money(y.pipe)}</b> <span class="muted">(${money(y.wt)} weighted)</span></span><span class="${y.late ? 'nbd-late' : ''}">${z(y.late)} BD tasks late</span></div></section>`; }
-  return `<section class="glass n-card n-wide nbd">${nh('flag', '#B07A1E', 'BD this week', 'Business development per person. Open BD to see their BD screen.')}<table class="rp-t"><thead><tr><th>Who</th><th class="num">Meetings held</th><th class="num">Booked</th><th class="num">New opps</th><th class="num">Contacts worked</th><th class="num">Open pipeline</th><th class="num">Late tasks</th><th></th></tr></thead><tbody>${R.map(({ m, y }) => `<tr><td><b>${esc(m.me ? 'You' : firstName(m.member))}</b></td><td class="num">${z(y.meet)}</td><td class="num">${z(y.booked)}</td><td class="num">${z(y.opp)}</td><td class="num">${z(y.touched)}</td><td class="num">${y.open ? `<b>${money(y.pipe)}</b> <span class="muted small">${y.open} opps</span>` : '<span class="muted">–</span>'}</td><td class="num">${y.late ? `<b class="pf-neg">${y.late}</b>` : '<span class="muted">0</span>'}</td><td class="num">${btn(m)}</td></tr>`).join('')}</tbody></table></section>`; }
+  return `<section class="glass n-card n-wide nbd">${nh('flag', '#B07A1E', 'BD this week', 'Business development per person. Open BD to see their BD screen.')}<table class="rp-t"><thead><tr><th>Who</th><th class="num" title="Held · booked">Meetings</th><th class="num">New opps</th><th class="num">Open pipeline</th><th class="num">Late tasks</th><th></th></tr></thead><tbody>${R.map(({ m, y }) => `<tr><td><b>${esc(m.me ? 'You' : firstName(m.member))}</b></td><td class="num">${z(y.meet)} <span class="muted small">· ${y.booked} booked</span></td><td class="num">${z(y.opp)}</td><td class="num">${y.open ? `<b>${money(y.pipe)}</b> <span class="muted small">${y.open} opps</span>` : '<span class="muted">–</span>'}</td><td class="num">${y.late ? `<b class="pf-neg">${y.late}</b>` : '<span class="muted">0</span>'}</td><td class="num">${btn(m)}</td></tr>`).join('')}</tbody></table></section>`; }
 function numPerson() { return NUMSC === 'team' ? null : teamPeopleAll().find(x => x.m && (NUMSC === 'me' ? x.me : x.m.userId === NUMSC)) || null; }
 function numTargetHTML() { const sets = teamDataSets(), card = (inner, hint) => `<section class="glass n-card n-wide">${nh('money', '#3F8F5E', 'Target and revenue', hint)}${inner}</section>`;
   if (NUMSC === 'team') { const P = teamPeopleAll().filter(x => x.m).map(x => { const pf = perfFor(x.m.userId, sets); return { x, pf, pm: perfMath(pf) }; }); const T = P.reduce((a0, y) => a0 + (y.pf.target || 0), 0), Y = P.reduce((a0, y) => a0 + (y.pf.ytd || 0), 0);
@@ -8158,7 +8159,7 @@ function numbersHTML() {
   return `<div class="opp-top mp-top pg-num"><div class="ot-r1"><span class="pg-ic"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13V8M8 13V3M13 13V6"/></svg></span><div class="pg-tt"><h1>Team</h1><div class="pg-sub">${team ? 'Whole team' : NUMSC === 'me' ? 'Your numbers' : esc((TEAM.members.find(m => m.userId === NUMSC) || {}).member || '')} · week of ${fmtDate(cur)} to ${fmtDate(end)}${NUMWEEK === 0 ? ' · this week' : ''}</div></div>
       ${isLead() ? `<div class="segc" style="margin-left:18px"><button class="${team ? 'on' : ''}" data-act="numsc" data-v="team">Whole team</button><button class="${NUMSC === 'me' ? 'on' : ''}" data-act="numsc" data-v="me">Me</button>${TEAM.members.filter(m => m.ds).map(m => `<button class="${NUMSC === m.userId ? 'on' : ''}" data-act="numsc" data-v="${m.userId}">${esc(firstName(m.member))}</button>`).join('')}</div>` : ''}
       <span style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-act="numweek" data-d="1">‹ Previous week</button><button class="btn" data-act="numweek" data-d="-1" ${NUMWEEK ? '' : 'disabled'}>Next week ›</button><details class="menu"><summary class="btn primary">Send…</summary><div class="pop"><button data-act="numsend" data-k="team">Copy weekly update</button>${team ? '' : '<button data-act="numsend" data-k="oneonone">Copy 1:1 report</button>'}<button data-act="numsend" data-k="team" data-mail="1">Email weekly update</button><button data-act="weeksummary">Copy these numbers as text</button></div></details></span></div></div>
-    ${numTargetHTML()}${numBdHTML()}
+    ${numTargetHTML()}
     <section class="glass n-card n-wide" style="--c:#4F7FC2">${nh('act', '#4F7FC2', `${NUMWEEK ? 'That week' : 'This week'} vs last week`, 'Click a number to see it per role. Bars: last 12 weeks, darkest is this week')}<div class="ntiles n2g">${tiles}</div></section>
     <div class="n-two n-pc">${pvBox.replace('n-wide', '')}${numComingHTML().replace('n-wide', '')}</div>
     <div class="n-two"><section class="glass n-card">${nh('ppl', '#3D8AA6', `Who moved ${NUMWEEK ? 'that' : 'this'} week`, 'Candidates who reached a new step')}${who || '<div class="n-empty">No moves yet.</div>'}</section>
@@ -8166,7 +8167,7 @@ function numbersHTML() {
     ${people ? `<div class="n-wide">${people}</div>` : ''}
     ${numLoadConvHTML()}
     ${rnGroupedHTML(ev, cur, lw, multi)}
-    ${numStepInHTML()}`;
+    ${((si, bd) => si && bd ? `<div class="n-two n-btm">${si.replace(' n-wide', '')}${bd.replace(' n-wide', '')}</div>` : si + bd)(numStepInHTML(), numBdHTML())}`;
 }
 function numStepHTML(m) { const M = METRICS.find(x => x[0] === m.m) || METRICS[0], cur = addDays(weekStart(TODAY), -7 * NUMWEEK), lw = addDays(cur, -7), ev = numEvents(NUMSC).filter(e => e.m === M[0]), multi = NUMSC !== 'me';
   const rows = new Map();
