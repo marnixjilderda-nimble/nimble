@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-svOZLt7wZjgealPNba5y0UqFroEsYIns72jymFk9TYU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AP+RZVhgnXYnokG0U1fbSrXXKbtwN2tJ+5Ce/Ya76zE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -7585,7 +7585,11 @@ function whenLabel(a, short) {
 function icsStamp(d, t) { return d.replace(/-/g, '') + (t ? 'T' + t.replace(':', '') + '00' : ''); }
 function icsEscape(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\;'); }
 /* calendar invite straight from the date: a Teams meeting sent to the candidate, or a phone call only in your own calendar */
-function calTitle(a, byId) { const p = personOf(a), r = roleOf(a), who = byId && byId !== myUid() && byId !== realUid() ? nameOf(byId) : realName(); return `${p.name} & ${String(who || '').trim()} - ${r ? r.title : 'Call'}`.trim(); }
+function fullMe() { const ok = n => n && /\S\s+\S/.test(String(n).trim()), u = realName(); if (ok(S.settings.fullName)) return S.settings.fullName.trim(); if (ok(u)) return u.trim();
+  const ro = (typeof teamRoster === 'function' ? teamRoster() : []).find(x => x.id === myUid() || x.id === realUid()); if (ro && ok(ro.name)) return ro.name.trim();
+  const em = String(S.settings.userEmail || '').split('@')[0]; if (/^[a-z]+[._][a-z]+$/i.test(em)) return em.split(/[._]/).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+  return u; }
+function calTitle(a, byId) { const p = personOf(a), r = roleOf(a), who = byId && byId !== myUid() && byId !== realUid() ? nameOf(byId) : fullMe(); return `${p.name} & ${String(who || '').trim()} - ${r ? r.title : 'Call'}`.trim(); }
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const candEmail = p => p.email || ((p.cv && p.cv.text || '').match(EMAIL_RE) || [])[0] || ((p.notes || '').match(EMAIL_RE) || [])[0] || '';
 function calField(a) { const p = personOf(a), em = candEmail(p), def = calTitle(a, a.screenBy), fn = esc(firstName(p.name)), ph = p.phone || '';
@@ -7653,7 +7657,7 @@ function planMissing(m, a) { const v = id => ((document.getElementById(id) || {}
   if (m.ivPlan) { if (mode !== 'client') { const ws = (ivRowsRead(m), ivPeople(m, a)); if (mode === 'us' && !(candEmail(p) || v('ask_ce'))) out.push(['ask_ce', `${fn}'s email`]);
       if (mode === 'fwd' && !clientContacts(clientOf(a) || {}).find(c => c.id === m.fwd)) out.push(['ask_fwd', 'The contact who forwards it']);
       if (!ws.length) out.push(['ivp-add', 'At least one interviewer']); else if (mode === 'us') ws.forEach((w, i) => { if (!w.email) out.push(['iv-mail-' + i, `${firstName(w.name)}'s email`]); }); } }
-  if (m.scPlan) { if (m.send !== false && !(candEmail(p) || v('ask_ce'))) out.push(['ask_ce', `${fn}'s email`]); if (scHow(m, a) === 'phone' && !(p.phone || v('ask_ph'))) out.push(['ask_ph', `${fn}'s phone number`]); }
+  if (m.scPlan) { if (scSend(m, a) && !(candEmail(p) || v('ask_ce'))) out.push(['ask_ce', `${fn}'s email`]); if (scHow(m, a) === 'phone' && !(p.phone || v('ask_ph'))) out.push(['ask_ph', `${fn}'s phone number`]); }
   return out; }
 function planMissHTML(m) { const L = m.missing || []; if (!L.length) return ''; return `<div class="plmiss"><b>Fill in ${L.length === 1 ? 'this field' : 'these fields'} to complete the invite</b><div>${L.map(([, l]) => `<span>${esc(l)}</span>`).join('')}</div></div>`; }
 /* the candidate's location decides their time zone: ask for it when it isn't known */
@@ -7672,6 +7676,7 @@ function planHero(m, a, kind) { const p = personOf(a), r = roleOf(a) || {}, cl =
   return `<div class="plh"><div class="plh-av">${esc(initials(p.name))}</div><div class="plh-t"><div class="plh-k">${esc(what)}</div><h3>${esc(p.name)}</h3><div class="plh-s">${esc(r.title || '')}${cl.name ? ` <span>at</span> ${esc(cl.name)}` : ''}${p.location ? ` <span>·</span> ${esc(p.location)}` : ''}</div>${tk ? `<div class="plh-tk">Saving ticks off: ${esc(tk)}</div>` : ''}</div><span class="plh-st">${esc(lbl)}</span></div>`; }
 /* ---------- planning a phone screen / intro call: same look as the interview planner ---------- */
 const isScPlan = (a, m) => !!a && stageOf(a).kind !== 'placed' && m.kind2 !== 'placed' && !isIvPlan(a, m) && (stageOf(a).kind === 'screen' || ruleKey(stageOf(a)) === 'planning' || /phone|call|screen/i.test(m.label || ''));
+const scSend = (m, a) => m.send != null ? m.send !== false : scHow(m, a) !== 'phone';
 const scHow = (m, a) => m.how || (a.nextHow === 'teams' ? 'teams' : 'phone'), scDur = (m, a) => m.dur || a.nextDur || 30;
 function scBody(m, a) { const L = ivLang(m, a), p = personOf(a), fn = firstName(p.name), r = roleOf(a) || {}, cl = clientOf(a) || {}, d = m.d || a.nextInterview, t = m.t ?? a.nextTime, dur = scDur(m, a);
   const by = m.sb && m.sb !== myUid() ? m.sb : null, me = firstName(by ? nameOf(by) : realName()), ph = (m.ph ?? p.phone) || '';
@@ -7685,12 +7690,13 @@ function scPlanHTML(m, a) { planTzInit(m, a); const p = personOf(a), fn = esc(fi
   const sb = (act, v, on, l) => `<button class="${on ? 'on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`, F = (l, body) => `<div class="ivf"><span class="ivf-l">${l}</span><div class="ivf-v">${body}</div></div>`;
   const tk = m.task ? (S.tasks.find(x => x.id === m.task) || {}).text || '' : '', how = scHow(m, a), dur = scDur(m, a), L = ivLang(m, a);
   const dVal = m.d ?? (m.change ? a.nextInterview || '' : a.nextInterview && a.nextInterview >= TODAY ? a.nextInterview : ''), tVal = m.t ?? (a.nextTime || '');
-  const me = myUid(), team = [[me, 'Me'], ...teamRoster().filter(x => x.id !== me).map(x => [x.id, x.name])], sbCur = m.sb || a.screenBy || me, send = m.send !== false, body = m.bodyEdited ? m.body : scBody(m, a), ph = (m.ph ?? p.phone) || '';
+  const me = myUid(), team = [[me, 'Me'], ...teamRoster().filter(x => x.id !== me).map(x => [x.id, x.name])], sbCur = m.sb || a.screenBy || me, send = scSend(m, a), body = m.bodyEdited ? m.body : scBody(m, a), ph = (m.ph ?? p.phone) || '';
   const b1 = blk(`The ${esc(lbl.toLowerCase())}`, F('Date', `<input class="inp" type="date" id="ask_d" value="${esc(dVal)}" data-act-change="ivdate">`) + F('Time', `<input class="inp" type="time" step="900" id="ask_t" value="${esc(tVal)}" data-act-change="ivtime">${tzSel(m, a)}`) + planLocRow(m, a, F) + planTzStrip(m, a, F)
     + F('Length', `<div class="pw-seg">${[15, 30, 45].map(n => sb('scdur', n, dur === n, n + ' min')).join('')}</div>`) + F('How', `<div class="pw-seg">${sb('schow', 'phone', how === 'phone', 'Phone')}${sb('schow', 'teams', how === 'teams', 'Teams')}</div>`)
     + (how === 'phone' ? F(`${fn}'s phone`, `<input class="inp ${ph ? '' : 'ivp-need'}" id="ask_ph" type="tel" value="${esc(ph)}" placeholder="Needed to call" data-act-change="scph">`) : '')
     + (team.length > 1 ? F('Who calls', `<select class="inp" id="ask_sb" data-act-change="scsb">${team.map(([id, n]) => `<option value="${esc(id)}" ${sbCur === id ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`) : ''), 'cal', 'var(--cl)');
-  const b2 = blk('The invite', F('Send to', `<div class="pw-seg">${sb('scsend', '1', send, `${fn} and me`)}${sb('scsend', '0', !send, 'Only my calendar')}</div>`)
+  const needFull = !/\S\s+\S/.test(fullMe());
+  const b2 = blk('The invite', (needFull ? F('Your full name', `<input class="inp ivp-need" id="ask_full" placeholder="e.g. ${esc(realName())} Jansen, used in the invite title" data-act-change="setfull">`) : '') + F('Send to', `<div class="pw-seg">${sb('scsend', '1', send, `${fn} and me`)}${sb('scsend', '0', !send, 'Only my calendar')}</div>`)
     + (send ? (em ? F('', `<span class="small muted">${esc(em)}</span>`) : F(`${fn}'s email`, `<input class="inp ivp-need" id="ask_ce" type="email" value="${esc(m.ce || '')}" placeholder="Needed for the invite">`))
       + F('Language', `<div class="pw-seg">${[['en', 'English'], ['nl', 'Dutch'], ['es', 'Spanish']].map(([v, l]) => sb('ivlang', v, L === v, l)).join('')}</div>`)
       + F('Title', `<input class="inp" id="ask_ct" value="${esc(m.ct || def)}" data-def="${esc(def)}" data-act-change="ivct">`)
@@ -12997,6 +13003,7 @@ const ACT = {
   chasepick: el => { const a = appById(MODAL.a); if (!a) return; snapshot(); a.chaseDays = +el.dataset.v; { const k = a.stage + '@' + a.nextInterview; if (a.chaseDays < 0) S.tasks = S.tasks.filter(t => !(t.appId === a.id && t.auto === k && !t.done)); else for (const t of S.tasks) if (t.appId === a.id && t.auto === k && !t.done) t.due = addWorkdays(a.nextInterview, a.chaseDays); } syncAutoTasks(a); MODAL = null; commit(); toast(a.chaseDays < 0 ? 'No feedback reminder' : `Feedback chase: ${fmtDate(addWorkdays(a.nextInterview, a.chaseDays))}`, true); },
   scdur: el => { MODAL.dur = +el.dataset.v; render(); },
   schow: el => { MODAL.how = el.dataset.v; render(); },
+  setfull: el => { const v = el.value.trim(); if (/\S\s+\S/.test(v)) { S.settings.fullName = v; save(); render(); toast('Saved. Invites now use ' + v, true); } },
   scsend: el => { MODAL.send = el.dataset.v === '1'; render(); },
   scph: el => { MODAL.ph = el.value; if (!MODAL.bodyEdited) render(); },
   scsb: el => { MODAL.sb = el.value; render(); },
@@ -13040,8 +13047,8 @@ const ACT = {
           else { if (M.fwdOn && !fw) { toast('Pick the contact who forwards the invite'); return; } const tos = fw ? [fw.email] : [em || candEmail(personOf(a)), ...ws.map(w => w.email)].filter(Boolean); if (M.ics) { const st = new Date(`${a.nextInterview}T${a.nextTime}:00`); icsPackage(a, { title, body, st, en: new Date(st.getTime() + (a.nextDur || 60) * 60000), tos, teams: isT, where: a.nextHow === 'person' ? a.nextWhere : '' }); } else { calOpen(a, title, isT, tos.join(','), { body, attach: true }); if (!(msCfg().client && msOn())) ivDownloads(a); }
             const miss = fw ? [] : ws.filter(w => !w.email).map(w => firstName(w.name)); if (miss.length) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${miss.join(', ')}: add them in the invite`; } }
         else if (MODAL && MODAL.scPlan) { const M = MODAL, isT = scHow(M, a) === 'teams', pp = personOf(a); a.nextDur = scDur(M, a); a.nextHow = isT ? 'teams' : 'phone'; const phv = ((document.getElementById('ask_ph') || {}).value || '').trim(); if (phv && phv !== pp.phone) pp.phone = phv;
-          const ttl = (ct && (ct.value || '').trim()) || ''; title = ttl || calTitle(a, a.screenBy); const body = M.bodyEdited ? (((document.getElementById('ask_body') || {}).value || '').trim() || scBody(M, a)) : scBody(M, a), emC = em || candEmail(pp), inv = M.send !== false && !!emC;
-          if (M.send !== false && !emC) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${firstName(pp.name)}: add it in the invite`; if (M.ics) { const st = new Date(`${a.nextInterview}T${a.nextTime}:00`); icsPackage(a, { title, body, st, en: new Date(st.getTime() + (a.nextDur || 30) * 60000), tos: inv ? [emC] : [], teams: isT, where: isT ? '' : (pp.phone ? 'Phone: ' + pp.phone : 'Phone call'), attach: false }); } else calOpen(a, title, isT, inv ? emC : '', inv ? { body } : { body, own: true }); }
+          const ttl = (ct && (ct.value || '').trim()) || ''; title = ttl || calTitle(a, a.screenBy); const body = M.bodyEdited ? (((document.getElementById('ask_body') || {}).value || '').trim() || scBody(M, a)) : scBody(M, a), emC = em || candEmail(pp), inv = scSend(M, a) && !!emC;
+          if (scSend(M, a) && !emC) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `No email for ${firstName(pp.name)}: add it in the invite`; if (M.ics) { const st = new Date(`${a.nextInterview}T${a.nextTime}:00`); icsPackage(a, { title, body, st, en: new Date(st.getTime() + (a.nextDur || 30) * 60000), tos: inv ? [emC] : [], teams: isT, where: isT ? '' : (pp.phone ? 'Phone: ' + pp.phone : 'Phone call'), attach: false }); } else calOpen(a, title, isT, inv ? emC : '', inv ? { body } : { body, own: true }); }
         else calOpen(a, title, teams, em); } }
     { const em = ((document.getElementById('ask_ce') || {}).value || '').trim(), pp = personOf(a); if (em && EMAIL_RE.test(em) && em !== pp.email) { const had = !!pp.email; pp.email = em; addLog(a, 'system', `Email ${had ? 'changed' : 'added'}: ${em}`); AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `${firstName(pp.name)}'s email saved on the candidate`; } }
     /* every interview gets prep: as soon as it has a date, a task for today to schedule the prep call */
