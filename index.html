@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AP+RZVhgnXYnokG0U1fbSrXXKbtwN2tJ+5Ce/Ya76zE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NqkPDHrMLPO9ru2A8HAojPCvotG5bgd+KYSA308yI5w=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5084,6 +5084,8 @@ function computeChecks() {
   const noFee = new Map();
   for (const a of S.apps) if (isLive(a) && !PRE.has(stageOf(a).kind) && !feeOf(a) && !(roleOf(a) || {}).noFee) noFee.set(a.roleId, (noFee.get(a.roleId) || 0) + 1);
   for (const [rid, n] of noFee) { const key = rid + ':fee'; if (!ign[key]) out.push({ kind: 'fee', key, role: MR.get(rid), n, text: `${roleLabel(MR.get(rid))}: ${n} candidate${n > 1 ? 's are' : ' is'} with the client, but there's no fee on the role yet. Add it so Numbers and the pipeline value are right.` }); }
+  for (const r of S.roles) if (rOn(r) && foreignRole(r)) { const key = r.id + ':foreign'; if (ign[key]) continue; const c = MC.get(r.clientId) || {}, n = S.apps.filter(a => a.roleId === r.id && a.outcome === 'active').length;
+    out.push({ kind: 'foreign', key, role: r, n, text: `${c.name || ''} ${r.title} is in your Nimble, but ${firstName(nameOf(roleMgrId(r)))} is its role manager and ${firstName(nameOf(clientOwnerId(c)))} the client manager. It is hidden from My roles${n ? ` (${n} candidate${n > 1 ? 's' : ''} in it)` : ''}.` }); }
   /* the safety net that used to be Review: someone in play, with nothing planned */
   for (const a of S.apps) { if (!isLive(a) || a.onHold || !roleOf(a) || a.outcome === 'placed' || stageOf(a).kind === 'placed') continue; if (S.tasks.some(t => t.appId === a.id && !t.done) || (isISO(a.nextInterview) && a.nextInterview >= TODAY)) continue;
     const key = a.id + ':nonext:' + a.stage; if (ign[key]) continue; out.push({ kind: 'nonext', key, a, text: `${personOf(a).name} (${roleName(a)}, ${stageOf(a).label}) is in play with no next step planned.` }); }
@@ -6164,7 +6166,8 @@ function todayHTML(tm) {
 
 /* ---------- Pipeline: tree, path, board ---------- */
 function liveCount(f) { return S.apps.filter(a => (showPaused() ? a.outcome === 'active' && roleOf(a) : isLive(a)) && f(roleOf(a))).length; }
-function visibleRoles() { return S.roles.filter(r => rOn(r)); }
+const foreignRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && !c.moving && roleMgrId(r) !== me && clientOwnerId(c) !== me && !(S.settings.keepRoles || []).includes(r.id); };
+function visibleRoles() { return S.roles.filter(r => rOn(r) && !foreignRole(r)); }
 function isCollapsed(key, containsSel) {
   const v = S.settings.collapsed[key];
   if (v !== undefined) return v;
@@ -6227,10 +6230,10 @@ function treeHTML() {
   } else
   for (const rg of regionsList().filter(rg => roles.some(r => (r.region || 'Other') === rg) || ((S.settings.recMarkets || []).includes(rg) && !roles.some(r => (r.region || 'Other') === rg) && (!q || rg.toLowerCase().includes(q))))) {
     const inRg = roles.filter(r => (r.region || 'Other') === rg);
-    if (!inRg.length) { h += `<div class="tbox glass country ${SEL.region === rg ? 'here' : ''}"><button class="tn region ${SEL.region === rg ? 'on' : ''}" data-act="selregion" data-rg="${esc(rg)}" data-ctx="region" data-id="${esc(rg)}">${car(true)}<span class="lab">${flagHTML(rg)}${esc(rg)}</span><span class="cnt">0</span></button><div class="tkids"><div class="small muted" style="padding:2px 10px 4px 28px">No roles yet.</div><button class="tn add" style="padding-left:28px" data-act="addroleregion" data-rg="${esc(rg)}">+ Add client and role</button><button class="tn add muted" style="padding-left:28px" data-act="rmrecmarket" data-rg="${esc(rg)}">Remove ${esc(rg)}</button></div></div>`; continue; }
+    if (!inRg.length) { h += `<div class="tbox glass country ${SEL.region === rg ? 'here' : ''}"><button class="tn region ${SEL.region === rg ? 'on' : ''}" data-act="selregion" data-rg="${esc(rg)}" data-ctx="region" data-id="${esc(rg)}" ${drag('region', rg, '')} title="Drag to change the order">${car(true)}<span class="lab">${flagHTML(rg)}${esc(rg)}</span><span class="cnt">0</span></button><div class="tkids"><div class="small muted" style="padding:2px 10px 4px 28px">No roles yet.</div><button class="tn add" style="padding-left:28px" data-act="addroleregion" data-rg="${esc(rg)}">+ Add client and role</button><button class="tn add muted" style="padding-left:28px" data-act="rmrecmarket" data-rg="${esc(rg)}">Remove ${esc(rg)}</button></div></div>`; continue; }
     const here = SEL.region === rg || inRg.some(r => r.id === SEL.role);
     const open = q ? true : !isCollapsed('rg:' + rg, here);
-    h += `<div class="tbox glass country ${here ? 'here' : ''}"><button class="tn region ${SEL.region === rg && !SEL.client && !SEL.role && !SEL.sub ? 'on' : ''}" data-act="selregion" data-rg="${esc(rg)}" data-ctx="region" data-id="${esc(rg)}" ${drag('region', rg, '')}>${car(open)}<span class="lab">${flagHTML(rg)}${esc(rg)}</span><span class="cnt">${liveCount(r => r && (r.region || 'Other') === rg)}</span></button>`;
+    h += `<div class="tbox glass country ${here ? 'here' : ''}"><button class="tn region ${SEL.region === rg && !SEL.client && !SEL.role && !SEL.sub ? 'on' : ''}" data-act="selregion" data-rg="${esc(rg)}" data-ctx="region" data-id="${esc(rg)}" ${drag('region', rg, '')} title="Drag to change the order">${car(open)}<span class="lab">${flagHTML(rg)}${esc(rg)}</span><span class="cnt">${liveCount(r => r && (r.region || 'Other') === rg)}</span></button>`;
     if (open) {
       h += `<div class="tkids">`;
       for (const sub of ['']) { /* the area (e.g. Midwest) is shown on the role, never as a tree level */
@@ -6297,7 +6300,7 @@ function pipeQElse(q) { const me = myUid(), out = [];
 function boardApps() {
   if (PIPEQ.trim()) return S.apps.filter(a => a.outcome === 'active' && roleOf(a) && pipeQHit(a, PIPEQ.trim()));
   if (SEL.role) return S.apps.filter(a => a.roleId === SEL.role && a.outcome !== 'closed' && a.outcome !== 'toreject');
-  return S.apps.filter(a => isLive(a) && (!SEL.region || roleOf(a).region === SEL.region) && (!SEL.sub || (roleOf(a).subregion || '') === SEL.sub) && (!SEL.client || roleOf(a).clientId === SEL.client));
+  return S.apps.filter(a => isLive(a) && !foreignRole(roleOf(a)) && (!SEL.region || roleOf(a).region === SEL.region) && (!SEL.sub || (roleOf(a).subregion || '') === SEL.sub) && (!SEL.client || roleOf(a).clientId === SEL.client));
 }
 
 /* short task label + calm urgency colour for pipeline cards */
@@ -10580,7 +10583,7 @@ function clientCardHTML() { const c = CLC.acc ? clVirtual(CLC.acc) : MC.get(CLC.
 
 /* ---------- Checks ---------- */
 let CKSEC = '';
-const CK_KINDS = [['nonext', 'No next step', 'Candidates in play with nothing planned', 'clock', '#C0533D'], ['fee', 'Missing fees', 'Roles with candidates at the client but no fee', 'money', '#B08A3E'], ['order', 'Dates out of order', 'Stage dates that do not follow each other', 'stage', '#4F7FC2'], ['future', 'Dates in the future', 'A stage reached on a date still to come', 'stage', '#8170C4'], ['planned', 'Planned dates', 'A future date that may be a plan, not a step', 'clock', '#3D8AA6']];
+const CK_KINDS = [['foreign', 'Not your roles', "Colleagues' roles that ended up in your Nimble", 'role', '#7A5AC8'], ['nonext', 'No next step', 'Candidates in play with nothing planned', 'clock', '#C0533D'], ['fee', 'Missing fees', 'Roles with candidates at the client but no fee', 'money', '#B08A3E'], ['order', 'Dates out of order', 'Stage dates that do not follow each other', 'stage', '#4F7FC2'], ['future', 'Dates in the future', 'A stage reached on a date still to come', 'stage', '#8170C4'], ['planned', 'Planned dates', 'A future date that may be a plan, not a step', 'clock', '#3D8AA6']];
 function checksHTML(list) { const raw = checksHTML0(list); let d; try { d = document.createElement('div'); d.innerHTML = raw; } catch (e) { return raw; }
   const rows = [...d.querySelectorAll('.list.glass > .row')], rep = d.querySelector('section.section');
   const G = CK_KINDS.map(k => ({ k, idx: list.map((c, i) => c.kind === k[0] ? i : -1).filter(i => i >= 0) })).filter(x => x.idx.length);
@@ -10604,6 +10607,7 @@ function checksHTML0(list) {
     if (c.kind === 'future') fix = `<button class="btn primary" data-act="fixdrop" data-a="${c.a.id}" data-s="${c.sid}">Still at ${esc(stageOf(c.a).label)}</button><button class="btn" data-act="fixmove" data-a="${c.a.id}" data-s="${c.sid}" data-d="${c.d}">Actually at ${esc(c.label)}</button><button class="btn quiet" data-act="openstage" data-p="${c.a.personId}" data-a="${c.a.id}" data-s="${c.sid}">See timeline</button>`;
     else if (c.kind === 'planned') fix = `<button class="btn primary" data-act="fixplan" data-a="${c.a.id}" data-s="${c.sid}" data-d="${c.d}">Yes, planned for ${fmtDate(c.d)}</button><button class="btn" data-act="fixdrop" data-a="${c.a.id}" data-s="${c.sid}">No, remove it</button>`;
     else if (c.kind === 'order') fix = `<button class="btn primary" data-act="openstage" data-p="${c.a.personId}" data-a="${c.a.id}" data-s="${c.sid}">Fix the dates</button>${ign}`;
+    else if (c.kind === 'foreign') fix = `<button class="btn primary" data-act="foreigndel" data-r="${c.role.id}" title="Removes this copy from your Nimble only. ${esc(firstName(nameOf(roleMgrId(c.role))))}'s own role stays as it is">Remove from my Nimble</button><button class="btn" data-act="foreignkeep" data-r="${c.role.id}" title="Show it in My roles again">It is mine, keep it</button>`;
     else if (c.kind === 'nonext') fix = `<button class="btn primary" data-act="open" data-p="${c.a.personId}" data-a="${c.a.id}">Plan the next step</button>${ign}`;
     else if (c.kind === 'fee') fix = `<input type="number" min="0" step="500" class="inp" style="width:130px" placeholder="Fee per hire" id="chkfee_${c.role.id}"><button class="btn primary" data-act="chkfee" data-r="${c.role.id}">Save fee</button><button class="btn quiet" data-act="chknofee" data-r="${c.role.id}" title="Retainer, internal or otherwise no fee per hire">No fee on this role</button>`;
     if (c.kind === 'future' || c.kind === 'planned') fix += ign;
@@ -13003,6 +13007,8 @@ const ACT = {
   chasepick: el => { const a = appById(MODAL.a); if (!a) return; snapshot(); a.chaseDays = +el.dataset.v; { const k = a.stage + '@' + a.nextInterview; if (a.chaseDays < 0) S.tasks = S.tasks.filter(t => !(t.appId === a.id && t.auto === k && !t.done)); else for (const t of S.tasks) if (t.appId === a.id && t.auto === k && !t.done) t.due = addWorkdays(a.nextInterview, a.chaseDays); } syncAutoTasks(a); MODAL = null; commit(); toast(a.chaseDays < 0 ? 'No feedback reminder' : `Feedback chase: ${fmtDate(addWorkdays(a.nextInterview, a.chaseDays))}`, true); },
   scdur: el => { MODAL.dur = +el.dataset.v; render(); },
   schow: el => { MODAL.how = el.dataset.v; render(); },
+  foreigndel: el => { const r = MR.get(el.dataset.r); if (!r) return; const n = S.apps.filter(a => a.roleId === r.id).length; if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = `Click again: remove it and ${n} process${n === 1 ? '' : 'es'}`; setTimeout(() => { if (el.isConnected) { el.dataset.sure = ''; el.textContent = 'Remove from my Nimble'; } }, 5000); return; } snapshot(); safetyCopy('foreign-role'); const aids = new Set(S.apps.filter(a => a.roleId === r.id).map(a => a.id)); S.apps = S.apps.filter(a => !aids.has(a.id)); S.tasks = S.tasks.filter(t => !aids.has(t.appId) && t.roleId !== r.id); S.roles = S.roles.filter(x => x.id !== r.id); reindex(); commit(); toast(`${r.title} removed from your Nimble`, true); },
+  foreignkeep: el => { S.settings.keepRoles = [...new Set([...(S.settings.keepRoles || []), el.dataset.r])]; commit(); toast('Kept in My roles', true); },
   setfull: el => { const v = el.value.trim(); if (/\S\s+\S/.test(v)) { S.settings.fullName = v; save(); render(); toast('Saved. Invites now use ' + v, true); } },
   scsend: el => { MODAL.send = el.dataset.v === '1'; render(); },
   scph: el => { MODAL.ph = el.value; if (!MODAL.bodyEdited) render(); },
