@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AkqbZRAGshLsNxodrvwfYOindiwrzhS5fDRrJGEst3g=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k+LeB5q4Oc0h2zU2+zngkIsfpznPw+fGNn+EsY/DXzI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4237,6 +4237,11 @@ html.phx[data-theme=glass-light] .col::before{background:rgba(255,255,255,.036);
 html.phx[data-theme=glass-light] .tree::before{background:rgba(255,255,255,.52);-webkit-backdrop-filter:blur(28px) saturate(1.35) brightness(1.04);backdrop-filter:blur(28px) saturate(1.35) brightness(1.04)}
 html.phx[data-theme=glass-light] .rail::before{background:linear-gradient(rgba(244,245,245,.45),rgba(249,250,250,.44)),rgba(12,16,24,.52);-webkit-backdrop-filter:blur(28px) saturate(1.5);backdrop-filter:blur(28px) saturate(1.5)}
 .ph-sl{display:flex;align-items:center;gap:12px;max-width:520px}.ph-sl input{flex:1;accent-color:var(--accent,#5B6CD6)}.ph-sl span{font-size:12px;color:var(--muted);white-space:nowrap}
+html.phx[data-theme^=glass] .opp-frame::before{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,var(--pht,.6)) 0,rgba(0,0,0,var(--pht,.6)) var(--phs,360px),rgba(0,0,0,min(var(--pht,.6),var(--phe,.5))) calc(var(--phs,360px) + var(--phr,240px)));mask-image:linear-gradient(180deg,rgba(0,0,0,var(--pht,.6)) 0,rgba(0,0,0,var(--pht,.6)) var(--phs,360px),rgba(0,0,0,min(var(--pht,.6),var(--phe,.5))) calc(var(--phs,360px) + var(--phr,240px)))}
+html.phx[data-theme=glass-dark] .mp-spot{background:color-mix(in srgb,rgba(120,50,45,.25) var(--phk,70%),transparent)}html.phx[data-theme=glass-dark] .mp-spot.soft{background:color-mix(in srgb,rgba(120,50,45,.14) var(--phk,70%),transparent)}
+html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,226,220,.55) var(--phk,70%),transparent)}html.phx[data-theme=glass-light] .mp-spot.soft{background:color-mix(in srgb,rgba(255,236,232,.35) var(--phk,70%),transparent)}
+.opp-frame .opp-ch{border-bottom:2.5px solid color-mix(in srgb,var(--sc) 85%,transparent)!important;padding-bottom:9px!important}
+:root[data-theme=glass-dark] .opp-frame .opp-ch,:root[data-theme=night] .opp-frame .opp-ch{border-bottom-color:color-mix(in srgb,var(--sc) 78%,#fff 22%)!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4259,7 +4264,7 @@ html.phx[data-theme=glass-light] .rail::before{background:linear-gradient(rgba(2
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:076ac8d987*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:eb93aadb04*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -11477,7 +11482,7 @@ function jumpHTML() {
 
 /* how much of the photo shows through the big panes: 0 = like before, 1 = a lot */
 document.addEventListener('input', e => { const t = e.target; if (t && t.dataset && t.dataset.actInput === 'photoset') { S.settings.photo = +t.value; photoApply(); clearTimeout(photoApply.t); photoApply.t = setTimeout(save, 400); } });
-function photoApply() { const v = S && S.settings && S.settings.photo != null ? +S.settings.photo : .5, r = document.documentElement; r.classList.toggle('phx', v > 0.02); r.style.setProperty('--phe', (1 - v * .88).toFixed(2)); r.style.setProperty('--phr', Math.round(320 - v * 160) + 'px');
+function photoApply() { const v = S && S.settings && S.settings.photo != null ? +S.settings.photo : .5, r = document.documentElement; r.classList.toggle('phx', v > 0.02); r.style.setProperty('--phe', (1 - v * .88).toFixed(2)); r.style.setProperty('--phr', Math.round(320 - v * 160) + 'px'); r.style.setProperty('--pht', (1 - v * .8).toFixed(2)); r.style.setProperty('--phk', Math.round((1 - v * .6) * 100) + '%');
   if (v > 0.02) requestAnimationFrame(photoFit); }
 document.addEventListener('toggle', () => requestAnimationFrame(photoFit), true); window.addEventListener('resize', () => requestAnimationFrame(photoFit));
 /* each pane fades only below its own content */
