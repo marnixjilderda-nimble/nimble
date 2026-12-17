@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-foMx4Qtp6A/jZxNWgHRz+Fgaqy4JYZO3oMlqPgyohgU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/eShBwk8P1NIfe8/W7RWVoUim5UG5x55ZQR5YBFhZ7M=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4260,6 +4260,42 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 .hp-sw button:focus-visible{outline:2px solid var(--accent,#5B6CD6);outline-offset:1px}
 .hp-set select.inp{height:36px}
 .hp-sw.three{grid-template-columns:repeat(3,minmax(0,1fr));min-width:330px}.hp-eh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* pop-ups in the new Nimble look */
+.modal .mh{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start;margin:-4px 0 18px;padding-bottom:16px;border-bottom:1px solid color-mix(in srgb,var(--ink) 9%,transparent)}
+.modal .mh-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 18%,transparent)}
+.modal .mh h3{margin:2px 0 4px!important;font-size:19px}.modal .mh-t>p{margin:0!important;font-size:13px;line-height:1.45;color:var(--muted)}.modal .mh-t>p.small{font-size:13px}
+.modal>.fgrid{padding:16px;border-radius:16px;background:color-mix(in srgb,var(--ink) 3.5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.modal .field{font-size:12px;font-weight:650;color:color-mix(in srgb,var(--ink) 66%,transparent)}
+.modal .field>input,.modal .field>select,.modal .field>textarea,.modal .fgrid .inp{border-radius:10px}
+.modal .acts:last-child .btn{min-height:36px;border-radius:10px;padding-left:16px;padding-right:16px}
+.modal .acts:last-child .btn.primary{box-shadow:0 1px 2px rgba(12,20,40,.18)}
+/* drop-down menus (Send…, ⋯) like the right-click menus */
+details.menu>.pop{min-width:230px;padding:6px!important;border-radius:16px!important;background:var(--fr-bg2,var(--panel))!important;-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--fr-line,var(--line))!important;box-shadow:inset 0 1px 0 var(--fr-hi,transparent),0 1px 2px rgba(12,20,40,.08),0 22px 54px rgba(12,20,40,.26)!important;animation:cxin .14s cubic-bezier(.2,.8,.3,1)}
+details.menu>.pop>button.cx-i{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;width:100%;padding:5px 10px 5px 6px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--ink);line-height:1.25}
+details.menu>.pop>button.cx-i:hover,details.menu>.pop>button.cx-i:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}details.menu>.pop>button.cx-i:hover .cx-ic{background:color-mix(in srgb,var(--c) 22%,transparent)}
+details.menu>.pop>button.cx-i.danger .cx-l,details.menu>.pop>button.cx-i.ctx-danger .cx-l{color:var(--bad,#C0533D)}
+details.menu>.pop hr{border:0;height:1px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin:5px 8px}
+/* the planner: a little more life */
+.modal .ivb{border-radius:16px;background:color-mix(in srgb,var(--sc) 5%,color-mix(in srgb,var(--ink) 2%,transparent));border-color:color-mix(in srgb,var(--sc) 20%,transparent)}
+.modal .ivb-h{background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 14%,transparent),transparent 80%);padding:10px 14px}
+.modal .ivb-i{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--sc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sc) 22%,transparent)}
+.modal .ivb-h b{font-size:14.5px;font-weight:700}
+.modal .tzb-c{position:relative;border-radius:14px;overflow:hidden}.modal .tzb-c::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:color-mix(in srgb,var(--cl,#3D7FC2) 55%,transparent)}.modal .tzb-c.on::before{background:var(--cl,#3D7FC2)}
+.modal .tzb-t b{font-size:24px;letter-spacing:-.02em}
+.modal .pw-seg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border-radius:11px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.modal .pw-seg button{border:0!important;border-radius:8px!important;background:transparent!important;color:color-mix(in srgb,var(--ink) 62%,transparent)!important;font-weight:600;padding:6px 14px!important;box-shadow:none!important}
+.modal .pw-seg button.on{background:var(--card,#fff)!important;color:var(--ink)!important;box-shadow:0 1px 2px rgba(12,20,40,.12),0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)!important}
+
+/* planner: livelier section heads, still calm */
+html .modal.ivwide .ivb{position:relative;overflow:hidden}
+html .modal.ivwide .ivb::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--sc),color-mix(in srgb,var(--sc) 25%,transparent));opacity:.85}
+html .modal.ivwide .ivb-h{background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 9%,transparent),transparent)!important;padding:14px 18px 12px!important}
+html .modal.ivwide .ivb-h b{font-size:15px;letter-spacing:-.01em}
+html .modal.ivwide .ivb-i{width:32px!important;height:32px!important;flex:0 0 32px!important;border-radius:10px!important;background:var(--sc)!important;color:#fff!important;box-shadow:0 2px 6px color-mix(in srgb,var(--sc) 35%,transparent)!important}
+html .modal.ivwide .tzb-c{border-radius:12px;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--sc,#3D7FC2) 45%,transparent)}
+html .modal.ivwide .tzb-c.on{box-shadow:inset 3px 0 0 var(--sc,#3D7FC2),0 0 0 1px color-mix(in srgb,var(--sc,#3D7FC2) 30%,transparent)}
+html .modal.ivwide .modal .tzb-c::before,html .modal.ivwide .tzb-c::before{display:none}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4282,7 +4318,7 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:5f3bc04222*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:71206b892a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -6025,7 +6061,7 @@ function renderSafe() { try { renderImpl(); RENDER_FAILS = 0; return; } catch (e
 /* opportunity card: angles and the update start on the same line as the first stakeholder */
 function hnAlign() { try { const tr = document.querySelector('.hn-pt tbody tr'); for (const el of document.querySelectorAll('.t-ang .hn-angl, .t-upd .hn-updb')) { el.style.marginTop = ''; if (!tr) continue; const ref = tr.querySelector('.hn-link') || tr, tg = el.querySelector('.hn-ang > b, .hn-empty, .hn-uh, b, label, button') || el, tt = n => { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, { acceptNode: x => x.nodeValue.trim() ? 1 : 3 }), t = w.nextNode(); if (!t) return n.getBoundingClientRect().top; const r = document.createRange(); r.selectNodeContents(t); return r.getBoundingClientRect().top; }, d = tt(ref) - tt(tg), z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; if (d > 0 && d < 160) { el.style.marginTop = (d / z) + 'px'; const d2 = tt(ref) - tt(tg); if (Math.abs(d2) > 1) el.style.marginTop = (d / z + d2 / z) + 'px'; } } } catch (e) { } }
 addEventListener('resize', () => { clearTimeout(hnAlign.t); hnAlign.t = setTimeout(hnAlign, 120); });
-function render() { try { photoApply(); } catch (e) {}
+function render() { try { photoApply(); } catch (e) {} requestAnimationFrame(() => { try { menuDress(); } catch (e) {} });
   if (SEL && SEL.xrole && !VIEWAS && typeof xroleOpen === 'function') { const k = SEL.xrole; SEL = {}; setTimeout(() => xroleOpen(k), 0); }
   if (CAL_Q && !MODAL) { MODAL = { kind: 'calgo', url: CAL_Q }; CAL_Q = ''; }
   if (PW_Q && !MODAL) pwOpen();
@@ -11470,7 +11506,8 @@ function modalHTML() {
   } else if (m.kind === 'confirm') {
     inner = `<h3>${esc(m.title)}</h3><p>${esc(m.text)}</p><div class="acts" style="margin-top:12px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn ${m.danger ? 'danger' : 'primary'}" data-act="confirmok">${esc(m.ok)}</button></div>`;
   }
-  return `<div class="modal-scrim" data-act="modalclose"></div><div class="modal ${wide}" role="dialog">${inner}</div>`;
+  inner = modalDress(m.kind, inner);
+  return `<div class="modal-scrim" data-act="modalclose"></div><div class="modal ${wide} md-${m.kind}" role="dialog">${inner}</div>`;
 }
 
 /* ---------- jump palette ---------- */
@@ -11511,8 +11548,16 @@ const CXM = { open: ['eye', '#3D7FC2'], selrole: ['eye', '#3D7FC2'], selxrole: [
   editrole: ['edit', '#5C6B82'], editclient: ['edit', '#5C6B82'], stages: ['edit', '#5C6B82'], renameregion: ['edit', '#5C6B82'], setcgrade: ['grade', '#B08A3E'], rsopen: ['ppl', '#3D8AA6'], rsquick: ['ppl', '#3D8AA6'], rmgropen: ['ppl', '#3D8AA6'], cmgropen: ['ppl', '#3D8AA6'], mphelp: ['ppl', '#3D8AA6'],
   trleave: ['stop', '#C0533D'], close: ['stop', '#C0533D'], torej: ['stop', '#C0533D'], coinactive: ['power', '#5C6B82'], codelask: ['trash', '#C0533D'], aiopen: ['ai', '#7A5AC8'], msg: ['msg', '#3D7FC2'], clientupd: ['msg', '#3D7FC2'], introopen: ['msg', '#3D7FC2'],
   copyco: ['copy', '#5C6B82'], cvopen: ['doc', '#5C6B82'], bdpdf: ['doc', '#5C6B82'], holdopen: ['pause', '#B08A3E'], holdoff: ['pause', '#B08A3E'], pin: ['pin', '#B08A3E'], rolenum: ['chart', '#4F6BD8'], approle: ['move', '#3D7FC2'], xmove: ['move', '#3D7FC2'], undomove: ['undo', '#5C6B82'],
-  hotopen: ['flame', '#C0533D'], hotoffr: ['flame', '#C0533D'], collapseothers: ['fold', '#5C6B82'], togglerole: ['power', '#5C6B82'], toggleclient: ['power', '#5C6B82'], takeout: ['power', '#5C6B82'], rolepub: ['globe', '#3D8AA6'] };
+  hotopen: ['flame', '#C0533D'], addtask: ['plus', '#4F6BD8'], bdaddtask: ['plus', '#4F6BD8'], bdmeet: ['card', '#7A5AC8'], planopen: ['card', '#7A5AC8'], snooze: ['pause', '#B08A3E'], taskmove: ['move', '#3D7FC2'], bdtaskmove: ['move', '#3D7FC2'], dealmove: ['move', '#3D7FC2'], comove: ['move', '#3D7FC2'], taskcopy: ['copy', '#5C6B82'], dealcopy: ['copy', '#5C6B82'], rfpcopy: ['copy', '#5C6B82'], edittask: ['edit', '#5C6B82'], taskdel: ['trash', '#C0533D'], bdtaskdel: ['trash', '#C0533D'], cvdel: ['trash', '#C0533D'], dealdelask: ['trash', '#C0533D'], rfpdel: ['trash', '#C0533D'], dealcorm: ['stop', '#C0533D'], dealinactive: ['power', '#5C6B82'], dealcomain: ['grade', '#B08A3E'], numsend: ['msg', '#3D7FC2'], weeksummary: ['msg', '#3D7FC2'], hdec: ['stop', '#C0533D'], hdeci: ['stop', '#C0533D'], rfppack: ['doc', '#5C6B82'], rfpseed: ['plus', '#4F6BD8'], cvview: ['doc', '#5C6B82'], hotoffr: ['flame', '#C0533D'], collapseothers: ['fold', '#5C6B82'], togglerole: ['power', '#5C6B82'], toggleclient: ['power', '#5C6B82'], takeout: ['power', '#5C6B82'], rolepub: ['globe', '#3D8AA6'] };
 const cxIcon = act => { const [k, c] = CXM[act] || ['dot', '#8A94A6']; return `<i class="cx-ic" style="--c:${c}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CXP[k]}</svg></i>`; };
+
+/* the new Nimble look for older pop-ups and menus: icon header, then the content */
+const MD_IC = { plus: ['plus', '#4F6BD8'], edit: ['edit', '#5C6B82'], time: ['pause', '#B08A3E'], ppl: ['ppl', '#3D8AA6'], msg: ['msg', '#3D7FC2'], stop: ['stop', '#C0533D'], money: ['grade', '#B08A3E'], doc: ['doc', '#5C6B82'], flame: ['flame', '#C0533D'], chart: ['chart', '#4F6BD8'], card: ['card', '#7A5AC8'], globe: ['globe', '#3D8AA6'] };
+const MD_KIND = { addcand: 'plus', addclient: 'plus', addclientonly: 'plus', addrole: 'plus', addrolepick: 'plus', addcountry: 'globe', reccountry: 'globe', bdcountry: 'globe', bdacc: 'plus', bdcoadd: 'plus', bddeal: 'plus', pjnew: 'plus', plist: 'plus', psave: 'plus', teaminvite: 'ppl', mgradd: 'plus', stquick: 'plus', addtorole: 'plus', accedit: 'edit', editclient: 'edit', editlog: 'edit', clabout: 'edit', clct: 'edit', lroleedit: 'edit', renameregion: 'edit', clterms: 'doc', rbrief: 'doc', jd: 'doc', ccontacts: 'ppl', secfix: 'edit', task: 'time', bdtask: 'time', bulktask: 'time', edittask: 'time', bdmeet: 'time', chaseask: 'time', hold: 'time', hok: 'time', copause: 'time', clientmgr: 'ppl', rolemgr: 'ppl', rolehand: 'ppl', roleshare: 'ppl', opento: 'ppl', clientupd: 'msg', intro: 'msg', calgo: 'msg', close: 'stop', bulkclose: 'stop', confirmempty: 'stop', lroleoff: 'stop', impundo: 'stop', cmerge: 'stop', confirm: 'stop', odds: 'money', offerdet: 'money', deal: 'money', hsigned: 'money', imports: 'doc', xlimp: 'doc', carimp: 'doc', encexp: 'doc', encimp: 'doc', cvask: 'doc', movein: 'doc', connecthelp: 'doc', terms: 'doc', termsread: 'doc', apollo: 'doc', rolechk: 'ppl', hotrole: 'flame', numstep: 'chart', rolenum: 'chart', matches: 'card', dupwarn: 'stop' };
+function modalDress(kind, inner) { const m = /^\s*<h3([^>]*)>([\s\S]*?)<\/h3>\s*(<p(?: class="[^"]*")?(?: style="[^"]*")?>[\s\S]*?<\/p>)?/.exec(inner); if (!m) return inner; const [k, c] = MD_IC[MD_KIND[kind] || 'card'] || MD_IC.card;
+  return `<div class="mh"><i class="mh-ic" style="--c:${c}"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CXP[k]}</svg></i><div class="mh-t"><h3${m[1]}>${m[2]}</h3>${m[3] || ''}</div></div>` + inner.slice(m[0].length); }
+function menuDress() { document.querySelectorAll('details.menu .pop > button[data-act]:not(.cx-i)').forEach(b => { b.classList.add('cx-i'); b.innerHTML = cxIcon(b.dataset.act) + `<span class="cx-l">${b.innerHTML}</span>`; }); }
+document.addEventListener('toggle', e => { if (e.target && e.target.matches && e.target.matches('details.menu')) menuDress(); }, true);
 function ctxItems(type, id) {
   const B = (label, act, data = '') => `<button class="cx-i" data-act="${act}" ${data}>${cxIcon(act)}<span class="cx-l">${label}</span></button>`;
   if (type === 'treeadd') { const it = (act, col, ic, t, sub) => `<button class="tadd-i" data-act="${act}" style="--c:${col}"><i><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></i><span><b>${t}</b><small>${sub}</small></span></button>`;
