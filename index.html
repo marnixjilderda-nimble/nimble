@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fxzWgBfcjxMTF02IuaMZl5akTc9nJDZ3iCQz3YoREBc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hq2ZkeAohozgJ/531bbyTTPUtuUKhdtQil6moDdkbV0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4347,6 +4347,42 @@ html .modal.ivwide .modal .tzb-c::before,html .modal.ivwide .tzb-c::before{displ
 
 .modal textarea:not(.msg):not(.inp){background:var(--input);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:13px;color:var(--ink);box-sizing:border-box}
 .gs .rs-opts{display:grid;gap:8px;margin:0}.gs .rs-gf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ===== softer colour and finer finish (17 Dec) ===== */
+.modal{border-radius:22px!important;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 60%,transparent),0 1px 2px rgba(12,20,40,.06),0 14px 34px rgba(12,20,40,.12),0 44px 90px rgba(12,20,40,.16)!important}
+html[data-theme*="dark"] .modal,html[data-theme="night"] .modal{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 10%,transparent),0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.3),0 44px 90px rgba(0,0,0,.35)!important}
+/* header: soft icon tile, fading divider */
+.modal .mhd{position:relative;border-bottom:0!important;padding-bottom:18px!important;margin-bottom:18px!important}
+.modal .mhd::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 11%,transparent) 18%,color-mix(in srgb,var(--ink) 11%,transparent) 82%,transparent)}
+.modal .mh-ic{background:color-mix(in srgb,var(--c) 11%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 12%,transparent)!important;border-radius:14px!important}
+/* groups: colour only on top, fading down; neutral hairline */
+.gs{border-radius:16px;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 8%,transparent) 0,color-mix(in srgb,var(--c) 3%,transparent) 48px,transparent 130px),color-mix(in srgb,var(--panel) 50%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent)}
+.gs-h{background:none!important;border-bottom:0!important;padding:12px 14px 4px!important}
+.gs-ic{border-radius:9px!important;background:color-mix(in srgb,var(--c) 12%,transparent)!important;color:var(--c)!important}
+.gs-b{padding:8px 14px 14px!important}
+.gs input:focus,.gs select:focus,.gs textarea:focus{outline:none!important;border-color:color-mix(in srgb,var(--c) 45%,var(--line))!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 16%,transparent)!important}
+/* step blocks and BD blocks follow the same rule */
+.modal .mt,.modal .iv-step,.modal .cam-sec{--sc:#8F84B8!important;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 8%,transparent) 0,color-mix(in srgb,var(--sc) 3%,transparent) 48px,transparent 130px),color-mix(in srgb,var(--panel) 50%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 45%,transparent)}
+.modal .mt-h,.modal .ib-sh,.modal .cam-h{background:none!important;border-bottom:0!important;padding:12px 14px 6px!important;margin-bottom:6px!important}
+.modal .u3-n{background:color-mix(in srgb,var(--sc,#8F84B8) 13%,transparent)!important;color:var(--sc,#8F84B8)!important;border-radius:8px}
+.modal .cam-h::before{opacity:.55!important}
+/* footer: fainter line */
+.modal .acts:last-child{border-top-color:color-mix(in srgb,var(--ink) 7%,transparent)!important}
+/* menus: thin top light, fading separators */
+details.menu>.pop,.ctxmenu .pop{border-radius:16px!important;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 55%,transparent),0 1px 2px rgba(12,20,40,.06),0 12px 30px rgba(12,20,40,.14),0 30px 60px rgba(12,20,40,.10)!important}
+details.menu>.pop hr,.ctxmenu .pop hr{border:0!important;height:1px!important;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ink) 10%,transparent) 20%,color-mix(in srgb,var(--ink) 10%,transparent) 80%,transparent)!important;margin:5px 6px!important}
+.cx-ic{background:color-mix(in srgb,var(--c) 11%,transparent)!important}
+/* planner sections: same softness */
+html .modal.ivwide .ivb::before{opacity:.45!important;height:2px!important}
+html .modal.ivwide .ivb-i{background:color-mix(in srgb,var(--sc) 14%,transparent)!important;color:var(--sc)!important;box-shadow:none!important}
+html .modal.ivwide .ivb-h{background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 7%,transparent),transparent)!important}
+
+.modal .cam-sec.cam-who{--sc:#6F88C6!important}
+.modal.md-offerdet .mt,.modal.md-hold .mt,.modal.md-offerseat .iv-step,.modal.md-hold .iv-step{--sc:#AE9466!important}
+.modal.md-rolehand .mt,.modal.md-clientmgr .mt,.modal.md-rolehand .iv-step,.modal.md-clientmgr .iv-step{--sc:#6F88C6!important}
+
+html[data-theme*="dark"] .gs,html[data-theme="night"] .gs,html[data-theme*="dark"] .modal .mt,html[data-theme*="dark"] .modal .iv-step,html[data-theme*="dark"] .modal .cam-sec,html[data-theme="night"] .modal .mt,html[data-theme="night"] .modal .cam-sec{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 5%,transparent)!important}
+html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .pop{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 12px 30px rgba(0,0,0,.35)!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4369,7 +4405,7 @@ html .modal.ivwide .modal .tzb-c::before,html .modal.ivwide .tzb-c::before{displ
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:8137d1658e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:e4b129f03e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -11592,14 +11628,16 @@ const CXM = { open: ['eye', '#3D7FC2'], selrole: ['eye', '#3D7FC2'], selxrole: [
   trleave: ['stop', '#C0533D'], close: ['stop', '#C0533D'], torej: ['stop', '#C0533D'], coinactive: ['power', '#5C6B82'], codelask: ['trash', '#C0533D'], aiopen: ['ai', '#7A5AC8'], msg: ['msg', '#3D7FC2'], clientupd: ['msg', '#3D7FC2'], introopen: ['msg', '#3D7FC2'],
   copyco: ['copy', '#5C6B82'], cvopen: ['doc', '#5C6B82'], bdpdf: ['doc', '#5C6B82'], holdopen: ['pause', '#B08A3E'], holdoff: ['pause', '#B08A3E'], pin: ['pin', '#B08A3E'], rolenum: ['chart', '#4F6BD8'], approle: ['move', '#3D7FC2'], xmove: ['move', '#3D7FC2'], undomove: ['undo', '#5C6B82'],
   hotopen: ['flame', '#C0533D'], addtask: ['plus', '#4F6BD8'], bdaddtask: ['plus', '#4F6BD8'], bdmeet: ['card', '#7A5AC8'], planopen: ['card', '#7A5AC8'], snooze: ['pause', '#B08A3E'], taskmove: ['move', '#3D7FC2'], bdtaskmove: ['move', '#3D7FC2'], dealmove: ['move', '#3D7FC2'], comove: ['move', '#3D7FC2'], taskcopy: ['copy', '#5C6B82'], dealcopy: ['copy', '#5C6B82'], rfpcopy: ['copy', '#5C6B82'], edittask: ['edit', '#5C6B82'], taskdel: ['trash', '#C0533D'], bdtaskdel: ['trash', '#C0533D'], cvdel: ['trash', '#C0533D'], dealdelask: ['trash', '#C0533D'], rfpdel: ['trash', '#C0533D'], dealcorm: ['stop', '#C0533D'], dealinactive: ['power', '#5C6B82'], dealcomain: ['grade', '#B08A3E'], numsend: ['msg', '#3D7FC2'], weeksummary: ['msg', '#3D7FC2'], hdec: ['stop', '#C0533D'], hdeci: ['stop', '#C0533D'], rfppack: ['doc', '#5C6B82'], rfpseed: ['plus', '#4F6BD8'], cvview: ['doc', '#5C6B82'], hotoffr: ['flame', '#C0533D'], collapseothers: ['fold', '#5C6B82'], togglerole: ['power', '#5C6B82'], toggleclient: ['power', '#5C6B82'], takeout: ['power', '#5C6B82'], rolepub: ['globe', '#3D8AA6'] };
-const GRC = { blue: '#4F6BD8', teal: '#3D8AA6', amber: '#B08A3E', violet: '#7A5AC8', slate: '#5C6B82', sky: '#3D7FC2', rose: '#B5577A' };
+const GRC = { blue: '#6F88C6', teal: '#5E9C9E', amber: '#AE9466', violet: '#8F84B8', slate: '#7D8798', sky: '#6F88C6', rose: '#B07A90' };
+/* one meaning, one colour: people blue, client/company/role teal, what happens lavender, time and money sand, notes grey */
+const GR_BY_IC = { user: 'blue', ppl: 'blue', co: 'teal', card: 'teal', globe: 'teal', link: 'teal', doc: 'teal', edit: 'violet', flag: 'violet', search: 'violet', eye: 'violet', cal: 'amber', coin: 'amber', note: 'slate' };
 /* one form group: tinted head with an icon tile, fields below. o.cols, o.sub, o.wide, o.cls */
-function GRP(c, ic, t, body, o = {}) { return `<section class="gs ${o.wide ? 'gs-wide' : ''} ${o.cls || ''}" style="--c:${GRC[c] || c}${o.cols ? ';--cols:' + o.cols : ''}"><div class="gs-h"><i class="gs-ic"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CXP[ic] || CXP.dot}</svg></i><b>${t}</b>${o.sub ? `<span class="gs-sub">${o.sub}</span>` : ''}</div><div class="gs-b">${body}</div></section>`; }
+function GRP(c, ic, t, body, o = {}) { c = GR_BY_IC[ic] || c; return `<section class="gs ${o.wide ? 'gs-wide' : ''} ${o.cls || ''}" style="--c:${GRC[c] || c}${o.cols ? ';--cols:' + o.cols : ''}"><div class="gs-h"><i class="gs-ic"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CXP[ic] || CXP.dot}</svg></i><b>${t}</b>${o.sub ? `<span class="gs-sub">${o.sub}</span>` : ''}</div><div class="gs-b">${body}</div></section>`; }
 const GRF = (l, inner, o = {}) => `<label class="field${o.wide ? ' wide' : ''}"${o.span ? ` style="grid-column:span ${o.span}"` : ''}${o.tip ? ` title="${esc(o.tip)}"` : ''}>${l}${inner}</label>`;
 const cxIcon = act => { const [k, c] = CXM[act] || ['dot', '#8A94A6']; return `<i class="cx-ic" style="--c:${c}"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CXP[k]}</svg></i>`; };
 
 /* the new Nimble look for older pop-ups and menus: icon header, then the content */
-const MD_IC = { plus: ['plus', '#4F6BD8'], edit: ['edit', '#5C6B82'], time: ['cal', '#B08A3E'], ppl: ['ppl', '#3D8AA6'], msg: ['msg', '#3D7FC2'], stop: ['stop', '#C0533D'], money: ['grade', '#B08A3E'], doc: ['doc', '#5C6B82'], flame: ['flame', '#C0533D'], chart: ['chart', '#4F6BD8'], card: ['card', '#7A5AC8'], globe: ['globe', '#3D8AA6'] };
+const MD_IC = { plus: ['plus', '#6F88C6'], edit: ['edit', '#7D8798'], time: ['cal', '#AE9466'], ppl: ['ppl', '#6F88C6'], msg: ['msg', '#8F84B8'], stop: ['stop', '#C0705F'], money: ['coin', '#AE9466'], doc: ['doc', '#5E9C9E'], flame: ['flame', '#C0705F'], chart: ['chart', '#6F88C6'], card: ['card', '#5E9C9E'], globe: ['globe', '#5E9C9E'] };
 const MD_KIND = { addcand: 'plus', addclient: 'plus', addclientonly: 'plus', addrole: 'plus', addrolepick: 'plus', addcountry: 'globe', reccountry: 'globe', bdcountry: 'globe', bdacc: 'plus', bdcoadd: 'plus', bddeal: 'plus', pjnew: 'plus', plist: 'plus', psave: 'plus', teaminvite: 'ppl', mgradd: 'plus', stquick: 'plus', addtorole: 'plus', accedit: 'edit', editclient: 'edit', editlog: 'edit', clabout: 'edit', clct: 'edit', lroleedit: 'edit', renameregion: 'edit', clterms: 'doc', rbrief: 'doc', jd: 'doc', ccontacts: 'ppl', secfix: 'edit', task: 'time', bdtask: 'time', bulktask: 'time', edittask: 'time', bdmeet: 'time', chaseask: 'time', hold: 'time', hok: 'time', copause: 'time', clientmgr: 'ppl', rolemgr: 'ppl', rolehand: 'ppl', roleshare: 'ppl', opento: 'ppl', clientupd: 'msg', intro: 'msg', calgo: 'msg', close: 'stop', bulkclose: 'stop', confirmempty: 'stop', lroleoff: 'stop', impundo: 'stop', cmerge: 'stop', confirm: 'stop', odds: 'money', offerdet: 'money', deal: 'money', hsigned: 'money', imports: 'doc', xlimp: 'doc', carimp: 'doc', encexp: 'doc', encimp: 'doc', cvask: 'doc', movein: 'doc', connecthelp: 'doc', terms: 'doc', termsread: 'doc', apollo: 'doc', rolechk: 'ppl', hotrole: 'flame', numstep: 'chart', rolenum: 'chart', matches: 'card', dupwarn: 'stop' };
 function modalDress(kind, inner, mm) { const m = /^\s*<h3([^>]*)>([\s\S]*?)<\/h3>\s*(<p(?: class="[^"]*")?(?: style="[^"]*")?>[\s\S]*?<\/p>)?/.exec(inner); if (!m) return inner; const [k, c] = MD_IC[(kind === 'confirm' && mm && !mm.danger) ? 'card' : (MD_KIND[kind] || 'card')] || MD_IC.card;
   return `<div class="mhd"><i class="mh-ic" style="--c:${c}"><svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CXP[k]}</svg></i><div class="mh-t"><h3${m[1]}>${m[2]}</h3>${m[3] || ''}</div></div>` + inner.slice(m[0].length); }
@@ -15844,7 +15882,7 @@ function bdCoAddHTML(m) {
     return `<h3>Who do you want to approach at ${esc(a.name)}?</h3><p class="small muted" style="margin-top:-6px">Instead of ${esc(firstName(fromC.name || ''))}. Pick someone you already have, or add someone new.</p><div class="altgrid">${chips}</div>${newF}${nxt}
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Not now</button><button class="btn primary" data-act="bdcasave" ${f.co ? '' : 'disabled'}>Save</button></div>`; }
   return `<h3>${fromC && m.ref ? `Who did ${esc(firstName(fromC.name || ''))} refer you to?` : fromC ? `Who do you approach instead of ${esc(firstName(fromC.name || ''))}?` : d ? `Add a contact to ${esc(d.title || 'this opportunity')}` : 'Add contact'}</h3><p class="small muted" style="margin-top:-6px">${d ? esc(a ? a.name : '') + '. ' : ''}Fill in the details or use their LinkedIn PDF, then say what you did and what is next.</p>
-    <div class="cam-sec"><div class="cam-h">Who</div><div class="fgrid">
+    <div class="cam-sec cam-who"><div class="cam-h">Who</div><div class="fgrid">
       ${d ? '' : `<label class="field wide">Company<select class="inp" data-wz="acc" data-act-change="bdcaacc"><option value="">Pick a company…</option><option value="_new" ${f.acc === '_new' ? 'selected' : ''}>+ New company…</option>${S.accounts.filter(x => isBD(x) || x.status === 'client' || x.id === f.acc).sort((x, y) => x.name.localeCompare(y.name)).map(x => `<option value="${x.id}" ${f.acc === x.id ? 'selected' : ''}>${esc(x.name)}${x.market ? ' · ' + esc(x.market) : ''}</option>`).join('')}</select></label>
         ${f.acc === '_new' ? `<label class="field">New company name<input class="inp" data-wz="newAcc" value="${esc(f.newAcc)}"></label><label class="field">Country<input class="inp" data-wz="market" data-ctry autocomplete="off" value="${esc(f.market)}"></label><label class="field">Sector<select class="inp" data-wz="sector"><option value="">${(g => g ? esc(g) + ' (auto)' : 'Pick a sector…')(guessSector(((f.accInfo || {}).industry) || '', ((f.accInfo || {}).about) || '', f.newAcc || ''))}</option>${sectorList().map(x => `<option ${f.sector === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>` : ''}`}
       ${free.length ? `<label class="field wide">Contact<select class="inp" data-wz="co" data-act-change="bdcaco"><option value="" ${!f.co ? 'selected' : ''}>Choose someone from ${esc(a.name)}…</option><option value="_new" ${f.co === '_new' ? 'selected' : ''}>+ New contact…</option>${free.map(c => `<option value="${c.id}" ${f.co === c.id ? 'selected' : ''}>${esc(c.name)}${c.title ? ', ' + esc(c.title) : ''}</option>`).join('')}</select></label>` : ''}
