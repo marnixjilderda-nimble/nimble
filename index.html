@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gzkD4qUskTaEn7kqek4FAbwbGcTYvMiMX/R4wOCDAQQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aZ3v7hzecwLU7ynaMv/ZYEWcRZgqBJwyipjL2hWjNeo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4244,7 +4244,7 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 :root[data-theme=glass-dark] .opp-frame .opp-ch,:root[data-theme=night] .opp-frame .opp-ch{border-bottom-color:color-mix(in srgb,var(--sc) 78%,#fff 22%)!important}
 .opp-frame .of-right.obd-r{padding:12px 12px 12px 13px!important}.obd-r .opp-col{padding-top:0!important}.obd-r .opp-ch{padding-top:0!important;padding-bottom:5px!important;margin-bottom:0!important}
 .obd-r .opp-ch{background:transparent;padding:2px 8px 2px 6px!important;color:var(--ink)!important;position:relative;z-index:1}
-.obd-r .opp-board{position:relative}.obd-r .opp-board::before{content:'';position:absolute;left:0;right:0;top:0;height:28px;border-radius:10px;background:color-mix(in srgb,var(--panel) 45%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);pointer-events:none;z-index:0}
+.obd-r{position:relative}.obd-r::before{content:'';position:absolute;left:0;right:0;top:0;height:40px;border-top-right-radius:17px;background:color-mix(in srgb,var(--panel) 45%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);pointer-events:none;z-index:0}.obd-r .opp-board{position:relative;z-index:1}
 .obd-r .opp-col{position:relative;z-index:1}
 .opp-frame .of-left .of-h,.opp-frame .of-left>.of-h:first-child{color:var(--ink)!important;font-weight:650;opacity:.85}
 :root[data-theme=glass-dark] .opp-frame .of-left .of-h{text-shadow:0 1px 2px rgba(0,0,0,.45)}:root[data-theme=glass-light] .opp-frame .of-left .of-h{text-shadow:0 1px 2px rgba(255,255,255,.6)}
@@ -4270,7 +4270,7 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:47659031f1*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:a6784ce008*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
