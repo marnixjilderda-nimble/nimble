@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aZ3v7hzecwLU7ynaMv/ZYEWcRZgqBJwyipjL2hWjNeo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WJ76ofv8LuTjlc4F8UBX+OjgLVvZvoF070ZK8t++EJE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4248,6 +4248,9 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 .obd-r .opp-col{position:relative;z-index:1}
 .opp-frame .of-left .of-h,.opp-frame .of-left>.of-h:first-child{color:var(--ink)!important;font-weight:650;opacity:.85}
 :root[data-theme=glass-dark] .opp-frame .of-left .of-h{text-shadow:0 1px 2px rgba(0,0,0,.45)}:root[data-theme=glass-light] .opp-frame .of-left .of-h{text-shadow:0 1px 2px rgba(255,255,255,.6)}
+.obd-r .opp-ch{margin-bottom:10px!important}
+.opp-frame:has(.obd-r) .of-left{padding-top:16px!important}.opp-frame:has(.obd-r) .of-left>.of-h:first-child{margin-bottom:7px!important}
+.dchip{white-space:nowrap!important;display:inline-block!important;line-height:1.35;vertical-align:baseline}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4270,7 +4273,7 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:a6784ce008*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d2dcdc4f8a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
