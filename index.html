@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WJ76ofv8LuTjlc4F8UBX+OjgLVvZvoF070ZK8t++EJE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2ee9WIK/YBxYiP+2cQWti0alFXwYR4Gx9qWBNinDjFA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4251,6 +4251,14 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 .obd-r .opp-ch{margin-bottom:10px!important}
 .opp-frame:has(.obd-r) .of-left{padding-top:16px!important}.opp-frame:has(.obd-r) .of-left>.of-h:first-child{margin-bottom:7px!important}
 .dchip{white-space:nowrap!important;display:inline-block!important;line-height:1.35;vertical-align:baseline}
+.hp-set{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(168px,1fr))!important;gap:10px 12px!important;align-items:end}.hp-set .hp-f{min-width:0;display:grid;gap:5px}.hp-set .hp-f>span:first-child{font-size:12px;font-weight:650;color:var(--muted)}
+.hp-seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;height:36px;box-sizing:border-box;border-radius:11px;background:color-mix(in srgb,var(--ink) 7%,transparent);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.hp-seg button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 8px;border-radius:8px;font-size:12.5px;font-weight:600;color:color-mix(in srgb,var(--ink) 62%,transparent);cursor:pointer;white-space:nowrap}
+.hp-seg button span{overflow:hidden;text-overflow:ellipsis}.hp-seg button svg{flex:none;opacity:.8}
+.hp-seg button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.hp-seg button.on{background:var(--card,#fff);color:var(--ink);box-shadow:0 1px 2px rgba(12,20,40,.12),0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent)}.hp-seg button.on svg{opacity:1;color:var(--accent,#5B6CD6)}
+.hp-seg button:focus-visible{outline:2px solid var(--accent,#5B6CD6);outline-offset:1px}
+.hp-set select.inp{height:36px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4273,7 +4281,7 @@ html.phx[data-theme=glass-light] .mp-spot{background:color-mix(in srgb,rgba(255,
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:d2dcdc4f8a*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:704fee3ed4*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -15111,11 +15119,13 @@ function hRowsHTML(rows, angs) { const ini = n => esc(String(n || '?').split(/\s
       ${r.email || r.phone ? `<div class="hp-reach">${[r.email, r.phone].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
       ${r.unread && !r.title ? `<div class="hp-note">LinkedIn didn't show this profile to Nimble. Type the title, or drop their LinkedIn PDF (on their profile: More › Save to PDF) for a full read.</div>` : ''}
       ${r.title && r.v && r.v[1] !== 'ok' ? `<div class="hp-note ${r.v[1]}">${esc(r.v[2])}</div>` : ''}
-      <div class="hp-set"><label class="hp-f"><span>Reach out by</span><span class="hn-seg">${[['li', 'LinkedIn'], ['em', 'Email']].map(([v, l]) => `<button class="${r.ch === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="ch" data-v="${v}">${l}</button>`).join('')}</span></label>
-        <label class="hp-f"><span>When</span><span class="hn-seg">${[['now', 'Start now'], ['later', 'Keep for later']].map(([v, l]) => `<button class="${(r.when === 'skip' ? 'later' : r.when) === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="when" data-v="${v}">${l}</button>`).join('')}</span></label>
+      <div class="hp-set"><label class="hp-f"><span>Reach out by</span><span class="hp-seg">${[['li', 'LinkedIn'], ['em', 'Email']].map(([v, l]) => `<button class="${r.ch === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="ch" data-v="${v}" aria-pressed="${r.ch === v}">${hpIc(v)}<span>${l}</span></button>`).join('')}</span></label>
+        <label class="hp-f"><span>When</span><span class="hp-seg">${[['now', 'Start now'], ['later', 'Later']].map(([v, l]) => `<button class="${(r.when === 'skip' ? 'later' : r.when) === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="when" data-v="${v}" title="${v === 'later' ? 'Keep for later' : 'Start the outreach now'}" aria-pressed="${(r.when === 'skip' ? 'later' : r.when) === v}">${hpIc(v)}<span>${l}</span></button>`).join('')}</span></label>
 
         <label class="hp-f"><span>Language</span><select class="inp sm" data-hr="${i}" data-k="lang">${H_LANGS.map(([v, l]) => `<option value="${v}" ${r.lang === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></div>
     <button class="hn-x hp-del" data-act="hrowdel" data-i="${i}" title="Remove" aria-label="Remove">×</button></div>`).join('')}</div>`; }
+const HP_IC = {"li": "<rect x=\"2.5\" y=\"2.5\" width=\"11\" height=\"11\" rx=\"2.5\"/><path d=\"M5.5 7v4M5.5 5v.01M8 11V8.6c0-.9.7-1.6 1.5-1.6s1.5.7 1.5 1.6V11\"/>", "em": "<rect x=\"2.5\" y=\"3.5\" width=\"11\" height=\"9\" rx=\"1.6\"/><path d=\"M3 4.5l5 4 5-4\"/>", "now": "<path d=\"M5.5 3.8v8.4L12 8z\"/>", "later": "<path d=\"M4.5 2.8h7v10.4L8 10.6l-3.5 2.6z\"/>"};
+const hpIc = k => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${HP_IC[k] || ''}</svg>`;
 function hAngAddHTML() { return `<div class="hn-find"><div class="hn-chips">${[['vac', 'Vacancies'], ['car', 'Careers page'], ['news', 'News'], ['placed', 'Past placement'], ['know', 'Someone I know'], ['intel', 'Intel'], ['scope', 'Scope'], ['cand', 'Candidate to market']].map(([k, l]) => `<button class="hn-chip ${HADD.k === k ? 'on' : ''}" data-act="hangk" data-v="${k}">${l}</button>`).join('')}</div>
   ${HADD.k === 'car' ? `<input class="inp" id="hn_car" placeholder="Careers page link" value="${esc(HADD.car || '')}"><div class="hn-chips"><button class="btn sm primary" data-act="hcarread">Read jobs</button>${HADD.busy ? '<span class="hn-ctx">Reading…</span>' : ''}</div>
   <div class="hn-ctx" style="margin-top:6px">Page doesn't load? Open their careers page, press Ctrl+A and Ctrl+C, then click in the box below and press Ctrl+V.</div><textarea class="inp" id="hn_carpaste" rows="2" placeholder="Paste the careers page here"></textarea>${(HADD.jobs || []).length ? `<div class="hn-jobs">${HADD.jobs.map((j, i) => `<label><input type="checkbox" data-hj="${i}" ${j.on ? 'checked' : ''}> ${esc(j.t)}</label>`).join('')}</div><button class="btn sm primary" data-act="hcaradd">Add ticked jobs as angles</button>` : ''}`
