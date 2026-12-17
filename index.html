@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y8DKRqNvjj3QXDcz/Dhn75ZEJ9ALvMz6Iw9X65//yL8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9UnEw/HfFJ7Q0VvK9TFiM5/2QMzidrVxJloEW9xMndc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5298,7 +5298,7 @@ function computeChecks() {
   for (const a of S.apps) { if (a.outcome !== 'active' && a.outcome !== 'toreject') continue; const r = roleOf(a), key = a.id + ':hidden'; if (ign[key]) continue; const p = personOf(a); if (!p) continue;
     if (!r) out.push({ kind: 'hidden', key, a, why: 'norole', text: `${p.name} is still in a process, but its role is gone, so they show in no pipeline.` });
     else if (!(r.stages || []).some(x => x.id === a.stage)) out.push({ kind: 'hidden', key, a, why: 'stage', text: `${p.name} (${roleLabel(r)}) is at a stage the role no longer has.` }); }
-  for (const r of S.roles) if (rOn(r) && foreignRole(r)) { const key = r.id + ':foreign'; if (ign[key]) continue; const c = MC.get(r.clientId) || {}, n = S.apps.filter(a => a.roleId === r.id && a.outcome === 'active').length;
+  for (const r of S.roles) if (rOn(r) && strayRole(r)) { const key = r.id + ':foreign'; if (ign[key]) continue; const c = MC.get(r.clientId) || {}, n = S.apps.filter(a => a.roleId === r.id && a.outcome === 'active').length;
     out.push({ kind: 'foreign', key, role: r, n, text: `${c.name || ''} ${r.title} is in your Nimble, but ${firstName(nameOf(roleMgrId(r)))} is its role manager and ${firstName(nameOf(clientOwnerId(c)))} the client manager. It is hidden from My roles${n ? ` (${n} candidate${n > 1 ? 's' : ''} in it)` : ''}.` }); }
   /* the safety net that used to be Review: someone in play, with nothing planned */
   for (const a of S.apps) { if (!isLive(a) || a.onHold || !roleOf(a) || a.outcome === 'placed' || stageOf(a).kind === 'placed') continue; if (S.tasks.some(t => t.appId === a.id && !t.done) || (isISO(a.nextInterview) && a.nextInterview >= TODAY)) continue;
@@ -6384,7 +6384,11 @@ function todayHTML(tm) {
 
 /* ---------- Pipeline: tree, path, board ---------- */
 function liveCount(f) { return S.apps.filter(a => (showPaused() ? a.outcome === 'active' && roleOf(a) : isLive(a)) && f(roleOf(a))).length; }
-const foreignRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && !c.moving && roleMgrId(r) !== me && clientOwnerId(c) !== me && !(S.settings.keepRoles || []).includes(r.id); };
+/* a role in my data that is neither my client nor my role (a leftover): Checks offers to remove it */
+const strayRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && !c.moving && roleMgrId(r) !== me && clientOwnerId(c) !== me && !(S.settings.keepRoles || []).includes(r.id); };
+/* My roles only shows roles I work on: a colleague's role at my client stays on the client card, not in my pipelines, unless I have my own candidates in it */
+const foreignRole = r => { if (!r || VIEWAS) return false; if (strayRole(r)) return true; const me = homeId(), c = MC.get(r.clientId);
+  return !!c && !c.moving && !!r.mgrId && r.mgrId !== me && !(S.settings.keepRoles || []).includes(r.id) && !S.apps.some(a => a.roleId === r.id && isLive(a) && (a.cOwnerId === me || a.addedById === me)); };
 function visibleRoles() { return S.roles.filter(r => rOn(r) && !foreignRole(r)); }
 function isCollapsed(key, containsSel) {
   const v = S.settings.collapsed[key];
@@ -6518,7 +6522,7 @@ function pipeQElse(q) { const me = myUid(), out = [];
 function boardApps() {
   if (PIPEQ.trim()) return S.apps.filter(a => a.outcome === 'active' && roleOf(a) && pipeQHit(a, PIPEQ.trim()));
   if (SEL.role) return S.apps.filter(a => a.roleId === SEL.role && a.outcome !== 'closed' && a.outcome !== 'toreject');
-  return S.apps.filter(a => isLive(a) && !foreignRole(roleOf(a)) && (!SEL.region || roleOf(a).region === SEL.region) && (!SEL.sub || (roleOf(a).subregion || '') === SEL.sub) && (!SEL.client || roleOf(a).clientId === SEL.client));
+  return S.apps.filter(a => isLive(a) && (!foreignRole(roleOf(a)) || SEL.role === a.roleId) && (!SEL.region || roleOf(a).region === SEL.region) && (!SEL.sub || (roleOf(a).subregion || '') === SEL.sub) && (!SEL.client || roleOf(a).clientId === SEL.client));
 }
 
 /* short task label + calm urgency colour for pipeline cards */
