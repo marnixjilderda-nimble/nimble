@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g8UsHBfv/KbaVERlbLRzeXQcsNlAz91j9n9eEvoezSs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y8DKRqNvjj3QXDcz/Dhn75ZEJ9ALvMz6Iw9X65//yL8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4855,7 +4855,7 @@ function teamDiff() {
   S.notices = (S.notices || []).filter(n => n.at.slice(0, 10) >= addDays(TODAY, -45)); APPSIG = now; RSIG = rs; LOGSIG = lnow; TSIG = tnow; }
 function addNoticeTask(n, text, due) { const t = { id: uid('t'), src: n.id, appId: null, text: text || n.task.text, due: due || n.task.due || TODAY, done: false, created: TODAY, ext: { home: n.home, appId: n.appId, roleId: n.roleId, cand: n.cand, role: n.role, client: n.client }, fromId: n.byId, fromName: n.by };
   const local = n.home === myUid() && S.apps.find(a => a.id === n.appId); if (local) { t.appId = local.id; delete t.ext; } S.tasks.push(t); return t; }
-function commit() { if (VIEWAS) { try { mgrTrack(); } catch (e) { console.error(e); } } else if (S && S.roles) { try { for (const r of S.roles) teamReconcile(r); helperGoneCheck(); } catch (e) { console.error(e); } } try { teamDiff(); } catch (e) { console.error(e); } if (S && S.apps) sweepTasks(); if (S && S.people) syncTags(); if (S && S.deals) syncDealTasks(); if (S) syncRejectTask(); if (S) noWeekendTasks(); save(); if (AUTOMSG) setTimeout(() => { if (AUTOMSG) toast(''); }, 0); if (ASK && !MODAL) { MODAL = ASK.kind2 === 'cvask' ? { kind: 'cvask', a: ASK.a } : { ...ASK, kind: 'ask' }; } ASK = null; if (STAGEUPD && !MODAL) { const a = appById(STAGEUPD); if (a && a.outcome === 'active') { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; MODAL = { kind: 'donenext', a: a.id, t: stageOf(a).label, stage: true }; } STAGEUPD = null; } if (BDFIRST) { const d = dealById(BDFIRST), t = d && (S.bdTasks || []).filter(x => x.dealId === d.id && x.auto && !x.done && x.created === TODAY && String(x.auto).startsWith(d.stage)).pop(); if (t) FIRSTQ.push(t.id); BDFIRST = null; } if (FIRSTQ.length && !MODAL) { MODAL = { kind: 'firsttask', ids: FIRSTQ.slice(0, 8) }; FIRSTQ = []; } render(); }
+function commit() { if (VIEWAS) { try { mgrTrack(); } catch (e) { console.error(e); } } else if (S && S.roles) { try { for (const r of S.roles) teamReconcile(r); helperGoneCheck(); } catch (e) { console.error(e); } } try { teamDiff(); } catch (e) { console.error(e); } if (S && S.apps) sweepTasks(); if (S && S.people) syncTags(); if (S && S.deals) syncDealTasks(); if (S) syncRejectTask(); if (S) noWeekendTasks(); save(); if (AUTOMSG) setTimeout(() => { if (AUTOMSG) toast(''); }, 0); if (ASK && !MODAL) { MODAL = ASK.kind2 === 'cvask' ? { kind: 'cvask', a: ASK.a } : ASK.kind2 === 'intro' ? introFor(ASK.a) : { ...ASK, kind: 'ask' }; } ASK = null; if (STAGEUPD && !MODAL) { const a = appById(STAGEUPD); if (a && a.outcome === 'active') { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; MODAL = { kind: 'donenext', a: a.id, t: stageOf(a).label, stage: true }; } STAGEUPD = null; } if (BDFIRST) { const d = dealById(BDFIRST), t = d && (S.bdTasks || []).filter(x => x.dealId === d.id && x.auto && !x.done && x.created === TODAY && String(x.auto).startsWith(d.stage)).pop(); if (t) FIRSTQ.push(t.id); BDFIRST = null; } if (FIRSTQ.length && !MODAL) { MODAL = { kind: 'firsttask', ids: FIRSTQ.slice(0, 8) }; FIRSTQ = []; } render(); }
 
 /* lookups */
 let MP, MR, MC, SC;
@@ -5193,7 +5193,7 @@ function clearStaleTasks(a) {
 function setStage(a, sid) {
   const list = stagesFor(a.roleId), to = list.find(s => s.id === sid);
   if (!to || a.stage === sid) return;
-  const forward = to.i > stageOf(a).i;
+  const forward = to.i > stageOf(a).i, fromK = stageOf(a).kind;
   addLog(a, 'system', `Moved from ${stageOf(a).label} to ${to.label}`);
   if (!forward) { const later = list.filter(s => s.i > to.i && a.dates[s.id]); if (later.length) { addLog(a, 'system', `Cleared later stage dates: ${later.map(s => s.label + ' (' + fmtDate(a.dates[s.id]) + ')').join(', ')}`); later.forEach(s => delete a.dates[s.id]); } }
   if (a.outcome === 'toreject') { a.outcome = 'active'; delete a.toRejectOn; addLog(a, 'system', 'Back in the pipeline (moved to ' + to.label + ')'); }
@@ -5209,6 +5209,7 @@ function setStage(a, sid) {
   if (to.kind === 'placed') { a.outcome = 'placed'; const b = bgOf(a); if (b && !['cleared', 'waived'].includes(b.status)) AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `Heads-up: the background check is ${bgLbl(b.status).toLowerCase()}, not cleared yet`; } else if (a.outcome === 'placed') a.outcome = 'active';
   if (to.askDate || (forward && to.kind === 'placed')) ASK = { a: a.id, kind: to.kind, label: to.label };
   else if (forward && to.kind === 'cv' && !NOPROMPT && !VIEWAS || forward && to.kind === 'cv' && VIEWAS && VIEWAS.scope) ASK = { a: a.id, kind2: 'cvask' };
+  else if (forward && to.kind === 'review' && fromK !== 'review' && !list.some(x => x.kind === 'review' && x.i < to.i) && !NOPROMPT && (!VIEWAS || VIEWAS.scope) && !INTRO_NOASK) ASK = { a: a.id, kind2: 'intro' };
   /* moved to CV received where nobody is asked (a colleague moved it): the CV still has to come in, so it becomes a task */
   if (forward && to.kind === 'cv' && !(ASK && ASK.kind2 === 'cvask') && !(personOf(a).cv && !cvIsLinkedIn(personOf(a).cv)) && !S.tasks.some(t => t.appId === a.id && !t.done && /^add the cv/i.test(t.text || ''))) S.tasks.push({ id: uid('t'), appId: a.id, text: cvIsLinkedIn(personOf(a).cv) ? 'Add the CV (replace the LinkedIn PDF)' : 'Add the CV', due: TODAY, done: false, created: TODAY });
   PROMPT_FIRST = !NOPROMPT && !VIEWAS; syncAutoTasks(a); PROMPT_FIRST = false;
@@ -5222,7 +5223,7 @@ function setStage(a, sid) {
 }
 function askKeep() { const ids = ['ask_d', 'ask_t', 'ask_l', 'ask_ch', 'ask_ct', 'ask_ce'], v = {}; const cb = ['ask_cal', 'ask_cteams'].map(id => [id, (document.getElementById(id) || {}).checked]); for (const id of ids) { const e = document.getElementById(id); if (e && !(id === 'ask_ct' && e.dataset.def === e.value)) v[id] = e.value; } const ic = document.getElementById('ask_ics'), icv = ic && ic.checked; return () => { for (const [id, x] of Object.entries(v)) { const e = document.getElementById(id); if (e) e.value = x; } const c = document.getElementById('ask_ics'); if (c) c.checked = !!icv; for (const [id, on] of cb) { const e = document.getElementById(id); if (e && on !== undefined) e.checked = on; } }; }
 function askWithRead() { if (!MODAL || !MODAL.with) return; MODAL.with = MODAL.with.map((w, i) => ({ name: ((document.getElementById('ask_wn_' + i) || {}).value ?? w.name), title: ((document.getElementById('ask_wt_' + i) || {}).value ?? w.title) })); }
-let ASK = null; const EXPANDED = new Set(); const STAGESEL = {};
+let ASK = null, INTRO_NOASK = false; const EXPANDED = new Set(); const STAGESEL = {};
 /* ---------- automatic tasks tied to stages ---------- */
 const AUTO_DEFAULT = {
   source: { on: false, days: 1, text: 'Follow up with candidate', label: 'Sourced' },
@@ -5965,7 +5966,7 @@ const hasNotes = (p, a) => !!((p.transcript || '').trim() || (p.notes || '').tri
 /* client contact persons */
 function clientContacts(c) { if (!c) return []; if (!Array.isArray(c.contacts)) c.contacts = c.contact ? [{ id: uid('cc'), name: c.contact, title: '', email: '', phone: '' }] : []; return c.contacts; }
 /* introducing candidates to a client: email with key points and CVs */
-function introPool(cid, rid) { return S.apps.filter(a => isLive(a) && roleOf(a) && roleOf(a).clientId === cid && stageOf(a).kind === 'cv' && (!rid || a.roleId === rid)).sort((x, y) => (stageOf(x).kind === 'cv' ? 0 : 1) - (stageOf(y).kind === 'cv' ? 0 : 1) || roleOf(x).title.localeCompare(roleOf(y).title) || stageOf(y).i - stageOf(x).i || personOf(x).name.localeCompare(personOf(y).name)); }
+function introPool(cid, rid) { const mv = MODAL && MODAL.kind === 'intro' && MODAL.moved || ''; return S.apps.filter(a => isLive(a) && roleOf(a) && roleOf(a).clientId === cid && (stageOf(a).kind === 'cv' || a.id === mv) && (!rid || a.roleId === rid)).sort((x, y) => (stageOf(x).kind === 'cv' ? 0 : 1) - (stageOf(y).kind === 'cv' ? 0 : 1) || roleOf(x).title.localeCompare(roleOf(y).title) || stageOf(y).i - stageOf(x).i || personOf(x).name.localeCompare(personOf(y).name)); }
 function introKp(m, a) { const p = personOf(a); if (m.kp[a.id] == null) m.kp[a.id] = (p.kp && p.kp.trim() && p.kpRole === a.roleId) ? p.kp : kpMake(p, a).join('\n'); return m.kp[a.id]; }
 function introText(m) {
   if (Array.isArray(m.rows)) introRecips(m);
@@ -6023,6 +6024,10 @@ function introHTML(m) {
     ${m.made ? `<div class="ir-done">Email created. Sent it? <button class="btn sm primary" data-act="introsent">Move ${sel.length} to ${esc(introNextLabel(sel))}</button></div>` : ''}
         <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Close</button><button class="btn quiet" data-act="introeml" ${sel.length && !noJd.length ? '' : 'disabled'} title="An email file with the CVs inside. Works in classic Outlook; the new Outlook can't open these as drafts">Email file (classic Outlook)</button><button class="btn" data-act="introcopy" ${noJd.length ? 'disabled' : ''}>Copy message</button><button class="btn primary" data-act="introopenmail" ${sel.length && !noJd.length ? '' : 'disabled'}>Open in Outlook${sel.filter(a => personOf(a).cv).length ? ` + download ${sel.filter(a => personOf(a).cv).length} CV${sel.filter(a => personOf(a).cv).length > 1 ? 's' : ''}` : ''}</button></div>`;
 }
+/* the introduction email for one candidate who was just moved to the intro stage */
+function introFor(aid) { const a = appById(aid), r = a && roleOf(a); if (!r) return null; const cts = clientContacts(MC.get(r.clientId) || {});
+  const m = { kind: 'intro', c: r.clientId, r: r.id, sel: [aid], kp: {}, to: cts[0] ? cts[0].id : null, moved: aid };
+  if (claudeKey() && hasJD(r)) setTimeout(() => { if (MODAL === m && !m.edited && !m.claudeBusy) introClaude(); }, 60); return m; }
 const introNext = a => { const l = stagesFor(a.roleId), cur = stageOf(a); return l.find(s => s.i > cur.i && s.kind === 'review') || null; };
 const introNextLabel = sel => { const n = sel.map(introNext).filter(Boolean); return n.length ? n[0].label : 'the client review stage'; };
 /* introductions can go to several people at the client; new people are saved as the client's contacts */
@@ -12650,7 +12655,7 @@ const ACT = {
     downloadFile(`Introduction ${c.name} ${TODAY}.eml`, eml, 'message/rfc822'); m.made = true; save(); render();
     toast(`Email created${files.length ? ' with ' + files.length + ' CV' + (files.length > 1 ? 's' : '') : ''}. Open the downloaded file: it opens in Outlook as a draft.${missing.length ? ' No CV for ' + missing.join(', ') + '.' : ''}`); },
   introsent: () => { const m = MODAL, c = MC.get(m.c), tl = introTos(m).map(id => clientContacts(c).find(x => x.id === id)).filter(Boolean), to = tl.length ? { name: tl.map(x => x.name).join(', ') } : null, sel = introPool(m.c, m.r).filter(a => m.sel.includes(a.id)); snapshot(); let n = 0;
-    for (const a of sel) { const nx = introNext(a); addLog(a, 'contact', `Introduced to ${to ? to.name : c.name}`); if (nx) { setStage(a, nx.id); n++; } }
+    INTRO_NOASK = true; for (const a of sel) { const nx = a.id === m.moved ? null : introNext(a); addLog(a, 'contact', `Introduced to ${to ? to.name : c.name}`); if (nx) { setStage(a, nx.id); n++; } } INTRO_NOASK = false;
     MODAL = null; ASK = null; commit(); toast(`${sel.length} introduced${n ? ', moved to ' + introNextLabel(sel) : ''}. Chase-feedback tasks are set.`, true); },
   ccopen: el => { CTX = null; MODAL = { kind: 'ccontacts', c: el.dataset.c }; render(); },
   ccdel: el => { ccRead(); const c = MC.get(MODAL.c); c.contacts = clientContacts(c).filter(x => x.id !== el.dataset.id); c.contact = c.contacts[0] ? c.contacts[0].name : ''; render(); },
