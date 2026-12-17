@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hq2ZkeAohozgJ/531bbyTTPUtuUKhdtQil6moDdkbV0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g8UsHBfv/KbaVERlbLRzeXQcsNlAz91j9n9eEvoezSs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4603,17 +4603,27 @@ function blank() {
     nav: 'both', sourcingTarget: 5, defaultStages: cloneStages(DEFAULT_STAGES), collapsed: {}, pins: [], ui: {} },
     clients: [], roles: [], people: [], apps: [], tasks: [], projects: [], migration: null };
 }
-let LOADFAIL = null;
+let LOADFAIL = null, LOADGONE = null;
+/* a small note in this browser that Nimble has data here: so an empty read is never mistaken for a new user */
+function savedMark() { try { return JSON.parse(localStorage.getItem('nimble.saved') || 'null'); } catch (e) { return null; } }
+function hadData() { const m = savedMark(); return !!(m && m.n > 2000) || !!(devLock() || {}).hash || !!devOwner(); }
+/* before anything starts a new, empty Nimble: keep whatever is stored, even if we could not read it */
+async function keepOld(why) { try { const old = await kvGet('state'); if (old && String(old).length > 2000) await kvSet('rescue-' + why + '-' + Date.now(), old); } catch (e) { }
+  try { const l = localStorage.getItem(KEY); if (l && l.length > 2000) await kvSet('rescue-ls-' + why + '-' + Date.now(), l); } catch (e) { } }
 async function load() {
   let raw = null, ls = null;
   try { ls = localStorage.getItem(KEY) || localStorage.getItem(OLDKEY); } catch (e) { }
-  try { raw = await kvGet('state'); } catch (e) { }
+  /* the browser's database can fail or come back empty for a moment right after start: try again before believing it */
+  let idbErr = '';
+  for (let i = 0; i < 8; i++) { try { raw = await kvGet('state'); idbErr = ''; } catch (e) { idbErr = String(e && (e.name || e.message) || e); raw = null; }
+    if (raw || ls || (!idbErr && !hadData())) break; await new Promise(r => setTimeout(r, i < 3 ? 300 : 900)); }
   const stamp = r => { try { return (r && JSON.parse(r).settings.savedAt) || ''; } catch (e) { return ''; } };
   const pick = raw && (!ls || stamp(raw) >= stamp(ls)) ? raw : ls;
   /* never start empty when there is saved data we could not open: try the other copy, and keep the unreadable one safe */
   try { if (pick) S = upgrade(JSON.parse(pick)); } catch (e) { S = null; LOADFAIL = { raw: pick, err: String(e && e.message || e) };
     const other = pick === raw ? ls : raw; try { if (other) { S = upgrade(JSON.parse(other)); LOADFAIL.used = 1; } } catch (e2) { S = null; }
     try { await kvSet('rescue-' + Date.now(), pick); } catch (e3) { } try { console.error('Nimble could not open the saved data', e); } catch (e4) { } }
+  if (!S && !LOADFAIL && hadData()) LOADGONE = { mark: savedMark(), idbErr, lock: !!(devLock() || {}).hash };
   if (S && S.settings.ui) { VIEW = params.get('view') || S.settings.ui.view || 'today'; SEL = { ...SEL, ...(S.settings.ui.sel || {}), sub: null }; }
   if (params.get('view')) VIEW = params.get('view');
   /* the code belongs to this computer: kept apart from the data, so a synced file, a backup or a colleague's data can never remove or replace it */
@@ -4645,6 +4655,7 @@ function persistNow() {
   { const dl = devLock(); if (dl && dl.hash && !(S.settings.lock && S.settings.lock.hash)) S.settings.lock = dl; else if (S.settings.lock && S.settings.lock.hash && JSON.stringify(dl) !== JSON.stringify(S.settings.lock)) devLockSave(S.settings.lock); }
   const sig = dataSig(S); if (LASTSIG !== null && sig !== LASTSIG) S.settings.dataAt = new Date().toISOString(); LASTSIG = sig;
   const txt = JSON.stringify(S);
+  if (S.apps.length || S.people.length || (S.deals || []).length) { try { localStorage.setItem('nimble.saved', JSON.stringify({ at: new Date().toISOString(), n: txt.length, u: S.settings.userId || '', name: S.settings.userName || '' })); } catch (e) { } }
   kvSet('state', txt).catch(() => { if (!saveWarned) { saveWarned = true; toast('Could not save to this browser. Download a backup now and check your browser storage settings.'); } });
   try { if (txt.length < 4e6) localStorage.setItem(KEY, txt); else localStorage.removeItem(KEY); } catch (e) { try { localStorage.removeItem(KEY); } catch (e2) { } }
 }
@@ -11719,6 +11730,14 @@ function welcomeHTML() {
     <div class="hw-dup warn" style="text-align:left"><b>Please don't start empty.</b> Download your data with the button below and send the file to Marnix. He will get you back in, with nothing lost.</div>
     <button class="btn primary big" data-act="rescuedl" style="margin:16px 0 10px">Download my data</button>
     <button class="btn quiet" data-act="freshask">Start empty anyway</button></div>`;
+  if (LOADGONE) { const m = LOADGONE.mark || {};
+    return `<div class="welcome glass"><div class="logo" style="margin:0;font-size:34px">${LOGO}</div>
+    <h1 style="margin-top:24px">${m.name ? esc(firstName(m.name)) + ', your' : 'Your'} Nimble is still here.</h1>
+    <p class="sub">The browser did not hand over your data just now. Nimble has not deleted anything. Usually it's back after a moment.</p>
+    <button class="btn primary big" data-act="loadretry" style="margin:16px 0 10px">Try again</button>
+    <p class="small muted" style="margin:6px 0 4px">Still not there after closing and reopening Nimble? Bring it back from your Nimble folder in OneDrive. What is stored in this browser is kept aside first.</p>
+    ${FS_OK ? `<button class="btn" data-act="moveinstart" style="margin:6px 0">Bring my data from my Nimble folder</button>` : ''}
+    <p class="small muted" style="margin-top:14px;opacity:.75">For Marnix: ${m.at ? 'last saved here ' + esc(m.at.slice(0, 16).replace('T', ' ')) + ', ' + Math.round((m.n || 0) / 1024) + ' KB' : 'no save note'}${LOADGONE.idbErr ? ', browser storage error: ' + esc(LOADGONE.idbErr) : ', browser storage answered empty'}${LOADGONE.lock ? ', code set' : ''}.</p></div>`; }
   if (WEB && FS_OK) return `<div class="welcome glass"><div class="logo" style="margin:0;font-size:34px">${LOGO}</div>
     <h1 style="margin-top:24px">Welcome to Nimble.</h1>
     <p class="sub">Already using Nimble? Bring everything over from your Nimble folder in OneDrive, in one go.</p>
@@ -12765,7 +12784,7 @@ const ACT = {
     const keepLock = S.settings.lock, keepTerms = S.settings.termsOk; await restoreData(x.data, 'your Nimble folder'); if (keepLock) S.settings.lock = keepLock; if (keepTerms) S.settings.termsOk = keepTerms; const lead = (S.settings.teamRole || '') === 'lead', h = lead ? picked : (x.team ? x.dir : picked);
     S.settings.movedIn = TODAY; persistNow(); if ((S.settings.teamRole || '')) { await kvSet('teamDir', h); TEAM.handle = h; TEAM.state = 'on'; await syncTeam(true); }
     MODAL = null; render(); toast(`Welcome back, ${firstName(S.settings.userName || '')}. ${recCount(S)} records moved in${S.settings.teamRole ? ` and connected to “${h.name}”` : ''}.`, true); },
-  moveinstart: () => { S = upgrade(blank()); persistNow(); render(); },
+  moveinstart: async () => { await keepOld('movein'); LOADGONE = null; S = upgrade(blank()); persistNow(); render(); },
   webreload: () => { persistNow(); setTimeout(freshReload, 300); },
   moveinskip: () => { S.settings.movedIn = TODAY; save(); MODAL = null; render(); },
   oddschip: el => { oddsKeep(); MODAL.plan = ((MODAL.plan || '').trim() ? MODAL.plan.trim() + '. ' : '') + el.dataset.v; MODAL.why = (document.getElementById('odds_why') || {}).value; render(); },
@@ -13528,8 +13547,9 @@ const ACT = {
   restoreopen: () => openRestore(),
   restorepick: el => { const x = MODAL && MODAL.list && MODAL.list[+el.dataset.i]; if (!x) return; confirmBox(`Restore the copy from ${new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}?`, `It has ${x.n} records; you have ${recCount(S)} now. What you have now is kept as a safety copy first.`, 'Restore', () => restoreData(x.data, x.where)); },
   rescuedl: () => { if (LOADFAIL) downloadFile(`nimble-rescue-${TODAY}.json`, LOADFAIL.raw, 'application/json'); },
+  loadretry: () => location.reload(),
   freshask: () => confirmBox('Start an empty Nimble?', 'Only do this if you are new to Nimble. If you used Nimble before, bring your data back first: from your Nimble folder, or with a backup file from Marnix. Starting empty does not delete your old backups, but you will not see your data here.', 'Start empty', () => { LOADFAIL = null; ACT.fresh(); }),
-  fresh: () => { S = upgrade(blank()); if (WEB) S.settings.movedIn = TODAY; commit(); },
+  fresh: async () => { await keepOld('fresh'); LOADGONE = null; S = upgrade(blank()); if (WEB) S.settings.movedIn = TODAY; commit(); },
   wipe: () => confirmBox('Delete all data?', 'This removes everything from this browser. A safety copy is kept in your connected folders, and you can download a backup first.', 'Delete everything', async () => { await safetyCopy('before-delete-all'); clearTimeout(saveTimer); saveTimer = null; localStorage.removeItem(KEY); localStorage.removeItem(OLDKEY); kvSet('state', null).catch(() => { }); S = null; DRAWER = null; VIEW = 'today'; }, true)
 };
 /* after the placement and invoice are saved: ask what happens with the role and the other candidates */
@@ -16767,7 +16787,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && sav
   try { if (S && !S.settings.huntsV1) { huntMigrate(); persistNow(); } } catch (e) { console.error(e); }
   try { if (S && hRepair()) persistNow(); } catch (e) { console.error(e); } LASTSIG = S ? dataSig(S) : null; if (WEB && S && S.settings.appUrl !== WEB_BASE) { S.settings.appUrl = WEB_BASE; save(); }
   if (window.PT_START && window.PT_START.kind === 'pipetree-invite') { const inv = window.PT_START;
-    if (!S) { S = upgrade(blank()); if (inv.keepId) { S.settings.userId = inv.keepId; S.settings.freshStart = TODAY; AUTOMSG = ''; } applyStart(inv); if (inv.keepId) MODAL = { kind: 'start', inv, restoreHint: 1 }; persistNow(); }
+    if (!S && LOADGONE) { /* someone with data here opened an invite link: don't replace their data, show the recovery screen */ }
+    else if (!S) { await keepOld('invite'); S = upgrade(blank()); if (inv.keepId) { S.settings.userId = inv.keepId; S.settings.freshStart = TODAY; AUTOMSG = ''; } applyStart(inv); if (inv.keepId) MODAL = { kind: 'start', inv, restoreHint: 1 }; persistNow(); }
     else if (S.settings.inviteId === inv.id) { if (TEAM.state !== 'on' && !(await kvGet('teamDir').catch(() => null))) MODAL = { kind: 'start', inv }; }
     else if (!S.settings.inviteId && !S.apps.length && !(S.deals || []).length && !S.people.length) { applyStart(inv); persistNow(); }
     else if (inv.keepId && inv.keepId === S.settings.userId) MODAL = { kind: 'fresh', inv };
