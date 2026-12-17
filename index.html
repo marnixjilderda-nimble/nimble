@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rny2/njjx+sAWb8GPMUljVckIp+51DjH0hV8GEB/Ar0=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-foMx4Qtp6A/jZxNWgHRz+Fgaqy4JYZO3oMlqPgyohgU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15109,8 +15109,12 @@ function hAddHTML(d) { const rows = HADD.rows || [], angs = d.angles || [];
   return `<div class="hn-find hn-addp">${rows.length ? `<b class="hp-h">${rows.length === 1 ? '1 person' : rows.length + ' people'} to add</b>${hRowsHTML(rows, angs)}` : ''}
     ${hEntryHTML(HADD)}
     <div class="hn-chips" style="margin-top:4px">${rows.length ? `<button class="btn primary" data-act="haddgo">Add ${rows.length} to the opportunity</button>` : ''}<button class="btn" data-act="haddp">Cancel</button></div></div>`; }
-function hRowFromProfile(pr, d, fallbackName) { const cur = (pr.experience || [])[0] || {}, title = cur.title || pr.headline || '', v = hLevel(title);
-  return { name: pr.name || fallbackName || '', title, linkedin: pr.linkedin || '', ch: 'li', when: v[0] === 'Skip' || v[0] === 'Talent' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: hLangGuess(d), v }; }
+function hLangFromProfile(pr, d) { const t = String([pr.location, cur0(pr).location].filter(Boolean).join(' ')).toLowerCase(); if (!t.trim()) return null;
+  if (/netherlands|nederland|amsterdam|rotterdam|utrecht|den haag|the hague|eindhoven|groningen|amersfoort|arnhem|nijmegen|tilburg|breda|antwerp|antwerpen|gent|ghent|flanders|vlaanderen/.test(t)) return 'nl';
+  if (/spain|españa|espana|madrid|barcelona|valencia|sevill|m[eé]xico|colombia|bogot|argentin|buenos aires|chile|santiago|per[uú]|lima/.test(t)) return 'es'; return 'en'; }
+const cur0 = pr => (pr.experience || [])[0] || {};
+function hRowFromProfile(pr, d, fallbackName) { const cur = (pr.experience || [])[0] || {}, title = cur.title || pr.headline || '', v = hLevel(title), pl = hLangFromProfile(pr, d);
+  return { name: pr.name || fallbackName || '', title, linkedin: pr.linkedin || '', ch: 'li', when: v[0] === 'Skip' || v[0] === 'Talent' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: pl || hLangGuess(d), langAuto: !!pl, v }; }
 async function hPdfFiles(files) { const c = hPctx(); if (!c) return; const d = c.d, BX = c.box; if (c.wiz) hwRead(); else hRowsRead(BX.rows); BX.busy = 1; render(); const add = [];
   for (const f of [...files].slice(0, 15)) { try { const buf = await f.arrayBuffer(), nm = (f.name || '').replace(/\.(pdf|docx|txt)$/i, '').replace(/[_-]+/g, ' ').replace(/\b(cv|resume|profile|linkedin)\b/gi, '').trim();
     if (/\.pdf$/i.test(f.name || '') || /pdf/.test(f.type)) { const pr = await parseLinkedInPDF(buf.slice(0)); if (pr && (pr.name || (pr.experience || []).length)) { add.push(hRowFromProfile(pr, d, nm)); continue; } }
@@ -15123,10 +15127,10 @@ function hRowsHTML(rows, angs) { const ini = n => esc(String(n || '?').split(/\s
       ${r.email || r.phone ? `<div class="hp-reach">${[r.email, r.phone].filter(Boolean).map(esc).join(' · ')}</div>` : ''}
       ${r.unread && !r.title ? `<div class="hp-note">LinkedIn didn't show this profile to Nimble. Type the title, or drop their LinkedIn PDF (on their profile: More › Save to PDF) for a full read.</div>` : ''}
       ${r.title && r.v && r.v[1] !== 'ok' ? `<div class="hp-note ${r.v[1]}">${esc(r.v[2])}</div>` : ''}
-      <div class="hp-set"><label class="hp-f"><span>Reach out by</span><span class="hp-sw">${[['li', 'LinkedIn'], ['em', 'Email']].map(([v, l]) => `<button class="${r.ch === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="ch" data-v="${v}" aria-pressed="${r.ch === v}">${hpIc(v)}<span>${l}</span></button>`).join('')}</span></label>
+      <div class="hp-set">
         <label class="hp-f"><span>When</span><span class="hp-sw">${[['now', 'Start now'], ['later', 'Later']].map(([v, l]) => `<button class="${(r.when === 'skip' ? 'later' : r.when) === v ? 'on' : ''}" data-act="hrow" data-i="${i}" data-k="when" data-v="${v}" title="${v === 'later' ? 'Keep for later' : 'Start the outreach now'}" aria-pressed="${(r.when === 'skip' ? 'later' : r.when) === v}">${hpIc(v)}<span>${l}</span></button>`).join('')}</span></label>
 
-        <label class="hp-f"><span>Language</span><select class="inp sm" data-hr="${i}" data-k="lang">${H_LANGS.map(([v, l]) => `<option value="${v}" ${r.lang === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></div>
+        <label class="hp-f"><span>Language${r.langAuto ? ' <i>from their profile</i>' : ''}</span><select class="inp sm" data-hr="${i}" data-k="lang">${H_LANGS.map(([v, l]) => `<option value="${v}" ${r.lang === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label></div></div>
     <button class="hn-x hp-del" data-act="hrowdel" data-i="${i}" title="Remove" aria-label="Remove">×</button></div>`).join('')}</div>`; }
 const HP_IC = {"pdf": "<path d=\"M4 2.5h5l3 3v8H4z\"/><path d=\"M9 2.5v3h3\"/>", "man": "<path d=\"M10.2 3.3l2.5 2.5-7 7H3.2v-2.5z\"/>", "li": "<rect x=\"2.5\" y=\"2.5\" width=\"11\" height=\"11\" rx=\"2.5\"/><path d=\"M5.5 7v4M5.5 5v.01M8 11V8.6c0-.9.7-1.6 1.5-1.6s1.5.7 1.5 1.6V11\"/>", "em": "<rect x=\"2.5\" y=\"3.5\" width=\"11\" height=\"9\" rx=\"1.6\"/><path d=\"M3 4.5l5 4 5-4\"/>", "now": "<path d=\"M5.5 3.8v8.4L12 8z\"/>", "later": "<path d=\"M4.5 2.8h7v10.4L8 10.6l-3.5 2.6z\"/>"};
 const hpIc = k => `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${HP_IC[k] || ''}</svg>`;
@@ -15167,16 +15171,16 @@ async function aiWebJSON(prompt) { const key = aiKey(); if (!key) return null; t
       body: JSON.stringify({ model: S.settings.aiModel || 'claude-sonnet-5-5', max_tokens: 900, tools: [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }], messages: [{ role: 'user', content: prompt + '\n\nAnswer with only one JSON object, no other text. Use empty strings for anything you could not find. Never guess.' }] }) });
     if (!r.ok) return null; const j = await r.json(), t = (j.content || []).filter(c => c.type === 'text').map(c => c.text).join(''), a = t.indexOf('{'), b = t.lastIndexOf('}'); return a >= 0 && b > a ? JSON.parse(t.slice(a, b + 1)) : null; } catch (e) { return null; } }
 async function liPerson(url) { let best = { name: liSlugName(url), title: '', company: '', from: '' };
-  const take = r => { if (!r) return false; if (r.name && (!best.name || best.from === '')) best.name = r.name; if (r.title && !best.title) { best.title = r.title; best.from = r.from || best.from; } if (r.company && !best.company) best.company = r.company; if (r.email && !best.email) best.email = r.email; return !!best.title; };
-  const direct = (async () => { try { const tx = await coFetch(url, 12000), r = liSplitTitle((/^Title:\s*(.+)$/m.exec(tx) || [])[1] || ''); if (r) { r.from = 'LinkedIn'; if (!r.title) r.title = liHeadline(tx, r.company); } return r; } catch (e) { return null; } })();
+  const take = r => { if (!r) return false; if (r.name && (!best.name || best.from === '')) best.name = r.name; if (r.title && !best.title) { best.title = r.title; best.from = r.from || best.from; } if (r.company && !best.company) best.company = r.company; if (r.email && !best.email) best.email = r.email; if (r.location && !best.location) best.location = r.location; return !!best.title; };
+  const direct = (async () => { try { const tx = await coFetch(url, 12000), r = liSplitTitle((/^Title:\s*(.+)$/m.exec(tx) || [])[1] || ''); if (r) { r.from = 'LinkedIn'; if (!r.title) r.title = liHeadline(tx, r.company); const lm = /Location:\s*([^\n·|]{3,60})/i.exec(tx); if (lm) r.location = lm[1].trim(); } return r; } catch (e) { return null; } })();
   const routes = [direct, liViaSearch(url, 'in').catch(() => null), liViaApollo(url).catch(() => null)];
   /* first route with a job title wins; the others still fill in a name or company if they come back first */
   const won = await new Promise(res => { let left = routes.length; routes.forEach(pr => pr.then(r => { if (take(r)) res(true); if (--left === 0) res(false); })); });
   if (won) return best;
-  if (take(await aiWebJSON(`Look up this LinkedIn profile: ${url}\nReturn {"name": full name, "title": their current job title, "company": their current employer}.`).then(r => r && { ...r, from: 'Claude web search' }))) return best;
+  if (take(await aiWebJSON(`Look up this LinkedIn profile: ${url}\nReturn {"name": full name, "title": their current job title, "company": their current employer, "location": city and country}.`).then(r => r && { ...r, from: 'Claude web search' }))) return best;
   return best; }
 async function hReadTitles(rows, d) { const co = String((d && (d.company || d.name || d.acc || (accById(d.accountId) || {}).name)) || (HW && (HW.company || HW.co || HW.name)) || '').trim().toLowerCase(); const todo = rows.filter(r => r.linkedin && !r.title); todo.forEach(r => r.reading = 1);
-  try { await Promise.all(todo.map(async r => { const x = await liPerson(r.linkedin).catch(() => ({})); if (x.title && co && x.title.trim().toLowerCase() === co) x.title = ''; if (x.name) r.name = x.name; if (x.email && !r.email) r.email = x.email;
+  try { await Promise.all(todo.map(async r => { const x = await liPerson(r.linkedin).catch(() => ({})); if (x.title && co && x.title.trim().toLowerCase() === co) x.title = ''; if (x.name) r.name = x.name; if (x.email && !r.email) r.email = x.email; if (x.location) { const pl = hLangFromProfile({ location: x.location }); if (pl) { r.lang = pl; r.langAuto = true; } }
   if (x.title) { r.title = x.title; r.v = hLevel(r.title); r.from = x.from; if (r.v[0] === 'Skip' || r.v[0] === 'Talent') r.when = 'later'; } else r.unread = 1; r.reading = 0; })); } finally { todo.forEach(r => r.reading = 0); } }
 function hRowFromLine(line, d) { const [u, t] = String(line).split(/\s*,\s*/); const li = /linkedin\.com\/in\//i.test(u) ? (/^https?:/.test(u) ? u : 'https://' + u.replace(/^\/+/, '')) : '';
   const name = li ? liSlugName(li) : String(u || '').trim(), title = (t || '').trim(), v = hLevel(title); return { name, title, linkedin: li, ch: 'li', when: v[0] === 'Skip' || v[0] === 'Talent' ? 'later' : 'now', ang: ((d.angles || [])[0] || {}).id || '', lang: hLangGuess(d), v }; }
