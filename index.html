@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PDEktdo1RhzHDMxQIu3tZf4ruw1cra8QlNDREXSBrJs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gv6MonnUpl596x4PVbLiDwGNNyPObHYZEDegdxmGFkg=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4657,12 +4657,16 @@ function ownerWarn() { if (OWNWARN || LOCKED) return; OWNWARN = 1; toast(`This b
 function ownerOk() { const o = devOwner(), me = (LK() && LK().settings.userId) || ''; return !o || !me || o === me; }
 function devLockSave(l) { try { if (l && l.hash) localStorage.setItem('nimble.lock', JSON.stringify(l)); } catch (e) { } }
 /* the safety bin: anything that leaves your data (a client, a role, a candidate's process), for whatever reason, is kept 90 days and can be put back */
-let BINPREV = null, LASTACT = '';
+let BINPREV = null, LASTACT = '', BINQ = Promise.resolve();
 function binMaps() { return { c: new Map((S.clients || []).map(x => [x.id, x])), r: new Map((S.roles || []).map(x => [x.id, x])), a: new Map((S.apps || []).map(x => [x.id, x])) }; }
 function binBase() { try { BINPREV = S ? binMaps() : null; } catch (e) { BINPREV = null; } }
 function binCheck() { if (!S || !BINPREV) { binBase(); return; } const now = binMaps(), out = [], at = new Date().toISOString(), why = LASTACT || 'automatic';
   for (const k of ['c', 'r', 'a']) for (const [id, o] of BINPREV[k]) if (!now[k].has(id)) { const x = { k, id, at, why, o: JSON.parse(JSON.stringify(o)) }; if (k === 'a') { const p = (S.people || []).find(y => y.id === o.personId); x.pname = p ? p.name : ''; } out.push(x); }
-  BINPREV = now; if (!out.length) return; kvGet('bin').then(v => { let L = []; try { L = JSON.parse(v || '[]'); } catch (e) { } const cut = new Date(Date.now() - 90 * 864e5).toISOString(); L = [...out, ...L].filter(x => x.at >= cut).slice(0, 4000); return kvSet('bin', JSON.stringify(L)); }).catch(() => { }); }
+  /* the hard rule: nothing leaves Nimble unless a person decided it (a click by you, or a colleague's team action / handover). Anything else is put straight back */
+  if (out.length && !/^(you:|team:|handover)/.test(why)) { const hasC = new Set(S.clients.map(x => x.id)), hasR = new Set(S.roles.map(x => x.id)), hasA = new Set(S.apps.map(x => x.id));
+    for (const x of out.filter(x => x.k === 'c')) if (!hasC.has(x.id)) S.clients.push(x.o); for (const x of out.filter(x => x.k === 'r')) if (!hasR.has(x.id)) S.roles.push(x.o); for (const x of out.filter(x => x.k === 'a')) if (!hasA.has(x.id)) S.apps.push(x.o);
+    for (const x of out) x.why = 'blocked: left without anyone deciding it, put back automatically'; try { reindex(); } catch (e) { } BINPREV = binMaps(); } else BINPREV = now;
+  if (!out.length) return; BINQ = BINQ.then(() => kvGet('bin')).then(v => { let L = []; try { L = JSON.parse(v || '[]'); } catch (e) { } const cut = new Date(Date.now() - 90 * 864e5).toISOString(); L = [...out, ...L].filter(x => x.at >= cut).slice(0, 4000); return kvSet('bin', JSON.stringify(L)); }).catch(() => { }); }
 async function binList() { try { return JSON.parse((await kvGet('bin')) || '[]'); } catch (e) { return []; } }
 /* put a removed client or role back, with its candidates; nothing that exists now is touched */
 async function binRestore(id) { const L = await binList(), hit = L.find(x => x.id === id); if (!hit) return; snapshot(); let c = null, roles = [];
@@ -16592,7 +16596,7 @@ document.addEventListener('click', e => {
   const fn = ACT[el.dataset.act];
   if (fn && VIEWAS && VIEWAS.scope && el.dataset.act !== 'selxrole' && el.dataset.act !== 'scopeback' && el.closest('nav.tree, .rail, .side, aside.rail')) scopeExit();
   if (fn) { const cm = el.closest('.cmsg[data-mid]'); if (cm) { const m = coachState().msgs.find(x => x.id === cm.dataset.mid); if (m && m.kind === 'ask' && !m.answer) { m.answer = el.textContent.trim(); m.answeredAt = Date.now(); setTimeout(() => { if (COACH.open) render(); }, 1300); } }
-    if (el.closest('.ctxmenu')) CTX = null; if (el.tagName !== 'INPUT') e.preventDefault(); LASTACT = 'you: ' + el.dataset.act; setTimeout(() => { LASTACT = ''; }, 4000); fn(el, e); } else if (rer) render();
+    if (el.closest('.ctxmenu')) CTX = null; if (el.tagName !== 'INPUT') e.preventDefault(); LASTACT = 'you: ' + el.dataset.act; clearTimeout(window.__la); window.__la = setTimeout(() => { LASTACT = ''; }, 15000); fn(el, e); } else if (rer) render();
 });
 document.addEventListener('keydown', e => { if (e.altKey && e.key === 'ArrowLeft' && S && NAVH.length) { e.preventDefault(); goBack(); } });
 document.addEventListener('keydown', e => { if (!e.target || e.target.id !== 'oppq') return; if (e.key === 'Enter') { const f = document.querySelector('.opp-r.first'); if (f) { e.preventDefault(); ACT[f.dataset.act](f); } } else if (e.key === 'Escape') { e.target.blur(); } }, true);
