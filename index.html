@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ypsHCzw9IpdWnAGBKq4EByMIWbal29M9kafqQqhs1AY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UzExN9BK46Aa0uLew3cXkBMV76SCzt8CetstZgH+2Og=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4386,6 +4386,9 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 .kit .kit-x{width:100%;box-sizing:border-box;margin:2px 0 8px}
 .dt-kw{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:13px}.dt-kw>span:first-child{flex:1}
 .cx-team .cx-n{font-weight:600}.cx-team,.rx-team{opacity:.92}
+.sx-cn,.cx-n[data-act]{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 25%,transparent);text-underline-offset:3px;cursor:pointer}
+.rx-c5{display:grid!important;grid-template-columns:auto auto 64px;gap:6px;justify-content:end;align-items:center}.rx-c5>.btn{justify-content:center}.rx-ph{display:block}
+.tac-r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4408,7 +4411,7 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:94d0f36789*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:e28bd8fb3c*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8197,6 +8200,16 @@ function teamOnlyClients() { let A; try { A = teamAccounts(); } catch (e) { A = 
   return A.filter(e => !(e.names || [e.name]).some(n => have.has(lc(n)))).map(e => ({ id: 'tacc:' + e.k, name: e.name, priority: 'B', status: 'active', salesId: e.mgr || ((e.holders || [])[0] || {}).uid || '', team: 1, regions: e.regions || [] })); }
 /* add a team client to my Nimble (same client manager), so I can run a role there */
 function adoptTeamClient(id) { const t = teamOnlyClients().find(x => x.id === id); if (!t) return null; const c = { id: uid('c'), name: t.name, contact: '', notes: '', created: TODAY, status: 'active', priority: 'B' }; if (t.salesId && t.salesId !== myUid()) c.salesId = t.salesId; S.clients.push(c); reindex(); return c; }
+/* a client card for a client that lives in a colleague's Nimble: everything the team shares about it */
+function teamAcctHTML(m) { let A = []; try { A = teamAccounts(); } catch (e) { } const e = A.find(x => x.k === m.k) || A.find(x => teamCoNorm(x.name) === teamCoNorm(m.n || '')); if (!e) { MODAL = null; return ''; }
+  let rs = []; try { rs = teamRolesAll().filter(c => teamCoNorm(c.client) === e.k || (e.names || []).some(n => teamCoNorm(n) === teamCoNorm(c.client))); } catch (x) { }
+  const h = e.holders.find(x => x.uid === e.mgr) || e.holders[0] || {}, t = h.terms || {}, cts = e.holders.flatMap(x => x.contacts || []).filter((c, i, L) => L.findIndex(y => y.name === c.name) === i), ix = isLead() ? acctIssues().findIndex(x => x.accs.some(a => a.k === e.k)) : -1;
+  return `<h3>${esc(e.name)}</h3><p>Client manager ${esc(e.mgr === myUid() ? 'you' : nameOf(e.mgr) || '–')}${e.holders.length > 1 ? ' · in ' + e.holders.length + ' Nimbles: ' + esc(e.holders.map(x => firstName(x.who || nameOf(x.uid))).join(', ')) : ''}</p>
+    <div class="gs-grid">${GRP('teal', 'card', 'Roles', rs.length ? rs.map(c => `<div class="wide tac-r"><a class="cx-rt" data-act="mkview" data-k="${esc(c.owner + '|' + c.roleId)}">${esc(c.title)}</a><span class="muted">${c.region ? flagHTML(c.region) + esc(c.region) : ''} · RM ${esc(c.mgrId === myUid() ? 'you' : firstName(c.mgrName || nameOf(c.mgrId)))}</span></div>`).join('') : '<div class="wide muted small">No open roles</div>', { sub: rs.length + ' open' })}
+    ${GRP('amber', 'coin', 'Terms', `<div class="wide small">${[['Fee', t.fee], ['PSL', t.psl], ['T&Cs signed', t.tcsOn], ['Payment term', t.pay ? t.pay + ' days' : ''], ['Guarantee', t.guar], ['Other', t.other]].filter(x => x[1]).map(x => `<div><span class="muted">${x[0]}</span> ${esc(x[1])}</div>`).join('') || '<span class="muted">No terms shared yet</span>'}</div>`)}
+    ${GRP('blue', 'user', 'Contacts', cts.length ? cts.slice(0, 12).map(c => `<div class="wide small"><b>${esc(c.name)}</b>${c.title ? ' · ' + esc(c.title) : ''}${c.email ? ' · ' + esc(c.email) : ''}${c.main ? ' <span class="muted">main</span>' : ''}</div>`).join('') : '<div class="wide muted small">No contacts shared yet</div>', { wide: 1 })}
+    ${h.about || h.notes ? GRP('slate', 'note', 'About', `<div class="wide small" style="white-space:pre-wrap">${esc(String((h.about && (h.about.text || h.about)) || '') + (h.notes ? '\n' + h.notes : '')).trim()}</div>`, { wide: 1 }) : ''}</div>
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Close</button>${ix >= 0 ? `<button class="btn" data-act="taone" data-i="${ix}">Fix account (merge, client manager)</button>` : ''}<button class="btn primary" data-act="addroleteam" data-c="tacc:${esc(e.k)}">Add a role here</button></div>`; }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 /* what a copy has that is gone now: roles and candidates (by id), with their client and people */
 function missingIn(obj) { let tr; try { tr = new Set((teamShared().roles || []).map(c => c.roleId)); } catch (e) { tr = new Set(); } /* a role that lives in a colleague's Nimble now (handed over) is not missing */
@@ -8788,7 +8801,7 @@ function teamAccounts() { if (isLead()) return teamAccountsCompute(teamDataSets(
 function acctIssues() { const A = teamAccounts(), out = [];
   for (const e of A) { if (e.holders.length > 1 && (e.names.length > 1 || e.mgrs.length > 1)) out.push({ kind: e.mgrs.length > 1 ? 'mgr' : 'name', accs: [e] }); }
   const seen = new Set(); for (let i = 0; i < A.length; i++) { if (seen.has(i)) continue; const grp = [A[i]]; for (let j = i + 1; j < A.length; j++) if (!seen.has(j) && A[j].names.some(n => A[i].names.some(m => accSimilar(n, m)))) { grp.push(A[j]); seen.add(j); } if (grp.length > 1) out.push({ kind: 'similar', accs: grp }); }
-  return out.filter(x => !(S.settings.acctOk || []).includes(x.accs.map(a => a.k).sort().join('+'))); }
+  return out.filter(x => x.kind === 'mgr' || !(S.settings.acctOk || []).includes(x.accs.map(a => a.k).sort().join('+'))); }
 function teamAcctsHTML() { const A = teamAccounts(), iss = acctIssues(), me = myUid();
   const hold = h => `<div class="ta-h"><b>${esc(h.name)}</b><span>${esc(h.uid === me ? 'You' : firstName(h.who))} · ${h.roles} role${h.roles === 1 ? '' : 's'}${h.regions.length ? ' · ' + h.regions.map(r => flagHTML(r)).join('') : ''} · client manager ${esc(h.mgr === me ? 'you' : firstName(nameOf(h.mgr)))}</span></div>`;
   const why = x => x.kind === 'similar' ? 'Different names that look like the same company' : x.kind === 'mgr' ? 'Same company, but not the same client manager everywhere' : 'Same company, written differently';
@@ -10552,11 +10565,11 @@ function rolesHTML() { const me = myUid(), per = S.settings.sourcingTarget || 5,
   L.sort(cmp);
   const row = x => { const r = x.r, c = x.c, d = isISO(r.created) ? daysBetween(r.created, TODAY) : null;
     if (x.team) { const t = x.team, k = esc(t.owner + '|' + t.roleId); return `<div class="rx-r rx-team ${x.live ? '' : 'off'}" data-ctx="xrole" data-id="${k}">
-      <div class="rx-c1"><div class="rx-t"><a class="cx-rt" data-act="selxrole" data-k="${k}" data-go="1">${esc(r.title)}</a> ${gradeTag(r.priority || 'B')}<div class="cx-s">${esc(x.client)} · ${flagHTML(x.region)}${esc(x.region)}</div></div></div>
+      <div class="rx-c1"><div class="rx-t"><a class="cx-rt" data-act="selxrole" data-k="${k}" data-go="1">${esc(r.title)}</a> ${gradeTag(r.priority || 'B')}<div class="cx-s"><a class="sx-cn" data-act="tacct" data-n="${esc(x.client)}" title="Open the client card">${esc(x.client)}</a> · ${flagHTML(x.region)}${esc(x.region)}</div></div></div>
       <div class="rx-c2"><span class="cx-k">Role manager</span>${esc(t.mgrId === me ? 'You' : firstName(t.mgrName || nameOf(t.mgrId)) || '–')}</div>
       <div class="rx-c3"><span class="cx-k">Client manager</span>${esc(t.salesId === me ? 'You' : firstName(t.salesName || nameOf(t.salesId)) || '–')}</div>
       <div class="rx-c4">${hpills(x.cnt, x.target, !x.live)}</div>
-      <div class="rx-c5"><button class="btn sm quiet" data-act="mkview" data-k="${k}">Role card</button>${xSrc(t) || t.mgrId === me ? '' : `<button class="btn sm quiet" data-act="trjoin" data-k="${k}">Join as sourcer</button>`}</div></div>`; }
+      <div class="rx-c5"><button class="btn sm" data-act="selxrole" data-k="${k}" data-go="1">Pipeline</button><button class="btn sm quiet" data-act="mkview" data-k="${k}">Role card</button>${xSrc(t) || t.mgrId === me ? '<span class="rx-ph"></span>' : `<button class="btn sm quiet" data-act="trjoin" data-k="${k}">Join</button>`}</div></div>`; }
     const state = x.live ? '' : `<span class="rl-st">${!clientOn(c) && r.status === 'active' ? 'Client inactive' : esc((r.status || '').charAt(0).toUpperCase() + (r.status || '').slice(1))}${r.pausedSince ? ' since ' + esc(fmtDate(r.pausedSince)) : ''}</span>`;
     return `<div class="rx-r ${x.live ? '' : 'off'}" data-ctx="role" data-id="${r.id}">
       <div class="rx-c1">${r.hot ? `<span class="sx-hot" title="Urgent">${HOTI}</span>` : ''}<div class="rx-t"><a class="cx-rt" data-act="selrole" data-r="${r.id}" data-go="1" title="Open the pipeline">${esc(r.title)}</a> ${gradeTag(r.priority || 'B')} ${state}<div class="cx-s"><a class="sx-cn" data-act="clcard" data-c="${c.id}" title="Open the client card">${esc(c.name || '')}</a> · ${flagHTML(x.region)}${esc(x.region)}</div></div></div>
@@ -10768,11 +10781,11 @@ function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => team
   const roleRow = x => { const mine = x.owner === me; return `<div class="cx-rr" data-ctx="${mine ? 'role' : 'xrole'}" data-id="${esc(mine ? x.roleId : x.owner + '|' + x.roleId)}"><a class="cx-rt" ${mine ? `data-act="selrole" data-r="${esc(x.roleId)}"` : `data-act="selxrole" data-k="${esc(x.owner + '|' + x.roleId)}"`} data-go="1">${esc(x.title)}</a><span class="cx-rg">${x.region ? flagHTML(x.region) + esc(x.region) : ''}</span><span class="cx-rm">RM ${esc(x.mgrId === me ? 'you' : firstName(x.mgrName || ''))}</span><span class="cx-hp">${hpills(x.cnt, per * Math.max(1, +x.openings || 1))}</span><span class="cx-ra"><button class="btn sm quiet" data-act="mkview" data-k="${esc(mine ? me + '|' + x.roleId : x.owner + '|' + x.roleId)}">Role card</button></span></div>`; };
   const row = x => { const c = x.c, open = (S.settings.clOpen || []).includes(c.id);
     if (c.team) return `<div class="cx-r cx-team"><div class="cx-m">
-      <div class="cx-c1"><button class="cx-car" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'}>${x.act.length ? (open ? '▾' : '▸') : ''}</button><div><span class="cx-n">${esc(c.name)}</span><div class="cx-s">${x.regs.map(r => flagHTML(r) + esc(r)).join(' · ')}</div></div></div>
+      <div class="cx-c1"><button class="cx-car" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'}>${x.act.length ? (open ? '▾' : '▸') : ''}</button><div><a class="cx-n" data-act="tacct" data-k="${esc(c.id.slice(5))}" title="Open the client card">${esc(c.name)}</a><div class="cx-s">${x.regs.map(r => flagHTML(r) + esc(r)).join(' · ')}</div></div></div>
       <div class="cx-c2"><span class="cx-k">Client manager</span>${esc(firstName(nameOf(x.cm)) || '–')}</div>
       <div class="cx-c3"><span class="cx-k">Roles</span>${x.act.length ? `<button class="cx-rl" data-act="cltog" data-c="${c.id}">${x.act.length} active</button>` : '–'}</div>
       <div class="cx-c4">${hpills(x.sum, per * Math.max(1, x.act.length))}</div><div class="cx-c5"><span class="cx-k">In</span>${esc(firstName(nameOf(x.cm)) || 'a colleague')}'s Nimble</div>
-      <div class="cx-c6"><button class="btn sm quiet" data-act="addroleteam" data-c="${esc(c.id)}" title="You become role manager, ${esc(firstName(nameOf(x.cm)))} stays client manager">Add role</button></div></div>
+      <div class="cx-c6"><button class="btn sm" data-act="tacct" data-k="${esc(c.id.slice(5))}">Client card</button><button class="btn sm quiet" data-act="addroleteam" data-c="${esc(c.id)}" title="You become role manager, ${esc(firstName(nameOf(x.cm)))} stays client manager">Add role</button></div></div>
       ${open && x.act.length ? `<div class="cx-roles">${x.act.map(roleRow).join('')}</div>` : ''}</div>`;
     return `<div class="cx-r ${x.on ? '' : 'off'}" data-ctx="client" data-id="${c.id}"><div class="cx-m">
       <div class="cx-c1"><button class="cx-car" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'} title="${open ? 'Fold' : 'Show its roles'}">${x.act.length ? (open ? '▾' : '▸') : ''}</button><div><a class="cx-n" data-act="clcard" data-c="${c.id}" title="Open the client card">${esc(c.name)}</a> ${gradeTag(c.priority || 'B')}<div class="cx-s">${x.regs.map(r => flagHTML(r) + esc(r)).join(', ')}</div></div></div>
@@ -11589,10 +11602,11 @@ function modalHTML() {
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saverole" data-c="">${m.rg ? 'Add client and role' : 'Add country'}</button></div>`;
   } else if (m.kind === 'addclientonly') {
     inner = `<h3>Add a client</h3><p class="small muted" style="margin-top:-6px">Pick the country it goes under. Next you add its first role.</p><div class="fgrid">
-      <label class="field wide">Client name<input id="ac_name" list="allclientlist" placeholder="Type to find any client in the team, or a new one" autocomplete="off"><datalist id="allclientlist">${[...new Set([...S.clients.map(c => c.name), ...teamOnlyClients().map(c => c.name)])].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
+      <label class="field wide">Client name<input id="ac_name" list="allclientlist" autocomplete="nimble-off" placeholder="Type to find any client in the team, or a new one" autocomplete="off"><datalist id="allclientlist">${[...new Set([...S.clients.map(c => c.name), ...teamOnlyClients().map(c => c.name)])].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
       <label class="field">Country<input id="ac_rg" data-ctry autocomplete="off" placeholder="Start typing, e.g. Spain" value="${esc(m.region || '')}"></label>
       <label class="field">Grade<select id="ac_pri"><option>A</option><option selected>B</option><option>C</option></select></label></div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saveclientonly">Next: its role</button></div>`;
+  } else if (m.kind === 'tacct') { wide = 'wide'; inner = teamAcctHTML(m);
   } else if (m.kind === 'addrolepick') { const cls = S.clients.filter(c => c.status !== 'inactive').sort((a, b) => a.name.localeCompare(b.name)), cur = m.c && MC.get(m.c), rg0 = m.region || (cur && (S.roles.find(r => r.clientId === cur.id) || {}).region) || '';
     inner = `<h3>Add a role</h3><p class="small muted" style="margin-top:-6px">Under which client and which country?</p><div class="fgrid">
       <label class="field wide">Client<select id="ap_c"><option value="">Pick a client…</option>${cls.map(c => `<option value="${c.id}" ${cur && cur.id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}${(t => t.length ? `<optgroup label="Clients of colleagues (they stay client manager, you run the role)">${t.map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(firstName(nameOf(c.salesId)) || 'team')}</option>`).join('')}</optgroup>` : '')(teamOnlyClients().sort((a, b) => a.name.localeCompare(b.name)))}<option value="__new">+ A new client…</option></select></label>
@@ -11602,7 +11616,7 @@ function modalHTML() {
     const c = m.c && MC.get(m.c); wide = 'wide';
     const siblings = c ? S.roles.filter(r => r.clientId === c.id) : [];
     inner = `<h3>${m.kind === 'addclient' ? (m.region ? 'Add client in ' + esc(m.region) : 'Add client') + ' and its first role' : (m.after === 'client' ? 'First role at ' : 'Add role at ') + esc(c.name) + (m.region ? ' <span class="muted" style="font-weight:500">· ' + esc(m.region) + '</span>' : '')}</h3><p>${m.kind === 'addclient' ? 'The client and the first role you work on for them. You can add more roles later.' : 'It shows in your tree straight away.'}</p><div class="gs-grid">
-      ${GRP('blue', 'card', 'The role', `${m.kind === 'addclient' ? `<label class="field wide">Client name<input id="nr_client" list="allclientlist2" autocomplete="off" autofocus placeholder="Type to find any client in the team, or a new one"><datalist id="allclientlist2">${[...new Set([...S.clients.map(c => c.name), ...teamOnlyClients().map(c => c.name)])].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>` : ''}
+      ${GRP('blue', 'card', 'The role', `${m.kind === 'addclient' ? `<label class="field wide">Client name<input id="nr_client" list="allclientlist2" autocomplete="nimble-off" autofocus placeholder="Type to find any client in the team, or a new one"><datalist id="allclientlist2">${[...new Set([...S.clients.map(c => c.name), ...teamOnlyClients().map(c => c.name)])].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>` : ''}
       <label class="field wide">Role title<input id="nr_title" ${m.kind === 'addrole' ? 'autofocus' : ''}></label>
       <label class="field">Fee per hire<input id="nr_fee" type="number" min="0" step="500"></label>
       <label class="field">Priority<select id="nr_pri"><option>A</option><option selected>B</option><option>C</option></select></label>`)}
@@ -13614,6 +13628,7 @@ const ACT = {
   rescuedl: () => { if (LOADFAIL) downloadFile(`nimble-rescue-${TODAY}.json`, LOADFAIL.raw, 'application/json'); },
   loadretry: () => location.reload(),
   addroleteam: el => { MODAL = { kind: 'addrolepick', region: '' }; render(); setTimeout(() => { const sel = document.getElementById('ap_c'); if (sel) sel.value = el.dataset.c; }); },
+  tacct: el => { MODAL = { kind: 'tacct', k: el.dataset.k || '', n: el.dataset.n || '' }; render(); },
   teamroleshow: () => { S.settings.showTeamRoles = !S.settings.showTeamRoles; commit(); },
   freshask: () => confirmBox('Start an empty Nimble?', 'Only do this if you are new to Nimble. If you used Nimble before, bring your data back first: from your Nimble folder, or with a backup file from Marnix. Starting empty does not delete your old backups, but you will not see your data here.', 'Start empty', () => { LOADFAIL = null; ACT.fresh(); }),
   fresh: async () => { await keepOld('fresh'); LOADGONE = null; S = upgrade(blank()); if (WEB) S.settings.movedIn = TODAY; commit(); },
@@ -16929,7 +16944,7 @@ function dlDraw() { const inp = DLDD.inp; if (!inp || !document.body.contains(in
   DLDD.el.innerHTML = DLDD.list.slice(0, 200).map((x, i) => `<button type="button" role="option" data-n="${esc(x)}" class="${i === DLDD.i ? 'on' : ''}"><span>${esc(x)}</span></button>`).join('');
   const on = DLDD.el.querySelector('.on'); if (on) { const t = on.offsetTop, b = t + on.offsetHeight; if (t < DLDD.el.scrollTop) DLDD.el.scrollTop = t - 4; else if (b > DLDD.el.scrollTop + DLDD.el.clientHeight) DLDD.el.scrollTop = b - DLDD.el.clientHeight + 4; } }
 function dlPick(n) { const inp = DLDD.inp; if (!inp) return; inp.value = n; dlClose(); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); }
-function dlAdopt(t) { if (t && t.tagName === 'INPUT' && t.hasAttribute('list') && !t.matches('[data-ctry]')) { t.dataset.dl = t.getAttribute('list'); t.removeAttribute('list'); } return t && t.dataset && t.dataset.dl && !t.matches('[data-ctry]'); }
+function dlAdopt(t) { if (t && t.tagName === 'INPUT' && t.hasAttribute('list') && !t.matches('[data-ctry]')) { t.dataset.dl = t.getAttribute('list'); t.removeAttribute('list'); t.setAttribute('autocomplete', 'nimble-off'); t.name = t.name || 'nf-' + t.dataset.dl; } return t && t.dataset && t.dataset.dl && !t.matches('[data-ctry]'); }
 document.addEventListener('focusin', e => { const t = e.target; if (!dlAdopt(t)) { if (DLDD.inp && t !== DLDD.inp) dlClose(); return; } DLDD.inp = t; DLDD.i = 0; setTimeout(() => { if (document.activeElement === t) dlDraw(); }, 0); });
 document.addEventListener('mousedown', e => { const t = e.target; if (dlAdopt(t)) { DLDD.inp = t; setTimeout(() => { if (document.activeElement === t) dlDraw(); }, 0); } else if (DLDD.el && !DLDD.el.contains(t)) dlClose(); }, true);
 document.addEventListener('input', e => { if (e.target === DLDD.inp) { DLDD.i = 0; dlDraw(); } });
