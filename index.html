@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Lb6PejKQUwDB5ZnSMAGvVfTdznmv7AOc+dCF0AETTc8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qrnd0AwkL5+HOJxF9SgrftjU/kGDl+8ouL0m9fkeMUs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11814,7 +11814,7 @@ function ctxItems(type, id) {
     const acc = roleAccess(r);
     const G = l => `<div class="ctx-g">${l}</div>`, team = rosterAll().length > 1, tree = type === 'trole';
     return `<div class="ph">${esc(r.title)}</div>`
-      + G('Role') + B('<b>Role card</b>', 'mkview', `data-k="${esc(myUid() + '|' + r.id)}"`) + B('Edit role', 'editrole', `data-r="${r.id}"`) + B('Stages', 'stages', `data-r="${r.id}"`) + B('Find matches', 'matches', `data-r="${r.id}"`) + (tree ? '' : B('Pipeline', 'selrole', `data-r="${r.id}" data-go="1"`) + B('Add candidate', 'addcand', `data-r="${r.id}"`)) + B(r.status === 'active' ? 'Pause role' : 'Make active', 'togglerole', `data-r="${r.id}"`)
+      + G('Role') + B('<b>Role card</b>', 'mkview', `data-k="${esc(myUid() + '|' + r.id)}"`) + B('Edit role', 'editrole', `data-r="${r.id}"`) + B('Stages', 'stages', `data-r="${r.id}"`) + B('Find matches', 'matches', `data-r="${r.id}"`) + (tree ? '' : B('Pipeline', 'selrole', `data-r="${r.id}" data-go="1"`) + B('Add candidate', 'addcand', `data-r="${r.id}"`)) + B(r.status === 'active' ? 'Pause role' : 'Make active', 'togglerole', `data-r="${r.id}"`) + ((roleIsMine(r) || isLead() || r.owner === myUid()) ? B('Delete role', 'delrole', `data-r="${r.id}"`) : '')
       + `<hr>` + G('Client') + B('Client card', 'clcard', `data-c="${r.clientId}"`)
       + (canHot(r) ? `<hr>` + G('Team') + (acc === 'private' ? B('Open to the team', 'rsquick', `data-r="${r.id}" data-v="open"`) : B(`Make private <span class="small muted">(now ${acc === 'urgent' ? 'urgent' : 'open'})</span>`, 'rsquick', `data-r="${r.id}" data-v="private"`)) + (acc === 'urgent' ? B('Not urgent anymore', 'rsquick', `data-r="${r.id}" data-v="open"`) : B(`<span class="hotm" style="gap:6px;align-items:center">${HOTI}Make urgent…</span>`, 'rsopen', `data-r="${r.id}" data-mode="urgent"`)) + B('Team access…', 'rsopen', `data-r="${r.id}"`) + (team ? B('Change role manager…', 'rmgropen', `data-r="${r.id}"`) : '') : '')
       + (tree ? `<hr>` + B(pinned ? 'Unpin' : 'Pin to top', 'pin', `data-r="${r.id}"`) : '');
