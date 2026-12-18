@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hfcjrrtpjRaUDjuRHZwae4k/u/clsIdmxBGxLdguKtg=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ypsHCzw9IpdWnAGBKq4EByMIWbal29M9kafqQqhs1AY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4385,6 +4385,7 @@ html[data-theme*="dark"] .gs,html[data-theme="night"] .gs,html[data-theme*="dark
 html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .pop{box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 8%,transparent),0 12px 30px rgba(0,0,0,.35)!important}
 .kit .kit-x{width:100%;box-sizing:border-box;margin:2px 0 8px}
 .dt-kw{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:13px}.dt-kw>span:first-child{flex:1}
+.cx-team .cx-n{font-weight:600}.cx-team,.rx-team{opacity:.92}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4407,7 +4408,7 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:cb2551261b*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:94d0f36789*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8191,6 +8192,11 @@ async function restoreData(obj, label) { await safetyCopy('before-restore'); con
   const myLock = S.settings.lock, myId = S.settings.userId; S = upgrade(JSON.parse(JSON.stringify(obj))); for (const k in keep) if (keep[k] !== undefined && S.settings[k] === undefined) S.settings[k] = keep[k]; if (myLock) S.settings.lock = myLock; else if (S.settings.lock && S.settings.userId !== myId) delete S.settings.lock; reindex(); SYNC.base = null; persistNow(); MODAL = null; render(); toast(`Restored${label ? ' from ' + label : ''}: ${recCount(S)} records. Your previous state is kept as a safety copy.`); }
 /* who manages this client in the team (if a colleague has it): you can still run roles there as role manager */
 function teamSalesOf(cn) { try { return (teamDups(cn, '') || {}).sales || ''; } catch (e) { return ''; } }
+/* every client in the team that is not in my own Nimble, as a light client (read from the team's shared data) */
+function teamOnlyClients() { let A; try { A = teamAccounts(); } catch (e) { A = []; } const lc = n => teamCoNorm(n || ''), have = new Set(S.clients.map(c => lc(c.name)));
+  return A.filter(e => !(e.names || [e.name]).some(n => have.has(lc(n)))).map(e => ({ id: 'tacc:' + e.k, name: e.name, priority: 'B', status: 'active', salesId: e.mgr || ((e.holders || [])[0] || {}).uid || '', team: 1, regions: e.regions || [] })); }
+/* add a team client to my Nimble (same client manager), so I can run a role there */
+function adoptTeamClient(id) { const t = teamOnlyClients().find(x => x.id === id); if (!t) return null; const c = { id: uid('c'), name: t.name, contact: '', notes: '', created: TODAY, status: 'active', priority: 'B' }; if (t.salesId && t.salesId !== myUid()) c.salesId = t.salesId; S.clients.push(c); reindex(); return c; }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 /* what a copy has that is gone now: roles and candidates (by id), with their client and people */
 function missingIn(obj) { let tr; try { tr = new Set((teamShared().roles || []).map(c => c.roleId)); } catch (e) { tr = new Set(); } /* a role that lives in a colleague's Nimble now (handed over) is not missing */
@@ -10538,11 +10544,19 @@ const RLF = { ct: '', cl: '', q: '', st: 'active', grade: '' };
 function rolesHTML() { const me = myUid(), per = S.settings.sourcingTarget || 5, nav = S.settings.rlNav || 'ct';
   const n = (r, k) => S.apps.filter(a => a.roleId === r.id && a.outcome === 'active' && k.includes(stageOf(a).kind)).length;
   const all = S.roles.map(r => { const c = MC.get(r.clientId) || {}, live = rOn(r); return { r, c, live, key: r.id, region: r.region || 'No country', client: c.name || '', cnt: { pre: n(r, ['source', 'screen', 'cvwait', 'cv']), client: n(r, ['review']), iv: n(r, ['interview']), offer: n(r, ['offer']) }, target: live ? roleHealth(r).target || per : per }; });
+  { const mineIds = new Set(S.roles.map(r => r.id)); let tc = []; try { tc = teamRolesAll(); } catch (e) { } for (const t of tc) { if (t.owner === me || mineIds.has(t.roleId)) continue; mineIds.add(t.roleId);
+      all.push({ team: t, r: { id: t.roleId, title: t.title, priority: t.priority || 'B', hot: t.hot, created: t.created }, c: { name: t.client, priority: t.cpri || 'B' }, live: rOnCard(t), key: t.owner + '|' + t.roleId, region: t.region || 'No country', client: t.client || '', cnt: t.cnt || { pre: 0, client: 0, iv: 0, offer: 0 }, target: per * Math.max(1, +t.openings || 1) }); } }
   const q = (RLF.q || '').toLowerCase().trim(), pass = x => (RLF.st === 'all' || (RLF.st === 'active' ? x.live : !x.live)) && (!RLF.grade || (x.r.priority || 'B') === RLF.grade) && (!q || (x.r.title + ' ' + x.client + ' ' + x.region).toLowerCase().includes(q));
   const P = all.filter(pass), L = P.filter(x => (!RLF.ct || x.region === RLF.ct) && (!RLF.cl || x.client === RLF.cl));
   const ord = S.settings.rlOrd || 'pri', cmp = { pri: (a, b) => (!!b.r.hot - !!a.r.hot) || (PRI[a.c.priority] ?? 1) - (PRI[b.c.priority] ?? 1) || (PRI[a.r.priority] ?? 1) - (PRI[b.r.priority] ?? 1) || a.client.localeCompare(b.client), az: (a, b) => a.r.title.localeCompare(b.r.title), client: (a, b) => a.client.localeCompare(b.client) || a.r.title.localeCompare(b.r.title), old: (a, b) => (a.r.created || '').localeCompare(b.r.created || '') }[ord];
   L.sort(cmp);
   const row = x => { const r = x.r, c = x.c, d = isISO(r.created) ? daysBetween(r.created, TODAY) : null;
+    if (x.team) { const t = x.team, k = esc(t.owner + '|' + t.roleId); return `<div class="rx-r rx-team ${x.live ? '' : 'off'}" data-ctx="xrole" data-id="${k}">
+      <div class="rx-c1"><div class="rx-t"><a class="cx-rt" data-act="selxrole" data-k="${k}" data-go="1">${esc(r.title)}</a> ${gradeTag(r.priority || 'B')}<div class="cx-s">${esc(x.client)} · ${flagHTML(x.region)}${esc(x.region)}</div></div></div>
+      <div class="rx-c2"><span class="cx-k">Role manager</span>${esc(t.mgrId === me ? 'You' : firstName(t.mgrName || nameOf(t.mgrId)) || '–')}</div>
+      <div class="rx-c3"><span class="cx-k">Client manager</span>${esc(t.salesId === me ? 'You' : firstName(t.salesName || nameOf(t.salesId)) || '–')}</div>
+      <div class="rx-c4">${hpills(x.cnt, x.target, !x.live)}</div>
+      <div class="rx-c5"><button class="btn sm quiet" data-act="mkview" data-k="${k}">Role card</button>${xSrc(t) || t.mgrId === me ? '' : `<button class="btn sm quiet" data-act="trjoin" data-k="${k}">Join as sourcer</button>`}</div></div>`; }
     const state = x.live ? '' : `<span class="rl-st">${!clientOn(c) && r.status === 'active' ? 'Client inactive' : esc((r.status || '').charAt(0).toUpperCase() + (r.status || '').slice(1))}${r.pausedSince ? ' since ' + esc(fmtDate(r.pausedSince)) : ''}</span>`;
     return `<div class="rx-r ${x.live ? '' : 'off'}" data-ctx="role" data-id="${r.id}">
       <div class="rx-c1">${r.hot ? `<span class="sx-hot" title="Urgent">${HOTI}</span>` : ''}<div class="rx-t"><a class="cx-rt" data-act="selrole" data-r="${r.id}" data-go="1" title="Open the pipeline">${esc(r.title)}</a> ${gradeTag(r.priority || 'B')} ${state}<div class="cx-s"><a class="sx-cn" data-act="clcard" data-c="${c.id}" title="Open the client card">${esc(c.name || '')}</a> · ${flagHTML(x.region)}${esc(x.region)}</div></div></div>
@@ -10552,7 +10566,7 @@ function rolesHTML() { const me = myUid(), per = S.settings.sourcingTarget || 5,
       <div class="rx-c5">${x.live ? `<button class="btn sm" data-act="selrole" data-r="${r.id}" data-go="1">Pipeline</button><button class="btn sm quiet" data-act="mkview" data-k="${esc(me + '|' + r.id)}">Role card</button><button class="btn sm quiet" data-act="editrole" data-r="${r.id}">Edit</button>` : r.status !== 'active' ? `<button class="btn sm" data-act="reactivate" data-r="${r.id}">Make active</button>` : `<button class="btn sm" data-act="toggleclient" data-c="${c.id}">Make client active</button>`}</div></div>`; };
   const nF = [RLF.grade, RLF.st !== 'active' ? 1 : ''].filter(Boolean).length + (RLF.ct || RLF.cl || RLF.q ? 1 : 0), on = all.filter(x => x.live);
   const sw = `<div class="segc mp-nav"><button class="${nav === 'ct' ? 'on' : ''}" data-act="rlnav" data-v="ct">Countries</button><button class="${nav === 'cl' ? 'on' : ''}" data-act="rlnav" data-v="cl">Clients</button></div>`;
-  return `<div class="opp-top mp-top pg-rl"><div class="ot-r1"><span class="pg-ic"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4.5" width="12" height="9" rx="1.5"/><path d="M6 4.5V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M2 8.5h12"/></svg></span><div class="pg-tt"><h1>Roles</h1><div class="pg-sub">Every role you run, with how its pipeline is doing</div></div>
+  return `<div class="opp-top mp-top pg-rl"><div class="ot-r1"><span class="pg-ic"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4.5" width="12" height="9" rx="1.5"/><path d="M6 4.5V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M2 8.5h12"/></svg></span><div class="pg-tt"><h1>Roles</h1><div class="pg-sub">Every role in the team, with who runs it and how its pipeline is doing</div></div>
       <div class="opp-stats"><button tabindex="-1"><b>${on.length}</b> active</button><button tabindex="-1"><b>${new Set(on.map(x => x.r.clientId)).size}</b> clients</button><button tabindex="-1" class="${on.filter(x => hcol('pre', x.cnt.pre, x.target) === 'h-r').length ? 'wt-bad' : ''}"><b>${on.filter(x => hcol('pre', x.cnt.pre, x.target) === 'h-r').length}</b> need sourcing</button></div>
       <span style="margin-left:auto"><button class="btn primary" data-act="addrole">Add role</button></span></div>
     <div class="mp-filt"><span class="mp-fl">Show</span><div class="segc">${[['active', 'Active'], ['inactive', 'Inactive'], ['all', 'All']].map(([v, l]) => `<button class="${RLF.st === v ? 'on' : ''}" data-act="rlf" data-k="st" data-v="${v}">${l}</button>`).join('')}</div>
@@ -10744,7 +10758,7 @@ function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => team
   const info = c => { const cards = tc.filter(x => lc(x.client) === lc(c.name)), act = cards.filter(rOnCard), regs = [...new Set(act.concat(cards.length && !act.length ? cards : []).map(x => x.region).filter(Boolean))];
     const sum = act.reduce((t, x) => ({ pre: t.pre + x.cnt.pre, client: t.client + x.cnt.client, iv: t.iv + x.cnt.iv, offer: t.offer + x.cnt.offer }), { pre: 0, client: 0, iv: 0, offer: 0 });
     return { c, act, regs: regs.length ? regs : [c.country || c.region || 'No country'], sum, live: sum.pre + sum.client + sum.iv + sum.offer, on: clientOn(c), cm: clientOwnerId(c), fee: clTerms(c).fee }; };
-  const all = S.clients.map(info), items = [];
+  const all = [...S.clients, ...teamOnlyClients()].map(info), items = [];
   const q = (CLF.q || '').toLowerCase().trim(), pass = x => (CLF.st === 'all' || (CLF.st === 'active' ? x.on : !x.on)) && (!CLF.grade || (x.c.priority || 'B') === CLF.grade) && (!CLF.cm || x.cm === CLF.cm) && (!q || (x.c.name + ' ' + x.act.map(r => r.title).join(' ')).toLowerCase().includes(q));
   const P = all.filter(pass); for (const x of P) for (const rg of x.regs) items.push({ key: x.c.id, region: rg, client: x.c.name });
   const L = P.filter(x => (!CLF.ct || x.regs.includes(CLF.ct)) && (!CLF.cl || x.c.name === CLF.cl));
@@ -10753,6 +10767,13 @@ function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => team
   const cms = [...new Map(all.map(x => [x.cm, x.cm === me ? 'You' : nameOf(x.cm)])).entries()].filter(([id]) => id);
   const roleRow = x => { const mine = x.owner === me; return `<div class="cx-rr" data-ctx="${mine ? 'role' : 'xrole'}" data-id="${esc(mine ? x.roleId : x.owner + '|' + x.roleId)}"><a class="cx-rt" ${mine ? `data-act="selrole" data-r="${esc(x.roleId)}"` : `data-act="selxrole" data-k="${esc(x.owner + '|' + x.roleId)}"`} data-go="1">${esc(x.title)}</a><span class="cx-rg">${x.region ? flagHTML(x.region) + esc(x.region) : ''}</span><span class="cx-rm">RM ${esc(x.mgrId === me ? 'you' : firstName(x.mgrName || ''))}</span><span class="cx-hp">${hpills(x.cnt, per * Math.max(1, +x.openings || 1))}</span><span class="cx-ra"><button class="btn sm quiet" data-act="mkview" data-k="${esc(mine ? me + '|' + x.roleId : x.owner + '|' + x.roleId)}">Role card</button></span></div>`; };
   const row = x => { const c = x.c, open = (S.settings.clOpen || []).includes(c.id);
+    if (c.team) return `<div class="cx-r cx-team"><div class="cx-m">
+      <div class="cx-c1"><button class="cx-car" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'}>${x.act.length ? (open ? '▾' : '▸') : ''}</button><div><span class="cx-n">${esc(c.name)}</span><div class="cx-s">${x.regs.map(r => flagHTML(r) + esc(r)).join(' · ')}</div></div></div>
+      <div class="cx-c2"><span class="cx-k">Client manager</span>${esc(firstName(nameOf(x.cm)) || '–')}</div>
+      <div class="cx-c3"><span class="cx-k">Roles</span>${x.act.length ? `<button class="cx-rl" data-act="cltog" data-c="${c.id}">${x.act.length} active</button>` : '–'}</div>
+      <div class="cx-c4">${hpills(x.sum, per * Math.max(1, x.act.length))}</div><div class="cx-c5"><span class="cx-k">In</span>${esc(firstName(nameOf(x.cm)) || 'a colleague')}'s Nimble</div>
+      <div class="cx-c6"><button class="btn sm quiet" data-act="addroleteam" data-c="${esc(c.id)}" title="You become role manager, ${esc(firstName(nameOf(x.cm)))} stays client manager">Add role</button></div></div>
+      ${open && x.act.length ? `<div class="cx-roles">${x.act.map(roleRow).join('')}</div>` : ''}</div>`;
     return `<div class="cx-r ${x.on ? '' : 'off'}" data-ctx="client" data-id="${c.id}"><div class="cx-m">
       <div class="cx-c1"><button class="cx-car" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'} title="${open ? 'Fold' : 'Show its roles'}">${x.act.length ? (open ? '▾' : '▸') : ''}</button><div><a class="cx-n" data-act="clcard" data-c="${c.id}" title="Open the client card">${esc(c.name)}</a> ${gradeTag(c.priority || 'B')}<div class="cx-s">${x.regs.map(r => flagHTML(r) + esc(r)).join(', ')}</div></div></div>
       <div class="cx-c2"><span class="cx-k">Client manager</span>${esc(x.cm === me ? 'You' : firstName(nameOf(x.cm)) || '–')}</div>
@@ -11568,20 +11589,20 @@ function modalHTML() {
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saverole" data-c="">${m.rg ? 'Add client and role' : 'Add country'}</button></div>`;
   } else if (m.kind === 'addclientonly') {
     inner = `<h3>Add a client</h3><p class="small muted" style="margin-top:-6px">Pick the country it goes under. Next you add its first role.</p><div class="fgrid">
-      <label class="field wide">Client name<input id="ac_name" placeholder="e.g. Avanade"></label>
+      <label class="field wide">Client name<input id="ac_name" list="allclientlist" placeholder="Type to find any client in the team, or a new one" autocomplete="off"><datalist id="allclientlist">${[...new Set([...S.clients.map(c => c.name), ...teamOnlyClients().map(c => c.name)])].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>
       <label class="field">Country<input id="ac_rg" data-ctry autocomplete="off" placeholder="Start typing, e.g. Spain" value="${esc(m.region || '')}"></label>
       <label class="field">Grade<select id="ac_pri"><option>A</option><option selected>B</option><option>C</option></select></label></div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saveclientonly">Next: its role</button></div>`;
   } else if (m.kind === 'addrolepick') { const cls = S.clients.filter(c => c.status !== 'inactive').sort((a, b) => a.name.localeCompare(b.name)), cur = m.c && MC.get(m.c), rg0 = m.region || (cur && (S.roles.find(r => r.clientId === cur.id) || {}).region) || '';
     inner = `<h3>Add a role</h3><p class="small muted" style="margin-top:-6px">Under which client and which country?</p><div class="fgrid">
-      <label class="field wide">Client<select id="ap_c"><option value="">Pick a client…</option>${cls.map(c => `<option value="${c.id}" ${cur && cur.id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}<option value="__new">+ A new client…</option></select></label>
+      <label class="field wide">Client<select id="ap_c"><option value="">Pick a client…</option>${cls.map(c => `<option value="${c.id}" ${cur && cur.id === c.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}${(t => t.length ? `<optgroup label="Clients of colleagues (they stay client manager, you run the role)">${t.map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(firstName(nameOf(c.salesId)) || 'team')}</option>`).join('')}</optgroup>` : '')(teamOnlyClients().sort((a, b) => a.name.localeCompare(b.name)))}<option value="__new">+ A new client…</option></select></label>
       <label class="field wide">Country<input id="ap_rg" data-ctry autocomplete="off" placeholder="Start typing, e.g. Netherlands" value="${esc(rg0)}"></label></div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saverolepick">Next: the role</button></div>`;
   } else if (m.kind === 'addrole' || m.kind === 'addclient') {
     const c = m.c && MC.get(m.c); wide = 'wide';
     const siblings = c ? S.roles.filter(r => r.clientId === c.id) : [];
     inner = `<h3>${m.kind === 'addclient' ? (m.region ? 'Add client in ' + esc(m.region) : 'Add client') + ' and its first role' : (m.after === 'client' ? 'First role at ' : 'Add role at ') + esc(c.name) + (m.region ? ' <span class="muted" style="font-weight:500">· ' + esc(m.region) + '</span>' : '')}</h3><p>${m.kind === 'addclient' ? 'The client and the first role you work on for them. You can add more roles later.' : 'It shows in your tree straight away.'}</p><div class="gs-grid">
-      ${GRP('blue', 'card', 'The role', `${m.kind === 'addclient' ? '<label class="field wide">Client name<input id="nr_client" autofocus></label>' : ''}
+      ${GRP('blue', 'card', 'The role', `${m.kind === 'addclient' ? `<label class="field wide">Client name<input id="nr_client" list="allclientlist2" autocomplete="off" autofocus placeholder="Type to find any client in the team, or a new one"><datalist id="allclientlist2">${[...new Set([...S.clients.map(c => c.name), ...teamOnlyClients().map(c => c.name)])].sort((a, b) => a.localeCompare(b)).map(n => `<option value="${esc(n)}">`).join('')}</datalist></label>` : ''}
       <label class="field wide">Role title<input id="nr_title" ${m.kind === 'addrole' ? 'autofocus' : ''}></label>
       <label class="field">Fee per hire<input id="nr_fee" type="number" min="0" step="500"></label>
       <label class="field">Priority<select id="nr_pri"><option>A</option><option selected>B</option><option>C</option></select></label>`)}
@@ -13520,7 +13541,7 @@ const ACT = {
   saveclientonly: () => { const g = id => ((document.getElementById(id) || {}).value || '').trim(), cn = g('ac_name'), rg = g('ac_rg'); if (!cn) { toast('Add the client name'); return; } if (!rg) { toast('Pick the country'); return; }
     snapshot(); let c = S.clients.find(x => x.name.toLowerCase() === cn.toLowerCase() || teamCoSame(x.name, cn)), was = !!c; if (!c) { c = { id: uid('c'), name: cn, contact: '', notes: '', created: TODAY, priority: g('ac_pri') || 'B', status: 'active' }; const ts = teamSalesOf(cn); if (ts && ts !== myUid()) c.salesId = ts; S.clients.push(c); }
     S.settings.recMarkets = [...new Set([...(S.settings.recMarkets || []), rg])]; reindex(); commit(); MODAL = { kind: 'addrole', c: c.id, region: rg, after: 'client' }; render(); toast(was ? `${c.name} was already a client. Add its role` : `${c.name} added under ${rg}. Now its first role`, true); setTimeout(() => { const i = document.getElementById('nr_title'); i && i.focus(); }); },
-  saverolepick: () => { const g = id => ((document.getElementById(id) || {}).value || '').trim(), cid = g('ap_c'), rg = g('ap_rg'); if (!cid) { toast('Pick the client'); return; } if (cid === '__new') { MODAL = { kind: 'addclient', region: rg }; render(); return; } if (!rg) { toast('Pick the country'); return; } MODAL = { kind: 'addrole', c: cid, region: rg }; render(); setTimeout(() => { const i = document.getElementById('nr_title'); i && i.focus(); }); },
+  saverolepick: () => { const g = id => ((document.getElementById(id) || {}).value || '').trim(), cid = g('ap_c'), rg = g('ap_rg'); if (!cid) { toast('Pick the client'); return; } if (cid === '__new') { MODAL = { kind: 'addclient', region: rg }; render(); return; } if (!rg) { toast('Pick the country'); return; } let cc = cid; if (cid.startsWith('tacc:')) { snapshot(); const c = adoptTeamClient(cid); if (!c) { toast('That client is not in the team any more'); return; } cc = c.id; } MODAL = { kind: 'addrole', c: cc, region: rg }; render(); setTimeout(() => { const i = document.getElementById('nr_title'); i && i.focus(); }); },
   addcountry: () => { CTX = null; CRUMB = null; MODAL = { kind: 'reccountry' }; render(); setTimeout(() => { const i = document.getElementById('rc_name'); i && i.focus(); }); },
   savereccountry: () => { const i = document.getElementById('rc_name'), v = (i.value || '').trim(); if (!v) { i.focus(); return; } const ex = regionsList().find(x => x.toLowerCase() === v.toLowerCase()); snapshot(); const nm = ex || v; if (!(S.settings.recMarkets || []).includes(nm)) S.settings.recMarkets = [...(S.settings.recMarkets || []), nm]; SEL = { region: ex || v, client: '', role: '', sub: '' }; MODAL = null; commit(); toast(ex ? `${ex} is in your tree` : `${v} added. Add clients and roles in it when you are ready.`, true); },
   addroleregion: el => { CTX = null; MODAL = { kind: 'addcountry', rg: el.dataset.rg }; render(); setTimeout(() => { const i = document.getElementById('nr_client'); i && i.focus(); }); },
@@ -13592,6 +13613,7 @@ const ACT = {
   restoremiss: el => { const x = MODAL && MODAL.list && MODAL.list[+el.dataset.i]; if (!x) return; const mm = missingIn(x.data); confirmBox(`Bring back what is missing from ${new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}?`, `${mm.roles.length} role${mm.roles.length === 1 ? '' : 's'}${mm.roles.length ? ' (' + mm.roles.slice(0, 5).map(r => r.title).join(', ') + ')' : ''} and ${mm.apps.length} candidate${mm.apps.length === 1 ? '' : 's'}. Everything you have now stays as it is.`, 'Bring back', () => restoreMissing(x.data, x.where)); },
   rescuedl: () => { if (LOADFAIL) downloadFile(`nimble-rescue-${TODAY}.json`, LOADFAIL.raw, 'application/json'); },
   loadretry: () => location.reload(),
+  addroleteam: el => { MODAL = { kind: 'addrolepick', region: '' }; render(); setTimeout(() => { const sel = document.getElementById('ap_c'); if (sel) sel.value = el.dataset.c; }); },
   teamroleshow: () => { S.settings.showTeamRoles = !S.settings.showTeamRoles; commit(); },
   freshask: () => confirmBox('Start an empty Nimble?', 'Only do this if you are new to Nimble. If you used Nimble before, bring your data back first: from your Nimble folder, or with a backup file from Marnix. Starting empty does not delete your old backups, but you will not see your data here.', 'Start empty', () => { LOADFAIL = null; ACT.fresh(); }),
   fresh: async () => { await keepOld('fresh'); LOADGONE = null; S = upgrade(blank()); if (WEB) S.settings.movedIn = TODAY; commit(); },
