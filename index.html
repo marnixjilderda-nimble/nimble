@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ufoUmiFvZDuo7uU6eYKdx08/rk22abVPDxOuSku6/ko=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NuGF9EM4KtDbuuNuTNTGFlmMCSLctjXF7Wzj6t9xap8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6386,11 +6386,14 @@ function todayHTML(tm) {
 
 /* ---------- Pipeline: tree, path, board ---------- */
 function liveCount(f) { return S.apps.filter(a => (showPaused() ? a.outcome === 'active' && roleOf(a) : isLive(a)) && f(roleOf(a))).length; }
-/* a role in my data that is neither my client nor my role (a leftover): Checks offers to remove it */
-const strayRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && !c.moving && roleMgrId(r) !== me && clientOwnerId(c) !== me && !(S.settings.keepRoles || []).includes(r.id); };
-/* My roles only shows roles I work on: a colleague's role at my client stays on the client card, not in my pipelines, unless I have my own candidates in it */
-const foreignRole = r => { if (!r || VIEWAS) return false; if (strayRole(r)) return true; const me = homeId(), c = MC.get(r.clientId);
-  return !!c && !c.moving && !!r.mgrId && r.mgrId !== me && !(S.settings.keepRoles || []).includes(r.id) && !S.apps.some(a => a.roleId === r.id && isLive(a) && (a.cOwnerId === me || a.addedById === me)); };
+/* is this role in any way mine? Then it never hides: I made it, I manage it or its client, I have candidates in it, or it is new */
+function roleIsMine(r) { const me = homeId(), c = MC.get(r.clientId) || {};
+  return r.owner === me || r.owner === S.settings.userId || roleMgrId(r) === me || (S.settings.keepRoles || []).includes(r.id) || !!c.moving || (!r.owner && isISO(r.created) && daysBetween(r.created, TODAY) <= 30)
+    || S.apps.some(a => a.roleId === r.id && candOwnerId(a) === me); }
+/* a leftover from someone else (not my client, not my role, nothing of mine in it): Checks offers to remove it */
+const strayRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && clientOwnerId(c) !== me && !roleIsMine(r); };
+/* My roles leaves out a colleague's role that has nothing of mine in it. Never silent: the tree says how many and can show them */
+const foreignRole = r => { if (!r || VIEWAS || S.settings.showTeamRoles) return false; const c = MC.get(r.clientId); return !!c && !roleIsMine(r); };
 function visibleRoles() { return S.roles.filter(r => rOn(r) && !foreignRole(r)); }
 function isCollapsed(key, containsSel) {
   const v = S.settings.collapsed[key];
@@ -6486,7 +6489,8 @@ function treeHTML() {
   if (false && xr.length) { const mgd = xr.filter(c => c.mgrId === myUid()), hlp = xr.filter(c => c.mgrId !== myUid()); const node = c => `<button class="tn role xrole ${SEL.xrole === c.owner + '|' + c.roleId ? 'on' : ''}" data-act="selxrole" data-k="${esc(c.owner + '|' + c.roleId)}" data-ctx="xrole" data-id="${esc(c.owner + '|' + c.roleId)}"><span class="bul"></span><span class="lab xlab"><span class="xt">${esc(c.client)} ${esc(c.title)}</span><span class="tn-who x" title="${esc(c.ownerName)}'s role">${esc(initials(c.ownerName))}</span></span><span class="cnt">${c.apps.filter(a => a.o === 'active').length}</span></button>`;
     h += `<div class="tbox glass xbox"><div class="xhead">${ICON.team || ''}<span>Colleagues' roles</span><span class="xn">${xr.length}</span></div><div class="xsub">Roles your team shared with you</div>${mgd.length ? `<div class="xgrp">You manage</div>${mgd.map(node).join('')}` : ''}${hlp.length ? `<div class="xgrp">You source for</div>${hlp.map(node).join('')}` : ''}</div>`; }
   const pausedN = S.roles.filter(r => !rOn(r)).length;
-  h += `<div class="tbox glass tfoot">${pausedN ? `<button class="btn quiet" style="justify-content:flex-start;padding-left:2px" data-act="view" data-v="inactive">${pausedN} inactive role${pausedN > 1 ? 's' : ''}, see Inactive</button>` : ''}
+  const hidN = S.settings.showTeamRoles ? 0 : S.roles.filter(r => rOn(r) && foreignRole(r)).length;
+  h += `<div class="tbox glass tfoot">${hidN ? `<button class="btn quiet" style="justify-content:flex-start;padding-left:2px" data-act="teamroleshow" title="Roles at your clients that a colleague runs, with no candidates of yours">${hidN} colleague role${hidN > 1 ? 's' : ''} hidden · Show</button>` : S.settings.showTeamRoles && S.roles.some(r => rOn(r) && !roleIsMine(r)) ? `<button class="btn quiet" style="justify-content:flex-start;padding-left:2px" data-act="teamroleshow">Hide colleagues' roles again</button>` : ''}${pausedN ? `<button class="btn quiet" style="justify-content:flex-start;padding-left:2px" data-act="view" data-v="inactive">${pausedN} inactive role${pausedN > 1 ? 's' : ''}, see Inactive</button>` : ''}
     <div class="small muted">Drag to reorder; A grades sit on top. Paused roles and inactive clients move to Inactive.</div>${treeLegend()}</div>`;
   return `<nav class="tree">${h}</nav>`;
 }
@@ -8907,7 +8911,7 @@ function handoverIn(it) { const P = it.pkg; if (!P || !P.client) return; safetyC
   reindex(); S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mandate', appId: '', roleId: '', home: me, cand: '', role: '', client: c.name, text: `${it.by} appointed you client manager of ${c.name}: ${nr} role${nr === 1 ? '' : 's'} and ${na} candidate${na === 1 ? '' : 's'} are now in your Nimble`, got: TODAY });
   AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `${c.name} is now yours, from ${firstName(it.by)}`; }
 /* the sending side: once it has arrived, the client leaves this Nimble */
-function handoverFinish() { let n = 0;
+function handoverFinish() { let n = 0; if ((S.shareOut || []).some(it => it.op === 'handover' && it.arrived && !it.cleaned)) safetyCopy('handover-out');
   for (const it of (S.shareOut || [])) { if (it.op !== 'handover' || !it.arrived || it.cleaned) continue; const c = S.clients.find(x => x.moving && x.moving.id === it.id);
     if (c) { const rids = new Set(S.roles.filter(r => r.clientId === c.id).map(r => r.id)), aids = new Set(S.apps.filter(a => rids.has(a.roleId)).map(a => a.id)), stay = new Set(c.moving.stay || []), kept = (c.moving.keep || []).length;
       for (const t of S.tasks) if (stay.has(t.id) && t.appId && aids.has(t.appId)) { const a = appById(t.appId), r = roleOf(a) || {}; t.ext = { home: it.owner, appId: a.id, roleId: a.roleId, cand: personOf(a).name, role: r.title || '', client: c.name }; t.appId = null; }
@@ -8961,7 +8965,8 @@ function applyOp(it) { if (it.op === 'cmerge') { const src = MC.get(it.cid) || S
     else if ((it.op === 'roleclose' || it.op === 'roledel' || it.op === 'roleedit') && (mgr || by === leadId)) {
       if (it.op === 'roleedit') { const f = it.f || {}; if (f.title) r.title = f.title; if (/^[ABC]$/.test(f.priority || '')) r.priority = f.priority; if (f.openings !== undefined) { if (+f.openings > 0) r.openings = +f.openings; } if (f.salary !== undefined) r.salary = f.salary; if (f.notes !== undefined) r.notes = f.notes; pushNotice(myUid(), { id: '', roleId: r.id, personId: '' }, `${it.by} edited ${r.title}`, null, 'mgr'); }
       else if (it.op === 'roleclose') { r.status = 'closed'; pushNotice(myUid(), { id: '', roleId: r.id, personId: '' }, `${it.by} closed ${r.title}. Reopen it under Clients if that was a mistake`, null, 'mgr'); }
-      else { const t = r.title, ids = new Set(S.apps.filter(a => a.roleId === r.id).map(a => a.id)); S.apps = S.apps.filter(a => !ids.has(a.id)); S.tasks = S.tasks.filter(t2 => !ids.has(t2.appId)); S.roles = S.roles.filter(x => x !== r); S.settings.pins = (S.settings.pins || []).filter(x => x !== r.id); if (typeof reindex === 'function') reindex(); S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: by, kind: 'mgr', home: myUid(), role: t, client: it.client || '', text: `${it.by} deleted the role ${t}`, got: TODAY }); } }
+      else if (roleIsMine(r) && r.owner && r.owner !== by && r.owner === homeId()) { /* someone else deleted a role I made: keep it, closed, with all candidates */ r.status = 'closed'; pushNotice(myUid(), { id: '', roleId: r.id, personId: '' }, `${it.by} deleted ${r.title} on their side. It stays in your Nimble as closed, with its candidates. Reopen it under Clients if you still work on it`, null, 'mgr'); }
+      else { safetyCopy('roledel-' + r.id); const t = r.title, ids = new Set(S.apps.filter(a => a.roleId === r.id).map(a => a.id)); S.apps = S.apps.filter(a => !ids.has(a.id)); S.tasks = S.tasks.filter(t2 => !ids.has(t2.appId)); S.roles = S.roles.filter(x => x !== r); S.settings.pins = (S.settings.pins || []).filter(x => x !== r.id); if (typeof reindex === 'function') reindex(); S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: by, kind: 'mgr', home: myUid(), role: t, client: it.client || '', text: `${it.by} deleted the role ${t}`, got: TODAY }); } }
     else if (it.op === 'hot' && mgr) { if (it.why) r.hot = { why: it.why, on: r.hot ? r.hot.on : TODAY, byId: by, by: it.by }; else delete r.hot; }
     else if (it.op === 'remove' && a) { const own = candOwnerId(a) === by || a.addedById === by;
       if (mgr || own) { const p = personOf(a); S.apps = S.apps.filter(x => x !== a); S.tasks = S.tasks.filter(t => t.appId !== a.id); if (DRAWER && DRAWER.a === a.id) DRAWER = null;
@@ -13560,6 +13565,7 @@ const ACT = {
   restorepick: el => { const x = MODAL && MODAL.list && MODAL.list[+el.dataset.i]; if (!x) return; confirmBox(`Restore the copy from ${new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}?`, `It has ${x.n} records; you have ${recCount(S)} now. What you have now is kept as a safety copy first.`, 'Restore', () => restoreData(x.data, x.where)); },
   rescuedl: () => { if (LOADFAIL) downloadFile(`nimble-rescue-${TODAY}.json`, LOADFAIL.raw, 'application/json'); },
   loadretry: () => location.reload(),
+  teamroleshow: () => { S.settings.showTeamRoles = !S.settings.showTeamRoles; commit(); },
   freshask: () => confirmBox('Start an empty Nimble?', 'Only do this if you are new to Nimble. If you used Nimble before, bring your data back first: from your Nimble folder, or with a backup file from Marnix. Starting empty does not delete your old backups, but you will not see your data here.', 'Start empty', () => { LOADFAIL = null; ACT.fresh(); }),
   fresh: async () => { await keepOld('fresh'); LOADGONE = null; S = upgrade(blank()); if (WEB) S.settings.movedIn = TODAY; commit(); },
   wipe: () => confirmBox('Delete all data?', 'This removes everything from this browser. A safety copy is kept in your connected folders, and you can download a backup first.', 'Delete everything', async () => { await safetyCopy('before-delete-all'); clearTimeout(saveTimer); saveTimer = null; localStorage.removeItem(KEY); localStorage.removeItem(OLDKEY); kvSet('state', null).catch(() => { }); S = null; DRAWER = null; VIEW = 'today'; }, true)
