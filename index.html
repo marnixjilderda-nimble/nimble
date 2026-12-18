@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v8RENy7IzxY0hllrJHF3+AcycQyKV8JHOPaOJGGBKlU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KHvMLPFNwr9hMRoQBL5STpzXJxeBObVgu/AdLIUGXiA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8771,7 +8771,8 @@ const rosterName = id => (teamRoster().find(x => x.id === id) || {}).name || 'a 
 const homeId = () => S.settings.userId;
 const nameOf = id => !id ? '' : id === myUid() ? (S.settings.userName || 'Me') : (teamRoster().find(x => x.id === id) || {}).name || (TEAM.members.find(m => m.userId === id) || {}).member || 'a colleague';
 const clientOwnerId = c => (c && c.salesId) || homeId();
-const xMine = c => c.mgrId === myUid() || c.salesId === myUid();
+/* a colleague's role is mine when I run it, or when I really manage its client (it is in my Nimble with me as client manager). A stale client-manager mark on their side (e.g. after a handover) doesn't count */
+const xMine = c => { const me = myUid(); if (!c) return false; if (c.mgrId === me) return true; if (c.salesId !== me) return false; const k = teamCoNorm(c.client || ''); return S.clients.some(x => teamCoNorm(x.name) === k && !x.moving && clientOwnerId(x) === me); };
 /* Sourcing for: only colleague roles you're signed up to (as a sourcer, opened to you, joined yourself) or have your own candidates on. Admin or lead rights don't add roles here; the Marketplace shows everything */
 const xSrc = c => { const me = myUid(); if (!c || c.owner === me || xMine(c)) return false; let pj; try { pj = myJoins(); } catch (e) { pj = new Set(); }
   return (c.helpers || []).some(h => h.id === me) || (c.openTo || []).includes(me) || pj.has(c.owner + '|' + c.roleId) || (c.apps || []).some(a => a.o === 'active' && (a.ownerId === me || a.byId === me)); };
