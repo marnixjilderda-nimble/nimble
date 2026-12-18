@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UzExN9BK46Aa0uLew3cXkBMV76SCzt8CetstZgH+2Og=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-v8RENy7IzxY0hllrJHF3+AcycQyKV8JHOPaOJGGBKlU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13216,11 +13216,11 @@ const ACT = {
   kitn: el => { const k = KIT[el.dataset.p] || (KIT[el.dataset.p] = { w: '' }); const t = document.getElementById('kit_t_' + el.dataset.p); if (t) k.t = t.value; const x = document.getElementById('kit_x_' + el.dataset.p); if (x) k.x = x.value; const dd = document.getElementById('kit_d_' + el.dataset.p); if (dd) k.d = dd.value; k.n = el.dataset.v; render(); },
   kitclear: el => { const p = MP.get(el.dataset.p); if (!p) return; snapshot(); p.keepWarm = null; delete p.keepWarmText; commit(); },
   kitsave: el => { const p = MP.get(el.dataset.p), k = KIT[el.dataset.p] || (KIT[el.dataset.p] = { w: '', n: '1m' }); if (!p) return; const t = ((document.getElementById('kit_t_' + p.id) || {}).value || '').trim(), dEl = document.getElementById('kit_d_' + p.id), nx = ((document.getElementById('kit_x_' + p.id) || {}).value || '').trim();
-    if (!k.w && !t) { toast('Say what happened: pick one or type it'); return; }
+    if (!k.w && !t && k.n === 'none') { toast('Nothing to save yet'); return; }
     const opt = KIT_N.find(x => x[0] === k.n), due = k.n === 'none' ? null : k.n === 'date' ? (dEl && isISO(dEl.value) ? dEl.value : null) : addDays(TODAY, opt[2]);
     if (k.n === 'date' && !due) { toast('Pick a date'); return; }
     snapshot(); p.log = p.log || []; const what = k.w ? KIT_W.find(x => x[0] === k.w)[1] : '';
-    p.log.unshift({ id: uid('l'), date: TODAY, type: 'contact', text: (what && t ? what + ': ' + t : what || t) + (due ? ` · next: ${nx || 'check in'}, ${fmtDate(due)}` : '') });
+    const hap = what && t ? what + ': ' + t : what || t; p.log.unshift({ id: uid('l'), date: TODAY, type: hap ? 'contact' : 'note', text: (hap || 'Planned') + (due ? `${hap ? ' · next' : ''}: ${nx || 'check in'}, ${fmtDate(due)}` : '') });
     p.keepWarm = due; if (due && nx) p.keepWarmText = nx; else delete p.keepWarmText; delete KIT[p.id]; commit(); toast(due ? `Saved. ${nx || 'Check in with ' + firstName(p.name)}: ${fmtDate(due)}` : 'Update saved', true); },
   clctdel: () => { const m = MODAL, c = MC.get(m.c); if (!c) return; const x = (c.contacts || []).find(y => y.id === m.id); if (!x) return; snapshot(); c.contacts = c.contacts.filter(y => y.id !== m.id); if (c.contact && x.name && c.contact.trim().toLowerCase() === x.name.trim().toLowerCase()) c.contact = (c.contacts[0] || {}).name || ''; c.ctHide = [...new Set([...(c.ctHide || []), (x.name || '').trim().toLowerCase()])]; MODAL = null; commit(); toast(`${x.name} deleted`, true); },
   clcthide: el => { const c = MC.get(CLC.c); if (!c) return; snapshot(); c.ctHide = [...new Set([...(c.ctHide || []), (el.dataset.n || '').trim().toLowerCase()])]; commit(); toast(`${el.dataset.n} removed`, true); },
