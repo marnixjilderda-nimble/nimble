@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X/9xqg4NuLZ06EOcrL3XwKOwmuG0lOJbN9385NDquXE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5ar+QprzAgDxj9BmeMnzeECEtkTNrzqtLvvgRXqyq9Q=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8651,7 +8651,7 @@ function peerOverlay(ds, ownerId, skip) { const L = [], done = ds.mgrApplied || 
 function rebuildMembers() {
   const me = S ? S.settings.userId : '';
   const map = new Map();
-  for (const m of [...TEAM.manual, ...(TEAM.folder || [])]) { if (!m || !m.data || m.userId === me) continue; const prev = map.get(m.userId); if (!prev || (m.publishedAt || '') > (prev.publishedAt || '')) map.set(m.userId, m); }
+  for (const m of [...TEAM.manual, ...(TEAM.folder || [])]) { if (!m || !m.data || m.userId === me) continue; const prev = map.get(m.userId); if (!prev || teamFresher(m, prev)) map.set(m.userId, m); }
   const fo = new Map(); for (const m of [...TEAM.manual, ...(TEAM.folder || [])]) if (m && m.folder && !fo.has(m.userId)) fo.set(m.userId, m.folder);
   const gone = new Set(((S && S.settings.removedMembers) || []).map(g => g.id));
   TEAM.members = [...map.values()].filter(m => !gone.has(m.userId)).map(m => ({ ...m, folder: m.folder || fo.get(m.userId), ds: peerOverlay(prepForeign(m.data), m.userId) })).sort((a, b) => a.member.localeCompare(b.member));
@@ -8717,6 +8717,9 @@ function peerShare(base) { const me = myUid(), peers = TEAM.hubPeers || []; base
     inbox: byId([...items.filter(it => it.owner === me && !done.has(it.id)), ...(base.inbox || []).filter(it => !done.has(it.id))]),
     acks: [...new Set([...items.filter(it => it.from === me && done.has(it.id)).map(it => it.id), ...(base.acks || [])])],
     notices: byId([...notes.filter(x => x.to === me), ...(base.notices || [])]), hubAt: new Date().toISOString(), hubPeers: peers.map(p => p.member) }; }
+/* OneDrive leaves old conflict copies (…-LAPTOP-xxx.json) and old devices keep publishing stale data: always take the copy whose DATA changed last, not the one written last */
+function teamFresher(a, b) { const da = (a.data && a.data.settings && a.data.settings.dataAt) || '', db = (b.data && b.data.settings && b.data.settings.dataAt) || ''; if (da !== db) return da > db;
+  const na = ((a.data || {}).roles || []).length + ((a.data || {}).apps || []).length, nb = ((b.data || {}).roles || []).length + ((b.data || {}).apps || []).length; if (na !== nb) return na > nb; return (a.publishedAt || '') > (b.publishedAt || ''); }
 async function leaveTeamDir() { await kvSet('teamDir', null); TEAM.handle = null; TEAM.state = 'off'; TEAM.folder = []; rebuildMembers(); render(); }
 /* what this Nimble sees of the team, so the team lead can check the connection from their side */
 function teamDiag() { try { return { role: S.settings.teamRole || '', folder: TEAM.handle ? TEAM.handle.name : '', state: TEAM.state, hub: TEAM.hub ? TEAM.hub.name : '', hubState: TEAM.hubState || '', hubAuto: !!TEAM.hubAuto, sharedAt: (TEAM.shared || {}).at || '', sharedFrom: TEAM.sharedFrom || '', mgrAt: TEAM.mgrAt || '', mgrApplied: Object.keys(S.mgrApplied || {}).length, forSeen: TEAM.forSeen || [], synced: TEAM.loadedAt ? TEAM.loadedAt.toISOString() : '', err: TEAM.err || '', hubErr: TEAM.hubErr || '', web: WEB, id4: myUid().slice(-4) }; } catch (e) { return { err: String(e) }; } }
