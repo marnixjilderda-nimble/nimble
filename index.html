@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/h6Ze6xP0fhV/nFTKtGNIG8oJbkDpvFNIgT4uyLDi8k=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7NozrCfd6KhvlDvQfyKDP5xhISsvLPyxmVJ8MNPbU5k=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10822,7 +10822,8 @@ function navLeft(items, F, act, nav, opts) { const ctry = x => x.region || 'No c
 function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => teamCoNorm(n || ''), per = S.settings.sourcingTarget || 5;
   const info = c => { const cards = tc.filter(x => lc(x.client) === lc(c.name)), act = cards.filter(rOnCard), regs = [...new Set(act.concat(cards.length && !act.length ? cards : []).map(x => x.region).filter(Boolean))];
     const sum = act.reduce((t, x) => ({ pre: t.pre + x.cnt.pre, client: t.client + x.cnt.client, iv: t.iv + x.cnt.iv, offer: t.offer + x.cnt.offer }), { pre: 0, client: 0, iv: 0, offer: 0 });
-    return { c, act, regs: regs.length ? regs : [c.country || c.region || 'No country'], sum, live: sum.pre + sum.client + sum.iv + sum.offer, on: clientOn(c), cm: clientOwnerId(c), fee: clTerms(c).fee }; };
+    const own = regs.length ? [] : [...new Set(S.roles.filter(r => r.clientId === c.id).map(r => r.region).filter(Boolean))]; /* a client with only paused or closed roles keeps its country */
+    return { c, act, regs: regs.length ? regs : own.length ? own : [c.country || c.region || 'No country'], sum, live: sum.pre + sum.client + sum.iv + sum.offer, on: clientOn(c), cm: clientOwnerId(c), fee: clTerms(c).fee }; };
   const all = [...S.clients, ...teamOnlyClients()].map(info), items = [];
   const q = (CLF.q || '').toLowerCase().trim(), pass = x => (CLF.st === 'all' || (CLF.st === 'active' ? x.on : !x.on)) && (!CLF.grade || (x.c.priority || 'B') === CLF.grade) && (!CLF.cm || x.cm === CLF.cm) && (!q || (x.c.name + ' ' + x.act.map(r => r.title).join(' ')).toLowerCase().includes(q));
   const P = all.filter(pass); for (const x of P) for (const rg of x.regs) items.push({ key: x.c.id, region: rg, client: x.c.name });
