@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NuGF9EM4KtDbuuNuTNTGFlmMCSLctjXF7Wzj6t9xap8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sbg+W/3udi14iiuziME1XNryjHUyiWoFV9ShAeuV47s=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -6388,10 +6388,10 @@ function todayHTML(tm) {
 function liveCount(f) { return S.apps.filter(a => (showPaused() ? a.outcome === 'active' && roleOf(a) : isLive(a)) && f(roleOf(a))).length; }
 /* is this role in any way mine? Then it never hides: I made it, I manage it or its client, I have candidates in it, or it is new */
 function roleIsMine(r) { const me = homeId(), c = MC.get(r.clientId) || {};
-  return r.owner === me || r.owner === S.settings.userId || roleMgrId(r) === me || (S.settings.keepRoles || []).includes(r.id) || !!c.moving || (!r.owner && isISO(r.created) && daysBetween(r.created, TODAY) <= 30)
-    || S.apps.some(a => a.roleId === r.id && candOwnerId(a) === me); }
+  /* the rule: role manager or client manager = My roles. A role you made without a role manager set is yours too */
+  return roleMgrId(r) === me || clientOwnerId(c) === me || (!r.mgrId && (r.owner === me || r.owner === S.settings.userId)) || (S.settings.keepRoles || []).includes(r.id) || !!c.moving; }
 /* a leftover from someone else (not my client, not my role, nothing of mine in it): Checks offers to remove it */
-const strayRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && clientOwnerId(c) !== me && !roleIsMine(r); };
+const strayRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && clientOwnerId(c) !== me && !roleIsMine(r) && r.owner !== me && r.owner !== S.settings.userId && !S.apps.some(a => a.roleId === r.id && candOwnerId(a) === me); };
 /* My roles leaves out a colleague's role that has nothing of mine in it. Never silent: the tree says how many and can show them */
 const foreignRole = r => { if (!r || VIEWAS || S.settings.showTeamRoles) return false; const c = MC.get(r.clientId); return !!c && !roleIsMine(r); };
 function visibleRoles() { return S.roles.filter(r => rOn(r) && !foreignRole(r)); }
@@ -8189,10 +8189,22 @@ async function listBackups() { const out = [], seen = new Set();
   return out.filter(x => fresh || role !== 'lead' || !x.data.settings.userId || x.data.settings.userId === me || /safety|this browser/.test(x.where + x.name)).sort((a, b) => b.at - a.at); }
 async function restoreData(obj, label) { await safetyCopy('before-restore'); const keep = { ui: S.settings.ui, uiScale: S.settings.uiScale, lockHash: S.settings.lockHash, termsOk: S.settings.termsOk };
   const myLock = S.settings.lock, myId = S.settings.userId; S = upgrade(JSON.parse(JSON.stringify(obj))); for (const k in keep) if (keep[k] !== undefined && S.settings[k] === undefined) S.settings[k] = keep[k]; if (myLock) S.settings.lock = myLock; else if (S.settings.lock && S.settings.userId !== myId) delete S.settings.lock; reindex(); SYNC.base = null; persistNow(); MODAL = null; render(); toast(`Restored${label ? ' from ' + label : ''}: ${recCount(S)} records. Your previous state is kept as a safety copy.`); }
+function clone(x) { return JSON.parse(JSON.stringify(x)); }
+/* what a copy has that is gone now: roles and candidates (by id), with their client and people */
+function missingIn(obj) { let tr; try { tr = new Set((teamShared().roles || []).map(c => c.roleId)); } catch (e) { tr = new Set(); } /* a role that lives in a colleague's Nimble now (handed over) is not missing */
+  const hr = new Set(S.roles.map(r => r.id)), ha = new Set(S.apps.map(a => a.id)), R0 = (obj.roles || []).filter(r => !hr.has(r.id) && !tr.has(r.id)), rid = new Set([...hr, ...R0.map(r => r.id)]);
+  return { roles: R0, apps: (obj.apps || []).filter(a => !ha.has(a.id) && rid.has(a.roleId)) }; }
+/* bring back only what is missing, without touching anything you have now */
+async function restoreMissing(obj, label) { const m = missingIn(obj); if (!m.roles.length && !m.apps.length) { toast('Nothing missing in that copy'); return; } await safetyCopy('before-bringback'); snapshot();
+  const hc = new Set(S.clients.map(c => c.id)), hp = new Set(S.people.map(p => p.id)), ht = new Set(S.tasks.map(t => t.id)), aid = new Set(m.apps.map(a => a.id));
+  for (const r of m.roles) { if (!hc.has(r.clientId)) { const c = (obj.clients || []).find(x => x.id === r.clientId); if (c) { const x = clone(c); delete x.moving; delete x.salesId; S.clients.push(x); hc.add(x.id); } } S.roles.push(clone(r)); }
+  for (const a of m.apps) { const p = (obj.people || []).find(x => x.id === a.personId); if (p && !hp.has(p.id)) { S.people.push(clone(p)); hp.add(p.id); } S.apps.push(clone(a)); }
+  for (const t of obj.tasks || []) if (!ht.has(t.id) && t.appId && aid.has(t.appId)) S.tasks.push(clone(t));
+  reindex(); MODAL = null; commit(); toast(`Brought back ${m.roles.length} role${m.roles.length === 1 ? '' : 's'} and ${m.apps.length} candidate${m.apps.length === 1 ? '' : 's'}${label ? ' from ' + label : ''}. Nothing else changed.`, true); }
 function restoreHTML(m) { const L = m.list;
   return `<h3>Restore your data</h3><p class="small muted" style="margin-top:-6px">Every copy Nimble can find in your connected folders and this browser, newest first. Restoring keeps a safety copy of what you have now, so it can always be undone.</p>
     ${m.why ? `<div class="small" style="background:color-mix(in srgb,var(--warn,#e8a33d) 16%,transparent);border-radius:10px;padding:10px 12px;margin:6px 0">${m.why}</div>` : ''}
-    ${L == null ? '<p class="small muted">Looking for copies…</p>' : L.length ? `<div style="max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table class="rp-t" style="margin:0"><thead><tr><th>Copy</th><th>Where</th><th class="num">Records</th><th></th></tr></thead><tbody>${L.map((x, i) => `<tr><td><b>${esc(new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</b><div class="small muted">${esc(x.name)}</div></td><td class="small">${esc(x.where)}</td><td class="num">${x.n}</td><td><button class="btn sm" data-act="restorepick" data-i="${i}">Restore</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">No copies found. Connect your team or backup folder first, or import a file.</p>'}
+    ${L == null ? '<p class="small muted">Looking for copies…</p>' : L.length ? `<div style="max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table class="rp-t" style="margin:0"><thead><tr><th>Copy</th><th>Where</th><th class="num">Records</th><th></th></tr></thead><tbody>${L.map((x, i) => `<tr><td><b>${esc(new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</b><div class="small muted">${esc(x.name)}</div></td><td class="small">${esc(x.where)}</td><td class="num">${x.n}</td><td style="white-space:nowrap">${(mm => mm.roles.length || mm.apps.length ? `<button class="btn sm primary" data-act="restoremiss" data-i="${i}" title="${esc(mm.roles.map(r => r.title).slice(0, 6).join(', '))}">Bring back ${mm.roles.length ? mm.roles.length + ' role' + (mm.roles.length === 1 ? '' : 's') : ''}${mm.roles.length && mm.apps.length ? ', ' : ''}${mm.apps.length ? mm.apps.length + ' cand.' : ''}</button> ` : '')(missingIn(x.data))}<button class="btn sm" data-act="restorepick" data-i="${i}">Restore all</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">No copies found. Connect your team or backup folder first, or import a file.</p>'}
     <p class="small muted">Right now: ${recCount(S)} records in this browser. OneDrive also keeps older versions of every file: right-click a file in OneDrive, Version history.</p>
     <div class="acts" style="margin-top:12px"><button class="btn" data-act="import">Import a file</button><button class="btn primary" data-act="modalclose">Close</button></div>`; }
 async function openRestore(why) { MODAL = { kind: 'restore', list: null, why: why || '' }; render(); const l = await listBackups(); if (MODAL && MODAL.kind === 'restore') { MODAL.list = l; render(); } }
@@ -8913,7 +8925,18 @@ function handoverIn(it) { const P = it.pkg; if (!P || !P.client) return; safetyC
 /* the sending side: once it has arrived, the client leaves this Nimble */
 function handoverFinish() { let n = 0; if ((S.shareOut || []).some(it => it.op === 'handover' && it.arrived && !it.cleaned)) safetyCopy('handover-out');
   for (const it of (S.shareOut || [])) { if (it.op !== 'handover' || !it.arrived || it.cleaned) continue; const c = S.clients.find(x => x.moving && x.moving.id === it.id);
-    if (c) { const rids = new Set(S.roles.filter(r => r.clientId === c.id).map(r => r.id)), aids = new Set(S.apps.filter(a => rids.has(a.roleId)).map(a => a.id)), stay = new Set(c.moving.stay || []), kept = (c.moving.keep || []).length;
+    if (c) { /* only what was in the package leaves; roles and candidates added after it was sent travel in a second package */
+      const P0 = it.pkg || {}, pR = new Set((P0.roles || []).map(r => r.id)), pA = new Set((P0.apps || []).map(a => a.id)), known = !!it.pkg;
+      const allR = S.roles.filter(r => r.clientId === c.id), lateR = known ? allR.filter(r => !pR.has(r.id)) : [], lateA = known ? S.apps.filter(a => allR.some(r => r.id === a.roleId) && !pA.has(a.id)) : [];
+      if (lateR.length || lateA.length) { const me = myUid(), to = it.owner, nid = uid('sh'), rr = lateR.map(r => { const x = clone(r); if (!x.mgrId) x.mgrId = me; if (x.mgrId === to) delete x.mgrId; return x; }), aa = lateA.map(a => { const x = clone(a); if (!x.cOwnerId) { x.cOwnerId = candOwnerId(a); x.cOwnerName = candOwnerName(a); } return x; });
+        const pids = new Set(lateA.map(a => a.personId)), lt = S.tasks.filter(t => t.appId && lateA.some(a => a.id === t.appId));
+        S.shareOut.push({ id: nid, type: 'op', op: 'handover', owner: to, by: S.settings.userName || '', byId: me, at: new Date().toISOString(), client: c.name, roleId: '', late: 1, pkg: { client: clone({ ...c, moving: undefined }), roles: rr, apps: aa, people: clone(S.people.filter(p => pids.has(p.id))), tasks: lt.map(clone), cvs: {} } });
+        safetyCopy('handover-late'); c.moving = { ...c.moving, id: nid }; delete it.pkg; it.cleaned = TODAY; n++;
+        const rmR = new Set(allR.filter(r => pR.has(r.id)).map(r => r.id)), rmA = new Set(S.apps.filter(a => pA.has(a.id)).map(a => a.id));
+        S.tasks = S.tasks.filter(t => !(t.appId && rmA.has(t.appId))); S.apps = S.apps.filter(a => !rmA.has(a.id)); S.roles = S.roles.filter(r => !rmR.has(r.id) || S.apps.some(a => a.roleId === r.id));
+        S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: S.settings.userName || '', byId: me, kind: 'mandate', appId: '', roleId: '', home: to, cand: '', role: '', client: c.name, text: `${c.name} arrived in ${firstName(nameOf(to))}'s Nimble. ${lateR.length ? lateR.length + ' role' + (lateR.length === 1 ? '' : 's') : ''}${lateR.length && lateA.length ? ' and ' : ''}${lateA.length ? lateA.length + ' candidate' + (lateA.length === 1 ? '' : 's') : ''} you added after the handover follow next time ${firstName(nameOf(to))} opens Nimble. Until then they stay here`, got: TODAY });
+        continue; }
+      const rids = new Set(allR.map(r => r.id)), aids = new Set(S.apps.filter(a => rids.has(a.roleId)).map(a => a.id)), stay = new Set(c.moving.stay || []), kept = (c.moving.keep || []).length;
       for (const t of S.tasks) if (stay.has(t.id) && t.appId && aids.has(t.appId)) { const a = appById(t.appId), r = roleOf(a) || {}; t.ext = { home: it.owner, appId: a.id, roleId: a.roleId, cand: personOf(a).name, role: r.title || '', client: c.name }; t.appId = null; }
       S.tasks = S.tasks.filter(t => !(t.appId && aids.has(t.appId)) && t.clientId !== c.id && !(t.roleId && rids.has(t.roleId)));
       S.apps = S.apps.filter(a => !rids.has(a.roleId)); S.roles = S.roles.filter(r => !rids.has(r.id)); S.clients = S.clients.filter(x => x !== c);
@@ -13512,6 +13535,7 @@ const ACT = {
     const copy = document.getElementById('nr_copy'), src = copy && copy.value && MR.get(copy.value);
     const r = { id: uid('r'), clientId: cid, region: document.getElementById('nr_region').value.trim() || 'Other', subregion: document.getElementById('nr_sub').value.trim(), title, openings: 1, status: 'active', pausedSince: null,
       priority: document.getElementById('nr_pri').value, fee: +document.getElementById('nr_fee').value || null, sourcingTarget: null, notes: '', stages: cloneStages(src ? src.stages : S.settings.defaultStages), owner: S.settings.userId, created: TODAY };
+    { const cc = MC.get(cid) || S.clients.find(x => x.id === cid); if (cc && (cc.salesId && cc.salesId !== myUid() || cc.moving)) r.mgrId = myUid(); } /* you made it, so you run it, also at a client someone else manages */
     const dl = MODAL && MODAL.dupOk; if (dl && dl.sales && dl.sales !== myUid()) { const cc = S.clients.find(x => x.id === cid); if (cc && !cc.salesId) cc.salesId = dl.sales; }
     if (dl) { S.shareOut = S.shareOut || []; for (const o of dl.owners || []) S.shareOut.push({ id: uid('sh'), type: 'op', op: 'dupinfo', owner: o, roleId: '', appId: '', by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title, client: (S.clients.find(x => x.id === cid) || {}).name || '' }); }
     const jdF = (MODAL && MODAL.jdF) || (MODAL && MODAL.back && MODAL.back.jdF) || null;
@@ -13563,6 +13587,7 @@ const ACT = {
   import: () => document.getElementById('filepick').click(),
   restoreopen: () => openRestore(),
   restorepick: el => { const x = MODAL && MODAL.list && MODAL.list[+el.dataset.i]; if (!x) return; confirmBox(`Restore the copy from ${new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}?`, `It has ${x.n} records; you have ${recCount(S)} now. What you have now is kept as a safety copy first.`, 'Restore', () => restoreData(x.data, x.where)); },
+  restoremiss: el => { const x = MODAL && MODAL.list && MODAL.list[+el.dataset.i]; if (!x) return; const mm = missingIn(x.data); confirmBox(`Bring back what is missing from ${new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}?`, `${mm.roles.length} role${mm.roles.length === 1 ? '' : 's'}${mm.roles.length ? ' (' + mm.roles.slice(0, 5).map(r => r.title).join(', ') + ')' : ''} and ${mm.apps.length} candidate${mm.apps.length === 1 ? '' : 's'}. Everything you have now stays as it is.`, 'Bring back', () => restoreMissing(x.data, x.where)); },
   rescuedl: () => { if (LOADFAIL) downloadFile(`nimble-rescue-${TODAY}.json`, LOADFAIL.raw, 'application/json'); },
   loadretry: () => location.reload(),
   teamroleshow: () => { S.settings.showTeamRoles = !S.settings.showTeamRoles; commit(); },
