@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5ar+QprzAgDxj9BmeMnzeECEtkTNrzqtLvvgRXqyq9Q=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-udBmqTelRM3+sxN9wi3rxsulI79b6YwKlJ/EEglr4dU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4629,7 +4629,7 @@ async function load() {
   try { if (pick) S = upgrade(JSON.parse(pick)); } catch (e) { S = null; LOADFAIL = { raw: pick, err: String(e && e.message || e) };
     const other = pick === raw ? ls : raw; try { if (other) { S = upgrade(JSON.parse(other)); LOADFAIL.used = 1; } } catch (e2) { S = null; }
     try { await kvSet('rescue-' + Date.now(), pick); } catch (e3) { } try { console.error('Nimble could not open the saved data', e); } catch (e4) { } }
-  if (S) { binBase(); setTimeout(async () => { try { if (!S.settings.recov1) { const n = await autoRecover('check after the 18 Dec fix'); S.settings.recov1 = TODAY; save(); if (n) toast(`Nimble brought back ${n} role${n === 1 ? '' : 's'} that had gone missing`, true); } else if (!MODAL) lostScan(false); } catch (e) { } }, 30000); }
+  if (S) { binBase(); if (false) setTimeout(async () => { try { if (!S.settings.recov1) { const n = await autoRecover('check after the 18 Dec fix'); S.settings.recov1 = TODAY; save(); if (n) toast(`Nimble brought back ${n} role${n === 1 ? '' : 's'} that had gone missing`, true); } else if (!MODAL) lostScan(false); } catch (e) { } }, 30000); }
   if (!S && !LOADFAIL && hadData()) LOADGONE = { mark: savedMark(), idbErr, lock: !!(devLock() || {}).hash };
   if (S && S.settings.ui) { VIEW = params.get('view') || S.settings.ui.view || 'today'; SEL = { ...SEL, ...(S.settings.ui.sel || {}), sub: null }; }
   if (params.get('view')) VIEW = params.get('view');
@@ -9039,7 +9039,7 @@ function hotMineHTML() { if (VIEWAS) return ''; const me = myUid(), L = S.roles.
 function cmergeOpts(c) { const L = S.clients.filter(x => x.id !== c.id && !x.moving).sort((a, b) => a.name.localeCompare(b.name)).map(x => ({ k: 'me|' + x.id, c: x }));
   if (amAdmin()) for (const mb of TEAM.members || []) { const ds = mb.ds || {}; if (!ds.clients || mb.userId === myUid()) continue; for (const x of ds.clients.slice().sort((a, b) => a.name.localeCompare(b.name))) if (!x.moving) L.push({ k: mb.userId + '|' + x.id, c: x, ds, uid: mb.userId, who: firstName(mb.member || '?') }); }
   return L; }
-function applyOp(it) { if (it.op === 'recover') { setTimeout(() => { autoRecover('asked by ' + (it.by || 'your team lead')).catch(() => { }); }, 8000); return; } LASTACT = `team: ${it.op} by ${it.by || 'a colleague'}`; setTimeout(() => { LASTACT = ''; }, 4000); if (it.op === 'cmerge') { const src = MC.get(it.cid) || S.clients.find(x => accKey(x.name) === accKey(it.from)); if (!src) return; snapshot && snapshot();
+function applyOp(it) { if (it.op === 'recover') return; LASTACT = `team: ${it.op} by ${it.by || 'a colleague'}`; setTimeout(() => { LASTACT = ''; }, 4000); if (it.op === 'cmerge') { const src = MC.get(it.cid) || S.clients.find(x => accKey(x.name) === accKey(it.from)); if (!src) return; snapshot && snapshot();
     const tgt = S.clients.find(x => x.id !== src.id && accKey(x.name) === accKey(it.name)); let keep = src;
     if (tgt) { for (const r of S.roles) if (r.clientId === src.id) r.clientId = tgt.id; for (const t of S.tasks) if (t.clientId === src.id) t.clientId = tgt.id; for (const a of S.accounts || []) if (a.clientId === src.id) a.clientId = tgt.id; tgt.contacts = [...(tgt.contacts || []), ...(src.contacts || []).filter(x => !(tgt.contacts || []).some(y => (y.name || '') === (x.name || '')))]; S.clients = S.clients.filter(x => x.id !== src.id); keep = tgt; }
     else src.name = it.name;
