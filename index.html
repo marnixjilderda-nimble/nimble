@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KHvMLPFNwr9hMRoQBL5STpzXJxeBObVgu/AdLIUGXiA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PDEktdo1RhzHDMxQIu3tZf4ruw1cra8QlNDREXSBrJs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4629,6 +4629,7 @@ async function load() {
   try { if (pick) S = upgrade(JSON.parse(pick)); } catch (e) { S = null; LOADFAIL = { raw: pick, err: String(e && e.message || e) };
     const other = pick === raw ? ls : raw; try { if (other) { S = upgrade(JSON.parse(other)); LOADFAIL.used = 1; } } catch (e2) { S = null; }
     try { await kvSet('rescue-' + Date.now(), pick); } catch (e3) { } try { console.error('Nimble could not open the saved data', e); } catch (e4) { } }
+  if (S) { binBase(); setTimeout(() => { try { if (!MODAL) lostScan(false); } catch (e) { } }, 30000); }
   if (!S && !LOADFAIL && hadData()) LOADGONE = { mark: savedMark(), idbErr, lock: !!(devLock() || {}).hash };
   if (S && S.settings.ui) { VIEW = params.get('view') || S.settings.ui.view || 'today'; SEL = { ...SEL, ...(S.settings.ui.sel || {}), sub: null }; }
   if (params.get('view')) VIEW = params.get('view');
@@ -4655,10 +4656,43 @@ let OWNWARN = 0;
 function ownerWarn() { if (OWNWARN || LOCKED) return; OWNWARN = 1; toast(`This browser belongs to someone else, so Nimble does not share or sync the data open here (${(LK().settings.userName || 'unknown')}). Open Nimble in your own browser.`, true); }
 function ownerOk() { const o = devOwner(), me = (LK() && LK().settings.userId) || ''; return !o || !me || o === me; }
 function devLockSave(l) { try { if (l && l.hash) localStorage.setItem('nimble.lock', JSON.stringify(l)); } catch (e) { } }
+/* the safety bin: anything that leaves your data (a client, a role, a candidate's process), for whatever reason, is kept 90 days and can be put back */
+let BINPREV = null, LASTACT = '';
+function binMaps() { return { c: new Map((S.clients || []).map(x => [x.id, x])), r: new Map((S.roles || []).map(x => [x.id, x])), a: new Map((S.apps || []).map(x => [x.id, x])) }; }
+function binBase() { try { BINPREV = S ? binMaps() : null; } catch (e) { BINPREV = null; } }
+function binCheck() { if (!S || !BINPREV) { binBase(); return; } const now = binMaps(), out = [], at = new Date().toISOString(), why = LASTACT || 'automatic';
+  for (const k of ['c', 'r', 'a']) for (const [id, o] of BINPREV[k]) if (!now[k].has(id)) { const x = { k, id, at, why, o: JSON.parse(JSON.stringify(o)) }; if (k === 'a') { const p = (S.people || []).find(y => y.id === o.personId); x.pname = p ? p.name : ''; } out.push(x); }
+  BINPREV = now; if (!out.length) return; kvGet('bin').then(v => { let L = []; try { L = JSON.parse(v || '[]'); } catch (e) { } const cut = new Date(Date.now() - 90 * 864e5).toISOString(); L = [...out, ...L].filter(x => x.at >= cut).slice(0, 4000); return kvSet('bin', JSON.stringify(L)); }).catch(() => { }); }
+async function binList() { try { return JSON.parse((await kvGet('bin')) || '[]'); } catch (e) { return []; } }
+/* put a removed client or role back, with its candidates; nothing that exists now is touched */
+async function binRestore(id) { const L = await binList(), hit = L.find(x => x.id === id); if (!hit) return; snapshot(); let c = null, roles = [];
+  if (hit.k === 'c') { c = hit.o; roles = L.filter(x => x.k === 'r' && x.o.clientId === c.id).map(x => x.o); } else if (hit.k === 'r') { roles = [hit.o]; const cb = L.find(x => x.k === 'c' && x.id === hit.o.clientId); if (!S.clients.some(y => y.id === hit.o.clientId) && cb) c = cb.o; }
+  if (c && !S.clients.some(y => y.id === c.id)) { const x = clone(c); delete x.moving; S.clients.push(x); }
+  const rid = new Set(); for (const r of roles) if (!S.roles.some(y => y.id === r.id)) { S.roles.push(clone(r)); rid.add(r.id); }
+  let na = 0; for (const x of L) if (x.k === 'a' && (rid.has(x.o.roleId) || (hit.k === 'a' && x.id === id)) && !S.apps.some(y => y.id === x.id)) { S.apps.push(clone(x.o)); na++; }
+  reindex(); commit(); toast(`Put back${c ? ' ' + c.name : ''}${rid.size ? ', ' + rid.size + ' role' + (rid.size === 1 ? '' : 's') : ''}${na ? ', ' + na + ' candidate' + (na === 1 ? '' : 's') : ''}`, true); MODAL = { kind: 'bin', list: await binList() }; render(); }
+/* daily check, for everyone: roles that were in your Nimble in a recent backup and are gone now, without you removing them and without being with a colleague */
+async function lostScan(manual) { if (!S || VIEWAS || LOADGONE) return; if (!manual && S.settings.lostScanAt === TODAY) return;
+  let L = []; try { L = (await listBackups()).filter(x => x.data && (!x.data.settings || !x.data.settings.userId || x.data.settings.userId === S.settings.userId) && Date.now() - x.at < 30 * 864e5).sort((a, b) => b.at - a.at); } catch (e) { }
+  const bin = await binList(), mine = new Set(bin.filter(x => /^you:/.test(x.why)).map(x => x.id)), ok = new Set(S.settings.lostOk || []), found = new Map();
+  for (const cp of L) { const mm = missingIn(cp.data); for (const r of mm.roles) if (!found.has(r.id) && !mine.has(r.id) && !ok.has(r.id)) { const c = (cp.data.clients || []).find(x => x.id === r.clientId) || {}; found.set(r.id, { id: r.id, title: r.title, client: c.name || '', region: r.region || '', n: (cp.data.apps || []).filter(a => a.roleId === r.id).length, at: cp.at, ci: L.indexOf(cp) }); } }
+  S.settings.lostScanAt = TODAY; save(); LOSTCOPIES = L;
+  if (found.size) { MODAL = { kind: 'lost', items: [...found.values()] }; render(); } else if (manual) toast('Checked your backups of the last 30 days: nothing is missing', true); }
+let LOSTCOPIES = [];
+function lostHTML(m) { const it = m.items || [];
+  return `<h3>Nimble found roles that went missing</h3><p>These were in your Nimble in a recent backup and are gone now. You didn't remove them and no colleague has them. Bring them back with their candidates; nothing you have now changes.</p>
+    <div style="max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:12px"><table class="rp-t" style="margin:0"><tbody>${it.map(x => `<tr><td><b>${esc(x.client)} ${esc(x.title)}</b><div class="small muted">${x.region ? esc(x.region) + ' · ' : ''}${x.n} candidate${x.n === 1 ? '' : 's'} · last seen ${esc(new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short' }))}</div></td><td style="text-align:right"><button class="btn sm quiet" data-act="lostok" data-id="${esc(x.id)}">Removed on purpose</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Later</button><button class="btn primary" data-act="lostall">Bring all back</button></div>`; }
+function binHTML(m) { const L = (m.list || []).filter(x => x.k !== 'a' || !(m.list || []).some(y => y.k === 'r' && y.id === x.o.roleId)), here = x => x.k === 'c' ? S.clients.some(y => y.id === x.id) : x.k === 'r' ? S.roles.some(y => y.id === x.id) : S.apps.some(y => y.id === x.id);
+  const lab = x => x.k === 'c' ? `<b>${esc(x.o.name)}</b> <span class="muted">client</span>` : x.k === 'r' ? `<b>${esc(x.o.title)}</b> <span class="muted">role${(m.list || []).find(y => y.k === 'c' && y.id === x.o.clientId) ? '' : ' · ' + esc((MC.get(x.o.clientId) || {}).name || '')}</span>` : `<b>${esc(x.pname || 'Candidate')}</b> <span class="muted">process · ${esc((MR.get(x.o.roleId) || {}).title || '')}</span>`;
+  return `<h3>Recently removed</h3><p>Every client, role and candidate process that left your Nimble in the last 90 days, newest first, with what removed it. Put it back with one click; nothing you have now changes.</p>
+    ${L.length ? `<div style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px"><table class="rp-t" style="margin:0"><tbody>${L.slice(0, 300).map(x => `<tr><td>${lab(x)}<div class="small muted">${esc(new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} · ${esc(x.why)}</div></td><td style="text-align:right">${here(x) ? '<span class="small muted">back in Nimble</span>' : `<button class="btn sm" data-act="binput" data-id="${esc(x.id)}">Put back</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Nothing removed yet.</p>'}
+    <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="lostcheck" style="margin-right:auto">Check backups for lost roles</button><button class="btn" data-act="modalclose">Close</button></div>`; }
 function persistNow() {
   clearTimeout(saveTimer); saveTimer = null; if (!S || VIEWAS) return;
   try { if (typeof VIEW !== 'undefined' && VIEW) S.settings.ui = { view: VIEW, sel: SEL }; } catch (e) { }
   { const dl = devLock(); if (dl && dl.hash && !(S.settings.lock && S.settings.lock.hash)) S.settings.lock = dl; else if (S.settings.lock && S.settings.lock.hash && JSON.stringify(dl) !== JSON.stringify(S.settings.lock)) devLockSave(S.settings.lock); }
+  try { binCheck(); } catch (e) { }
   const sig = dataSig(S); if (LASTSIG !== null && sig !== LASTSIG) S.settings.dataAt = new Date().toISOString(); LASTSIG = sig;
   const txt = JSON.stringify(S);
   if (S.apps.length || S.people.length || (S.deals || []).length) { try { localStorage.setItem('nimble.saved', JSON.stringify({ at: new Date().toISOString(), n: txt.length, u: S.settings.userId || '', name: S.settings.userName || '' })); } catch (e) { } }
@@ -8212,18 +8246,18 @@ function teamAcctHTML(m) { let A = []; try { A = teamAccounts(); } catch (e) { }
     <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Close</button>${ix >= 0 ? `<button class="btn" data-act="taone" data-i="${ix}">Fix account (merge, client manager)</button>` : ''}<button class="btn primary" data-act="addroleteam" data-c="tacc:${esc(e.k)}">Add a role here</button></div>`; }
 function clone(x) { return JSON.parse(JSON.stringify(x)); }
 /* what a copy has that is gone now: roles and candidates (by id), with their client and people */
-function missingIn(obj) { let tr; try { tr = new Set((teamShared().roles || []).map(c => c.roleId)); } catch (e) { tr = new Set(); } /* a role that lives in a colleague's Nimble now (handed over) is not missing */
+function missingIn(obj) { let tr; try { tr = new Set([...(teamShared().roles || []).map(c => c.roleId), ...teamRolesAll().map(c => c.roleId)]); } catch (e) { tr = new Set(); } /* a role that lives in a colleague's Nimble now (handed over) is not missing */
   const hr = new Set(S.roles.map(r => r.id)), ha = new Set(S.apps.map(a => a.id)), R0 = (obj.roles || []).filter(r => !hr.has(r.id) && !tr.has(r.id)), rid = new Set([...hr, ...R0.map(r => r.id)]);
   return { roles: R0, apps: (obj.apps || []).filter(a => !ha.has(a.id) && rid.has(a.roleId)) }; }
 /* bring back only what is missing, without touching anything you have now */
-async function restoreMissing(obj, label) { const m = missingIn(obj); if (!m.roles.length && !m.apps.length) { toast('Nothing missing in that copy'); return; } await safetyCopy('before-bringback'); snapshot();
+async function restoreMissing(obj, label, only) { const m = missingIn(obj); if (only) { m.roles = m.roles.filter(r => only.has(r.id)); const ok = new Set(m.roles.map(r => r.id)); m.apps = m.apps.filter(a => ok.has(a.roleId)); } if (!m.roles.length && !m.apps.length) { toast('Nothing missing in that copy'); return; } await safetyCopy('before-bringback'); snapshot();
   const hc = new Set(S.clients.map(c => c.id)), hp = new Set(S.people.map(p => p.id)), ht = new Set(S.tasks.map(t => t.id)), aid = new Set(m.apps.map(a => a.id));
   for (const r of m.roles) { if (!hc.has(r.clientId)) { const c = (obj.clients || []).find(x => x.id === r.clientId); if (c) { const x = clone(c); delete x.moving; delete x.salesId; S.clients.push(x); hc.add(x.id); } } S.roles.push(clone(r)); }
   for (const a of m.apps) { const p = (obj.people || []).find(x => x.id === a.personId); if (p && !hp.has(p.id)) { S.people.push(clone(p)); hp.add(p.id); } S.apps.push(clone(a)); }
   for (const t of obj.tasks || []) if (!ht.has(t.id) && t.appId && aid.has(t.appId)) S.tasks.push(clone(t));
   reindex(); MODAL = null; commit(); toast(`Brought back ${m.roles.length} role${m.roles.length === 1 ? '' : 's'} and ${m.apps.length} candidate${m.apps.length === 1 ? '' : 's'}${label ? ' from ' + label : ''}. Nothing else changed.`, true); }
 function restoreHTML(m) { const L = m.list;
-  return `<h3>Restore your data</h3><p class="small muted" style="margin-top:-6px">Every copy Nimble can find in your connected folders and this browser, newest first. Restoring keeps a safety copy of what you have now, so it can always be undone.</p>
+  return `<h3>Restore your data</h3><p class="small muted" style="margin-top:-6px"><button class="ux-link" data-act="binopen">Recently removed: put back one client or role →</button><br>Every copy Nimble can find in your connected folders and this browser, newest first. Restoring keeps a safety copy of what you have now, so it can always be undone.</p>
     ${m.why ? `<div class="small" style="background:color-mix(in srgb,var(--warn,#e8a33d) 16%,transparent);border-radius:10px;padding:10px 12px;margin:6px 0">${m.why}</div>` : ''}
     ${L == null ? '<p class="small muted">Looking for copies…</p>' : L.length ? `<div style="max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px"><table class="rp-t" style="margin:0"><thead><tr><th>Copy</th><th>Where</th><th class="num">Records</th><th></th></tr></thead><tbody>${L.map((x, i) => `<tr><td><b>${esc(new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</b><div class="small muted">${esc(x.name)}</div></td><td class="small">${esc(x.where)}</td><td class="num">${x.n}</td><td style="white-space:nowrap">${(mm => mm.roles.length || mm.apps.length ? `<button class="btn sm primary" data-act="restoremiss" data-i="${i}" title="${esc(mm.roles.map(r => r.title).slice(0, 6).join(', '))}">Bring back ${mm.roles.length ? mm.roles.length + ' role' + (mm.roles.length === 1 ? '' : 's') : ''}${mm.roles.length && mm.apps.length ? ', ' : ''}${mm.apps.length ? mm.apps.length + ' cand.' : ''}</button> ` : '')(missingIn(x.data))}<button class="btn sm" data-act="restorepick" data-i="${i}">Restore all</button></td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">No copies found. Connect your team or backup folder first, or import a file.</p>'}
     <p class="small muted">Right now: ${recCount(S)} records in this browser. OneDrive also keeps older versions of every file: right-click a file in OneDrive, Version history.</p>
@@ -8945,7 +8979,7 @@ function handoverIn(it) { const P = it.pkg; if (!P || !P.client) return; safetyC
   reindex(); S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mandate', appId: '', roleId: '', home: me, cand: '', role: '', client: c.name, text: `${it.by} appointed you client manager of ${c.name}: ${nr} role${nr === 1 ? '' : 's'} and ${na} candidate${na === 1 ? '' : 's'} are now in your Nimble`, got: TODAY });
   AUTOMSG = (AUTOMSG ? AUTOMSG + '. ' : '') + `${c.name} is now yours, from ${firstName(it.by)}`; }
 /* the sending side: once it has arrived, the client leaves this Nimble */
-function handoverFinish() { let n = 0; if ((S.shareOut || []).some(it => it.op === 'handover' && it.arrived && !it.cleaned)) safetyCopy('handover-out');
+function handoverFinish() { let n = 0; LASTACT = 'handover arrived'; setTimeout(() => { LASTACT = ''; }, 4000); if ((S.shareOut || []).some(it => it.op === 'handover' && it.arrived && !it.cleaned)) safetyCopy('handover-out');
   for (const it of (S.shareOut || [])) { if (it.op !== 'handover' || !it.arrived || it.cleaned) continue; const c = S.clients.find(x => x.moving && x.moving.id === it.id);
     if (c) { /* only what was in the package leaves; roles and candidates added after it was sent travel in a second package */
       const P0 = it.pkg || {}, pR = new Set((P0.roles || []).map(r => r.id)), pA = new Set((P0.apps || []).map(a => a.id)), known = !!it.pkg;
@@ -8990,7 +9024,7 @@ function hotMineHTML() { if (VIEWAS) return ''; const me = myUid(), L = S.roles.
 function cmergeOpts(c) { const L = S.clients.filter(x => x.id !== c.id && !x.moving).sort((a, b) => a.name.localeCompare(b.name)).map(x => ({ k: 'me|' + x.id, c: x }));
   if (amAdmin()) for (const mb of TEAM.members || []) { const ds = mb.ds || {}; if (!ds.clients || mb.userId === myUid()) continue; for (const x of ds.clients.slice().sort((a, b) => a.name.localeCompare(b.name))) if (!x.moving) L.push({ k: mb.userId + '|' + x.id, c: x, ds, uid: mb.userId, who: firstName(mb.member || '?') }); }
   return L; }
-function applyOp(it) { if (it.op === 'cmerge') { const src = MC.get(it.cid) || S.clients.find(x => accKey(x.name) === accKey(it.from)); if (!src) return; snapshot && snapshot();
+function applyOp(it) { LASTACT = `team: ${it.op} by ${it.by || 'a colleague'}`; setTimeout(() => { LASTACT = ''; }, 4000); if (it.op === 'cmerge') { const src = MC.get(it.cid) || S.clients.find(x => accKey(x.name) === accKey(it.from)); if (!src) return; snapshot && snapshot();
     const tgt = S.clients.find(x => x.id !== src.id && accKey(x.name) === accKey(it.name)); let keep = src;
     if (tgt) { for (const r of S.roles) if (r.clientId === src.id) r.clientId = tgt.id; for (const t of S.tasks) if (t.clientId === src.id) t.clientId = tgt.id; for (const a of S.accounts || []) if (a.clientId === src.id) a.clientId = tgt.id; tgt.contacts = [...(tgt.contacts || []), ...(src.contacts || []).filter(x => !(tgt.contacts || []).some(y => (y.name || '') === (x.name || '')))]; S.clients = S.clients.filter(x => x.id !== src.id); keep = tgt; }
     else src.name = it.name;
@@ -10982,7 +11016,7 @@ function settingsHTML0() {
       <label class="field">Pipeline view<select data-bind="settings|_|pipeView|text"><option value="cols" ${st.pipeView !== 'rows' ? 'selected' : ''}>Columns: stages side by side</option><option value="rows" ${st.pipeView === 'rows' ? 'selected' : ''}>Rows: stages under each other</option></select></label><label class="field">Colleagues' roles in the tree<select data-bind="settings|_|treeMode|text"><option value="split" ${(st.treeMode || 'split') === 'split' ? 'selected' : ''}>Separate: switch between My roles and Sourcing for</option><option value="mixed" ${st.treeMode === 'mixed' ? 'selected' : ''}>Mixed in with your own countries and clients</option></select></label>
       <div class="field">Stages for new roles<button class="btn" data-act="stages" data-r="_default">Edit default stages</button></div></div></div>
     <div class="glass" style="padding:18px 20px"><h2 style="margin-bottom:12px">Data</h2><p class="small muted" style="margin-top:0">${S.people.length} people, ${S.apps.length} processes, ${S.roles.length} roles, ${S.clients.length} clients.</p>
-      <div class="acts" style="justify-content:flex-start"><button class="btn primary" data-act="export">Download backup</button><button class="btn" data-act="restoreopen">Restore from a backup</button><button class="btn" data-act="import">Import a file</button><button class="btn danger" data-act="wipe">Delete all data</button></div>
+      <div class="acts" style="justify-content:flex-start"><button class="btn primary" data-act="export">Download backup</button><button class="btn" data-act="restoreopen">Restore from a backup</button><button class="btn" data-act="binopen">Recently removed</button><button class="btn" data-act="import">Import a file</button><button class="btn danger" data-act="wipe">Delete all data</button></div>
       <p class="small muted">${TEAM.state === 'on' ? `Protected: a copy a day in <b>${esc(TEAM.handle.name)} › backups</b> (45 days, plus the 1st of every month), a safety copy before every update or restore, and Nimble never overwrites a folder copy with a much smaller one.` : 'Connect your team folder or turn on auto backup below: then Nimble keeps a copy a day and safety copies before every update.'}</p>
       <p class="small muted">Import accepts a Nimble backup or an export from the old Copilot dashboard.</p>
       <h2 style="margin:18px 0 8px;font-size:16px">Automatic backup and sync</h2>
@@ -11607,6 +11641,8 @@ function modalHTML() {
       <label class="field">Country<input id="ac_rg" data-ctry autocomplete="off" placeholder="Start typing, e.g. Spain" value="${esc(m.region || '')}"></label>
       <label class="field">Grade<select id="ac_pri"><option>A</option><option selected>B</option><option>C</option></select></label></div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="saveclientonly">Next: its role</button></div>`;
+  } else if (m.kind === 'bin') { inner = binHTML(m);
+  } else if (m.kind === 'lost') { wide = 'wide'; inner = lostHTML(m);
   } else if (m.kind === 'tacct') { wide = 'wide'; inner = teamAcctHTML(m);
   } else if (m.kind === 'addrolepick') { const cls = S.clients.filter(c => c.status !== 'inactive').sort((a, b) => a.name.localeCompare(b.name)), cur = m.c && MC.get(m.c), rg0 = m.region || (cur && (S.roles.find(r => r.clientId === cur.id) || {}).region) || '';
     inner = `<h3>Add a role</h3><p class="small muted" style="margin-top:-6px">Under which client and which country?</p><div class="fgrid">
@@ -13629,6 +13665,12 @@ const ACT = {
   rescuedl: () => { if (LOADFAIL) downloadFile(`nimble-rescue-${TODAY}.json`, LOADFAIL.raw, 'application/json'); },
   loadretry: () => location.reload(),
   addroleteam: el => { MODAL = { kind: 'addrolepick', region: '' }; render(); setTimeout(() => { const sel = document.getElementById('ap_c'); if (sel) sel.value = el.dataset.c; }); },
+  lostcheck: () => { MODAL = null; render(); toast('Checking your backups…'); lostScan(true); },
+  lostok: el => { S.settings.lostOk = [...new Set([...(S.settings.lostOk || []), el.dataset.id])]; const m = MODAL; if (m && m.items) m.items = m.items.filter(x => x.id !== el.dataset.id); if (m && !m.items.length) MODAL = null; save(); render(); },
+  lostall: async () => { const m = MODAL; if (!m || !m.items) return; const by = new Map(); for (const x of m.items) { if (!by.has(x.ci)) by.set(x.ci, new Set()); by.get(x.ci).add(x.id); } MODAL = null;
+    for (const [ci, ids] of by) { const cp = LOSTCOPIES[ci]; if (cp) await restoreMissing(cp.data, 'backup', ids); } },
+  binopen: async () => { MODAL = { kind: 'bin', list: await binList() }; render(); },
+  binput: el => { binRestore(el.dataset.id); },
   tacct: el => { MODAL = { kind: 'tacct', k: el.dataset.k || '', n: el.dataset.n || '' }; render(); },
   teamroleshow: () => { S.settings.showTeamRoles = !S.settings.showTeamRoles; commit(); },
   freshask: () => confirmBox('Start an empty Nimble?', 'Only do this if you are new to Nimble. If you used Nimble before, bring your data back first: from your Nimble folder, or with a backup file from Marnix. Starting empty does not delete your old backups, but you will not see your data here.', 'Start empty', () => { LOADFAIL = null; ACT.fresh(); }),
@@ -16550,7 +16592,7 @@ document.addEventListener('click', e => {
   const fn = ACT[el.dataset.act];
   if (fn && VIEWAS && VIEWAS.scope && el.dataset.act !== 'selxrole' && el.dataset.act !== 'scopeback' && el.closest('nav.tree, .rail, .side, aside.rail')) scopeExit();
   if (fn) { const cm = el.closest('.cmsg[data-mid]'); if (cm) { const m = coachState().msgs.find(x => x.id === cm.dataset.mid); if (m && m.kind === 'ask' && !m.answer) { m.answer = el.textContent.trim(); m.answeredAt = Date.now(); setTimeout(() => { if (COACH.open) render(); }, 1300); } }
-    if (el.closest('.ctxmenu')) CTX = null; if (el.tagName !== 'INPUT') e.preventDefault(); fn(el, e); } else if (rer) render();
+    if (el.closest('.ctxmenu')) CTX = null; if (el.tagName !== 'INPUT') e.preventDefault(); LASTACT = 'you: ' + el.dataset.act; setTimeout(() => { LASTACT = ''; }, 4000); fn(el, e); } else if (rer) render();
 });
 document.addEventListener('keydown', e => { if (e.altKey && e.key === 'ArrowLeft' && S && NAVH.length) { e.preventDefault(); goBack(); } });
 document.addEventListener('keydown', e => { if (!e.target || e.target.id !== 'oppq') return; if (e.key === 'Enter') { const f = document.querySelector('.opp-r.first'); if (f) { e.preventDefault(); ACT[f.dataset.act](f); } } else if (e.key === 'Escape') { e.target.blur(); } }, true);
