@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7NozrCfd6KhvlDvQfyKDP5xhISsvLPyxmVJ8MNPbU5k=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U5QD5nsC1OMKRAvZ/24tuCJlCIDzaoK4ceZ+WSJLmnI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16827,8 +16827,19 @@ function fillAutoTasks() {
   for (const a of list) { syncAutoTasks(a, a.since || TODAY); S.tasks.filter(t => t.appId === a.id && t.auto && !t.done && t.due < TODAY).forEach(t => t.due = TODAY); }
   AUTOMSG = ''; S.settings.autoFilled = TODAY; return S.tasks.filter(t => list.some(a => a.id === t.appId) && !t.done).length;
 }
+/* a small rescue file with one client/role and its candidates: it is ADDED, nothing you have is replaced */
+function addBackFile(obj) { const D = obj.data || {}; if (!S) { toast('Open your Nimble first'); return; }
+  const hc = new Set(S.clients.map(x => x.id)), hr = new Set(S.roles.map(x => x.id)), ha = new Set(S.apps.map(x => x.id)), hp = new Set(S.people.map(x => x.id)), ht = new Set(S.tasks.map(x => x.id));
+  const nr = (D.roles || []).filter(r => !hr.has(r.id)), na = (D.apps || []).filter(a => !ha.has(a.id));
+  if (!nr.length && !na.length) { toast(`${obj.label || 'This'} is already in your Nimble`, true); return; }
+  confirmBox(`Add ${esc(obj.label || 'this role')} back?`, `${nr.length ? nr.length + ' role' + (nr.length === 1 ? '' : 's') + ' and ' : ''}${na.length} candidate${na.length === 1 ? '' : 's'} with their notes and tasks. Everything you have now stays as it is.${obj.forName && S.settings.userName && obj.forName.split(' ')[0] !== (S.settings.userName || '').split(' ')[0] ? ' Note: this file was made for ' + esc(obj.forName) + '.' : ''}`, 'Add back', async () => {
+    await safetyCopy('before-addback'); snapshot(); LASTACT = 'you: addback';
+    for (const c of D.clients || []) if (!hc.has(c.id)) { const byName = S.clients.find(x => teamCoNorm(x.name) === teamCoNorm(c.name)); if (byName) { for (const r of nr) if (r.clientId === c.id) r.clientId = byName.id; } else { const x = clone(c); delete x.moving; S.clients.push(x); } }
+    for (const r of nr) S.roles.push(clone(r)); for (const p of D.people || []) if (!hp.has(p.id)) S.people.push(clone(p)); for (const a of na) S.apps.push(clone(a)); for (const t of D.tasks || []) if (!ht.has(t.id)) S.tasks.push(clone(t));
+    reindex(); commit(); toast(`${obj.label || 'Role'} is back, with ${na.length} candidate${na.length === 1 ? '' : 's'}`, true); }); }
 function importText(text) {
   let obj; try { obj = JSON.parse(text); } catch (e) { toast('That file is not valid JSON. Pick an export from the dashboard.'); return; }
+  if (obj && obj.kind === 'nimble-addback') { addBackFile(obj); return; }
   if (obj && obj.kind === 'nimble-encrypted') { MODAL = { kind: 'encimp', obj }; render(); setTimeout(() => { const i = document.getElementById('dec_pw'); i && i.focus(); }, 30); return; }
   const apply = (ok) => {
     if (!ok && obj && obj.settings && S && S.settings && obj.settings.userId && S.settings.userId && obj.settings.userId !== S.settings.userId && recCount(S) > 0) { confirmBox(`This is ${esc(obj.settings.userName || 'someone else')}'s Nimble, not yours`, `You are ${esc(S.settings.userName || 'signed in as someone else')} in this browser. Importing it replaces your own data with theirs. Only do this if you really mean to. A safety copy of yours is made first.`, 'Replace mine anyway', async () => { try { await safetyCopy('before-foreign-import'); } catch (e) { } apply(true); }); return; }
