@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NpAeMtfaDOPybEPH5G7xxWlJ5bEbEnb0Dn4/OkQ3OT4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nRFaf1n9KilLVmR0dTPS9eXIGKy9ss1esXpowHKkpkI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10704,7 +10704,7 @@ function rolesHTML() { const me = myUid(), per = S.settings.sourcingTarget || 5,
       <label class="mp-fsel" style="margin-left:auto"><span class="mp-fl">Order</span><select class="inp sm" data-act-change="rlord">${[['pri', 'Priority'], ['client', 'By client'], ['az', 'A to Z'], ['old', 'Open longest']].map(([v, l]) => `<option value="${v}" ${ord === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       ${nF ? '<button class="mp-clr" data-act="rlfclr">Clear filters</button>' : ''}</div></div>
     <div class="opp-frame mp-frame"><div class="of-left">${navLeft(P, RLF, 'rlsel', nav, { qid: 'rlq', ph: 'Find a role or client', sw })}</div>
-    <div class="of-right mp-right">${L.length ? `<div class="cx-list">${L.map(row).join('')}</div><div class="hx-key"><span class="hp h-r">needs work</span><span class="hp h-o">watch</span><span class="hp h-g">fine</span></div>` : `<div class="mp-none">${all.length ? 'No roles match these filters.' : 'No roles yet.'}</div>`}</div></div>`; }
+    <div class="of-right mp-right">${L.length ? `<div class="cx-list">${L.map(row).join('')}</div>` : `<div class="mp-none">${all.length ? 'No roles match these filters.' : 'No roles yet.'}</div>`}</div></div>`; }
 function inactiveHTML() {
   const off = S.roles.filter(r => !rOn(r));
   const offClients = S.clients.filter(c => !clientOn(c));
@@ -10902,14 +10902,14 @@ function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => team
       <div class="cx-c1"><button class="cx-car" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'}>${x.act.length ? (open ? '▾' : '▸') : ''}</button><div><a class="cx-n" data-act="tacct" data-k="${esc(c.id.slice(5))}" title="Open the client card">${esc(c.name)}</a><div class="cx-s">${x.regs.map(r => flagHTML(r) + esc(r)).join(' · ')}</div></div></div>
       <div class="cx-c2"><span class="cx-k">Client manager</span>${esc(firstName(nameOf(x.cm)) || '–')}</div>
       <div class="cx-c3"><span class="cx-k">Roles</span>${x.act.length ? `<button class="cx-rl" data-act="cltog" data-c="${c.id}">${x.act.length} active</button>` : '–'}</div>
-      <div class="cx-c4">${hpills(x.sum, per * Math.max(1, x.act.length))}</div><div class="cx-c5"><span class="cx-k">In</span>${esc(firstName(nameOf(x.cm)) || 'a colleague')}'s Nimble</div>
+      <div class="cx-c4"></div><div class="cx-c5"><span class="cx-k">In</span>${esc(firstName(nameOf(x.cm)) || 'a colleague')}'s Nimble</div>
       <div class="cx-c6"><button class="btn sm" data-act="tacct" data-k="${esc(c.id.slice(5))}">Client card</button><button class="btn sm quiet" data-act="addroleteam" data-c="${esc(c.id)}" title="You become role manager, ${esc(firstName(nameOf(x.cm)))} stays client manager">Add role</button></div></div>
       ${open && x.act.length ? `<div class="cx-roles">${x.act.map(roleRow).join('')}</div>` : ''}</div>`;
     return `<div class="cx-r ${x.on ? '' : 'off'}" data-ctx="client" data-id="${c.id}"><div class="cx-m">
       <div class="cx-c1"><button class="cx-car" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'} title="${open ? 'Fold' : 'Show its roles'}">${x.act.length ? (open ? '▾' : '▸') : ''}</button><div><a class="cx-n" data-act="clcard" data-c="${c.id}" title="Open the client card">${esc(c.name)}</a> ${gradeTag(c.priority || 'B')}<div class="cx-s">${x.regs.map(r => flagHTML(r) + esc(r)).join(', ')}</div></div></div>
       <div class="cx-c2"><span class="cx-k">Client manager</span>${esc(x.cm === me ? 'You' : firstName(nameOf(x.cm)) || '–')}</div>
       <div class="cx-c3"><span class="cx-k">Roles</span>${x.on ? `<button class="cx-rl" data-act="cltog" data-c="${c.id}" ${x.act.length ? '' : 'disabled'}>${x.act.length} active</button>` : '<span class="muted">Inactive</span>'}</div>
-      <div class="cx-c4">${x.on ? hpills(x.sum, per * Math.max(1, x.act.length)) : `<button class="ux-link" data-act="toggleclient" data-c="${c.id}">Make active</button>`}</div>
+      <div class="cx-c4">${x.on ? '' : `<button class="ux-link" data-act="toggleclient" data-c="${c.id}">Make active</button>`}</div>
       <div class="cx-c5">${x.fee ? `<span class="cx-k">Fee</span>${esc(String(x.fee))}${/%|€|\$/.test(String(x.fee)) ? '' : '%'}` : ''}</div>
       <div class="cx-c6"><button class="btn sm" data-act="clcard" data-c="${c.id}">Client card</button><button class="btn sm quiet" data-act="addrole" data-c="${c.id}">Add role</button></div></div>
       ${open && x.act.length ? `<div class="cx-roles">${x.act.map(roleRow).join('')}</div>` : ''}</div>`; };
@@ -10923,7 +10923,7 @@ function clientsHTML() { const me = myUid(), tc = teamRolesAll(), lc = n => team
       <label class="mp-fsel" style="margin-left:auto"><span class="mp-fl">Order</span><select class="inp sm" data-act-change="clord">${[['pri', 'Priority'], ['az', 'A to Z'], ['roles', 'Most roles'], ['live', 'Most candidates']].map(([v, l]) => `<option value="${v}" ${ord === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
       ${nF ? '<button class="mp-clr" data-act="clfclr">Clear filters</button>' : ''}</div></div>
     <div class="opp-frame mp-frame"><div class="of-left">${navLeft(items, CLF, 'clsel', 'ct', { qid: 'clq', ph: 'Find a client or role' })}</div>
-    <div class="of-right mp-right">${L.length ? `<div class="cx-list">${L.map(row).join('')}</div><div class="hx-key"><span class="hp h-r">needs work</span><span class="hp h-o">watch</span><span class="hp h-g">fine</span></div>` : `<div class="mp-none">${all.length ? 'No clients match these filters.' : 'No clients yet.'}</div>`}</div></div>`; }
+    <div class="of-right mp-right">${L.length ? `<div class="cx-list">${L.map(row).join('')}</div>` : `<div class="mp-none">${all.length ? 'No clients match these filters.' : 'No clients yet.'}</div>`}</div></div>`; }
 const rOnCard = x => !x.status || x.status === 'active';
 /* ===== Client card: one shared card per client ===== */
 var CLC = null;
