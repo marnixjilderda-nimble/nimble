@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KjZu1dNhHCS9vJPThAKJrpX5T6FMwjqp5W8mmtwRxTI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S+oDKAnEzP/6LYiJikMYjQz8Jng2a0ZVWtJgOD94elQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4436,6 +4436,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .share-ban{display:flex;gap:12px;align-items:center;padding:12px 16px;margin-bottom:12px;border-left:4px solid #B4862F!important}.share-ban>i{width:10px;height:10px;border-radius:99px;background:#B4862F;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,#B4862F 22%,transparent)}
 .sh-st{margin:4px 0 2px;font-size:12.5px}.sh-st i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:6px;background:#5E9C9E}.sh-st.bad i{background:#B4862F}.sh-st.bad b{color:light-dark(#8A6420,#D8B470)}.sh-st.bad .small{color:var(--muted);margin-top:2px;max-width:720px}
 .tn-mv{font-size:10.5px;font-weight:650;color:light-dark(#7A6235,#D8C39A);background:color-mix(in srgb,#AE9466 18%,transparent);border-radius:99px;padding:0 6px;margin-left:4px}
+.tab-paused{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(10,14,24,.45);backdrop-filter:blur(3px);cursor:pointer}.tab-paused .glass{padding:18px 22px;border-radius:14px;max-width:360px;text-align:center}.tab-paused b{display:block;margin-bottom:4px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4458,7 +4459,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:c7034feb16*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:9063772c80*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4747,7 +4748,20 @@ function binHTML(m) { const L = (m.list || []).filter(x => x.k !== 'a' || !(m.li
   return `<h3>Recently removed</h3><p>Every client, role and candidate process that left your Nimble in the last 90 days, newest first, with what removed it. Put it back with one click; nothing you have now changes.</p>
     ${L.length ? `<div style="max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px"><table class="rp-t" style="margin:0"><tbody>${L.slice(0, 300).map(x => `<tr><td>${lab(x)}<div class="small muted">${esc(new Date(x.at).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))} · ${esc(x.why)}</div></td><td style="text-align:right">${here(x) ? '<span class="small muted">back in Nimble</span>' : `<button class="btn sm" data-act="binput" data-id="${esc(x.id)}">Put back</button>`}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small muted">Nothing removed yet.</p>'}
     <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="lostcheck" style="margin-right:auto">Check backups for lost roles</button>${isLead() ? '<button class="btn" data-act="recoverall" title="Every colleague\'s Nimble checks its own backups and brings back what went missing, next time it is open">Recover for the whole team</button>' : ''}<button class="btn" data-act="modalclose">Close</button></div>`; }
-function persistNow() {
+/* one Nimble, two windows (the app and a browser tab, or two tabs): only one writes at a time, so neither overwrites what the other just saved.
+   Opening or clicking in a window makes it the active one: the other saves first, then pauses until you click in it again */
+const TAB = { id: Math.random().toString(36).slice(2), active: true, ch: null };
+try { TAB.ch = new BroadcastChannel('nimble-tabs'); } catch (e) { }
+function tabClaim() { return new Promise(res => { if (!TAB.ch) return res(); let done = false; const on = ev => { const m = ev.data || {}; if (m.t === 'released' && m.to === TAB.id) fin(); }, fin = () => { if (done) return; done = true; TAB.ch.removeEventListener('message', on); res(); };
+  TAB.ch.addEventListener('message', on); TAB.ch.postMessage({ t: 'take', id: TAB.id }); setTimeout(fin, 700); }); }
+document.addEventListener('keydown', e => { if (!TAB.active) { e.preventDefault(); e.stopPropagation(); } }, true);
+if (TAB.ch) TAB.ch.addEventListener('message', async ev => { const m = ev.data || {}; if (m.t !== 'take' || m.id === TAB.id) return;
+  if (TAB.active) { TAB.active = false; try { if (VIEWAS) lockToSelf(); } catch (e) { } try { if (S) { clearTimeout(saveTimer); saveTimer = null; persistNow0(); await kvSet('state', JSON.stringify(S)); } } catch (e) { } tabPausedShow(); }
+  TAB.ch.postMessage({ t: 'released', to: m.id }); });
+function tabPausedShow() { if (document.getElementById('tabPaused')) return; const d = document.createElement('div'); d.id = 'tabPaused'; d.className = 'tab-paused'; d.innerHTML = '<div class="glass"><b>Nimble is open in another window</b><div class="small">Everything is saved. Click here to continue in this window.</div></div>'; d.addEventListener('click', tabTake); document.body.appendChild(d); }
+async function tabTake() { await tabClaim(); if (WEBNEW) { location.reload(); return; } try { const raw = await kvGet('state'); if (raw) { S = upgrade(JSON.parse(raw)); reindex(); LASTSIG = dataSig(S); } } catch (e) { } TAB.active = true; const d = document.getElementById('tabPaused'); if (d) d.remove(); DRAWER = null; MODAL = null; render(); setTimeout(() => { try { syncTeam(false); } catch (e) { } }, 300); }
+function persistNow() { if (!TAB.active) return; persistNow0(); }
+function persistNow0() {
   clearTimeout(saveTimer); saveTimer = null; if (!S || VIEWAS) return;
   try { if (typeof VIEW !== 'undefined' && VIEW) S.settings.ui = { view: VIEW, sel: SEL, day: TODAY }; } catch (e) { }
   { const dl = devLock(); if (dl && dl.hash && !(S.settings.lock && S.settings.lock.hash)) S.settings.lock = dl; else if (S.settings.lock && S.settings.lock.hash && JSON.stringify(dl) !== JSON.stringify(S.settings.lock)) devLockSave(S.settings.lock); }
@@ -4849,7 +4863,7 @@ async function refreshViewed() { if (!VIEWAS || !TEAM.handle || TEAM.state !== '
       if (VIEWAS !== who) return; if ((j.publishedAt || '') > (VIEWAS.at || '')) { VIEWAS.at = j.publishedAt; S = mgrOverlay(prepForeign(j.data), (j.data || {}).mgrApplied); reindex(); VIEWAS.prev = JSON.stringify(mgrSlice(S)); UNDO = null; if (VIEWAS.follow) { viewasPlace(); DRAWER = null; BDD = null; } if (!MODAL && !typingNow()) render(); } } } catch (e) { } }
 setInterval(refreshViewed, 15000);
 function save() {
-  if (!S || VIEWAS) return;
+  if (!S || VIEWAS || !TAB.active) return;
   S.settings.ui = { view: VIEW, sel: SEL, day: TODAY }; S.settings.savedAt = new Date().toISOString(); if ((S.settings.teamRole || '') === 'lead') { const sig = JSON.stringify(TEAM_KEYS.map(k => S.settings[k])); if (sig !== S.settings._teamSig) { S.settings._teamSig = sig; S.settings.teamSetAt = S.settings.savedAt; } }
   clearTimeout(saveTimer); saveTimer = setTimeout(persistNow, 150);
   if (typeof scheduleBackup === 'function') scheduleBackup();
@@ -8368,7 +8382,7 @@ function syncDecide(r) {
 function adoptRemote(remote) {
   const keep = S ? { ui: S.settings.ui, uiScale: S.settings.uiScale } : {};
   S = upgrade(remote); Object.assign(S.settings, keep); { const dl = devLock(); if (dl && dl.hash) S.settings.lock = dl; } reindex(); SYNC.base = dataSig(S); LASTSIG = SYNC.base; SYNC.last = new Date();
-  clearTimeout(saveTimer); saveTimer = null; const txt = JSON.stringify(S); kvSet('state', txt).catch(() => { }); try { if (txt.length < 4e6) localStorage.setItem(KEY, txt); } catch (e) { }
+  clearTimeout(saveTimer); saveTimer = null; const txt = JSON.stringify(S); if (TAB.active) { kvSet('state', txt).catch(() => { }); try { if (txt.length < 4e6) localStorage.setItem(KEY, txt); } catch (e) { } }
   render(); toast('Updated with the latest changes from your other computer');
 }
 async function writeCopy(obj, label) {
@@ -8778,8 +8792,8 @@ async function hubRead() { const out = [], me = myUid();
 function myJoins() { const on = new Set(); for (const it of (S.shareOut || []).slice().sort((a, b) => (a.at || '').localeCompare(b.at || ''))) { if (it.type !== 'op' || (it.op !== 'join' && it.op !== 'leave')) continue; const k = it.owner + '|' + it.roleId; if (it.op === 'join') on.add(k); else on.delete(k); } return on; }
 function peerShare(base) { const me = myUid(), peers = TEAM.hubPeers || []; base = base || {}; if (!peers.length) return base; const pj = myJoins();
   const sets = [{ userId: me, member: S.settings.userName || 'Me', ds: S }, ...peers], seen = new Set(sets.map(m => m.userId));
-  const cards = [], items = [], done = new Set(), notes = [];
-  for (const m of sets) { const run = () => { for (const r of S.roles.filter(rOn)) cards.push(shareRoleCard(r, m.userId)); for (const it of (S.shareOut || [])) items.push({ ...it, from: m.userId }); (S.inboxDone || []).forEach(x => done.add(x)); (S.notices || []).forEach(x => notes.push(x)); };
+  const cards = [], items = [], doneBy = new Map(), notes = [];
+  for (const m of sets) { const run = () => { for (const r of S.roles.filter(rOn)) cards.push(shareRoleCard(r, m.userId)); for (const it of (S.shareOut || [])) items.push({ ...it, from: m.userId }); doneBy.set(m.userId, new Set(S.inboxDone || [])); (S.notices || []).forEach(x => notes.push(x)); };
     if (m.ds === S) run(); else withData(m.ds, run); }
   cmApply(cards);
   const byId = l => { const u = new Map(); for (const x of l) if (x && x.id && !u.has(x.id)) u.set(x.id, x); return [...u.values()]; };
@@ -8788,8 +8802,8 @@ function peerShare(base) { const me = myUid(), peers = TEAM.hubPeers || []; base
     roles: [...cards.filter(c => c.owner !== me && (c.openTo.includes(me) || c.mgrId === me || c.salesId === me || pj.has(c.owner + '|' + c.roleId))), ...(base.roles || []).filter(c => !seen.has(c.owner))],
     hot: [...cards.filter(c => c.hot), ...(base.hot || []).filter(c => !seen.has(c.owner))],
     all: [...cards.map(liteCard), ...(base.all || []).filter(c => !seen.has(c.owner))],
-    inbox: byId([...items.filter(it => it.owner === me && !done.has(it.id)), ...(base.inbox || []).filter(it => !done.has(it.id))]),
-    acks: [...new Set([...items.filter(it => it.from === me && done.has(it.id)).map(it => it.id), ...(base.acks || [])])],
+    inbox: byId([...items.filter(it => it.owner === me && !doneFor(doneBy, me).has(it.id)), ...(base.inbox || []).filter(it => !doneFor(doneBy, me).has(it.id))]),
+    acks: [...new Set([...items.filter(it => it.from === me && ackedBy(doneBy, it)).map(it => it.id), ...(base.acks || [])])],
     notices: byId([...notes.filter(x => x.to === me), ...(base.notices || [])]), hubAt: new Date().toISOString(), hubPeers: peers.map(p => p.member) }; }
 /* OneDrive leaves old conflict copies (…-LAPTOP-xxx.json) and old devices keep publishing stale data: always take the copy whose DATA changed last, not the one written last */
 function teamFresher(a, b) { const da = (a.data && a.data.settings && a.data.settings.dataAt) || '', db = (b.data && b.data.settings && b.data.settings.dataAt) || ''; if (da !== db) return da > db;
@@ -8827,7 +8841,7 @@ async function teamHello() { if (Date.now() - HELLO_AT < 110000 || !TEAM.handle 
   const j = { kind: 'pipetree-hello', member: S.settings.userName || '', userId: me, device: DEVICE, v: APP_V, at: new Date().toISOString(), ownerOk: ownerOk(), owner4: o ? o.slice(-4) : '', busy: teamBusy ? Math.round((Date.now() - (TEAM.busySince || 0)) / 1000) : 0, lastSync: TEAM.loadedAt ? TEAM.loadedAt.toISOString() : '', lastShare: TEAM.sharedAt ? TEAM.sharedAt.toISOString() : '', seen: (TEAM.folder || []).length, others: (TEAM.folder || []).filter(f => f.userId && f.userId !== me).length, readErr: TEAM.readErr || '', err: TEAM.err || '', records: recCount(S), roles: (S.roles || []).length, app: (() => { try { return matchMedia('(display-mode: standalone)').matches ? 'app' : 'browser'; } catch (e) { return ''; } })() };
   const fh = await TEAM.handle.getFileHandle(`pipetree-hello-${me.slice(-4)}.json`, { create: true }), wr = await fh.createWritable(); await wr.write(JSON.stringify(j)); await wr.close(); }
 async function syncTeam(readAll) { try { if (S && !VIEWAS && fixHandedRoles()) save(); } catch (e) { } try { if (S && !VIEWAS) roleMoveTick(); } catch (e) { } if (!CV_BACKFILL) setTimeout(() => { cvBackfill().catch(() => { }); }, 20000);
-  if (teamBusy && Date.now() - (TEAM.busySince || 0) > 150000) teamBusy = false; if (!TEAM.handle || TEAM.state !== 'on' || !S || teamBusy || VIEWAS) return; teamHello().catch(() => { }); if (!ownerOk()) { ownerWarn(); return; } teamBusy = true; TEAM.busySince = Date.now(); if ((S.settings.teamRole || '') !== 'lead') await ownFirst().catch(() => { }); const sig0 = teamViewSig(), notes0 = new Set((S.inNotes || []).map(x => x.id));
+  if (!TAB.active) return; if (teamBusy && Date.now() - (TEAM.busySince || 0) > 150000) teamBusy = false; if (!TEAM.handle || TEAM.state !== 'on' || !S || teamBusy || VIEWAS) return; teamHello().catch(() => { }); if (!ownerOk()) { ownerWarn(); return; } teamBusy = true; TEAM.busySince = Date.now(); if ((S.settings.teamRole || '') !== 'lead') await ownFirst().catch(() => { }); const sig0 = teamViewSig(), notes0 = new Set((S.inNotes || []).map(x => x.id));
   try {
     const dir = TEAM.handle, folder = [], peerIn = []; TEAM.dirs = [];
     let remoteProjects = null;
@@ -8881,7 +8895,7 @@ const WATCH = { sig: '', busy: false };
 const WRITTEN = new Map();
 function sameAsWritten(key, obj) { const body = JSON.stringify(obj, (k, v) => ['at', 'publishedAt', 'updatedAt', 'sharedSeen', 'hubAt'].includes(k) ? undefined : v), prev = WRITTEN.get(key), now = Date.now();
   if (prev && prev.body === body && now - prev.t < 10 * 60000) return true; WRITTEN.set(key, { body, t: now }); return false; }
-async function watchTeam(baseline) { if (WATCH.busy || TEAM.state !== 'on' || !TEAM.handle || !S || VIEWAS || teamBusy) return; WATCH.busy = true;
+async function watchTeam(baseline) { if (!TAB.active || WATCH.busy || TEAM.state !== 'on' || !TEAM.handle || !S || VIEWAS || teamBusy) return; WATCH.busy = true;
   try { const me = myUid().slice(-4), mine = n => n.endsWith('-' + me + '.json'), parts = [], lead = isLead();
     const scan = async (dir, pre, test) => { for await (const [n, h] of dir.entries()) { if (h.kind !== 'file' || !test(n)) continue; try { const f = await tmo(h.getFile(), 15000); parts.push(pre + n + ':' + f.lastModified + ':' + f.size); } catch (e) { } } };
     if (lead) { await scan(TEAM.handle, '/', n => /^pipetree-team-.+\.json$/.test(n) && !mine(n));
@@ -8972,17 +8986,20 @@ function shareRoleCard(r, owner, ds) { const c = MC.get(r.clientId) || {}, l = s
       dk: (() => { const o = {}; for (const st of l) { const d = (a.dates || {})[st.id]; if (d && (!o[st.kind] || d < o[st.kind])) o[st.kind] = d; } return o; })() })) }; }
 const feeOfRole = r => +(r.fee ?? (MC.get(r.clientId) || {}).fee ?? 0) || 0;
 /* the lead works this out for everyone, from all datasets in the team */
-function teamShareCompute() { const sets = teamDataSets(), lead = myUid(), roster = teamRoster(), cards = [], items = [], done = new Set(), notes = [];
-  for (const m of sets) withData(m.ds, () => { for (const r of S.roles.filter(rOn)) cards.push(shareRoleCard(r, m.userId)); for (const it of (S.shareOut || [])) items.push({ ...it, from: m.userId }); (S.inboxDone || []).forEach(x => done.add(x)); (S.notices || []).forEach(x => notes.push(x)); });
+/* who has taken in what: per person, so one person taking in an edit never counts as delivered to someone else */
+const doneFor = (doneBy, id) => doneBy.get(id) || new Set();
+const ackedBy = (doneBy, it) => doneFor(doneBy, it.owner).has(it.id) || (it.via || []).some(v => doneFor(doneBy, v).has(it.id));
+function teamShareCompute() { const sets = teamDataSets(), lead = myUid(), roster = teamRoster(), cards = [], items = [], doneBy = new Map(), notes = [];
+  for (const m of sets) withData(m.ds, () => { for (const r of S.roles.filter(rOn)) cards.push(shareRoleCard(r, m.userId)); for (const it of (S.shareOut || [])) items.push({ ...it, from: m.userId }); doneBy.set(m.userId, new Set(S.inboxDone || [])); (S.notices || []).forEach(x => notes.push(x)); });
   cmApply(cards); const accounts = teamAccountsCompute(sets);
   const out = {}, revRows = revenueRows(sets);
   for (const p of roster) { if (p.id === lead) continue;
     const roles = cards.filter(c => c.owner !== p.id && (c.openTo.includes(p.id) || c.mgrId === p.id || c.salesId === p.id));
-    const inbox = items.filter(it => it.owner === p.id && !done.has(it.id));
-    const acks = items.filter(it => it.from === p.id && done.has(it.id)).map(it => it.id);
+    const inbox = items.filter(it => it.owner === p.id && !doneFor(doneBy, p.id).has(it.id));
+    const acks = items.filter(it => it.from === p.id && ackedBy(doneBy, it)).map(it => it.id);
     out[p.id] = { kind: 'pipetree-shared', at: new Date().toISOString(), from: S.settings.userName, roster, roles, accounts, wallHide: wallHideList(), hot: cards.filter(c => c.hot), all: cards.map(liteCard), inbox, acks, notices: notes.filter(x => x.to === p.id), bdGoals: (S.settings.bdGoals || {})[p.id] || null, perf: perfFor(p.id, sets, revRows), split: splitPct() }; }
   /* the lead: candidates sent to the lead's own roles, and the lead's own view */
-  out[lead] = { kind: 'pipetree-shared', roster, accounts, wallHide: wallHideList(), hot: cards.filter(c => c.hot), all: cards.map(liteCard), notices: notes.filter(x => x.to === lead), roles: cards.filter(c => c.owner !== lead), inbox: items.filter(it => it.owner === lead && !done.has(it.id)), acks: items.filter(it => it.from === lead && done.has(it.id)).map(it => it.id), manager: true };
+  out[lead] = { kind: 'pipetree-shared', roster, accounts, wallHide: wallHideList(), hot: cards.filter(c => c.hot), all: cards.map(liteCard), notices: notes.filter(x => x.to === lead), roles: cards.filter(c => c.owner !== lead), inbox: items.filter(it => it.owner === lead && !doneFor(doneBy, lead).has(it.id)), acks: items.filter(it => it.from === lead && ackedBy(doneBy, it)).map(it => it.id), manager: true };
   return out; }
 /* the role lead takes in candidates added by others */
 function addLogRole(r) { }
@@ -9040,24 +9057,26 @@ function rolePkg(r) { const c = MC.get(r.clientId) || {}, apps = S.apps.filter(a
   const role = clone(r); delete role.moving;
   return { client: { id: c.id, name: c.name, region: c.region, priority: c.priority, status: c.status, created: c.created }, role, apps: apps.map(clone), people: S.people.filter(p => pids.has(p.id)).map(clone), tasks: S.tasks.filter(t => ids.has(t.appId) || t.roleId === r.id).map(clone) }; }
 function roleMoveOps(rid) { return (S.shareOut || []).filter(it => it.op === 'rolemove' && it.roleId === rid); }
-function sendRoleMove(r) { const m = r.moving; if (!m) return; const pkg = rolePkg(r), h = hashStr(JSON.stringify(pkg)), L = roleMoveOps(r.id), last = L[L.length - 1];
-  if (last && last.h === h) return; S.shareOut = (S.shareOut || []).filter(it => !(it.op === 'rolemove' && it.roleId === r.id && !it.arrived)); /* a newer full version replaces one that hasn't landed */
+function sendRoleMove(r, force) { const m = r.moving; if (!m) return; const pkg = rolePkg(r), h = hashStr(JSON.stringify(pkg)), L = roleMoveOps(r.id), last = L[L.length - 1];
+  if (last && last.h === h && !force) return; for (const it of L) if (it.pkg) { delete it.pkg; it.superseded = TODAY; } S.shareOut = (S.shareOut || []).filter(it => !(it.op === 'rolemove' && it.roleId === r.id && !it.arrived)); /* a newer full version replaces one that hasn't landed */
   S.shareOut.push({ id: uid('sh'), type: 'op', op: 'rolemove', owner: m.to, roleId: r.id, by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title: r.title, client: (MC.get(r.clientId) || {}).name || '', keep: !!m.keep, pkg, h }); }
 function startRoleMove(r, to, keep) { if (!r || !to || to === myUid() || r.moving) return; const c = MC.get(r.clientId) || {}; if (c.moving) return; r.moving = { to, at: new Date().toISOString(), keep: !!keep }; if (keep) { r.openTo = [...new Set([...(r.openTo || []), myUid()])]; (r.openSince = r.openSince || {})[myUid()] = (r.openSince || {})[myUid()] || TODAY; } sendRoleMove(r); }
 function roleMoveTick() { let n = 0; for (const r of S.roles) { if (!r.moving) continue; const L = roleMoveOps(r.id), last = L[L.length - 1], h = hashStr(JSON.stringify(rolePkg(r)));
-    if (!last || last.h !== h) { sendRoleMove(r); n++; continue; }
+    if (!last || last.h !== h || last.owner !== r.moving.to) { sendRoleMove(r, last && last.owner !== r.moving.to); n++; continue; }
     let landed = false; try { landed = teamRolesAll().some(c => c.roleId === r.id && c.owner === r.moving.to); } catch (e) { }
     if (last.arrived && landed) { safetyCopy('rolemove-out-' + r.id); LASTACT = 'handover arrived'; setTimeout(() => { LASTACT = ''; }, 4000); const ids = new Set(S.apps.filter(a => a.roleId === r.id).map(a => a.id)), to = r.moving.to, t = r.title;
-      S.apps = S.apps.filter(a => !ids.has(a.id)); S.tasks = S.tasks.filter(x => !ids.has(x.appId) && x.roleId !== r.id); S.roles = S.roles.filter(x => x !== r); S.settings.pins = (S.settings.pins || []).filter(x => x !== r.id); last.cleaned = TODAY;
+      S.apps = S.apps.filter(a => !ids.has(a.id)); S.tasks = S.tasks.filter(x => !ids.has(x.appId) && x.roleId !== r.id); S.roles = S.roles.filter(x => x !== r); S.settings.pins = (S.settings.pins || []).filter(x => x !== r.id); last.cleaned = TODAY; delete last.pkg;
       S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: 'Nimble', byId: '', kind: 'mgr', appId: '', home: myUid(), cand: '', role: t, client: last.client || '', text: `${t} has landed with ${firstName(nameOf(to))}, with all candidates and changes. ${last.keep ? 'You keep sourcing on it: it is under Sourcing for.' : ''}`, got: TODAY }); n++; } }
   if (n) { reindex(); save(); } return n; }
-function roleMoveIn(it) { const P = it.pkg; if (!P || !P.role) return; safetyCopy('rolemove-in-' + P.role.id); const me = myUid(), key = x => String(x || '').trim().toLowerCase();
+function roleMoveIn(it) { const P = it.pkg; if (!P || !P.role || it.byId === myUid()) return; safetyCopy('rolemove-in-' + P.role.id); const me = myUid(), key = x => String(x || '').trim().toLowerCase();
   let c = (P.client.id && S.clients.find(x => x.id === P.client.id)) || S.clients.find(x => teamCoSame(x.name, P.client.name)); if (!c) { c = { ...P.client, contacts: [] }; S.clients.push(c); }
   const pmap = {}; for (const p of P.people || []) { let q = S.people.find(x => x.id === p.id) || S.people.find(x => (p.linkedin && key(x.linkedin) === key(p.linkedin)) || (p.email && key(x.email) === key(p.email))); if (!q) { S.people.push(clone(p)); q = p; } pmap[p.id] = q.id; }
   const nr = { ...clone(P.role), clientId: c.id, mgrId: me }; if (it.keep) nr.openTo = [...new Set([...(nr.openTo || []), it.byId])]; if (nr.openTo) { nr.openTo = nr.openTo.filter(x => x !== me); if (!nr.openTo.length) delete nr.openTo; }
-  const ex = S.roles.find(x => x.id === nr.id); if (ex) Object.assign(ex, nr); else { nr.order = S.roles.length; S.roles.push(nr); }
+  /* a later version of a role that is already here: what the new manager changed since stays; only gaps are filled in */
+  const ex = S.roles.find(x => x.id === nr.id); if (ex && ex.mgrId === me) { for (const [k, v] of Object.entries(nr)) if (ex[k] === undefined || ex[k] === '' || ex[k] === null) ex[k] = v; if (nr.openTo) ex.openTo = [...new Set([...(ex.openTo || []), ...nr.openTo])]; } else if (ex) Object.assign(ex, nr); else { nr.order = S.roles.length; S.roles.push(nr); }
+  const lastAt = a => (a.log || []).reduce((m, l) => { const t = String(l.at || l.date || ''); return t > m ? t : m; }, '');
   for (const a of P.apps || []) { const na = { ...clone(a), personId: pmap[a.personId] || a.personId }, cur = S.apps.find(x => x.id === a.id);
-    if (cur) { const logs = new Map([...(cur.log || []), ...(na.log || [])].map(l => [l.id || (l.date + l.text), l])); Object.assign(cur, na); cur.log = [...logs.values()].sort((x, y) => String(y.at || y.date || '').localeCompare(String(x.at || x.date || ''))); } else S.apps.push(na); }
+    if (cur) { const logs = new Map([...(cur.log || []), ...(na.log || [])].map(l => [l.id || (l.date + l.text), l])); if (lastAt(cur) <= lastAt(na)) Object.assign(cur, na); cur.log = [...logs.values()].sort((x, y) => String(y.at || y.date || '').localeCompare(String(x.at || x.date || ''))); } else S.apps.push(na); }
   for (const t of P.tasks || []) { const cur = S.tasks.find(x => x.id === t.id); if (cur) { if (t.done && !cur.done) { cur.done = true; cur.doneOn = t.doneOn || TODAY; } } else S.tasks.push(clone(t)); }
   reindex(); if (!ex) { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', roleId: nr.id, home: me, cand: '', role: nr.title, client: c.name, text: `${it.by} handed you ${nr.title} at ${c.name}: the role now lives in your Nimble, with ${(P.apps || []).length} candidate${(P.apps || []).length === 1 ? '' : 's'}${it.keep ? '. ' + firstName(it.by) + ' keeps sourcing on it' : ''}`, got: TODAY }); } }
 function roleHandover(r, to, keep) { const c = MC.get(r.clientId) || {}, me = myUid(), was = roleMgrId(r), owner = clientOwnerId(c), myName = S.settings.userName || 'Your colleague', fn = id => firstName(nameOf(id)), label = `${c.name || ''} ${r.title}`.trim();
@@ -9176,7 +9195,7 @@ function applyOp(it) { if (it.op === 'recover') return; LASTACT = `team: ${it.op
   if (it.op === 'rolemove') { try { roleMoveIn(it); } catch (e) { console.error('Nimble: role move not taken in yet', e); return 'wait'; } return; }
   if (it.op === 'handover') { try { handoverIn(it); } catch (e) { console.error('Nimble: handover not taken in yet', e); return 'wait'; } return; }
   if (it.op === 'dupinfo') { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', home: it.byId, cand: '', role: it.title || '', client: it.client || '', text: `${it.by} added ${it.title} at ${it.client}, a client you also have. Check it's not the same role`, got: TODAY }); return; }
-  if (it.op === 'mgrask') { const r = MR.get(it.roleId); if (!r) return; S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', roleId: r.id, home: myUid(), cand: '', role: r.title, client: (MC.get(r.clientId) || {}).name || '', text: `${it.by} asks to be role manager of ${r.title}`, mgrAsk: { r: r.id, id: it.byId, name: it.by }, got: TODAY }); return; }
+  if (it.op === 'mgrask') { const r = MR.get(it.roleId); if (!r) return 'wait'; S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', roleId: r.id, home: myUid(), cand: '', role: r.title, client: (MC.get(r.clientId) || {}).name || '', text: `${it.by} asks to be role manager of ${r.title}`, mgrAsk: { r: r.id, id: it.byId, name: it.by }, got: TODAY }); return; }
   if (it.op === 'done') { const gv = it.src && (S.given || []).find(x => x.id === it.src) || (S.given || []).find(x => !x.done && x.to === it.byId && x.text === it.text); if (gv) gv.done = TODAY; S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'done', appId: it.appId, home: myUid(), cand: it.cand || '', role: it.role || '', client: it.client || '', text: `${it.by} did: ${it.text}`, got: TODAY }); return; }
   const r = MR.get(it.roleId), a = r && S.apps.find(x => (x.id === it.appId || (x.shareId && x.shareId === it.appId)) && x.roleId === r.id);
   /* the role or candidate isn't here (yet): don't swallow the edit. 'wait' keeps it coming until it can land; the sender re-addresses it if the role moved */
@@ -9193,6 +9212,7 @@ function applyOp(it) { if (it.op === 'recover') return; LASTACT = `team: ${it.op
       else if (it.op === 'roleclose') { r.status = 'closed'; pushNotice(myUid(), { id: '', roleId: r.id, personId: '' }, `${it.by} closed ${r.title}. Reopen it under Clients if that was a mistake`, null, 'mgr'); }
       else if (roleIsMine(r) && r.owner && r.owner !== by && r.owner === homeId()) { /* someone else deleted a role I made: keep it, closed, with all candidates */ r.status = 'closed'; pushNotice(myUid(), { id: '', roleId: r.id, personId: '' }, `${it.by} deleted ${r.title} on their side. It stays in your Nimble as closed, with its candidates. Reopen it under Clients if you still work on it`, null, 'mgr'); }
       else { safetyCopy('roledel-' + r.id); const t = r.title, ids = new Set(S.apps.filter(a => a.roleId === r.id).map(a => a.id)); S.apps = S.apps.filter(a => !ids.has(a.id)); S.tasks = S.tasks.filter(t2 => !ids.has(t2.appId)); S.roles = S.roles.filter(x => x !== r); S.settings.pins = (S.settings.pins || []).filter(x => x !== r.id); if (typeof reindex === 'function') reindex(); S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: by, kind: 'mgr', home: myUid(), role: t, client: it.client || '', text: `${it.by} deleted the role ${t}`, got: TODAY }); } }
+    else if ((it.op === 'roleclose' || it.op === 'roledel' || it.op === 'roleedit' || it.op === 'hot') && !mgr && by !== leadId) pushNotice(by, { id: '', roleId: r.id, personId: '' }, `Your change to ${r.title} wasn't applied: only the role manager or client manager can do that`, null, 'denied');
     else if (it.op === 'hot' && mgr) { if (it.why) r.hot = { why: it.why, on: r.hot ? r.hot.on : TODAY, byId: by, by: it.by }; else delete r.hot; }
     else if (it.op === 'remove' && a) { const own = candOwnerId(a) === by || a.addedById === by;
       if (mgr || own) { const p = personOf(a); S.apps = S.apps.filter(x => x !== a); S.tasks = S.tasks.filter(t => t.appId !== a.id); if (DRAWER && DRAWER.a === a.id) DRAWER = null;
@@ -9202,8 +9222,9 @@ function applyOp(it) { if (it.op === 'recover') return; LASTACT = `team: ${it.op
     else if (it.op === 'taskdone' && a) { const t = S.tasks.find(x => x.id === it.taskId && x.appId === a.id); if (t && !t.done && (candOwnerId(a) === by || a.addedById === by || mgr)) { t.done = true; t.doneOn = TODAY; addLog(a, 'system', `${it.by} did: ${t.text}`); } }
     else if (it.op === 'reject' && a) { const own = candOwnerId(a) === by || a.addedById === by; if ((mgr || own) && a.outcome === 'toreject') { rejectNow(a); addLog(a, 'contact', `Rejection sent by ${it.by}`); } }
     else if (it.op === 'note' && a) { addLog(a, 'note', `${firstName(it.by)}: ${it.text}`); }
-    else if (it.op === 'stage' && a) { const to = stagesFor(r.id).find(x => x.id === it.stage); if (!to) return; const own = candOwnerId(a) === by || a.addedById === by;
+    else if (it.op === 'stage' && a) { const to = stagesFor(r.id).find(x => x.id === it.stage); if (!to) { pushNotice(by, a, `Your move of ${personOf(a).name} wasn't applied: that stage no longer exists on ${r.title}`, null, 'denied'); return; } const own = candOwnerId(a) === by || a.addedById === by;
       if (mgr || (own && isPre(stageOf(a)) && isPre(to))) { NOPROMPT = true; setStage(a, to.id); NOPROMPT = false; addLog(a, 'system', `Moved by ${it.by}`); ASK = null; } else pushNotice(by, a, `Your move of ${personOf(a).name} to ${to.label} wasn't applied: only the role manager moves candidates past CV received`, null, 'denied'); }
+    else if (it.op === 'plan' && a && !mgr) pushNotice(by, a, `Your planning for ${personOf(a).name} wasn't applied: only the role manager plans interviews`, null, 'denied');
     else if (it.op === 'plan' && a && mgr) { a.nextInterview = it.date || null; a.nextTime = it.time || ''; addLog(a, 'system', `${stageOf(a).label} planned for ${fmtDate(it.date)}${it.time ? ' ' + it.time : ''} by ${it.by}`); }
     else if (it.op === 'task' && a) { if (it.forId === myUid()) S.tasks.push({ id: uid('t'), appId: a.id, text: it.text, due: it.due || TODAY, done: false, created: TODAY, fromId: by, fromName: it.by }); else { const keep = ACTOR; ACTOR = by; pushNotice(it.forId, a, `${it.by} gave you a task for ${personOf(a).name}`, { text: it.text, due: it.due || TODAY, auto: true }, 'task'); ACTOR = keep; } }
     else if (it.op === 'done' && it.notice) { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: by, kind: 'done', appId: it.appId, home: myUid(), cand: it.cand || '', role: it.role || '', client: it.client || '', text: `${it.by} did: ${it.text}`, got: TODAY }); }
@@ -9233,7 +9254,7 @@ function teamNews(j) { const me = myUid(), roles = j.roles || [], accs = j.accou
     S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: who, byId: h.uid, kind: 'newclient', client: a.name || h.name || '', role: '', text: `${firstName(who)} added a new client: ${a.name || h.name}`, got: TODAY }); n++; }
   if (S.newsSeen.length > 3000) S.newsSeen = S.newsSeen.slice(-2000); return n; }
 /* an edit sent to a role that has since moved to someone else follows the role: same role id, new owner */
-function readdressOut() { const L = (S.shareOut || []).filter(it => !it.arrived && it.roleId && it.owner && it.op !== 'handover'); if (!L.length) return 0; let all; try { all = teamRolesAll(); } catch (e) { return 0; } let n = 0;
+function readdressOut() { const L = (S.shareOut || []).filter(it => !it.arrived && it.roleId && it.owner && it.op !== 'handover' && it.op !== 'rolemove'); if (!L.length) return 0; let all; try { all = teamRolesAll(); } catch (e) { return 0; } let n = 0;
   for (const it of L) { const here = all.filter(c => c.roleId === it.roleId); if (!here.length || here.some(c => c.owner === it.owner)) continue; const to = here[0].owner; if (!to || to === it.owner) continue; (it.via = it.via || []).push(it.owner); it.owner = to; n++; }
   if (n) save(); return n; }
 function applyShared(j) { if (!j || j.kind !== 'pipetree-shared') return; TEAM.shared = j; clearTimeout(applyShared.t); applyShared.t = setTimeout(() => kvSet('teamSharedCache', j).catch(() => { }), 1500); let news = 0; try { news = teamNews(j); } catch (e) { } if (!APPSIG) teamDiff(); const n = shareImport(j.inbox || []) + takeNotices(j.notices || []); try { teamDiff(); } catch (e) { }
@@ -10122,6 +10143,16 @@ function mgrTrack() { if (!VIEWAS || !VIEWAS.prev) return; const prev = JSON.par
   if (blocked) { reindex(); const fn = firstName(VIEWAS.member); setTimeout(() => toast(blocked === 'stage' ? `Past CV received, ${fn} moves candidates on. Your change wasn't kept` : blocked === 'notyours' ? `That candidate isn't yours: only their owner, ${fn} or the role manager can change it` : `Only candidates on this role can be changed here`), 30); }
   VIEWAS.prev = JSON.stringify(mgrSlice(S));
   if (n) { keep.mgrEdits = keep.mgrEdits.filter(e => !(e.undone && !e.sent)); const v = VIEWAS, cur = S; VIEWAS = null; S = v.keep; try { persistNow(); } finally { S = cur; VIEWAS = v; } if (v.scope) peerEditsPut(); } }
+/* a colleague's edit lands on the record as it is NOW: only the fields they changed are taken over, lists such as notes and logs are combined,
+   so whatever the owner did to the same record in the meantime stays */
+function mgrMerge(d, c, id, before, after) { if (c === 'settings') { d.settings[id] = after; return; } const arr = d[c] = d[c] || [], i = arr.findIndex(x => x.id === id), cur = i >= 0 ? arr[i] : null, cp = v => JSON.parse(JSON.stringify(v));
+  if (after == null) { if (cur && before && !jeq(cur, before)) { try { safetyCopy('team-delete'); } catch (e) { } } if (i >= 0) arr.splice(i, 1); return; }
+  if (!cur || !before) { if (i >= 0) arr[i] = cp(after); else arr.push(cp(after)); return; }
+  const out = cp(cur), keyOf = x => x && typeof x === 'object' ? (x.id || JSON.stringify(x)) : JSON.stringify(x);
+  for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) { const b = before[k], a = after[k]; if (jeq(b, a)) continue;
+    if (Array.isArray(a) && Array.isArray(b) && Array.isArray(cur[k])) { const gone = new Set(b.map(keyOf).filter(x => !a.map(keyOf).includes(x))), have = new Set(cur[k].map(keyOf)); out[k] = [...cur[k].filter(x => !gone.has(keyOf(x))), ...a.filter(x => !have.has(keyOf(x))).map(cp)]; }
+    else if (a === undefined) delete out[k]; else out[k] = cp(a); }
+  arr[i] = out; }
 function mgrPut(d, c, id, val) { if (c === 'settings') { d.settings[id] = val; return; } const arr = d[c] = d[c] || [], i = arr.findIndex(x => x.id === id); if (val == null) { if (i >= 0) arr.splice(i, 1); } else if (i >= 0) arr[i] = JSON.parse(JSON.stringify(val)); else arr.push(JSON.parse(JSON.stringify(val))); }
 /* what the lead sees while viewing: the member's data plus his own edits that haven't arrived yet */
 function mgrOverlay(d, applied) { const L = ((VIEWAS && VIEWAS.keep.mgrEdits) || []).filter(e => e.memberId === VIEWAS.userId && !e.acked && (applied || {})[e.id] !== e.v); for (const e of L) mgrPut(d, e.c, e.rid, e.undone ? e.before : e.after); return d; }
@@ -10152,12 +10183,12 @@ function peerApply(f) { if (VIEWAS || !f || f.kind !== 'pipetree-peer') return 0
     const helper = (r.openTo || []).includes(from) || rOpenEff(r);
     const val = e.undone ? e.before : e.after, cur = e.c === 'settings' ? null : (S[e.c] || []).find(x => x.id === e.rid) || null;
     if (!peerMgrOk(e.c, cur, val, from, lead) && !(helper && peerOk(e.c, cur, val, from, r))) continue;
-    mgrPut(S, e.c, e.rid, val); n++; if (['roles', 'clients'].includes(e.c)) reindex(); }
+    if (e.undone) mgrPut(S, e.c, e.rid, val); else mgrMerge(S, e.c, e.rid, e.before, e.after); n++; if (['roles', 'clients'].includes(e.c)) reindex(); }
   if (n) { reindex(); ACTOR = from; try { teamDiff(); } finally { ACTOR = null; } } return n; }
 function mgrApply(f) { const L = f.edits || []; if (!L.length) return 0; S.mgrApplied = S.mgrApplied || {}; S.mgrNotes = S.mgrNotes || {}; let n = 0;
   for (const e of L.sort((a, b) => (a.at || '').localeCompare(b.at || ''))) { const was = S.mgrApplied[e.id]; if (was === e.v) continue;
     if ((e.undone ? e.before : e.after) == null) S.settings.shrinkOk = TODAY;
-    if (e.undone) { if (was != null) mgrPut(S, e.c, e.rid, e.before); delete S.mgrNotes[e.id]; } else { mgrPut(S, e.c, e.rid, e.after); if (e.desc) S.mgrNotes[e.id] = { grp: e.grp, desc: e.desc, rank: e.rank, by: e.by, byId: e.byId, at: e.at }; else delete S.mgrNotes[e.id]; }
+    if (e.undone) { if (was != null) mgrPut(S, e.c, e.rid, e.before); delete S.mgrNotes[e.id]; } else { mgrMerge(S, e.c, e.rid, e.before, e.after); if (e.desc) S.mgrNotes[e.id] = { grp: e.grp, desc: e.desc, rank: e.rank, by: e.by, byId: e.byId, at: e.at }; else delete S.mgrNotes[e.id]; }
     S.mgrApplied[e.id] = e.v; n++; }
   if (!n) return 0; S.inNotes = S.inNotes || []; const groups = new Map(); for (const [id, x] of Object.entries(S.mgrNotes)) { if (!groups.has(x.grp)) groups.set(x.grp, []); groups.get(x.grp).push(x); }
   const live = new Set(); for (const [g, xs] of groups) { xs.sort((a, b) => a.rank - b.rank); const nid = 'mgn-' + g, t = `${firstName(xs[0].by)} ${xs[0].desc}${xs.length > 1 ? ` (and ${xs.length - 1} more change${xs.length > 2 ? 's' : ''})` : ''}`; live.add(nid);
@@ -17186,7 +17217,7 @@ document.addEventListener('fullscreenchange', () => { if (S) render(); });
 if (HOSTED) { let appTheme = document.documentElement.dataset.theme; new MutationObserver(() => { const v = document.documentElement.dataset.theme; if (v === 'dark' || v === 'light' || !v) { if (appTheme) document.documentElement.dataset.theme = appTheme; } else appTheme = v; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }
 document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) persistNow(); });
 (async () => {
-  await load(); try { if (S && !S.settings.ctryFull1) { S = JSON.parse(JSON.stringify(S).replace(/"(UK|U\.K\.)"/g, '"United Kingdom"').replace(/"UAE"/g, '"United Arab Emirates"')); S.settings.ctryFull1 = TODAY; reindex(); persistNow(); } } catch (e) { console.error(e); }
+  await tabClaim(); await load(); try { if (S && !S.settings.ctryFull1) { S = JSON.parse(JSON.stringify(S).replace(/"(UK|U\.K\.)"/g, '"United Kingdom"').replace(/"UAE"/g, '"United Arab Emirates"')); S.settings.ctryFull1 = TODAY; reindex(); persistNow(); } } catch (e) { console.error(e); }
   try { if (S && !S.settings.huntsV1) { huntMigrate(); persistNow(); } } catch (e) { console.error(e); }
   try { if (S && hRepair()) persistNow(); } catch (e) { console.error(e); } LASTSIG = S ? dataSig(S) : null; if (WEB && S && S.settings.appUrl !== WEB_BASE) { S.settings.appUrl = WEB_BASE; save(); }
   if (window.PT_START && window.PT_START.kind === 'pipetree-invite') { const inv = window.PT_START;
@@ -17209,7 +17240,7 @@ function freshReload() { try { const u = new URL(location.href); u.searchParams.
 if (WEB) { try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js'); } catch (e) { }
   /* a new version updates itself while Nimble is open, at a quiet moment: nothing open, nothing being typed, no click for a while */
   const quiet = () => !MODAL && !DRAWER && !VIEWAS && !JUMP && !(teamBusy && Date.now() - (TEAM.busySince || 0) < 150000) && !(document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement && document.activeElement.isContentEditable) && (document.hidden || Date.now() - LAST_ACT > 20000);
-  const upd = () => { if (!WEBNEW) return; try { const pv = JSON.parse(sessionStorage.getItem('ptUpdFor') || 'null'); if (pv && pv.v === NEWV && Date.now() - pv.at < 120000) return; } catch (e) { } if (!S || LOCKED || quiet()) { try { if (S) persistNow(); } catch (e) { } try { sessionStorage.setItem('ptUpdDone', '1'); sessionStorage.setItem('ptUpdFor', JSON.stringify({ v: NEWV, at: Date.now() })); } catch (e) { } WEBNEW = false; setTimeout(freshReload, 300); } };
+  const upd = () => { if (!WEBNEW || !TAB.active) return; try { const pv = JSON.parse(sessionStorage.getItem('ptUpdFor') || 'null'); if (pv && pv.v === NEWV && Date.now() - pv.at < 120000) return; } catch (e) { } if (!S || LOCKED || quiet()) { try { if (S) persistNow(); } catch (e) { } try { sessionStorage.setItem('ptUpdDone', '1'); sessionStorage.setItem('ptUpdFor', JSON.stringify({ v: NEWV, at: Date.now() })); } catch (e) { } WEBNEW = false; setTimeout(freshReload, 300); } };
   const chk = async () => { try { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); const j = await r.json(); if (j && j.v && j.v !== APP_V) { NEWV = j.v; if (!WEBNEW) { WEBNEW = true; render(); } upd(); } } catch (e) { } };
   setInterval(upd, 15000);
   try { if (sessionStorage.getItem('ptUpdDone')) { sessionStorage.removeItem('ptUpdDone'); setTimeout(() => toast('Nimble updated itself to the newest version', true), 1500); } } catch (e) { }
