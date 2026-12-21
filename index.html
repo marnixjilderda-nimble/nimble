@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sb1hWupWMkWRN7yGseiPgV0gxCpKXYTTQW0BLGE79tU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kBJMg3lpotCR2PhmoCZSt885rQU8TPKtDynElVKYOus=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4389,6 +4389,7 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 .sx-cn,.cx-n[data-act]{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--ink) 25%,transparent);text-underline-offset:3px;cursor:pointer}
 .rx-c5{display:grid!important;grid-template-columns:auto auto 64px;gap:6px;justify-content:end;align-items:center}.rx-c5>.btn{justify-content:center}.rx-ph{display:block}
 .tac-r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
+.mny1 .mny-g{grid-template-columns:44px minmax(0,1fr) 28px auto!important}.mny-rl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mny-p.na{color:var(--muted);font-weight:500}.mny-set{font-size:11px;color:var(--muted);font-style:italic}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4411,7 +4412,7 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:e28bd8fb3c*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:0467bbfe95*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4631,7 +4632,7 @@ async function load() {
     try { await kvSet('rescue-' + Date.now(), pick); } catch (e3) { } try { console.error('Nimble could not open the saved data', e); } catch (e4) { } }
   if (S) { binBase(); if (false) setTimeout(async () => { try { if (!S.settings.recov1) { const n = await autoRecover('check after the 18 Dec fix'); S.settings.recov1 = TODAY; save(); if (n) toast(`Nimble brought back ${n} role${n === 1 ? '' : 's'} that had gone missing`, true); } else if (!MODAL) lostScan(false); } catch (e) { } }, 30000); }
   if (!S && !LOADFAIL && hadData()) LOADGONE = { mark: savedMark(), idbErr, lock: !!(devLock() || {}).hash };
-  if (S && S.settings.ui) { VIEW = params.get('view') || S.settings.ui.view || 'today'; SEL = { ...SEL, ...(S.settings.ui.sel || {}), sub: null }; }
+  if (S && S.settings.ui) { VIEW = params.get('view') || (S.settings.ui.day === TODAY ? S.settings.ui.view : (S.settings.space === 'bd' ? 'bdtoday' : 'today')) || 'today'; /* first open of the day: always Today */ SEL = { ...SEL, ...(S.settings.ui.sel || {}), sub: null }; }
   if (params.get('view')) VIEW = params.get('view');
   /* the code belongs to this computer: kept apart from the data, so a synced file, a backup or a colleague's data can never remove or replace it */
   if (S) { const dl = devLock(); if (dl && dl.hash) S.settings.lock = dl; else if (S.settings.lock && S.settings.lock.hash) devLockSave(S.settings.lock); }
@@ -4702,7 +4703,7 @@ function binHTML(m) { const L = (m.list || []).filter(x => x.k !== 'a' || !(m.li
     <div class="acts" style="margin-top:14px"><button class="btn quiet" data-act="lostcheck" style="margin-right:auto">Check backups for lost roles</button>${isLead() ? '<button class="btn" data-act="recoverall" title="Every colleague\'s Nimble checks its own backups and brings back what went missing, next time it is open">Recover for the whole team</button>' : ''}<button class="btn" data-act="modalclose">Close</button></div>`; }
 function persistNow() {
   clearTimeout(saveTimer); saveTimer = null; if (!S || VIEWAS) return;
-  try { if (typeof VIEW !== 'undefined' && VIEW) S.settings.ui = { view: VIEW, sel: SEL }; } catch (e) { }
+  try { if (typeof VIEW !== 'undefined' && VIEW) S.settings.ui = { view: VIEW, sel: SEL, day: TODAY }; } catch (e) { }
   { const dl = devLock(); if (dl && dl.hash && !(S.settings.lock && S.settings.lock.hash)) S.settings.lock = dl; else if (S.settings.lock && S.settings.lock.hash && JSON.stringify(dl) !== JSON.stringify(S.settings.lock)) devLockSave(S.settings.lock); }
   try { binCheck(); } catch (e) { }
   const sig = dataSig(S); if (LASTSIG !== null && sig !== LASTSIG) S.settings.dataAt = new Date().toISOString(); LASTSIG = sig;
@@ -4795,7 +4796,7 @@ async function refreshViewed() { if (!VIEWAS || !TEAM.handle || TEAM.state !== '
 setInterval(refreshViewed, 15000);
 function save() {
   if (!S || VIEWAS) return;
-  S.settings.ui = { view: VIEW, sel: SEL }; S.settings.savedAt = new Date().toISOString(); if ((S.settings.teamRole || '') === 'lead') { const sig = JSON.stringify(TEAM_KEYS.map(k => S.settings[k])); if (sig !== S.settings._teamSig) { S.settings._teamSig = sig; S.settings.teamSetAt = S.settings.savedAt; } }
+  S.settings.ui = { view: VIEW, sel: SEL, day: TODAY }; S.settings.savedAt = new Date().toISOString(); if ((S.settings.teamRole || '') === 'lead') { const sig = JSON.stringify(TEAM_KEYS.map(k => S.settings[k])); if (sig !== S.settings._teamSig) { S.settings._teamSig = sig; S.settings.teamSetAt = S.settings.savedAt; } }
   clearTimeout(saveTimer); saveTimer = setTimeout(persistNow, 150);
   if (typeof scheduleBackup === 'function') scheduleBackup();
   if (typeof scheduleTeam === 'function') scheduleTeam();
@@ -4994,11 +4995,11 @@ function moneyTotals(pipe) { pipe = moneyOfferFirst(pipe); const by = new Map();
 function moneyListHTML(pipe) { const G = moneyGroups(pipe || []); if (!G.length) return '<div class="small muted">No offers or final interviews right now.</div>';
   /* one line per deal: odds, who, where it stands, update, fee; the why and the plan underneath only when there is one */
   return `<div class="mny mny1">${G.map(g => { const x = g.c[0], ed = !!appById(x.appId), st = x.ms === 'offer' ? 'Offer' + (x.status === 'verbal' ? ', verbal yes' : '') : 'Final' + (x.fdone ? ', done' : '');
-    const flags = `${x.from != null && x.odds != null ? `<span class="odds-d ${x.odds > x.from ? 'up' : 'dn'}">${x.odds > x.from ? '↑' : x.odds < x.from ? '↓' : '='} from ${x.from}%</span>` : ''}${x.quiet ? '<span class="hyg">Chase: quiet 7+ days</span>' : ''}${x.missing ? '<span class="hyg">Odds missing</span>' : ''}`;
+    const flags = `${x.from != null && x.odds != null ? `<span class="odds-d ${x.odds > x.from ? 'up' : 'dn'}">${x.odds > x.from ? '↑' : x.odds < x.from ? '↓' : '='} from ${x.from}%</span>` : ''}${x.quiet ? '<span class="hyg">Chase: quiet 7+ days</span>' : ''}${x.missing ? '<span class="mny-set">no odds yet</span>' : ''}`;
     const l2 = [flags, x.plan ? `<span><b>${x.odds > x.from ? 'Positioning' : 'Plan'}:</b> ${esc(x.plan)}</span>` : x.why ? `<span class="muted">“${esc(x.why)}”</span>` : ''].filter(Boolean).join(' ');
-    return `<div class="mny-g${ed ? ' mny-ed" data-act="oddsopen" data-a="' + x.appId + '" data-ctx="card" data-id="' + x.appId + '" title="Click: update the odds. Right-click: open, go to the role, remove' : ''}"><b class="mny-p ${g.p <= .5 ? 'lo' : ''}">${Math.round(g.p * 100)}%</b>
-      <div class="mny-t"><div class="mny-l1">${ed ? `<button class="mny-who" data-act="open" data-p="${(appById(x.appId) || {}).personId}" data-a="${x.appId}" title="Open the candidate card">${esc(x.cand)}</button>` : `<b>${esc(x.cand)}</b>`} <span class="muted small">${esc(g.role)} · ${esc(g.client)}</span>${g.share ? ` <span class="small mny-n">${g.share.n} for ${g.share.seats} seat${g.share.seats > 1 ? 's' : ''}</span>` : ''}</div>${l2 ? `<div class="small mny-l2">${l2}</div>` : ''}</div>
-      <span class="small muted mny-st">${esc(st)}${x.soonL ? ` · ${esc(x.soonL)}` : ''}</span>${ed ? `<button class="ib mny-pb" data-act="oddsopen" data-a="${x.appId}" title="Update the odds, the why and the plan">✎</button>` : ''}<b class="num mny-a">${money(g.amt)}</b></div>`; }).join('')}</div>`; }
+    return `<div class="mny-g${ed ? ' mny-ed" data-act="oddsopen" data-a="' + x.appId + '" data-ctx="card" data-id="' + x.appId + '" title="Click: update the odds. Right-click: open, go to the role, remove' : ''}"><b class="mny-p ${x.missing ? 'na' : g.p <= .5 ? 'lo' : ''}" ${x.missing ? 'title="No odds set yet: click to set them"' : ''}>${x.missing ? '–' : Math.round(g.p * 100) + '%'}</b>
+      <div class="mny-t"><div class="mny-l1">${ed ? `<button class="mny-who" data-act="open" data-p="${(appById(x.appId) || {}).personId}" data-a="${x.appId}" title="Open the candidate card">${esc(x.cand)}</button>` : `<b>${esc(x.cand)}</b>`}</div><div class="small muted mny-rl">${esc(g.client)} · ${esc(g.role)} · ${esc(st)}${x.soonL ? ` · ${esc(x.soonL)}` : ''}${g.share ? ` <span class="small mny-n">${g.share.n} for ${g.share.seats} seat${g.share.seats > 1 ? 's' : ''}</span>` : ''}</div>${l2 ? `<div class="small mny-l2">${l2}</div>` : ''}</div>
+      ${ed ? `<button class="ib mny-pb" data-act="oddsopen" data-a="${x.appId}" title="Update the odds, the why and the plan">✎</button>` : ''}<b class="num mny-a">${money(g.amt)}</b></div>`; }).join('')}</div>`; }
 function pipeLine(pf) { return `<div class="pf-row mny-v"><div><b>${money(pf.pot || 0)}</b><span class="small muted">potential: if every role with an offer or final closes</span></div><div><b>${money(pf.wtd || 0)}</b><span class="small muted">weighted by the odds: the minimum to expect</span></div></div>`; }
 const money = n => (S.settings.currency || '€') + Math.round(n).toLocaleString('en-GB');
 const roleLabel = r => `${r.title} at ${(MC.get(r.clientId) || {}).name || '?'}`;
@@ -6419,9 +6420,9 @@ function todayHTML(tm) {
     const ivT2 = B.iv.filter(a => a.nextInterview === TODAY).length, psT2 = B.ps.filter(a => a.nextInterview === TODAY).length;
     out.push(t2('m', I.off, 'offer', B.offer.length, pl(B.offer.length, 'offer pending', 'offers pending'), of0 ? `<span class="bt-dt">${nm(of0)} <span class="muted">(${esc((clientOf(of0) || {}).name || '')})</span></span>${more('offer', B.offer.length - 1)}` : 'Nothing at offer stage'));
     out.push(t2('t', I.cal, 'iv', ivT2, pl(ivT2, 'interview today', 'interviews today'), iv0 ? `<span class="bt-dt">${iv0.nextInterview === TODAY ? 'First' : 'Next'} ${nm(iv0)} ${when(iv0)}</span>${more('iv', B.iv.length - 1)}`  : 'None planned this week'));
-    out.push(t2('t', I.ph, 'ps', psT2, pl(psT2, 'phone screen today', 'phone screens today'), ps0 ? `<span class="bt-dt">${ps0.nextInterview === TODAY ? 'First' : 'Next'} ${nm(ps0)} ${when(ps0)}</span>${more('ps', B.ps.length - 1)}`  : 'None planned this week'));
+    out.push(t2('t', I.ph, 'ps', psT2, pl(psT2, 'screen today', 'screens today'), ps0 ? `<span class="bt-dt">${ps0.nextInterview === TODAY ? 'First' : 'Next'} ${nm(ps0)} ${when(ps0)}</span>${more('ps', B.ps.length - 1)}`  : 'None planned this week'));
     out.push(t2('t', I.intro, 'cv', B.cv.length, pl(B.cv.length, 'CV to review', 'CVs to review'), cv0 ? `<span class="bt-dt">${nm(cv0)} <span class="muted">(${esc(roleOf(cv0).title)})</span></span>${more('cv', B.cv.length - 1)}` : 'No new CVs to look at'));
-    out.push(t2('t', I.src, 'src', B.src.length, pl(B.src.length, 'role needs sourcing', 'roles need sourcing'), sr0 ? `<span class="bt-dt">${esc(MC.get(sr0.r.clientId).name)} ${esc(sr0.r.title)}</span>${more('src', B.src.length - 1)}` : 'Every pipeline is healthy'));
+    out.push(t2('t', I.src, 'src', B.src.length, pl(B.src.length, 'role to source', 'roles to source'), sr0 ? `<span class="bt-dt">${esc(MC.get(sr0.r.clientId).name)} ${esc(sr0.r.title)}</span>${more('src', B.src.length - 1)}` : 'Every pipeline is healthy'));
     const tk0 = B.tasks[0];
     out.push(t2('t', I.todo, 'tasks', dueT, pl(dueT, 'task today', 'tasks today'), tk0 ? `<span class="bt-dt">${esc(tk0.title || tk0.text || 'Task')}</span>${more('tasks', B.tasks.length - 1)}` : 'All clear'));
     return `<div class="bt-g">${out.join('')}</div>`; })();
