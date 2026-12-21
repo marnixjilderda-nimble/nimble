@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tDgQ/mOINgCXxEw5ZxWTuFV4KNAmXXt/YTLI5+x3JRs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R3c3xR11T0fMkPAP5j0zalguig1HsngaQu4lMYDjhTA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4431,6 +4431,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .rh-cs{display:flex;flex-wrap:wrap;gap:5px}.rh-c{all:unset;cursor:pointer;font-size:12px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,#6F88C6 14%,transparent);white-space:nowrap}.rh-c:hover{background:color-mix(in srgb,#6F88C6 26%,transparent)}.rh-c.off{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted)}.rh-c.pl{background:color-mix(in srgb,#5E9C9E 20%,transparent);font-weight:650}
 .rh-g.placed .rh-gh b{color:light-dark(#2F6E70,#A6D6D7)}.rh-more{width:100%}.rh-more summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none;margin-top:4px}.rh-more[open] summary{display:none}
 .rh-key{margin-left:auto;float:right;display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:500;color:var(--muted)}.rh-key i{display:inline-block;width:9px;height:9px;border-radius:99px;background:color-mix(in srgb,#6F88C6 30%,transparent)}.rh-key i.off{background:color-mix(in srgb,var(--ink) 12%,transparent);margin-left:6px}
+.field.need input{border-color:color-mix(in srgb,#B4862F 60%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,#B4862F 18%,transparent)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4453,7 +4454,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:dbe8b71348*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:4f664baa5f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -10859,7 +10860,7 @@ function crmHTML(match) {
   const specs = [...new Set(S.people.flatMap(p => p.specs || []))].sort(), sectors = [...new Set(S.people.map(p => p.sector).filter(Boolean))].sort();
   const sel = (k, label, opts) => `<select class="inp" style="width:auto" data-act-change="crmset" data-k="${k}"><option value="">${label}</option>${opts.map(o => `<option ${CRMF[k] === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
   const th = (k, l) => `<th><button class="thsort ${(CRMF.sort || 'touch').replace(/-$/, '') === k ? 'on' : ''}" data-act="crmsort" data-v="${k}">${l}${(CRMF.sort || 'touch').replace(/-$/, '') === k ? (/-$/.test(CRMF.sort) ? ' ↑' : ' ↓') : ''}</button></th>`;
-  const stLab2 = x => x.st === 'process' ? `<span class="ast prospect">In process</span><div class="ctx">${esc(x.proc)}</div>` : x.st === 'placed' ? `<span class="ast client">Placed</span><div class="ctx">${esc(x.apps.filter(a => a.outcome === 'placed').map(a => clientOf(a) ? clientOf(a).name : '').join(', '))}</div>` : '<span class="ast">Talent pool</span>';
+  const stLab2 = x => x.st === 'process' ? `<span class="ast prospect" title="${esc(x.proc)}">In process</span>` : x.st === 'placed' ? `<span class="ast client">Placed</span><div class="ctx">${esc(x.apps.filter(a => a.outcome === 'placed').map(a => clientOf(a) ? clientOf(a).name : '').join(', '))}</div>` : '<span class="ast">Talent pool</span>';
   const warmDue = S.people.filter(p => isISO(p.keepWarm) && p.keepWarm <= TODAY).length;
   const chip = (k, v, l) => `<button class="tf ${CRMF[k] === v ? 'on' : ''}" data-act="crmf" data-k="${k}" data-v="${v}">${l}</button>`;
   const stLab = { process: '<span class="ast prospect">In process</span>', placed: '<span class="ast client">Placed</span>', pool: '<span class="ast">Talent pool</span>' };
@@ -11561,7 +11562,7 @@ function modalHTML() {
       <div class="wide acsugg" id="acsugg"></div>
       <div class="wide small" id="existnote" style="color:var(--cl)">${existing ? `${esc(existing.name)} already exists. This adds a new process to the same person.` : (ph => ph ? `Heads-up: ${esc(ph.n)} is already known to ${esc(ph.owner)} (${esc(ph.st)}). Check with ${esc(firstName(ph.owner))} first.` : '')(d.name && poolHit(d.name))}</div>
       <label class="field">Current title<input data-mbind="title" value="${esc(d.title)}"></label><label class="field">Employer<input data-mbind="employer" value="${esc(d.employer)}"></label>
-      <label class="field">Location<input data-mbind="location" value="${esc(d.location)}"></label><label class="field">Email<input data-mbind="email" value="${esc(d.email)}"></label>`, { wide: 1 })}
+      <label class="field ${m.needLoc ? 'need' : ''}">Location${m.needLoc ? ' <span class="small" style="color:#B4862F">needed</span>' : ''}<input data-mbind="location" id="ac_loc" value="${esc(d.location)}" placeholder="City, country"></label><label class="field">Email<input data-mbind="email" value="${esc(d.email)}"></label>`, { wide: 1 })}
       </div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="savecand">Add candidate</button></div>`;
   } else if (m.kind === 'task') {
@@ -13710,6 +13711,9 @@ const ACT = {
   savecand: () => {
     readMbind(); const d = MODAL.d, name = (d.name || '').trim();
     if (!name || !d.roleId) { toast('Add a name and pick a role'); return; }
+    { const known = ((d.personId && MP.get(d.personId)) || S.people.find(x => x.name.toLowerCase() === name.toLowerCase()) || {}).location, loc = (d.location || '').trim();
+      if (!loc && !known) { MODAL.needLoc = 1; render(); setTimeout(() => { const i = document.getElementById('ac_loc'); i && i.focus(); }, 30); toast('Where is ' + firstName(name) + ' based? Add the city and country'); return; }
+      if (loc && !/,/.test(loc) && !known) { MODAL.needLoc = 1; render(); setTimeout(() => { const i = document.getElementById('ac_loc'); i && i.focus(); }, 30); toast('Add the country too: city, country (e.g. Amsterdam, Netherlands)'); return; } }
     if (d.stage && (stagesFor(d.roleId).find(x => x.id === d.stage) || {}).kind === 'cv' && !MODAL.cvFile && !(((d.personId && MP.get(d.personId)) || {}).cv)) { toast('CV received needs the CV: add it first'); return; }
     snapshot();
     let p = (d.personId && MP.get(d.personId)) || S.people.find(x => x.name.toLowerCase() === name.toLowerCase());
