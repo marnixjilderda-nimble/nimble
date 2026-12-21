@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mBBNPl5ADLdwWEhzH6pqhaIZa1PAVuDNI7GZmqArWmc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vihjE8NXkADMd8He5CqKhT4yr361A32OoINkbX+sMQQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8679,6 +8679,9 @@ const slug = s => String(s || 'me').toLowerCase().normalize('NFD').replace(/[̀-
 const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
 /* team files are only read from disk again when they changed (name, time, size); each sync still parses a fresh copy, so nothing carries over between syncs */
 const TEAMPARSE = new Map();
+/* which computer this Nimble runs on: the same person on two computers must never silently lose what one of them has */
+const DEVICE = (() => { try { let d = localStorage.getItem('nimble.device'); if (!d) { d = 'd_' + Math.random().toString(36).slice(2, 10); localStorage.setItem('nimble.device', d); } return d; } catch (e) { return 'd_unknown'; } })();
+let OTHERDEV = null;
 let TEAM = { handle: null, state: 'off', members: [], manual: [], loadedAt: null, err: '' }, TEAMSEL = { member: null, role: null }, PROJ = null;
 function withData(ds, fn) {
   const keep = S; S = ds; reindex();
@@ -8776,7 +8779,7 @@ function teamFresher(a, b) { const da = (a.data && a.data.settings && a.data.set
 async function leaveTeamDir() { await kvSet('teamDir', null); TEAM.handle = null; TEAM.state = 'off'; TEAM.folder = []; rebuildMembers(); render(); }
 /* what this Nimble sees of the team, so the team lead can check the connection from their side */
 function teamDiag() { try { return { role: S.settings.teamRole || '', folder: TEAM.handle ? TEAM.handle.name : '', state: TEAM.state, hub: TEAM.hub ? TEAM.hub.name : '', hubState: TEAM.hubState || '', hubAuto: !!TEAM.hubAuto, sharedAt: (TEAM.shared || {}).at || '', sharedFrom: TEAM.sharedFrom || '', mgrAt: TEAM.mgrAt || '', mgrApplied: Object.keys(S.mgrApplied || {}).length, forSeen: TEAM.forSeen || [], synced: TEAM.loadedAt ? TEAM.loadedAt.toISOString() : '', err: TEAM.err || '', hubErr: TEAM.hubErr || '', web: WEB, id4: myUid().slice(-4) }; } catch (e) { return { err: String(e) }; } }
-function mySnapshot() { const S = LK(); const d = JSON.parse(JSON.stringify(S)); d.settings.wallImage = null; delete d.settings.lock; delete d.settings.lockHash; const w = fileWhere(); return { kind: 'pipetree-team', member: S.settings.userName || 'Me', userId: S.settings.userId, publishedAt: new Date().toISOString(), v: APP_V, sharedSeen: (TEAM.shared && TEAM.shared.at) || '', sharedRoles: ((TEAM.shared && TEAM.shared.roles) || []).length, web: !!WEB, openedFrom: WEB ? 'the web link' : [w.nice, w.path ? w.path.split('/').pop() : ''].filter(Boolean).join(' › '), openedCopy: !!w.copy || !w.inOneDrive, diag: teamDiag(), data: d }; }
+function mySnapshot() { const S = LK(); const d = JSON.parse(JSON.stringify(S)); d.settings.wallImage = null; delete d.settings.lock; delete d.settings.lockHash; const w = fileWhere(); return { kind: 'pipetree-team', member: S.settings.userName || 'Me', userId: S.settings.userId, device: DEVICE, publishedAt: new Date().toISOString(), v: APP_V, sharedSeen: (TEAM.shared && TEAM.shared.at) || '', sharedRoles: ((TEAM.shared && TEAM.shared.roles) || []).length, web: !!WEB, openedFrom: WEB ? 'the web link' : [w.nice, w.path ? w.path.split('/').pop() : ''].filter(Boolean).join(' › '), openedCopy: !!w.copy || !w.inOneDrive, diag: teamDiag(), data: d }; }
 let teamTimer = null, teamBusy = false;
 function scheduleTeam() { if (TEAM.state !== 'on') return; clearTimeout(teamTimer); teamTimer = setTimeout(() => syncTeam(false), 250); }
 /* CV files live in the team folder too (cvs/), so everyone in the team sees the original PDF or Word file, with its layout, on any computer */
@@ -8807,6 +8810,8 @@ async function syncTeam(readAll) { if (!CV_BACKFILL) setTimeout(() => { cvBackfi
       if (/^pipetree-edits-.+\.json$/.test(n)) { try { const j = JSON.parse(await (await h.getFile()).text()); if (j.kind === 'pipetree-peer') peerIn.push(j); } catch (e) { } }
     }
     TEAM.folder = folder; TEAM.peerIn = peerIn;
+    try { OTHERDEV = null; for (const f of folder) { if (f.userId !== myUid() || !f.data || !f.device || f.device === DEVICE) continue; const m = missingIn(f.data), n = m.roles.length + m.apps.length; if (n && (!OTHERDEV || n > OTHERDEV.n)) OTHERDEV = { n, data: f.data, at: f.publishedAt || '', r: m.roles.length, a: m.apps.length }; }
+      if (OTHERDEV && S.settings.otherKept !== TODAY) { S.settings.otherKept = TODAY; await putJSON(await bkDir(dir, 'safety'), `nimble-other-computer-${slug(S.settings.userName || 'me')}-${TODAY}.json`, OTHERDEV.data).catch(() => { }); } } catch (e) { }
     if (remoteProjects) mergeProjects(remoteProjects);
     { let pn = 0; for (const f of peerIn) pn += peerApply(f); if (pn) { save(); setTimeout(() => render(), 0); } }
     if (role !== 'lead' && !TEAM.hub && folder.some(f => f.userId && f.userId !== myUid())) { TEAM.hub = dir; TEAM.hubState = 'on'; TEAM.hubAuto = true; }
@@ -9515,6 +9520,7 @@ function rlRow(x, me) { const r = x.r, c = x.c, t = x.team, k = t ? t.owner + '|
 /* never work alone without knowing it: a member whose Nimble isn't sharing with the team sees it on every page, with one click to fix;
    the team lead sees which colleagues haven't shared for a while */
 function shareBanner() { if (!S || !FS_OK) return ''; const role = S.settings.teamRole || '', B = (t, sub, btn) => `<div class="glass share-ban"><i></i><div style="flex:1"><b>${t}</b><div class="small">${sub}</div></div>${btn}</div>`;
+  if (OTHERDEV && S.settings.otherSeen !== OTHERDEV.at) return B(`Your Nimble on another computer has ${OTHERDEV.r ? OTHERDEV.r + ' role' + (OTHERDEV.r === 1 ? '' : 's') + (OTHERDEV.a ? ' and ' : '') : ''}${OTHERDEV.a ? OTHERDEV.a + ' candidate' + (OTHERDEV.a === 1 ? '' : 's') + ' in process' : ''} that this one doesn't`, `Shared from there ${OTHERDEV.at ? 'on ' + esc(fmtDate(OTHERDEV.at.slice(0, 10))) : 'earlier'}. A copy is kept in the team folder (backups/safety). Bring them in here: nothing you have now is changed.`, '<button class="btn primary" data-act="otherin">Bring them in</button><button class="btn quiet" data-act="otherno">Not now</button>');
   if (role && role !== 'lead') {
     if (TEAM.state === 'needs-permission' && TEAM.handle) return B('Your Nimble is not sharing with the team right now', 'Your browser needs your OK to open the team folder again. Until then colleagues don\'t see your updates and you don\'t get theirs. Nothing is lost.', '<button class="btn primary" data-act="teamresume">Reconnect</button>');
     if (!TEAM.handle && TEAM.state !== 'on') return B('Your Nimble is not connected to the team folder', 'You work on your own: colleagues don\'t see your roles and candidates, and you don\'t get theirs. Connect the "Nimble team" folder once to fix it.', '<button class="btn primary" data-act="teamconnect">Connect team folder</button>');
@@ -13275,6 +13281,8 @@ const ACT = {
   bkstop: () => stopBackup(),
   bknow: async () => { await runBackup(); render(); toast(BK.err ? 'Backup failed: ' + BK.err : 'Backed up'); },
   teamconnect: () => connectTeamDir(),
+  otherin: async () => { if (!OTHERDEV) return; LASTACT = 'you: bring in from other computer'; await restoreMissing(OTHERDEV.data, 'your other computer'); S.settings.otherSeen = OTHERDEV.at; OTHERDEV = null; save(); render(); },
+  otherno: () => { if (OTHERDEV) S.settings.otherSeen = OTHERDEV.at; save(); render(); },
   stalehide: el => { S.settings.staleSeen = el.dataset.v; save(); render(); },
   teamresume: () => resumeTeam(),
   hubconnect: () => connectHub(), hubresume: () => resumeHub(), hubleave: () => leaveHub(),
