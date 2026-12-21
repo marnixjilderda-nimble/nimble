@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hEc5RZNVJ34+iwYt3V32RgpKhHhy7HYr/hmP8od8KCA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qNbAQFcpoXLkRMUYA9qGEI4Xhbkj9rYgNFgVJM/luPs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4391,6 +4391,11 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 .tac-r{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0}
 .mny1 .mny-g{grid-template-columns:44px minmax(0,1fr) 28px auto!important}.mny-rl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mny-p.na{color:var(--muted);font-weight:500}.mny-set{font-size:11px;color:var(--muted);font-style:italic}
 .wt-side{margin-bottom:6px}.wt-side span{opacity:.6;margin-left:3px}
+.wt-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.25fr) minmax(0,1.3fr) auto!important}
+.wt-ip{display:flex;align-items:baseline;gap:8px}.wt-ip>b{font-size:20px;font-weight:700}.wt-tr{font-size:12px;color:var(--muted)}.wt-tr.dn{color:#B4862F;font-weight:650}.wt-tr.up{color:var(--muted)}
+.wt-c2 .wt-bar{display:flex;gap:8px;margin-top:2px;color:var(--muted)}.wt-c3{display:flex;flex-direction:column;gap:1px}.wt-c3 .wt-k{margin:0}.wt-k.dn b{color:#B4862F}
+.wt-c4p{display:flex;flex-wrap:wrap;gap:5px}.wt-pc{font-size:12px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,#6F88C6 14%,transparent);white-space:nowrap}.wt-pc.zero{background:color-mix(in srgb,#B4862F 16%,transparent)}.wt-pc.zero b{color:#8A6420}
+.wt-c6{display:flex;gap:8px;align-items:center;justify-content:flex-end}.wt-pp-b{display:inline-flex;gap:6px;align-items:center;border:1px solid color-mix(in srgb,#6F88C6 45%,transparent)!important;color:#3F5A9A}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4413,7 +4418,7 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:7836df662c*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:1031f7023c*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -9407,7 +9412,16 @@ function togetherCards() { const me = myUid(), out = [];
   if (isLead()) { for (const m of TEAM.members) withData(m.ds, () => { for (const r of S.roles.filter(x => rOn(x) && ((x.openTo || []).includes(me) || roleMgrId(x) === me))) out.push(shareRoleCard(r, m.userId)); }); }
   { const seen = new Set(out.map(c => c.owner + '|' + c.roleId)); for (const c of (teamShared().roles || [])) { const k = c.owner + '|' + c.roleId; if (c.owner === me || seen.has(k)) continue; if (xSrc(c) || c.mgrId === me || c.salesId === me || (c.openTo || []).includes(me)) { seen.add(k); out.push(c); } } }
   const onIt = c => c.mine || c.owner === me || c.mgrId === me || c.salesId === me || (c.helpers || []).some(h => h.id === me) || (c.openTo || []).includes(me) || (typeof xSrc === 'function' && xSrc(c)) || (c.apps || []).some(a => a.ownerId === me || a.byId === me);
-  return out.filter(c => onIt(c) && !roleHidden(c.owner, c.roleId)); }
+  const others = c => [c.mgrId, c.owner, ...(c.helpers || []).map(h => h.id), ...(c.openTo || []), ...(c.apps || []).map(a => a.ownerId || c.owner)].some(id => id && id !== me);
+  return out.filter(c => onIt(c) && others(c) && !roleHidden(c.owner, c.roleId)); }
+/* Working together, per role: in process now vs end of last week, this week vs last week, and per person */
+function wtPace(c) { const me = myUid(), ws = weekStart(TODAY), lws = addDays(ws, -7), A = c.apps || [], st = c.stages || [], ids = kind => st.filter(x => x.kind === kind).map(x => x.id);
+  const cvI = ids('cv'), inI = ids('review'), when = (a, I) => I.map(id => (a.dd || {})[id] || '').filter(Boolean).sort()[0] || '', cnt = (L, from, to) => ({ add: L.filter(a => (a.c || '') >= from && (a.c || '') < to).length, cv: L.filter(a => { const d = when(a, cvI); return d >= from && d < to; }).length, intro: L.filter(a => { const d = when(a, inI) || (a.dk || {}).review || ''; return d >= from && d < to; }).length });
+  const live = A.filter(a => a.o === 'active').length, liveL = A.filter(a => (a.c || '') && a.c < ws && (a.o === 'active' || (a.la || '') >= ws)).length, owner = a => a.ownerId || c.owner;
+  const pid = [...new Set([c.mgrId, ...(c.helpers || []).map(h => h.id), ...A.map(owner)].filter(Boolean))];
+  const nm = id => id === me ? (S.settings.userName || 'You') : ((c.helpers || []).find(h => h.id === id) || {}).name || (id === c.mgrId ? c.mgrName : '') || (A.find(a => owner(a) === id) || {}).ownerName || nameOf(id);
+  const ppl = pid.map(id => { const L = A.filter(a => owner(a) === id); return { id, name: nm(id), w: cnt(L, ws, '9999'), l: cnt(L, lws, ws) }; }).sort((x, y) => (y.w.cv - x.w.cv) || (y.w.add - x.w.add) || x.name.localeCompare(y.name));
+  return { live, liveL, w: cnt(A, ws, '9999'), l: cnt(A, lws, ws), ppl }; }
 function togetherStats(c) { const ws = weekStart(TODAY), we = addDays(ws, 6), lws = addDays(ws, -7), lwe = addDays(ws, -1), inW = d => d && d >= ws && d <= we, inL = d => d && d >= lws && d <= lwe;
   const ppl = new Map(), add = (id, name) => { if (id && !ppl.has(id)) ppl.set(id, { id, name: name || nameOf(id), t: { add: 0, intro: 0, iv: 0, offer: 0, placed: 0 }, w: { add: 0, intro: 0, iv: 0 }, l: { add: 0, intro: 0, iv: 0 }, last: '' }); return ppl.get(id); };
   add(c.mgrId, c.mgrName); (c.helpers || []).forEach(h => add(h.id, h.name));
@@ -9479,7 +9493,7 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
   /* ===== Working together, in the Marketplace layout: what concerns you on top, urgent next, then country/client -> roles ===== */
   if (cards.length || true) {
     const isMineC = c => c.mine || c.mgrId === me, mineL = cards.filter(isMineC), theirL = cards.filter(c => !isMineC(c));
-    const tab = S.settings.wtTab || (mineL.length || !theirL.length ? 'own' : 'src'), list0 = tab === 'own' ? mineL : theirL, nav = S.settings.wtNav || 'ct';
+    const tab = WTF.tab || 'own', list0 = tab === 'own' ? mineL : theirL, nav = S.settings.wtNav || 'ct';
     const q = (WTF.q || '').toLowerCase().trim(), ctry = c => c.region || 'No country';
     const onIt = c => [...new Set([c.mgrId, ...(c.helpers || []).map(h => h.id), ...(c.apps || []).map(a => a.ownerId || c.owner)].filter(Boolean))];
     const waitN = c => (c.apps || []).filter(a => a.o === 'active' && a.k === 'cvwait').length, wkAct = c => { const ws = weekStart(TODAY); return (c.apps || []).some(a => (a.c || '') >= ws || Object.values(a.dd || {}).some(d => d >= ws)); };
@@ -9539,16 +9553,16 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
         <div class="ti-scroll"><table class="ti-t"><thead><tr class="ti-grp"><th></th><th colspan="5">This week</th><th class="ti-gap"></th><th colspan="5">In total</th><th></th></tr><tr><th></th>${W.map(([, l]) => `<th class="num">${l}</th>`).join('')}<th class="ti-gap"></th>${T.map(([, l]) => `<th class="num">${l}</th>`).join('')}<th>Last move</th></tr></thead>
         <tbody>${row('', 'Team', stat(c.apps || []), 'ti-team')}${people.map(([id, st]) => row(id, nm(id), st)).join('')}</tbody></table></div></div>`; };
     const roleRowW = c => { const k = c.owner + '|' + c.roleId, w = wk7(c), f = Object.fromEntries(statOf.get(c).f), helpers = (c.helpers || []).filter(h => h.id !== c.mgrId);
-      const wait = (c.apps || []).filter(a => a.o === 'active' && a.k === 'cvwait').length;
+      const wait = (c.apps || []).filter(a => a.o === 'active' && a.k === 'cvwait').length, P = wtPace(c);
       const now = [[f['In sourcing'], 'sourcing'], [f['With client'], 'client'], [f['Interviews'], 'interview'], [f['Offer'], 'offer'], [f['Placed'], 'placed']].filter(x => x[0]);
       const ppl = `<span class="wt-pp"><span class="wt-av rm" title="Role manager">${esc(c.mgrId === me ? 'You' : firstName(c.mgrName || c.ownerName || ''))}</span>${helpers.map(h => `<span class="wt-av" title="${esc(h.id === me ? 'You' : h.name)}, sourcing">${esc(h.id === me ? 'You' : initials(h.name || '?'))}</span>`).join('')}</span>`, mng = c.mine ? `<a class="wt-l wt-mg" data-act="rsopen" data-r="${esc(c.roleId)}" title="Who can see this role and source on it">Manage</a>` : '<span></span>';
       const n = (v, l) => `<span class="wt-k ${v ? '' : 'z'}"><b>${v}</b> ${l}</span>`;
       return `<div class="wt-row" draggable="true" data-wtdrag="${esc(k)}" data-wtsec="${esc(tab + '|' + c.client)}">
         <div class="wt-c1"><span class="wt-grip" title="Drag to reorder">⋮⋮</span><div>${roleLink2(c)}<div class="wt-sub">${c.region ? flagHTML(c.region) + esc(c.region) : 'No country'}${tab === 'src' ? ' · ' + esc(firstName(c.mgrName || c.ownerName || '')) + "'s role" : ''}</div></div></div>
-        <div class="wt-c2"><span class="wt-lab">Now</span>${now.length ? `<span class="wt-bar">${now.map(([v, l]) => `<span><b>${v}</b> ${l}</span>`).join('')}</span>` : '<span class="muted small">nobody in the pipeline</span>'}</div>
-        <div class="wt-c3"><span class="wt-lab">This week</span>${n(w.screen, w.screen === 1 ? 'screen planned' : 'screens planned')}${n(w.cv, w.cv === 1 ? 'CV received' : 'CVs received')}</div>
-        <div class="wt-c4 ${wait ? 'on' : ''}" title="Candidates waiting for their CV"><b>${wait}</b><span>waiting for CV</span></div>
-        <div class="wt-c6">${ppl}${mng}<button class="btn sm" data-act="wtteam" data-k="${esc(k)}">Team input</button></div></div>`; };
+        <div class="wt-c2"><span class="wt-lab">In process</span><div class="wt-ip"><b>${P.live}</b>${P.live !== P.liveL ? `<span class="wt-tr ${P.live < P.liveL ? 'dn' : 'up'}" title="At the end of last week: ${P.liveL}">${P.live < P.liveL ? '↓' : '↑'} from ${P.liveL}</span>` : '<span class="wt-tr" title="Same as at the end of last week">same as last week</span>'}</div>${now.length || wait ? `<span class="wt-bar small">${now.map(([v, l]) => `<span><b>${v}</b> ${l}</span>`).join('')}${wait ? `<span><b>${wait}</b> waiting for CV</span>` : ''}</span>` : '<span class="muted small">nobody in the pipeline</span>'}</div>
+        <div class="wt-c3"><span class="wt-lab">This week <span class="muted">(last week)</span></span>${[['add', 'sourced'], ['cv', 'CVs'], ['intro', 'intros']].map(([k2, l]) => `<span class="wt-k ${P.w[k2] < P.l[k2] ? 'dn' : ''} ${P.w[k2] || P.l[k2] ? '' : 'z'}"><b>${P.w[k2]}</b> ${l} <span class="muted">(${P.l[k2]})</span></span>`).join('')}</div>
+        <div class="wt-c4p">${P.ppl.map(p => `<span class="wt-pc ${p.w.cv || p.w.add ? '' : 'zero'}" title="${esc(p.name)}${p.id === c.mgrId ? ' (role manager)' : ''}: this week ${p.w.add} sourced, ${p.w.cv} CV${p.w.cv === 1 ? '' : 's'}. Last week ${p.l.add} sourced, ${p.l.cv} CV${p.l.cv === 1 ? '' : 's'}"><b>${esc(p.id === me ? 'You' : firstName(p.name))}</b> ${p.w.cv} CV${p.w.cv === 1 ? '' : 's'} <span class="muted">(${p.l.cv})</span></span>`).join('') || '<span class="muted small">nobody yet</span>'}</div>
+        <div class="wt-c6">${mng}<button class="btn sm wt-pp-b" data-act="wtteam" data-k="${esc(k)}" title="Everyone on this role, step by step: this week, last week, 30 days, all time"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5.5" cy="5.5" r="2.2"/><circle cx="11" cy="6" r="1.8"/><path d="M1.8 13c.4-2.2 2-3.4 3.7-3.4s3.3 1.2 3.7 3.4M9.6 10.2c.4-.3 1-.5 1.6-.5 1.4 0 2.6 1 2.9 3"/></svg>Per person</button></div></div>`; };
     const roleLink2 = c => `<a class="wt-rt" ${c.mine ? `data-act="selrole" data-r="${esc(c.roleId)}"` : `data-act="selxrole" data-k="${esc(c.owner + '|' + c.roleId)}"`} data-go="1" title="Open the pipeline">${esc(c.title)}</a>`;
     /* left: countries -> clients, or clients -> countries */
     const grp = (xs, f) => { const m = new Map(); for (const c of xs) { const v = f(c); if (!m.has(v)) m.set(v, []); m.get(v).push(c); } return [...m.entries()]; };
@@ -9585,7 +9599,7 @@ function sharedHTML() { const me = myUid(), cards = togetherCards(), lead = isLe
       ${tab === 'own' ? (mine.length ? view(mine) : '<div class="glass empty">None of your roles has colleagues sourcing on it yet. Open a role to the team, or give someone access, and it shows here.</div>') : (theirs.length ? view(theirs) : '<div class="glass empty">You don\'t source on colleagues\' roles yet. Find roles to help on in the Marketplace.</div>')}`)(S.settings.wtTab || (mine.length || !theirs.length ? 'own' : 'src')) : `<div class="glass empty">${none}</div>`}`; }
 
 /* Team input: per person, what went into each sourcing step and how it converts, for the chosen period */
-function wtTeamHTML(m) { const me = myUid(), c = togetherCards().find(x => x.owner + '|' + x.roleId === m.k); if (!c) return '<h3>Team input</h3><p>This role is no longer shared with you.</p><div class="acts"><button class="btn" data-act="close">Close</button></div>';
+function wtTeamHTML(m) { const me = myUid(), c = togetherCards().find(x => x.owner + '|' + x.roleId === m.k); if (!c) return '<h3>Per person</h3><p>This role is no longer shared with you.</p><div class="acts"><button class="btn" data-act="close">Close</button></div>';
   const ws = weekStart(TODAY), P = { wk: [ws, '9999'], lwk: [addDays(ws, -7), addDays(ws, -1)], d30: [addDays(TODAY, -30), '9999'], all: ['', '9999'] }[m.p || 'wk'], inP = d => !!d && d >= P[0] && d <= P[1];
   const st = (c.stages || []).filter(x => PRE.has(x.kind) || x.kind === 'review'), idx = Object.fromEntries((c.stages || []).map((x, i) => [x.id, i])), ownerOf = a => a.ownerId || c.owner;
   const far = a => Math.max(idx[a.stId] ?? -1, ...(a.ds || []).map(id => idx[id] ?? -1));
@@ -9598,7 +9612,7 @@ function wtTeamHTML(m) { const me = myUid(), c = togetherCards().find(x => x.own
   const nm = id => id === me ? 'You' : nameOf(id), mine = id => (c.apps || []).filter(a => ownerOf(a) === id);
   const quiet = ids.filter(id => id !== c.mgrId && !mine(id).some(a => st.some((x, i) => reach(a, x, i) && inP(when(a, x, i))))).map(id => firstName(nm(id)));
   const per = { wk: 'this week', lwk: 'last week', d30: 'in the last 30 days', all: 'so far' }[m.p || 'wk'];
-  return `<div class="mh tt-h"><div><div class="small muted">Team input</div><h2 style="margin:2px 0 0">${esc(c.client)} ${esc(c.title)}</h2><div class="small muted">${c.region ? flagHTML(c.region) + esc(c.region) + ' · ' : ''}RM ${esc(c.mgrId === me ? 'you' : c.mgrName || '')}</div></div>
+  return `<div class="mh tt-h"><div><div class="small muted">Per person</div><h2 style="margin:2px 0 0">${esc(c.client)} ${esc(c.title)}</h2><div class="small muted">${c.region ? flagHTML(c.region) + esc(c.region) + ' · ' : ''}RM ${esc(c.mgrId === me ? 'you' : c.mgrName || '')}</div></div>
     <div class="segc">${[['wk', 'This week'], ['lwk', 'Last week'], ['d30', '30 days'], ['all', 'All time']].map(([v, l]) => `<button class="${(m.p || 'wk') === v ? 'on' : ''}" data-act="wtteamp" data-v="${v}">${l}</button>`).join('')}</div></div>
     ${quiet.length && m.p !== 'all' ? `<div class="ti-nudge" style="display:inline-block;margin:4px 0 10px">Nothing ${per} from ${esc(quiet.join(', '))}</div>` : ''}
     <div class="ti-scroll"><table class="tt-t"><thead><tr><th></th>${st.map(x => `<th class="num">${esc(x.label)}</th>`).join('')}<th class="num" title="Of everyone sourced, how many reached CV received (all time)">Sourced → CV</th></tr></thead>
@@ -16371,7 +16385,7 @@ const BD_ACT = {
   fbf: el => { FBF[el.dataset.k] = el.value; render(); },
   fbcopy: async () => { const t = fbRows().map(r => `- [${r.Type}${r.Importance ? ', ' + r.Importance : ''}] ${r.About}: ${r.Feedback.replace(/\n/g, ' ')} (${r.From}, ${r.Date}${r.PlusOnes ? ', +' + r.PlusOnes : ''}${r.Status !== 'New' ? ', ' + r.Status : ''})`).join('\n'); try { await navigator.clipboard.writeText(`Nimble feedback, ${fmtDate(TODAY)}\n\n${t}`); toast('Copied. Paste it wherever you like', true); } catch (e) { toast('Could not copy'); } },
   fbcsv: () => { const R = fbRows(), H = Object.keys(R[0] || { Date: 1 }), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`, csv = [H.map(q).join(','), ...R.map(r => H.map(h => q(r[h])).join(','))].join('\r\n'), b = new Blob(['﻿' + csv], { type: 'text/csv' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `Nimble feedback ${TODAY}.csv`; document.body.appendChild(a); a.click(); a.remove(); },
-  wttab: el => { S.settings.wtTab = el.dataset.v; WTF.ct = ''; WTF.cl = ''; save(); render(); },
+  wttab: el => { WTF.tab = el.dataset.v; WTF.ct = ''; WTF.cl = ''; render(); },
   wtsel: el => { const ct = el.dataset.ct || '', cl = el.dataset.cl || ''; if (!cl && ct && WTF.ct === ct && !WTF.cl) WTF.ct = ''; else if (!ct && cl && WTF.cl === cl && !WTF.ct) WTF.cl = ''; else { WTF.ct = ct; WTF.cl = cl; } render(); },
   wtwho: el => { WTF.who = el.value; render(); },
   wtf: el => { WTF[el.dataset.k] = el.dataset.v; render(); },
