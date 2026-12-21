@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WAdZUdFzBQzyt+s9HS88uV6GryeBVwrGRLh5PyWsC4U=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+wBQSkamoXBJvWOAeC8N/GioTAfeVPB5Exc6y4OzA6g=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4435,6 +4435,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .wall-plain{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#6d8fb3 0%,#4a6a8f 45%,#2c4566 100%)}
 .share-ban{display:flex;gap:12px;align-items:center;padding:12px 16px;margin-bottom:12px;border-left:4px solid #B4862F!important}.share-ban>i{width:10px;height:10px;border-radius:99px;background:#B4862F;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,#B4862F 22%,transparent)}
 .sh-st{margin:4px 0 2px;font-size:12.5px}.sh-st i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:6px;background:#5E9C9E}.sh-st.bad i{background:#B4862F}.sh-st.bad b{color:light-dark(#8A6420,#D8B470)}.sh-st.bad .small{color:var(--muted);margin-top:2px;max-width:720px}
+.tn-mv{font-size:10.5px;font-weight:650;color:light-dark(#7A6235,#D8C39A);background:color-mix(in srgb,#AE9466 18%,transparent);border-radius:99px;padding:0 6px;margin-left:4px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4457,7 +4458,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:2cfaf4b03d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:c7034feb16*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -4774,7 +4775,7 @@ function roleWorkIn(o, rid) { const m = TEAM.members.find(x => x.userId === o); 
   VIEWAS.scope.mgr = lead || roleMgrId(r) === me || clientOwnerId(c) === me; VIEWAS.scope.lead = lead; VIEWAS.scope.cmgr = lead || clientOwnerId(c) === me; VIEWAS.scope.isRM = roleMgrId(r) === me; VIEWAS.scope.isCM = clientOwnerId(c) === me; VIEWAS.scope.cid = c.id; VIEWAS.scope.title = r.title; VIEWAS.scope.client = c.name || '';
   VIEWAS.prev = JSON.stringify(mgrSlice(S)); UNDO = null; DRAWER = null; BDD = null; MODAL = null; CTX = null; JUMP = null; VIEW = 'pipeline'; SEL = { region: r.region, client: r.clientId, role: rid }; render(); return true; }
 /* a colleague's role always opens in the working view (move candidates as usual); if their file isn't read yet, wait for it instead of showing a read-only view */
-function xroleOpen(k, after) { const [o, r] = String(k).split('|'); clearInterval(xroleOpen.t); if (roleWorkIn(o, r)) { after && after(); return; }
+function xroleOpen(k, after) { const [o, r] = String(k).split('|'); clearInterval(xroleOpen.t); if (o === myUid() && MR.get(r)) { SEL = { role: r }; VIEW = 'pipeline'; render(); after && after(); return; } if (roleWorkIn(o, r)) { after && after(); return; }
   if (VIEWAS && !VIEWAS.scope) { SEL = { xrole: k }; VIEW = 'pipeline'; DRAWER = null; render(); return; }
   toast('Opening the role…'); const t0 = Date.now(); xroleOpen.t = setInterval(() => { if (roleWorkIn(o, r)) { clearInterval(xroleOpen.t); after && after(); return; } if (Date.now() - t0 > 15000) { clearInterval(xroleOpen.t); toast("This role can't be opened yet: the team folder hasn't been read. Try again in a moment"); } }, 500); }
 /* in a colleague's role you keep your own way of looking at things: columns or rows, menu, theme, photo */
@@ -6487,10 +6488,13 @@ function liveCount(f) { return S.apps.filter(a => (showPaused() ? a.outcome === 
 /* is this role in any way mine? Then it never hides: I made it, I manage it or its client, I have candidates in it, or it is new */
 /* a role that still lives in your Nimble but that you handed to a colleague (they run it now): it shows under Sourcing for when you keep sourcing */
 const handedAway = c => { const r = c && c.owner === myUid() && MR.get(c.roleId); return !!r && !roleIsMine(r); };
-function fixHandedRoles() { const me = homeId(); let n = 0; for (const r of S.roles || []) { if (r.mgrId || !Array.isArray(r.teamLog)) continue; const last = r.teamLog.filter(x => x && x.op === 'mgr').pop(); if (last && last.id && last.id !== me) { r.mgrId = last.id; n++; } } return n; }
+function fixHandedRoles() { const me = homeId(); let n = 0; for (const r of S.roles || []) { if (r.mgrId || !Array.isArray(r.teamLog)) continue; const last = r.teamLog.filter(x => x && x.op === 'mgr').pop(); if (last && last.id && last.id !== me) { r.mgrId = last.id; n++; } }
+  for (const r of S.roles || []) { if (r.moving || r.status !== 'active' || !r.mgrId || r.mgrId === me || !Array.isArray(r.teamLog)) continue; const last = r.teamLog.filter(x => x && x.op === 'mgr').pop(); if (last && last.id === r.mgrId && (r.owner === me || r.owner === S.settings.userId)) { startRoleMove(r, r.mgrId, (r.openTo || []).includes(me)); n++; } }
+  return n; }
 function roleIsMine(r) { const me = homeId(), c = MC.get(r.clientId) || {};
   /* the rule: role manager or client manager = My roles. A role you made without a role manager set is yours too */
   /* a role whose data lives in your Nimble always stays visible to you, also after you hand it to a colleague: until it has landed with them you keep working in it */
+  if (r.moving) return false; /* handed to a colleague: under Sourcing for (if you keep sourcing) or gone from your view, while it travels */
   return roleMgrId(r) === me || clientOwnerId(c) === me || r.owner === me || r.owner === S.settings.userId || (S.settings.keepRoles || []).includes(r.id) || !!c.moving; }
 /* a leftover from someone else (not my client, not my role, nothing of mine in it): Checks offers to remove it */
 const strayRole = r => { if (!r || VIEWAS) return false; const me = homeId(), c = MC.get(r.clientId); return !!c && clientOwnerId(c) !== me && !roleIsMine(r) && r.owner !== me && r.owner !== S.settings.userId && !S.apps.some(a => a.roleId === r.id && candOwnerId(a) === me); };
@@ -6502,7 +6506,8 @@ function isCollapsed(key, containsSel) {
   if (v !== undefined) return v;
   return !(containsSel || S.roles.filter(r => rOn(r)).length <= 25);
 }
-function treeSideNow() { const xrAll = (teamShared().roles || []).filter(c => c.owner !== myUid() || handedAway(c)).filter(xSrc); return (S.settings.treeMode || 'split') === 'mixed' || !xrAll.length ? 'mine' : (SIDE.pipe || S.settings.defSide || 'mine'); }
+function movingCards() { const me = myUid(), have = new Set((teamShared().roles || []).map(c => c.owner + '|' + c.roleId)); return S.roles.filter(r => r.moving && r.moving.keep && !have.has(me + '|' + r.id)).map(r => ({ ...shareRoleCard(r, me), mgrId: r.moving.to, mgrName: nameOf(r.moving.to), moving: 1 })); }
+function treeSideNow() { const xrAll = [...(teamShared().roles || []), ...movingCards()].filter(c => c.owner !== myUid() || handedAway(c)).filter(xSrc); return (S.settings.treeMode || 'split') === 'mixed' || !xrAll.length ? 'mine' : (SIDE.pipe || S.settings.defSide || 'mine'); }
 const SIDE = { pipe: '', wt: '', src: '' };
 /* Sourcing for, nothing picked: only your own candidates, on every colleague role you work on */
 function srcAllHTML() { const me = myUid(), xr = (teamShared().roles || []).filter(xSrc), mine = [];
@@ -6524,8 +6529,8 @@ function treeHTML() {
   const roles = visibleRoles().filter(match);
   const car = open => `<span class="car">${open ? '▾' : '▸'}</span>`;
   const drag = (kind, id, parent) => q ? '' : `draggable="true" data-tdrag="${kind}" data-tid="${esc(id)}" data-tpar="${esc(parent)}"`;
-  const roleNode = (r, withClient, parent) => `<button class="tn role ${SEL.role === r.id ? 'on' : ''} ${rOn(r) ? '' : 'paused'}" data-act="selrole" data-r="${r.id}" data-ctx="trole" data-id="${r.id}" ${withClient ? '' : drag('role', r.id, parent)}><span class="bul"></span><span class="lab">${r.hot ? '<span title="Urgent role" class="hotm">' + HOTI + '</span> ' : ''}${withClient ? esc(MC.get(r.clientId).name) + ' ' : ''}${esc(r.title)}${rOn(r) ? '' : ` <span class="small muted">(${rState(r)})</span>`}${(r.openTo || []).length ? ` <span class="tn-who h" title="Open to ${esc((r.openTo || []).map(nameOf).join(', '))}">+${(r.openTo || []).length}</span>` : ''}</span>${whoChip(roleMgrId(r) === clientOwnerId(MC.get(r.clientId)) && clientOwnerId(MC.get(r.clientId)) !== myUid() && r.owner !== myUid() ? '' : roleMgrId(r), 'Role manager')}${r.priority === 'A' ? gradeTag('A') : r.priority === 'C' ? gradeTag('C') : ''}${S.settings.pins.includes(r.id) && !withClient ? '<span class="pin">★</span>' : ''}${(r.openTo || []).length ? `<span class="shr-tag" title="Open to ${esc(r.openTo.map(rosterName).join(', '))}">${ICON.shared}</span>` : ''}<span class="cnt">${S.apps.filter(a => a.roleId === r.id && a.outcome === 'active').length}</span></button>`;
-  const xrAll = (teamShared().roles || []).filter(c => c.owner !== myUid() || handedAway(c)), xrQ = xrAll.filter(c => !q || (c.title + ' ' + c.client + ' ' + (c.region || '')).toLowerCase().includes(q)), mode = S.settings.treeMode || 'split', ownN = S.roles.filter(rOn).length, srcAllN = xrAll.filter(xSrc).length;
+  const roleNode = (r, withClient, parent) => `<button class="tn role ${SEL.role === r.id ? 'on' : ''} ${rOn(r) ? '' : 'paused'}" data-act="selrole" data-r="${r.id}" data-ctx="trole" data-id="${r.id}" ${withClient ? '' : drag('role', r.id, parent)}><span class="bul"></span><span class="lab">${r.hot ? '<span title="Urgent role" class="hotm">' + HOTI + '</span> ' : ''}${withClient ? esc(MC.get(r.clientId).name) + ' ' : ''}${esc(r.title)}${r.moving ? ` <span class="tn-mv" title="Moving to ${esc(nameOf(r.moving.to))}. It stays here, and every change goes along, until their Nimble has taken it in">→ ${esc(firstName(nameOf(r.moving.to)))}</span>` : ''}${rOn(r) ? '' : ` <span class="small muted">(${rState(r)})</span>`}${(r.openTo || []).length ? ` <span class="tn-who h" title="Open to ${esc((r.openTo || []).map(nameOf).join(', '))}">+${(r.openTo || []).length}</span>` : ''}</span>${whoChip(roleMgrId(r) === clientOwnerId(MC.get(r.clientId)) && clientOwnerId(MC.get(r.clientId)) !== myUid() && r.owner !== myUid() ? '' : roleMgrId(r), 'Role manager')}${r.priority === 'A' ? gradeTag('A') : r.priority === 'C' ? gradeTag('C') : ''}${S.settings.pins.includes(r.id) && !withClient ? '<span class="pin">★</span>' : ''}${(r.openTo || []).length ? `<span class="shr-tag" title="Open to ${esc(r.openTo.map(rosterName).join(', '))}">${ICON.shared}</span>` : ''}<span class="cnt">${S.apps.filter(a => a.roleId === r.id && a.outcome === 'active').length}</span></button>`;
+  const xrAll = [...(teamShared().roles || []), ...movingCards()].filter(c => c.owner !== myUid() || handedAway(c)), xrQ = xrAll.filter(c => !q || (c.title + ' ' + c.client + ' ' + (c.region || '')).toLowerCase().includes(q)), mode = S.settings.treeMode || 'split', ownN = S.roles.filter(rOn).length, srcAllN = xrAll.filter(xSrc).length;
   const side = treeSideNow(), xr = mode === 'mixed' ? xrQ.filter(c => xMine(c) || xSrc(c)) : side === 'src' ? xrQ.filter(xSrc) : xrQ.filter(xMine), mixIn = mode === 'mixed' || side === 'mine';
   const xNode = c => `<button class="tn role xrole ${SEL.xrole === c.owner + '|' + c.roleId ? 'on' : ''}" data-act="selxrole" data-k="${esc(c.owner + '|' + c.roleId)}" data-ctx="xrole" data-id="${esc(c.owner + '|' + c.roleId)}"><span class="bul xb"></span><span class="lab xlab"><span class="xt">${esc(c.title)}</span></span>${c.mgrId === c.salesId ? '' : whoChip(c.mgrId, 'Role manager')}<span class="cnt">${c.apps.filter(a => a.o === 'active').length}</span></button>`;
   const xClient = (rg, cn, list) => { const key = 'xcl:' + rg + '/' + cn, open = q ? true : !isCollapsed(key, list.some(c => SEL.xrole === c.owner + '|' + c.roleId) || list.length <= 4), so = (list[0] || {}).salesId, onlyMgr = list.every(c => c.mgrId === so); return `<button class="tn client xclient" data-act="togglekey" data-key="${esc(key)}" data-ctx="xclient" data-id="${esc(cn)}">${car(open)}<span class="lab">${esc(cn)}</span>${so !== myUid() && onlyMgr ? whoChip(so, 'Client and role manager', 'cl') : whoChip(so, 'Client manager', 'cl')}<span class="cnt">${list.reduce((n, c) => n + c.apps.filter(a => a.o === 'active').length, 0)}</span></button>${open ? `<div class="tkids roles">${list.map(xNode).join('')}</div>` : ''}`; };
@@ -8797,7 +8802,7 @@ async function cvGet(pid) { let f = null; try { f = await kvGet('cv:' + pid); } 
 let CV_BACKFILL = false;
 async function cvBackfill() { if (CV_BACKFILL || TEAM.state !== 'on') return; CV_BACKFILL = true; const d = await cvDir(true); if (!d) return; let n = 0;
   for (const p of S.people || []) { if (!p.cv || n >= 300) continue; try { await d.getFileHandle(p.id + '.bin'); continue; } catch (e) { } let f = null; try { f = await kvGet('cv:' + p.id); } catch (e) { } if (f && f.data) { await cvTeamPut(p.id, f); n++; } } }
-async function syncTeam(readAll) { try { if (S && !VIEWAS && fixHandedRoles()) save(); } catch (e) { } if (!CV_BACKFILL) setTimeout(() => { cvBackfill().catch(() => { }); }, 20000);
+async function syncTeam(readAll) { try { if (S && !VIEWAS && fixHandedRoles()) save(); } catch (e) { } try { if (S && !VIEWAS) roleMoveTick(); } catch (e) { } if (!CV_BACKFILL) setTimeout(() => { cvBackfill().catch(() => { }); }, 20000);
   if (!TEAM.handle || TEAM.state !== 'on' || !S || teamBusy || VIEWAS) return; if (!ownerOk()) { ownerWarn(); return; } teamBusy = true; const sig0 = teamViewSig(), notes0 = new Set((S.inNotes || []).map(x => x.id));
   try {
     const dir = TEAM.handle, folder = [], peerIn = []; TEAM.dirs = [];
@@ -8887,7 +8892,7 @@ const clientOwnerId = c => (c && c.salesId) || homeId();
 /* a colleague's role is mine when I run it, or when I really manage its client (it is in my Nimble with me as client manager). A stale client-manager mark on their side (e.g. after a handover) doesn't count */
 const xMine = c => { const me = myUid(); if (!c) return false; if (c.mgrId === me) return true; if (c.salesId !== me) return false; const k = teamCoNorm(c.client || ''); return S.clients.some(x => teamCoNorm(x.name) === k && !x.moving && clientOwnerId(x) === me); };
 /* Sourcing for: only colleague roles you're signed up to (as a sourcer, opened to you, joined yourself) or have your own candidates on. Admin or lead rights don't add roles here; the Marketplace shows everything */
-const xSrc = c => { const me = myUid(); if (!c || xMine(c)) return false; if (c.owner === me) { const r = MR.get(c.roleId); return !!r && !roleIsMine(r) && ((r.openTo || []).includes(me) || S.apps.some(a => a.roleId === r.id && a.outcome === 'active' && candOwnerId(a) === me)); } let pj; try { pj = myJoins(); } catch (e) { pj = new Set(); }
+const xSrc = c => { const me = myUid(); if (!c) return false; if (c.owner === me && c.moving) return true; if (xMine(c)) return false; if (c.owner === me) { const r = MR.get(c.roleId); return !!r && !roleIsMine(r) && ((r.openTo || []).includes(me) || S.apps.some(a => a.roleId === r.id && a.outcome === 'active' && candOwnerId(a) === me)); } let pj; try { pj = myJoins(); } catch (e) { pj = new Set(); }
   return (c.helpers || []).some(h => h.id === me) || (c.openTo || []).includes(me) || pj.has(c.owner + '|' + c.roleId) || (c.apps || []).some(a => a.o === 'active' && (a.ownerId === me || a.byId === me)); };
 const roleMgrId = r => (r && r.mgrId) || clientOwnerId(r && MC.get(r.clientId));
 const candOwnerId = a => a.cOwnerId || a.addedById || homeId();
@@ -8999,6 +9004,37 @@ function roleHandHTML(m) { const r = MR.get(m.r); if (!r) return ''; const c = M
       ${tN ? `<li>${tN} client-side task${tN === 1 ? '' : 's'} (feedback, interviews, offer) move${tN === 1 ? 's' : ''} to ${esc(fn(to))}. Tasks about your own candidates stay with you.</li>` : ''}
       ${to !== me ? `<li>${esc(fn(to))} gets an update: "${esc(S.settings.userName || 'You')} ${verb} role manager of ${esc(c.name || '')} ${esc(r.title)}".</li>` : ''}</ul></div>
     <div class="acts"><button class="btn" data-act="rhcancel">Cancel</button><button class="btn primary" data-act="rolehandgo">Hand over</button></div>`; }
+
+/* ================= Role move: a handed-over role travels to the new role manager's Nimble =================
+   - it stays with you, marked "moving", and you keep working in it
+   - every change goes along: each version of the role is sent in full; a newer version replaces an older one that hasn't landed
+   - it only leaves your Nimble when the receiver has taken in the latest version AND their own data shows the role
+   - an older Nimble on the other side can never make it disappear: without the role in their data, it stays with you */
+const hashStr = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + ':' + t.length; };
+function rolePkg(r) { const c = MC.get(r.clientId) || {}, apps = S.apps.filter(a => a.roleId === r.id), ids = new Set(apps.map(a => a.id)), pids = new Set(apps.map(a => a.personId));
+  const role = clone(r); delete role.moving;
+  return { client: { id: c.id, name: c.name, region: c.region, priority: c.priority, status: c.status, created: c.created }, role, apps: apps.map(clone), people: S.people.filter(p => pids.has(p.id)).map(clone), tasks: S.tasks.filter(t => ids.has(t.appId) || t.roleId === r.id).map(clone) }; }
+function roleMoveOps(rid) { return (S.shareOut || []).filter(it => it.op === 'rolemove' && it.roleId === rid); }
+function sendRoleMove(r) { const m = r.moving; if (!m) return; const pkg = rolePkg(r), h = hashStr(JSON.stringify(pkg)), L = roleMoveOps(r.id), last = L[L.length - 1];
+  if (last && last.h === h) return; S.shareOut = (S.shareOut || []).filter(it => !(it.op === 'rolemove' && it.roleId === r.id && !it.arrived)); /* a newer full version replaces one that hasn't landed */
+  S.shareOut.push({ id: uid('sh'), type: 'op', op: 'rolemove', owner: m.to, roleId: r.id, by: S.settings.userName || '', byId: myUid(), at: new Date().toISOString(), title: r.title, client: (MC.get(r.clientId) || {}).name || '', keep: !!m.keep, pkg, h }); }
+function startRoleMove(r, to, keep) { if (!r || !to || to === myUid() || r.moving) return; const c = MC.get(r.clientId) || {}; if (c.moving) return; r.moving = { to, at: new Date().toISOString(), keep: !!keep }; if (keep) { r.openTo = [...new Set([...(r.openTo || []), myUid()])]; (r.openSince = r.openSince || {})[myUid()] = (r.openSince || {})[myUid()] || TODAY; } sendRoleMove(r); }
+function roleMoveTick() { let n = 0; for (const r of S.roles) { if (!r.moving) continue; const L = roleMoveOps(r.id), last = L[L.length - 1], h = hashStr(JSON.stringify(rolePkg(r)));
+    if (!last || last.h !== h) { sendRoleMove(r); n++; continue; }
+    let landed = false; try { landed = teamRolesAll().some(c => c.roleId === r.id && c.owner === r.moving.to); } catch (e) { }
+    if (last.arrived && landed) { safetyCopy('rolemove-out-' + r.id); LASTACT = 'handover arrived'; setTimeout(() => { LASTACT = ''; }, 4000); const ids = new Set(S.apps.filter(a => a.roleId === r.id).map(a => a.id)), to = r.moving.to, t = r.title;
+      S.apps = S.apps.filter(a => !ids.has(a.id)); S.tasks = S.tasks.filter(x => !ids.has(x.appId) && x.roleId !== r.id); S.roles = S.roles.filter(x => x !== r); S.settings.pins = (S.settings.pins || []).filter(x => x !== r.id); last.cleaned = TODAY;
+      S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: 'Nimble', byId: '', kind: 'mgr', appId: '', home: myUid(), cand: '', role: t, client: last.client || '', text: `${t} has landed with ${firstName(nameOf(to))}, with all candidates and changes. ${last.keep ? 'You keep sourcing on it: it is under Sourcing for.' : ''}`, got: TODAY }); n++; } }
+  if (n) { reindex(); save(); } return n; }
+function roleMoveIn(it) { const P = it.pkg; if (!P || !P.role) return; safetyCopy('rolemove-in-' + P.role.id); const me = myUid(), key = x => String(x || '').trim().toLowerCase();
+  let c = (P.client.id && S.clients.find(x => x.id === P.client.id)) || S.clients.find(x => teamCoSame(x.name, P.client.name)); if (!c) { c = { ...P.client, contacts: [] }; S.clients.push(c); }
+  const pmap = {}; for (const p of P.people || []) { let q = S.people.find(x => x.id === p.id) || S.people.find(x => (p.linkedin && key(x.linkedin) === key(p.linkedin)) || (p.email && key(x.email) === key(p.email))); if (!q) { S.people.push(clone(p)); q = p; } pmap[p.id] = q.id; }
+  const nr = { ...clone(P.role), clientId: c.id, mgrId: me }; if (it.keep) nr.openTo = [...new Set([...(nr.openTo || []), it.byId])]; if (nr.openTo) { nr.openTo = nr.openTo.filter(x => x !== me); if (!nr.openTo.length) delete nr.openTo; }
+  const ex = S.roles.find(x => x.id === nr.id); if (ex) Object.assign(ex, nr); else { nr.order = S.roles.length; S.roles.push(nr); }
+  for (const a of P.apps || []) { const na = { ...clone(a), personId: pmap[a.personId] || a.personId }, cur = S.apps.find(x => x.id === a.id);
+    if (cur) { const logs = new Map([...(cur.log || []), ...(na.log || [])].map(l => [l.id || (l.date + l.text), l])); Object.assign(cur, na); cur.log = [...logs.values()].sort((x, y) => String(y.at || y.date || '').localeCompare(String(x.at || x.date || ''))); } else S.apps.push(na); }
+  for (const t of P.tasks || []) { const cur = S.tasks.find(x => x.id === t.id); if (cur) { if (t.done && !cur.done) { cur.done = true; cur.doneOn = t.doneOn || TODAY; } } else S.tasks.push(clone(t)); }
+  reindex(); if (!ex) { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: me, at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', roleId: nr.id, home: me, cand: '', role: nr.title, client: c.name, text: `${it.by} handed you ${nr.title} at ${c.name}: the role now lives in your Nimble, with ${(P.apps || []).length} candidate${(P.apps || []).length === 1 ? '' : 's'}${it.keep ? '. ' + firstName(it.by) + ' keeps sourcing on it' : ''}`, got: TODAY }); } }
 function roleHandover(r, to, keep) { const c = MC.get(r.clientId) || {}, me = myUid(), was = roleMgrId(r), owner = clientOwnerId(c), myName = S.settings.userName || 'Your colleague', fn = id => firstName(nameOf(id)), label = `${c.name || ''} ${r.title}`.trim();
   /* always write the new role manager down: leaving it empty made the role fall back to whoever created it */
   if (to === me && owner === me) delete r.mgrId; else r.mgrId = to;
@@ -9011,6 +9047,7 @@ function roleHandover(r, to, keep) { const c = MC.get(r.clientId) || {}, me = my
   if (to !== me) mandateNote(to, r, `${myName} ${was === me ? 'handed you the mandate for' : 'appointed you'} role manager of ${label}`);
   if (was !== me && was !== to) mandateNote(was, r, `${myName} made ${to === was ? 'you' : fn(to)} role manager of ${label}. ${keep && was !== owner ? 'You keep sourcing on it.' : 'Your candidates stay yours.'}`, { n: { drop: { home: myUid(), roleId: r.id, to } } });
   if (owner !== me && owner !== to && owner !== was) mandateNote(owner, r, `${myName} made ${fn(to)} role manager of ${label}`);
+  if (to !== me && (r.owner === me || r.owner === S.settings.userId || !r.owner)) startRoleMove(r, to, keep); else if (to === me && r.moving) { delete r.moving; S.shareOut = (S.shareOut || []).filter(it => !(it.op === 'rolemove' && it.roleId === r.id && !it.arrived)); }
   return moved; }
 /* the old role manager's own copies of client-side tasks go to the new one */
 function dropRoleTasks(x) { const d = x.drop; if (!d) return; for (const t of S.tasks) { if (t.done || !t.ext || t.ext.home !== d.home || t.ext.roleId !== d.roleId || !CLIENT_SIDE_RX.test(t.text || '')) continue; t.done = true; t.doneOn = TODAY; t.moved = d.to;
@@ -9111,6 +9148,7 @@ function applyOp(it) { if (it.op === 'recover') return; LASTACT = `team: ${it.op
     if (it.mgr) { if (it.mgr === homeId()) delete keep.salesId; else keep.salesId = it.mgr; }
     keep.log = keep.log || []; keep.log.unshift({ id: uid('lg'), date: TODAY, at: new Date().toISOString(), type: 'system', text: `${it.by} merged ${it.from} into ${it.name}` });
     S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', home: myUid(), cand: '', role: '', client: it.name, text: `${it.by} merged ${it.from} into ${it.name}${it.mgrName ? '. Client manager: ' + it.mgrName : ''}. Your roles stay yours`, got: TODAY }); reindex(); return; }
+  if (it.op === 'rolemove') { try { roleMoveIn(it); } catch (e) { console.error('Nimble: role move not taken in yet', e); return 'wait'; } return; }
   if (it.op === 'handover') { try { handoverIn(it); } catch (e) { console.error('Nimble: handover not taken in yet', e); return 'wait'; } return; }
   if (it.op === 'dupinfo') { S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', home: it.byId, cand: '', role: it.title || '', client: it.client || '', text: `${it.by} added ${it.title} at ${it.client}, a client you also have. Check it's not the same role`, got: TODAY }); return; }
   if (it.op === 'mgrask') { const r = MR.get(it.roleId); if (!r) return; S.inNotes = S.inNotes || []; S.inNotes.unshift({ id: uid('nt'), to: myUid(), at: new Date().toISOString(), by: it.by, byId: it.byId, kind: 'mgr', appId: '', roleId: r.id, home: myUid(), cand: '', role: r.title, client: (MC.get(r.clientId) || {}).name || '', text: `${it.by} asks to be role manager of ${r.title}`, mgrAsk: { r: r.id, id: it.byId, name: it.by }, got: TODAY }); return; }
@@ -9174,7 +9212,7 @@ function readdressOut() { const L = (S.shareOut || []).filter(it => !it.arrived 
   for (const it of L) { const here = all.filter(c => c.roleId === it.roleId); if (!here.length || here.some(c => c.owner === it.owner)) continue; const to = here[0].owner; if (!to || to === it.owner) continue; (it.via = it.via || []).push(it.owner); it.owner = to; n++; }
   if (n) save(); return n; }
 function applyShared(j) { if (!j || j.kind !== 'pipetree-shared') return; TEAM.shared = j; clearTimeout(applyShared.t); applyShared.t = setTimeout(() => kvSet('teamSharedCache', j).catch(() => { }), 1500); let news = 0; try { news = teamNews(j); } catch (e) { } if (!APPSIG) teamDiff(); const n = shareImport(j.inbox || []) + takeNotices(j.notices || []); try { teamDiff(); } catch (e) { }
-  const ack = new Set(j.acks || []); for (const it of (S.shareOut || [])) if (ack.has(it.id) && !it.arrived) { it.arrived = TODAY; } try { handoverFinish(); } catch (e) { console.error(e); } try { readdressOut(); } catch (e) { } if (n || news) save(); }
+  const ack = new Set(j.acks || []); for (const it of (S.shareOut || [])) if (ack.has(it.id) && !it.arrived) { it.arrived = TODAY; } try { handoverFinish(); } catch (e) { console.error(e); } try { roleMoveTick(); } catch (e) { console.error(e); } try { readdressOut(); } catch (e) { } if (n || news) save(); }
 /* notices addressed to me arrive through the team folder */
 function takeNotices(list) { S.inNotes = S.inNotes || []; S.noteSeen = S.noteSeen || []; let n = 0;
   for (const x of list) { if (S.noteSeen.includes(x.id)) continue; S.noteSeen.push(x.id); S.inNotes.unshift({ ...x, got: TODAY }); if (x.task && x.task.auto) addNoticeTask(x); if (x.drop) { try { dropRoleTasks(x); } catch (e) { } } n++; }
