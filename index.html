@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R3c3xR11T0fMkPAP5j0zalguig1HsngaQu4lMYDjhTA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GO6ncDiZ3FXRxIouN+lVsev47K4t7zuXp3euy1v3dfQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4432,6 +4432,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .rh-g.placed .rh-gh b{color:light-dark(#2F6E70,#A6D6D7)}.rh-more{width:100%}.rh-more summary{cursor:pointer;font-size:12px;color:var(--muted);list-style:none;margin-top:4px}.rh-more[open] summary{display:none}
 .rh-key{margin-left:auto;float:right;display:inline-flex;gap:6px;align-items:center;font-size:11px;font-weight:500;color:var(--muted)}.rh-key i{display:inline-block;width:9px;height:9px;border-radius:99px;background:color-mix(in srgb,#6F88C6 30%,transparent)}.rh-key i.off{background:color-mix(in srgb,var(--ink) 12%,transparent);margin-left:6px}
 .field.need input{border-color:color-mix(in srgb,#B4862F 60%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,#B4862F 18%,transparent)}
+.wall-plain{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#6d8fb3 0%,#4a6a8f 45%,#2c4566 100%)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4454,7 +4455,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:4f664baa5f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:587eae1f21*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5569,7 +5570,7 @@ function tintFromImage(img) {
   } catch (e) { return null; }
 }
 function showWall(key, html, glass) {
-  const wall = document.getElementById('wall');
+  const wall = document.getElementById('wall'); { const m = /^(ph|own):/.test(key) && /<img src="([^"]+)"/.exec(html); if (m && !m[1].startsWith('data:')) try { localStorage.setItem('nimble.lastWall', JSON.stringify({ src: m[1], glass, tint: typeof CUR_TINT !== 'undefined' ? CUR_TINT : null })); } catch (e) { } }
   WALL_KEY = key; CUR_GLASS = glass === 'light' ? 'light' : 'dark';
   document.documentElement.dataset.theme = 'glass-' + CUR_GLASS;
   const layer = document.createElement('div'); layer.className = 'w'; layer.style.opacity = '0'; layer.innerHTML = html;
@@ -5593,9 +5594,11 @@ function applyLook() {
   let t = null;
   if (st.wallKind === 'own' && st.wallImage) t = { key: 'own:' + st.wallImage.length, src: st.wallImage, glass: st.photoGlass === 'light' ? 'light' : 'dark' };
   else if (st.wallKind === 'photos' && S) { const p = pickPhoto(); if (p) t = { key: 'ph:' + p.id, src: photoUrl(p.id), alt: photoAlt(p.id), glass: p.tone, id: p.id }; }
+  if (!S || (!t && st.wallKind === 'photos')) { if (!WALL_KEY || WALL_KEY.startsWith('sc:')) { let lw = null; try { lw = JSON.parse(localStorage.getItem('nimble.lastWall') || 'null'); } catch (e) { } if (lw && lw.src) { if (lw.tint) setTint(lw.tint); showWall('last:' + lw.src, `<img src="${lw.src}" alt=""><div class="veil ${lw.glass === 'light' ? 'light' : 'dark'}"></div>`, lw.glass); } else showWall('plain', '<div class="wall-plain"></div>', scene.glass); } return; }
   if (!t) { if (scene.key !== WALL_KEY) showWall(scene.key, scene.html(), scene.glass); else root.dataset.theme = 'glass-' + CUR_GLASS; return; }
   if (t.key === WALL_KEY) { root.dataset.theme = 'glass-' + CUR_GLASS; return; }
-  if (!WALL_KEY || WALL_KEY.startsWith('sc:') && WALL_KEY !== scene.key) showWall(scene.key, scene.html(), scene.glass); else root.dataset.theme = 'glass-' + CUR_GLASS;
+  /* photos: never flash the drawn scene. Show the last photo straight away (it's in the browser cache), or a calm plain wash, then fade to the new photo */
+  if (!WALL_KEY || WALL_KEY.startsWith('sc:')) { let lw = null; try { lw = JSON.parse(localStorage.getItem('nimble.lastWall') || 'null'); } catch (e) { } if (lw && lw.src && !String(t.src).startsWith('data:')) { if (lw.tint && !CUR_TINT) setTint(lw.tint); showWall('last:' + lw.src, `<img src="${lw.src}" alt=""><div class="veil ${lw.glass === 'light' ? 'light' : 'dark'}"></div>`, lw.glass); } else showWall('plain', '<div class="wall-plain"></div>', scene.glass); } else root.dataset.theme = 'glass-' + CUR_GLASS;
   if (PENDING === t.key) return;
   PENDING = t.key;
   const img = new Image();
