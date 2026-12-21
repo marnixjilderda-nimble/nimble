@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vihjE8NXkADMd8He5CqKhT4yr361A32OoINkbX+sMQQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0UGZNz7vB3yQz2uIdnMwHMBS/swC1XBDN7OSnv08S5Q=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -9111,7 +9111,8 @@ function applyOp(it) { if (it.op === 'recover') return; LASTACT = `team: ${it.op
   const r = MR.get(it.roleId), a = r && S.apps.find(x => (x.id === it.appId || (x.shareId && x.shareId === it.appId)) && x.roleId === r.id);
   /* the role or candidate isn't here (yet): don't swallow the edit. 'wait' keeps it coming until it can land; the sender re-addresses it if the role moved */
   if (!r) return ['roledel', 'roleclose'].includes(it.op) ? 'done' : 'wait';
-  if (!a && ['remove', 'taskdone', 'reject', 'note', 'stage', 'plan', 'task'].includes(it.op)) return 'wait'; const by = it.byId, leadId = (((TEAM.shared || {}).roster || []).find(x => x.lead) || {}).id, mgr = roleMgrId(r) === by || clientOwnerId(MC.get(r.clientId)) === by || (!!leadId && by === leadId);
+  if (!a && it.op === 'remove') return 'done'; /* already gone: nothing to remove */
+  if (!a && ['taskdone', 'reject', 'note', 'stage', 'plan', 'task'].includes(it.op)) return 'wait'; const by = it.byId, leadId = (((TEAM.shared || {}).roster || []).find(x => x.lead) || {}).id, mgr = roleMgrId(r) === by || clientOwnerId(MC.get(r.clientId)) === by || (!!leadId && by === leadId);
   ACTOR = by; try {
     if (it.op === 'join' || it.op === 'leave') { r.openTo = r.openTo || []; const on = r.openTo.includes(by);
       if (it.op === 'join' && !on && !rOpenEff(r) && !mgr) { pushNotice(by, { id: '', roleId: r.id, personId: '' }, `${r.title} is no longer open to the team, so you weren't added. Ask ${firstName(nameOf(roleMgrId(r)))} to add you`, null, 'denied'); }
