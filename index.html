@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mdIoj4TTR1xvxPv9RPA1lE231q0WBRJsESMvepfNizo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-On3Jss51zwhwTrJI973GqplMO5lNEiGuEXRcqxcyB+U=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4396,6 +4396,16 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 .wt-c2 .wt-bar{display:flex;gap:8px;margin-top:2px;color:var(--muted)}.wt-c3{display:flex;flex-direction:column;gap:1px}.wt-c3 .wt-k{margin:0}.wt-k.dn b{color:#B4862F}
 .wt-c4p{display:flex;flex-wrap:wrap;gap:5px}.wt-pc{font-size:12px;padding:3px 8px;border-radius:999px;background:color-mix(in srgb,#6F88C6 14%,transparent);white-space:nowrap}.wt-pc.zero{background:color-mix(in srgb,#B4862F 16%,transparent)}.wt-pc.zero b{color:#8A6420}
 .wt-c6{display:flex;gap:8px;align-items:center;justify-content:flex-end}.wt-pp-b{display:inline-flex;gap:6px;align-items:center;border:1px solid color-mix(in srgb,#6F88C6 45%,transparent)!important;color:#3F5A9A}
+.mp-right .mp-cbs{display:block!important;grid-template-columns:none!important;columns:290px 4!important;column-gap:14px!important}.mp-right .mp-cbs>.mp-cb{display:block!important;break-inside:avoid;height:auto!important;margin:0 0 14px!important;width:100%}
+
+.mp-right .mp-cbs>.mp-cb.wide{column-span:all}
+.mp-right .mp2{display:grid;gap:3px;padding:10px 2px;border-bottom:1px solid light-dark(rgba(20,30,50,.07),rgba(255,255,255,.06))}.mp-right .mp2:last-child{border-bottom:0}
+.mp-right .mp2-l1{display:flex;gap:10px;align-items:baseline}.mp-right .mp2-t{all:unset;cursor:pointer;font-weight:650;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mp-right .mp2-t:hover{text-decoration:underline}.mp-right .mp2-f{font-size:13px;white-space:nowrap}
+.mp-right .mp2-l2{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.mp-right .mp2-l3{display:flex;align-items:center;gap:8px;font-size:12px}.mp-right .mp2-src{display:inline-flex;gap:3px;align-items:center}
+.mp-right .mp2-l4{display:flex;align-items:center;gap:6px 8px;margin-top:3px;flex-wrap:wrap}.mp-right .mp2-a{margin-left:auto}.mp-right .mp2,.mp-right .mp-cbl{min-width:0}.mp-right .mp2-n{flex:1 1 120px}.mp-right .mp2-n{flex:1;min-width:0;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mp-right .mp2-n.nd .sourcing b{color:#B4862F}.mp-right .mp2-a{display:flex;gap:5px}
+.mp-vw{border:1px solid color-mix(in srgb,#5E9C9E 45%,transparent)!important;color:#2F6E70}
+.mp-right .mp2-l3 .mp-ppl{margin:0!important}.mp-right .mp2-l2 .flag,.mp-right .mp2-l2 img{margin:0!important}.mp-right .mp2-l2{justify-content:flex-start}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4418,7 +4428,7 @@ html[data-theme*="dark"] details.menu>.pop,html[data-theme*="dark"] .ctxmenu .po
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:e78ff0ad79*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:d552d62097*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -9349,7 +9359,8 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
   const btns = c => { const k = c.owner + '|' + c.roleId, view = `<button class="btn sm" data-act="mkview" data-k="${esc(k)}">View</button>`;
     if (isMine(c)) return `<button class="btn sm primary" data-act="selrole" data-r="${esc(c.roleId)}" data-go="1">Open pipeline</button>${view}`;
     if (helps(c)) return `<span class="mp-on">✓ Sourcing</span>${view}`;
-    return `<button class="btn sm ${c.hot ? 'primary' : ''}" data-act="mphelp" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}" data-hot="${c.hot ? 1 : ''}">${pend.has('join|' + k) ? 'Joining…' : 'Help sourcing'}</button>${view}`; };
+    if (!c.hot) return pend.has('join|' + k) ? `<span class="mp-on">Joining…</span>${view}` : `<button class="btn sm mp-vw" data-act="mkview" data-k="${esc(k)}" title="Look at the role first: brief, who's on it, how it moves. You can join from there">View role</button>`;
+    return `<button class="btn sm primary" data-act="mphelp" data-o="${esc(c.owner)}" data-r="${esc(c.roleId)}" data-hot="1">${pend.has('join|' + k) ? 'Joining…' : 'Help sourcing'}</button>${view}`; };
   const ppl = c => `<span class="mp-ppl" title="Role manager: ${esc(c.mgrName || c.ownerName || '')}">RM <b>${esc(isMine(c) ? 'You' : firstName(c.mgrName || c.ownerName || ''))}</b></span>`;
   const nums = c => `<span class="mp-nm"><span class="${mkNeed(c) ? 'need' : ''}"><b>${c.cnt.pre}</b> sourcing</span><i>·</i><span><b>${c.cnt.client}</b> client</span><i>·</i><span><b>${c.cnt.iv}</b> interview</span>${c.cnt.offer ? `<i>·</i><span><b>${c.cnt.offer}</b> offer</span>` : ''}</span>`;
   const kview = c => esc(c.owner + '|' + c.roleId);
@@ -9361,7 +9372,11 @@ function teamrolesHTML() { const me = myUid(), all = teamRolesAll(), pend = new 
   const roleCard = c => `<div class="mp-ti" tabindex="0"><button class="mp-tib" data-act="mkview" data-k="${kview(c)}"><span class="mp-tit">${esc(c.title)}</span><span class="mp-tif">${c.fee ? money(c.fee) : ''}</span><span class="mp-tim">${c.region ? flagHTML(c.region) + esc(c.region) : 'No country'} · Grade ${esc(c.priority || 'B')}</span><span class="mp-tin">${[[c.cnt.pre, 'sourcing', mkNeed(c)], [c.cnt.client, 'client'], [c.cnt.iv, 'interview'], [c.cnt.offer, 'offer']].filter((x, i) => i < 3 || x[0]).map(([n, l, nd]) => `<span class="${nd ? 'nd' : ''} ${n ? '' : 'z'}"><b>${n}</b> ${l}</span>`).join('')}</span></button><div class="mp-tia">${btns(c)}</div></div>`;
   const card = hotCard;
   const lineOf = c => { const parts = [[c.cnt.pre, 'sourcing'], [c.cnt.client, 'client'], [c.cnt.iv, 'interview'], [c.cnt.offer, 'offer']].filter(x => x[0]); return parts.length ? parts.map(([n, l]) => `<span class="${l}"><b>${n}</b> ${l}</span>`).join(' · ') : '<span class="z">No candidates yet</span>'; };
-  const roleRow = c => `<div class="mp-lr" tabindex="0" data-ctx="mprole" data-id="${kview(c)}"><button class="mp-lrb" data-act="mkview" data-k="${kview(c)}"><span class="mp-lrt">${esc(c.title)}<small>${c.region ? flagHTML(c.region) + esc(c.region) : ''} · ${esc(c.priority || 'B')}</small></span><span class="mp-lrf">${c.fee ? money(c.fee) : '–'}</span><span class="mp-lrn ${mkNeed(c) ? 'nd' : ''}">${lineOf(c)}</span></button><span class="mp-lra">${btns(c)}</span></div>`;
+  const sourcers = c => { const H = (c.helpers || []).filter(h => h.id !== c.mgrId); return H.length ? `<span class="mp2-src" title="Sourcing: ${esc(H.map(h => h.id === me ? 'You' : h.name).join(', '))}">${H.slice(0, 3).map(h => `<span class="mk-av">${esc(h.id === me ? 'You' : initials(h.name || '?'))}</span>`).join('')}${H.length > 3 ? `<span class="small muted">+${H.length - 3}</span>` : ''}</span>` : '<span class="small muted">no sourcers yet</span>'; };
+  const roleRow = c => `<div class="mp2" data-ctx="mprole" data-id="${kview(c)}"><div class="mp2-l1"><button class="mp2-t" data-act="mkview" data-k="${kview(c)}" title="View the role">${esc(c.title)}</button><b class="mp2-f">${c.fee ? money(c.fee) : '–'}</b></div>
+    <div class="mp2-l2">${c.region ? flagHTML(c.region) + esc(c.region) : 'No country'}<i class="mp-dot"></i>Grade ${esc(c.priority || 'B')}${(c.openings || 1) > 1 ? `<i class="mp-dot"></i>${c.openings} openings` : ''}</div>
+    <div class="mp2-l3">${ppl(c)}${sourcers(c)}</div>
+    <div class="mp2-l4"><span class="mp2-n ${mkNeed(c) ? 'nd' : ''}">${lineOf(c)}</span><span class="mp2-a">${btns(c)}</span></div></div>`;
   const byCl = new Map(); for (const c of restL) { if (!byCl.has(c.client)) byCl.set(c.client, []); byCl.get(c.client).push(c); }
   /* left panel: countries (with their clients) or clients (with their countries), one search for both */
   const lq = (TRF.lq || '').trim().toLowerCase(), hit = t => !lq || String(t || '').toLowerCase().includes(lq);
