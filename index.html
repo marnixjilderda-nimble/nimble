@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0UGZNz7vB3yQz2uIdnMwHMBS/swC1XBDN7OSnv08S5Q=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FSnCUg1HTW66y/ONhbFI8S5OVEPRA2HipqmZ7HDyP/w=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4434,6 +4434,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .field.need input{border-color:color-mix(in srgb,#B4862F 60%,transparent)!important;box-shadow:0 0 0 3px color-mix(in srgb,#B4862F 18%,transparent)}
 .wall-plain{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 20%,#6d8fb3 0%,#4a6a8f 45%,#2c4566 100%)}
 .share-ban{display:flex;gap:12px;align-items:center;padding:12px 16px;margin-bottom:12px;border-left:4px solid #B4862F!important}.share-ban>i{width:10px;height:10px;border-radius:99px;background:#B4862F;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,#B4862F 22%,transparent)}
+.sh-st{margin:4px 0 2px;font-size:12.5px}.sh-st i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:6px;background:#5E9C9E}.sh-st.bad i{background:#B4862F}.sh-st.bad b{color:light-dark(#8A6420,#D8B470)}.sh-st.bad .small{color:var(--muted);margin-top:2px;max-width:720px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4456,7 +4457,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:3b52fe42fa*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:2cfaf4b03d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8810,6 +8811,7 @@ async function syncTeam(readAll) { if (!CV_BACKFILL) setTimeout(() => { cvBackfi
       if (/^pipetree-edits-.+\.json$/.test(n)) { try { const j = JSON.parse(await (await h.getFile()).text()); if (j.kind === 'pipetree-peer') peerIn.push(j); } catch (e) { } }
     }
     TEAM.folder = folder; TEAM.peerIn = peerIn;
+    { const od = S.settings.openDays || []; if (od[od.length - 1] !== TODAY) S.settings.openDays = [...od, TODAY].slice(-30); if (S.settings.unshared) { S.settings.teamGap = { from: S.settings.unshared, to: TODAY }; delete S.settings.unshared; } }
     try { OTHERDEV = null; for (const f of folder) { if (f.userId !== myUid() || !f.data || !f.device || f.device === DEVICE) continue; const m = missingIn(f.data), n = m.roles.length + m.apps.length; if (n && (!OTHERDEV || n > OTHERDEV.n)) OTHERDEV = { n, data: f.data, at: f.publishedAt || '', r: m.roles.length, a: m.apps.length }; }
       if (OTHERDEV && S.settings.otherKept !== TODAY) { S.settings.otherKept = TODAY; await putJSON(await bkDir(dir, 'safety'), `nimble-other-computer-${slug(S.settings.userName || 'me')}-${TODAY}.json`, OTHERDEV.data).catch(() => { }); } } catch (e) { }
     if (remoteProjects) mergeProjects(remoteProjects);
@@ -9520,8 +9522,16 @@ function rlRow(x, me) { const r = x.r, c = x.c, t = x.team, k = t ? t.owner + '|
     <div class="rx-c5"><button class="btn sm" data-act="mkview" data-k="${esc(k)}" title="What the role was, who ran it, and everyone who was in it">Role card</button></div></div>`; }
 /* never work alone without knowing it: a member whose Nimble isn't sharing with the team sees it on every page, with one click to fix;
    the team lead sees which colleagues haven't shared for a while */
+/* Team setup: is this colleague sharing, and if not, why */
+function shareStatusHTML(m) { const d = (m.data || {}).settings || {}, last = m.publishedAt || '', h = last ? (Date.now() - new Date(last)) / 36e5 : 1e9, wrongFile = (TEAM.folder || []).some(f => f.userId && f.userId !== m.userId && f.member && slug(f.member) !== slug(m.member) && false);
+  const gap = d.teamGap && d.teamGap.from && d.teamGap.to >= addDays(TODAY, -7) ? `<div class="small" style="margin-top:2px">Worked in Nimble without the team link from ${esc(fmtDate(d.teamGap.from))} to ${esc(fmtDate(d.teamGap.to))}; everything from then has now been shared.</div>` : '';
+  const opened = (d.openDays || []).slice(-1)[0];
+  if (h < 26) return `<div class="sh-st ok"><i></i><b>Sharing</b> · last update ${esc(ago2(last))}${opened ? '' : ''}</div>${gap}`;
+  return `<div class="sh-st bad"><i></i><b>Not sharing since ${esc(fmtDate(last.slice(0, 10)) || 'ever')}</b><div class="small">Nothing from their Nimble has reached the team folder since then. Either they haven't opened Nimble since, or their Nimble lost its link to the team folder. In the second case their Nimble shows them an amber bar with a Connect button; once they click it you'll see here how long they worked without it.${opened ? ` Their Nimble was last seen open on ${esc(fmtDate(opened))} (the last time it could tell the team).` : ''}</div></div>`; }
+const ago2 = t => { const m = Math.round((Date.now() - new Date(t)) / 6e4); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + ' days ago'; };
 function shareBanner() { if (!S || !FS_OK) return ''; const role = S.settings.teamRole || '', B = (t, sub, btn) => `<div class="glass share-ban"><i></i><div style="flex:1"><b>${t}</b><div class="small">${sub}</div></div>${btn}</div>`;
   if (OTHERDEV && S.settings.otherSeen !== OTHERDEV.at) return B(`Your Nimble on another computer has ${OTHERDEV.r ? OTHERDEV.r + ' role' + (OTHERDEV.r === 1 ? '' : 's') + (OTHERDEV.a ? ' and ' : '') : ''}${OTHERDEV.a ? OTHERDEV.a + ' candidate' + (OTHERDEV.a === 1 ? '' : 's') + ' in process' : ''} that this one doesn't`, `Shared from there ${OTHERDEV.at ? 'on ' + esc(fmtDate(OTHERDEV.at.slice(0, 10))) : 'earlier'}. A copy is kept in the team folder (backups/safety). Bring them in here: nothing you have now is changed.`, '<button class="btn primary" data-act="otherin">Bring them in</button><button class="btn quiet" data-act="otherno">Not now</button>');
+  if (role && role !== 'lead' && TEAM.state !== 'on' && !S.settings.unshared) { S.settings.unshared = TODAY; setTimeout(save, 0); }
   if (role && role !== 'lead') {
     if (TEAM.state === 'needs-permission' && TEAM.handle) return B('Your Nimble is not sharing with the team right now', 'Your browser needs your OK to open the team folder again. Until then colleagues don\'t see your updates and you don\'t get theirs. Nothing is lost.', '<button class="btn primary" data-act="teamresume">Reconnect</button>');
     if (!TEAM.handle && TEAM.state !== 'on') return B('Your Nimble is not connected to the team folder', 'You work on your own: colleagues don\'t see your roles and candidates, and you don\'t get theirs. Connect the "Nimble team" folder once to fix it.', '<button class="btn primary" data-act="teamconnect">Connect team folder</button>');
@@ -9796,6 +9806,7 @@ function membersHTML() { if (!isLead()) return '<div class="glass empty">Only th
   const ago = d => { const n = d ? Math.round((Date.now() - new Date(d)) / 864e5) : null; return n === null ? 'never' : n <= 0 ? 'today' : n === 1 ? 'yesterday' : n + ' days ago'; };
   const mrow = m => { const d = m.data || {}, st = d.settings || {}, up = m.v === APP_V, terms = (st.termsOk || {}).v === TERMS_V;
     return `<section class="glass mb-row"><div class="mb-av">${esc(initials(m.member))}</div><div class="mb-main"><div><b>${esc(m.member)}</b> <span class="tag ok" style="margin:0">Active</span></div>
+      ${shareStatusHTML(m)}
       <div class="small muted">Last saved ${esc(localStamp(m.publishedAt))} (${ago(m.publishedAt)}) · ${up ? 'Nimble up to date' : '<b class="pf-neg">older Nimble version</b>'} · ${hub.has(m.userId) ? 'in the team folder' : 'not in the team folder yet'} · ${terms ? 'terms accepted' : '<b class="pf-neg">terms not accepted</b>'}</div>
       <div class="mb-set"><label class="small">Annual target <input class="inp sm num" type="number" min="0" step="1000" style="width:110px" value="${tg[m.userId] || ''}" data-act-change="settarget" data-u="${esc(m.userId)}" placeholder="e.g. 50000"></label><label class="small">Target starts <input class="inp sm" type="date" value="${esc(ts[m.userId] || '')}" data-act-change="settgtstart" data-u="${esc(m.userId)}"></label><span class="small muted" style="align-self:center">BD a week:</span>${[['appr', 'approaches'], ['fup', 'follow-ups'], ['meet', 'meetings']].map(([k, l]) => `<label class="small">${l} <input class="inp sm num" type="number" min="0" step="1" style="width:64px" value="${((S.settings.bdGoals || {})[m.userId] || {})[k] || ''}" data-act-change="setbdgoal" data-u="${esc(m.userId)}" data-k="${k}"></label>`).join('')}</div></div>
       <div class="acts mb-acts"><button class="btn sm" data-act="mbperson" data-u="${esc(m.userId)}">Open</button><button class="btn sm" data-act="teamview" data-u="${esc(m.userId)}">See their screen</button><button class="btn sm" data-act="mbfresh" data-u="${esc(m.userId)}" title="New invite link: their Nimble keeps all its data and reconnects to the team from scratch">Fresh start</button><button class="btn sm quiet ctx-danger" data-act="mbremove" data-u="${esc(m.userId)}">Remove</button></div></section>`; };
