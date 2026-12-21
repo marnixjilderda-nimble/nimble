@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bucno/DFwSVh+K75/WTZlVA7Xjft8cD+RO+QRNMvmKM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NpAeMtfaDOPybEPH5G7xxWlJ5bEbEnb0Dn4/OkQ3OT4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4419,6 +4419,12 @@ main .tcl .tt.tg .ttacts{opacity:1!important;display:flex;align-items:center;gap
 main .tcl .tt.tg .tq-st{justify-self:start;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}main .tcl .tt.tg .tq-adv{justify-self:start;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main .tcl .tt.tg .tq-from{display:none}
 .mp-frame:has(>.ts-nav){grid-template-columns:214px minmax(0,1fr)!important}.ts-nav .tk-nav small{display:none}.ts-nav .tk-nav b{white-space:nowrap}
+main .tcl .tro-h button::after{content:none!important}
+main .tcl>.tcl-h{background:none!important;border-bottom:0!important;padding:16px 18px 10px!important;position:relative}
+main .tcl>.tcl-h::after{content:"";position:absolute;left:18px;right:18px;bottom:0;height:1px;background:linear-gradient(90deg,color-mix(in srgb,#5E9C9E 35%,transparent),transparent)}
+main .tcl .tcl-ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,#5E9C9E 18%,transparent);color:light-dark(#2F6E70,#A6D6D7);flex:none}
+main .tcl .tro{margin-top:0!important;padding-top:16px!important}main .tcl .tro+.tro{border-top:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4441,7 +4447,7 @@ main .tcl .tt.tg .tq-from{display:none}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:2e5a799f38*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:84cfd47ee0*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -7343,7 +7349,7 @@ function byClientHTML(list) {
       const c = cid !== '_gen' && MC.get(cid), late = all.filter(t => isISO(t.due) && t.due < TODAY).length;
       const head = c ? `<button class="tcl-name" data-act="goclient" data-c="${cid}" title="Open ${esc(c.name)} in the pipeline">${esc(c.name)}</button>` : String(cid).startsWith('x:') ? `<span class="tcl-name">${esc(cid.slice(2))}</span>` : '<span class="tcl-name">General</span>';
       return `<section class="tcl glass">
-        <header class="tcl-h">${head}<span class="tcl-n">${all.length} task${all.length === 1 ? '' : 's'}${late ? ` · <b class="hotn">${late} late</b>` : ''}</span><button class="btn quiet sm" data-act="taskdoneall" data-ids="${all.map(t => t.id).join(',')}" title="Tick off every task for this client at once">All done</button></header>
+        <header class="tcl-h"><span class="tcl-ic" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 13.5V4.5l5-2 5 2v9M6 13.5v-3h4v3M6 6.5h.01M10 6.5h.01M6 9h.01M10 9h.01"/></svg></span>${head}<span class="tcl-n">${all.length} task${all.length === 1 ? '' : 's'}${late ? ` · <b class="hotn">${late} late</b>` : ''}</span><button class="btn quiet sm" data-act="taskdoneall" data-ids="${all.map(t => t.id).join(',')}" title="Tick off every task for this client at once">All done</button></header>
         ${roles.sort((x, y) => best(x[1]) - best(y[1])).map(([rid, ts]) => { const r = rid !== '_gen' && MR.get(rid), g = ts[0] ? taskGrade(ts[0]) : '';
           return `<div class="tro ${g ? 'm' + g : ''}"><div class="tro-h">${g ? `<span class="metal m${g}" title="Grade ${g}">${g}</span>` : ''}${r ? `<button data-act="gorole" data-r="${rid}" title="Open this role in the pipeline">${esc(r.title)}</button>` : String(rid).startsWith('xr:') ? `<span>${esc(rid.slice(3))} <span class="muted small">· ${esc(firstName((ts[0] || {}).fromName || 'colleague'))}'s role</span></span>` : rid === '_rel' ? '<span class="tro-rel">Relationship</span>' : '<span>Other</span>'}<span class="tro-n">${ts.length}</span></div>
           <div class="ttgrid">${ts.sort(taskSort).map(t => taskTile(t, false, true)).join('')}</div></div>`; }).join('')}
