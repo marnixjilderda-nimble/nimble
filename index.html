@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-XijVnUfreWGygdHmTyVOWrCP4LCxPJz9Khq5poqQH7I=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mBBNPl5ADLdwWEhzH6pqhaIZa1PAVuDNI7GZmqArWmc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8677,6 +8677,8 @@ function weekSummaryText() {
 /* ================= team: shared folder, teammates, projects ================= */
 const slug = s => String(s || 'me').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'me';
 const initials = n => String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+/* team files are only read from disk again when they changed (name, time, size); each sync still parses a fresh copy, so nothing carries over between syncs */
+const TEAMPARSE = new Map();
 let TEAM = { handle: null, state: 'off', members: [], manual: [], loadedAt: null, err: '' }, TEAMSEL = { member: null, role: null }, PROJ = null;
 function withData(ds, fn) {
   const keep = S; S = ds; reindex();
@@ -8800,7 +8802,7 @@ async function syncTeam(readAll) { if (!CV_BACKFILL) setTimeout(() => { cvBackfi
       if (h.kind === 'directory' && role === 'lead') { (TEAM.dirs = TEAM.dirs || []).push(n); try { for await (const [n2, h2] of h.entries()) { if (h2.kind === 'file' && n2 === 'pipetree-invite.json') { try { const j = JSON.parse(await (await h2.getFile()).text()), iv = (S.settings.invites || []).find(x => x.id === j.id); if (iv && iv.folder !== n) { iv.folder = n; save(); } } catch (e) { } } if (h2.kind === 'file' && /^pipetree-team-.+\.json$/.test(n2)) { try { const j = JSON.parse(await (await h2.getFile()).text()); if (j.kind === 'pipetree-team') folder.push({ ...j, folder: n }); } catch (e) { } }
         if (h2.kind === 'directory' && /nimble|pipetree/i.test(n2)) { const p2 = n + '/' + n2; try { for await (const [n3, h3] of h2.entries()) { if (h3.kind !== 'file') continue; if (n3 === 'pipetree-invite.json') { try { const j = JSON.parse(await (await h3.getFile()).text()), iv = (S.settings.invites || []).find(x => x.id === j.id); if (iv && iv.folder !== p2) { iv.parent = n; iv.folder = p2; save(); } } catch (e) { } } if (/^pipetree-team-.+\.json$/.test(n3)) { try { const j = JSON.parse(await (await h3.getFile()).text()); if (j.kind === 'pipetree-team') folder.push({ ...j, folder: p2 }); } catch (e) { } } } } catch (e) { } } } } catch (e) { } continue; }
       if (h.kind !== 'file') continue;
-      if (/^pipetree-team-.+\.json$/.test(n) && (readAll || true)) { try { const j = JSON.parse(await (await h.getFile()).text()); if (j.kind === 'pipetree-team') folder.push(j); } catch (e) { } }
+      if (/^pipetree-team-.+\.json$/.test(n) && (readAll || true)) { try { const f = await h.getFile(), k = n + ':' + f.lastModified + ':' + f.size; let c = TEAMPARSE.get(n); if (!c || c.k !== k) { c = { k, t: await f.text() }; TEAMPARSE.set(n, c); } const j = JSON.parse(c.t); if (j.kind === 'pipetree-team') folder.push(j); } catch (e) { } }
       if (n === 'pipetree-projects.json') { try { remoteProjects = JSON.parse(await (await h.getFile()).text()).projects || []; } catch (e) { } }
       if (/^pipetree-edits-.+\.json$/.test(n)) { try { const j = JSON.parse(await (await h.getFile()).text()); if (j.kind === 'pipetree-peer') peerIn.push(j); } catch (e) { } }
     }
