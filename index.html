@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KB40muHtKuindPQv1+i0mjTNLZn1pVKaDrkpUjx32rs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BlYGyF+NQQbfwj5O1wRYz8oDGIBrTj9cnASzssIv0mQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4463,6 +4463,8 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .hn-bulk{margin-top:10px}
 .of-h.of-hi{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
 .rejstrip .rj-one{color:#C0533D}.rejstrip .rj-one:hover{background:color-mix(in srgb,#C0533D 14%,transparent)}
+/* Target: the badge's outer ring in red, like a target */
+.opp-si:has(.si-t){box-shadow:inset 0 0 0 1.6px #D2654F!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4485,7 +4487,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:e9597d8c82*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:51a31e34ec*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -15647,7 +15649,7 @@ const FLAG_CODES = {"afghanistan":"af","aland islands":"ax","albania":"al","alge
 const flagCode = n => { const t = String(n || '').trim().toLowerCase(); return FLAG_CODES[t] || (Object.keys(CO_TLD).find(k => String(CO_TLD[k]).toLowerCase() === t && FLAG_CODES[t]) || ''); };
 const flagHTML = n => { const c = flagCode(n); return c ? `<img class="flag" src="flags/${c}.svg" alt="" width="20" height="15" loading="lazy">` : `<span class="flag flag-none" aria-hidden="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>`; };
 /* one icon and one colour per stage, used on the columns and in the country list */
-const H_SI = (p => p.map(d => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`))(['<circle cx="12" cy="12" r="8" stroke="#D2654F"/><circle cx="12" cy="12" r="3.5"/>', '<path d="M4 12l16-7-6 16-3-6.5z"/>', '<path d="M5 18l1.5-3.5A7 7 0 1 1 9 17.5z"/>', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', '<path d="M7 3h7l4 4v14H7z"/><path d="M10 14l2 2 4-4"/>', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>']);
+const H_SI = (p => p.map(d => `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`))(['<circle class="si-t" cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>', '<path d="M4 12l16-7-6 16-3-6.5z"/>', '<path d="M5 18l1.5-3.5A7 7 0 1 1 9 17.5z"/>', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>', '<path d="M7 3h7l4 4v14H7z"/><path d="M10 14l2 2 4-4"/>', '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>']);
 const H_SC = ['#7A8BA3', '#3D8FD1', '#14A3A0', '#7B6CD9', '#C08A1E', '#2E9E5E'];
 /* the state of an opportunity, for the counts in the menu: moving (something happened in 14 days), no next step planned */
 const hMoving = d => { const since = addDays(TODAY, -14); return hPeople(d).some(p => (p.c.log || []).some(l => l.date >= since)) || (d.log || []).some(l => l.date >= since && l.type !== 'system'); };
