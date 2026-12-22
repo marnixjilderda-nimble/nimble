@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pi1vmTgyQYJ/2amc0hWna44yi9/L8WJkOP7j0vs7e+Q=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QLorCVI/onM/0FwkuJpyrZnymBzbPKgfQMxiDLPvrGg=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4461,6 +4461,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .hn-pt tr.hn-inl td{padding-top:0;border-top:0}
 .hn-inbox{margin:2px 0 10px;padding:12px 14px;border-radius:12px;border:1px solid color-mix(in srgb,#8F84B8 28%,transparent);border-left:3px solid #8F84B8;background:color-mix(in srgb,#8F84B8 6%,transparent)}
 .hn-bulk{margin-top:10px}
+.of-h.of-hi{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4483,7 +4484,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0b69e22b82*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:2143f6b0f6*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -15662,7 +15663,7 @@ function huntsHTML() { if (hConvertAll() + hRepair() + hSyncAll()) save(); const
   const sumOf = ds => { const ch = H_ST.map((st, k) => [k, ds.filter(d => hStage(d) === k).length]).filter(([, n]) => n); return ch.length ? ch.map(([k, n]) => `<span class="opp-chip" style="--sc:${H_SC[k]}" title="${n} ${esc(H_ST[k])}">${H_SI[k]}${n}</span>`).join('') : '<span class="small muted">Nothing yet</span>'; };
   const ctRow = (v, label, ds, plain) => `<button class="oc-row ${HF.ct === v ? 'on' : ''} ${v ? '' : 'oc-all'}" data-act="hfct" data-v="${esc(v)}" ${v ? `draggable="true" data-hct="${esc(v)}"` : ''}><span class="oc-n">${v ? flagHTML(v) : ''}${esc(label)}</span><span class="oc-c">${ds.length}</span>${plain ? '' : `<span class="oc-s">${sumOf(ds)}</span>`}</button>`;
   const close = live.filter(d => hStage(d) >= 3).sort((x, y) => hStage(y) - hStage(x) || hAdded(y).localeCompare(hAdded(x))).slice(0, 8);
-  const tree = `<div class="of-left"><div class="of-h">Countries</div>${ctRow('', 'All', live, true)}<div class="oc-list">${hCountries(all).map(c => ctRow(c.n, c.n, live.filter(d => ctOf(d) === c.n))).join('')}</div>
+  const tree = `<div class="of-left"><div class="of-h of-hi"><i class="opp-si" style="--sc:#5E9C9E"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.5 3.8 5.3 3.8 8.5s-1.2 6-3.8 8.5c-2.6-2.5-3.8-5.3-3.8-8.5s1.2-6 3.8-8.5z"/></svg></i>Countries</div>${ctRow('', 'All', live, true)}<div class="oc-list">${hCountries(all).map(c => ctRow(c.n, c.n, live.filter(d => ctOf(d) === c.n))).join('')}</div>
       ${HF.add ? `<span class="hn-ctadd opp-add"><input class="inp sm" id="hn_ctnew" data-ctry autocomplete="off" placeholder="Pick a country"><button class="btn sm primary" data-act="hctaddgo">Add</button><button class="btn sm" data-act="hctadd">Cancel</button></span>` : '<button class="oc-plus" data-act="hctadd">+ Country</button>'}
       <div class="of-h of-h2">Closest to a client</div>${close.map(d => `<button class="oc-close" data-act="hopen" data-id="${d.id}"><span class="oc-n">${esc(coName(d))}</span><span class="opp-chip" style="--sc:${H_SC[hStage(d)]}" title="${esc(H_ST[hStage(d)])}">${H_SI[hStage(d)]}</span></button>`).join('') || '<div class="small muted" style="padding:2px 8px">No meetings or T&amp;Cs yet.</div>'}</div>`;
   const COMPACT = new Set(), LIM = 12; HF.more = HF.more || {};
