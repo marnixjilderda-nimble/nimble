@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DtCxNpIjhtTDlfoiHqMQ7+h40WRh8bBDHrf0pOiPK1U=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5jlUzJeDSclBF46A/iRwmgFvD13TD+vYZ6V34FyStYs=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4468,7 +4468,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .toast.intro-offer{margin-top:8px;display:flex;align-items:center;gap:10px}
 .fs-box{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,#AE9466 30%,transparent);background:color-mix(in srgb,#AE9466 7%,transparent);display:grid;gap:6px}
 .fs-h{font-weight:600;font-size:13px}.fs-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(140px,1.2fr) auto;gap:10px;align-items:center;font-size:13px}.fs-row select{max-width:220px}.fs-ch{color:#AE9466}
-.org-list{display:grid;gap:6px}.org-row{display:grid;grid-template-columns:minmax(160px,1fr) minmax(160px,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid var(--line)}.org-row select{min-width:180px}
+.org-list{display:grid;gap:6px}.org-row{display:grid!important;grid-template-columns:minmax(220px,1.4fr) minmax(170px,1fr) 300px;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid var(--line)}.org-row>span{text-align:left}.org-row>label{display:grid!important;grid-template-columns:80px 1fr;align-items:center;gap:8px;margin:0;justify-self:stretch}.org-row select{width:100%!important;min-width:0}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4491,7 +4491,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:fe2292bc58*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:0057d5286d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
