@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tmHrnwJ1qTOWnvGoTzMetwJCU099Qwb/cMp0YLGASoA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bsNVAI/bHaRWhCIx1kYnOVzPfk1A/15+ShiRf7VoAC4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4466,6 +4466,8 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 /* Target: the badge's outer ring in red, like a target */
 .opp-si:has(.si-t){box-shadow:inset 0 0 0 1.6px #E39A8A!important}
 .toast.intro-offer{margin-top:8px;display:flex;align-items:center;gap:10px}
+.fs-box{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,#AE9466 30%,transparent);background:color-mix(in srgb,#AE9466 7%,transparent);display:grid;gap:6px}
+.fs-h{font-weight:600;font-size:13px}.fs-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(140px,1.2fr) auto;gap:10px;align-items:center;font-size:13px}.fs-row select{max-width:220px}.fs-ch{color:#AE9466}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4488,7 +4490,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:566f79742f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:02d4fb40dd*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8998,6 +9000,23 @@ const rosterName = id => (teamRoster().find(x => x.id === id) || {}).name || 'a 
    client owner (sales) c.salesId · role manager r.mgrId (runs the client side of the role) · helpers r.openTo (source for it) · candidate owner a.cOwnerId.
    Defaults: everything belongs to the person whose Nimble it lives in. Sourcers can put candidates in Sourced → CV received; beyond that only the role manager or the client owner. */
 const homeId = () => S.settings.userId;
+/* fee split per placement: standard is client manager / role manager / candidate owner (35 / 15 / 50, set by the lead).
+   At or after the placement, the client manager and the role manager can each give their part to someone else; the lead can change both.
+   Stored on the placement (a.split); nothing changes unless someone changes it */
+const SPLIT_L = { sales: 'client manager', am: 'role manager' };
+function splitDefault(a) { const r = roleOf(a), c = r && MC.get(r.clientId); return { sales: clientOwnerId(c), am: roleMgrId(r), owner: candOwnerId(a) }; }
+function splitWho(a) { const d = splitDefault(a), o = a.split || {}; return { sales: o.sales || d.sales, am: o.am || d.am, owner: d.owner }; }
+const canSplit = (a, part) => { const me = realUid(), d = splitDefault(a); return isLead() || d[part] === me || (a.split || {})[part] === me; };
+function setSplit(a, part, uid) { const d = splitDefault(a), cur = splitWho(a)[part]; if (!uid || uid === cur) return false; const sp = splitPct(), me = realUid();
+  a.split = { ...(a.split || {}) }; if (uid === d[part]) delete a.split[part]; else a.split[part] = uid; if (!Object.keys(a.split).length) delete a.split;
+  const txt = `${nameOf(me)} gave the ${SPLIT_L[part]} share (${sp[part]}%) ${uid === d[part] ? 'back ' : ''}to ${nameOf(uid)}`; addLog(a, 'system', txt);
+  try { if (uid !== me) pushNotice(uid, a, txt + ` for ${personOf(a).name}`); if (cur !== me && cur !== uid) pushNotice(cur, a, txt + ` for ${personOf(a).name}`); } catch (e) { } return true; }
+function feeSplitHTML(a, fee, edit) { const sp = splitPct(), w = splitWho(a), ros = rosterAll(), f = +fee || 0, eur = pct => f ? ' · ' + money(Math.round(f * pct / 100)) : '';
+  const row = (part, label) => { const pct = part === 'owner' ? sp.cand : sp[part], who = w[part], can = edit && part !== 'owner' && canSplit(a, part);
+    const sel = can ? `<select class="inp sm" id="fs_${part}" aria-label="Who gets the ${esc(label)} share">${[[who, nameOf(who)], ...ros.filter(x => x.id !== who).map(x => [x.id, x.name])].map(([v, n]) => `<option value="${esc(v)}" ${v === who ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : `<b>${esc(nameOf(who))}</b>`;
+    return `<div class="fs-row"><span class="fs-l">${esc(label)} <span class="muted">${pct}%${eur(pct)}</span></span>${sel}${a.split && a.split[part] ? `<span class="fs-ch small">instead of ${esc(nameOf(splitDefault(a)[part]))}</span>` : '<span></span>'}</div>`; };
+  return `<div class="fs-box"><div class="fs-h">Fee split</div>${row('sales', 'Client manager')}${row('am', 'Role manager')}${row('owner', 'Candidate owner')}${edit && (canSplit(a, 'sales') || canSplit(a, 'am')) ? '<div class="small muted">Standard split. Change who gets the client manager or role manager part only when agreed, for example to whoever made the placement.</div>' : ''}</div>`; }
+function feeSplitRead(a) { let n = 0; for (const part of ['sales', 'am']) { const el = document.getElementById('fs_' + part); if (el && canSplit(a, part) && setSplit(a, part, el.value)) n++; } return n; }
 const nameOf = id => !id ? '' : id === myUid() ? (S.settings.userName || 'Me') : (teamRoster().find(x => x.id === id) || {}).name || (TEAM.members.find(m => m.userId === id) || {}).member || 'a colleague';
 const clientOwnerId = c => (c && c.salesId) || homeId();
 /* a colleague's role is mine when I run it, or when I really manage its client (it is in my Nimble with me as client manager). A stale client-manager mark on their side (e.g. after a handover) doesn't count */
@@ -9351,7 +9370,7 @@ function revenueRows(sets) { const out = [];
   for (const m of sets) withData(m.ds, () => { for (const a of S.apps) { const r = roleOf(a); if (!r) continue; const c = MC.get(r.clientId) || {}, k = stageOf(a).kind, placed = a.outcome === 'placed' || k === 'placed';
     if (!placed && !(isLive(a) && ['review', 'interview', 'offer'].includes(k))) continue; const fee = feeOf(a); const l = stagesFor(r.id).filter(x => x.kind === 'interview'), fin = k === 'interview' && l.length && l[l.length - 1].id === a.stage;
     const ms = placed ? '' : moneyStage(a), od = ms ? oddsOf(a) : null;
-    out.push({ placed, date: placed ? placedOn(a) : '', fee, k, fin, prob: placed ? 1 : appProb(a), ms, odds: od, why: ms && oddsSet(a) ? a.odds.why || '' : '', from: ms && oddsSet(a) ? a.odds.from : null, plan: ms && oddsSet(a) ? a.odds.plan || '' : '', status: ms === 'offer' && oddsSet(a) ? a.odds.status : '', missing: !!ms && !oddsSet(a), low: ms === 'offer' && od != null && od <= 50, fdone: ms === 'final' && finalDone(a), quiet: ms === 'final' && finalDone(a) && a.nextInterview <= addDays(TODAY, -7), appId: a.id, roleKey: (m.userId || 'me') + ':' + r.id, openings: openAll(r) ? 99 : Math.max(1, openLeftOf(r)), openAll: openAll(r), stage: stageOf(a).label, cand: personOf(a).name, client: c.name || '', role: r.title, sales: clientOwnerId(c), am: roleMgrId(r), owner: candOwnerId(a), ni: a.nextInterview || '', ...moneyWhen(a, ms) }); } });
+    out.push({ placed, date: placed ? placedOn(a) : '', fee, k, fin, prob: placed ? 1 : appProb(a), ms, odds: od, why: ms && oddsSet(a) ? a.odds.why || '' : '', from: ms && oddsSet(a) ? a.odds.from : null, plan: ms && oddsSet(a) ? a.odds.plan || '' : '', status: ms === 'offer' && oddsSet(a) ? a.odds.status : '', missing: !!ms && !oddsSet(a), low: ms === 'offer' && od != null && od <= 50, fdone: ms === 'final' && finalDone(a), quiet: ms === 'final' && finalDone(a) && a.nextInterview <= addDays(TODAY, -7), appId: a.id, roleKey: (m.userId || 'me') + ':' + r.id, openings: openAll(r) ? 99 : Math.max(1, openLeftOf(r)), openAll: openAll(r), stage: stageOf(a).label, cand: personOf(a).name, client: c.name || '', role: r.title, sales: (a.split || {}).sales || clientOwnerId(c), am: (a.split || {}).am || roleMgrId(r), owner: candOwnerId(a), ni: a.nextInterview || '', ...moneyWhen(a, ms) }); } });
   return out; }
 function perfFor(uid, sets, rows) { rows = rows || revenueRows(sets); const sp = splitPct(), yr = TODAY.slice(0, 4), part = x => (x.sales === uid ? sp.sales : 0) + (x.am === uid ? sp.am : 0) + (x.owner === uid ? sp.cand : 0);
   const byMonth = Array(12).fill(0), credits = [];
@@ -11493,7 +11512,7 @@ function drawerHTML() {
           <label class="field">Salary expectation<input value="${esc(a.salary)}" data-bind="app|${a.id}|salary|text"></label>
           <label class="check"><input type="checkbox" ${a.competingOffer ? 'checked' : ''} data-bind="app|${a.id}|competingOffer|bool"> Other offers or processes</label>
           <label class="check"><input type="checkbox" ${a.onHold ? 'checked' : ''} data-act="${a.onHold ? 'holdoff' : 'holdopen'}" data-a="${a.id}"> On hold at the client</label>
-          ${a.outcome === 'placed' ? `<label class="field">Start date<input type="date" value="${a.startDate || ''}" data-bind="app|${a.id}|startDate|date"></label>` : ''}`
+          ${a.outcome === 'placed' ? `<label class="field">Start date<input type="date" value="${a.startDate || ''}" data-bind="app|${a.id}|startDate|date"></label>${feeSplitHTML(a, a.fee || 0, false)}${canSplit(a, 'sales') || canSplit(a, 'am') ? `<button class="btn sm" style="margin-top:6px" data-act="feesplit" data-a="${a.id}">Change fee split</button>` : ''}` : ''}`
           : `<label class="field">Reason<select data-bind="app|${a.id}|closeReason|text">${closeReasonOptions(a.closeReason, true, atOffer(a) || OFFER_RS.has(a.closeReason))}</select></label>
           <label class="field">Reconnect on<input type="date" value="${a.recontactOn || ''}" data-bind="app|${a.id}|recontactOn|date"></label>
           <label class="field wide">Detail<input value="${esc(a.closeNote)}" data-bind="app|${a.id}|closeNote|text"></label>`}</div>
@@ -11636,7 +11655,7 @@ function modalHTML() {
   else if (m.kind === 'deal') { const a = S.apps.find(x => x.id === m.a); if (!a) { MODAL = null; return ''; } const p = personOf(a) || {}, r = roleOf(a) || {}, cl = MC.get(r.clientId) || {};
     const kv = (k, v) => `<div class="dl-kv"><span>${k}</span><b>${v}</b></div>`;
     inner = `<h3>${esc(p.name || 'Placement')}</h3><p class="small muted" style="margin-top:-6px">Placed at ${esc(cl.name || '')}</p>
-      <div class="dl-grid">${kv('Role', esc(r.title || '–'))}${kv('Client', esc(cl.name || '–'))}${kv('Country', r.region ? flagHTML(r.region) + esc(r.region) : '–')}${kv('Placement date', esc(placedOn(a) ? fmtDate(placedOn(a)) : '–'))}${kv('Start date', esc(a.startDate ? fmtDate(a.startDate) : '–'))}${kv('Fee', money(dealFee(a)))}</div>
+      <div class="dl-grid">${kv('Role', esc(r.title || '–'))}${kv('Client', esc(cl.name || '–'))}${kv('Country', r.region ? flagHTML(r.region) + esc(r.region) : '–')}${kv('Placement date', esc(placedOn(a) ? fmtDate(placedOn(a)) : '–'))}${kv('Start date', esc(a.startDate ? fmtDate(a.startDate) : '–'))}${kv('Fee', money(dealFee(a)))}</div>${feeSplitHTML(a, dealFee(a), false)}${canSplit(a, 'sales') || canSplit(a, 'am') ? `<button class="btn sm" style="margin-top:8px" data-act="feesplit" data-a="${a.id}">Change fee split</button>` : ''}
       <div class="acts" style="margin-top:16px"><button class="btn" data-act="modalclose">Close</button><button class="btn primary" data-act="dealcand" data-p="${p.id || ''}">Open candidate</button></div>`; }
   else if (m.kind === 'cmerge') { const c = MC.get(m.c); if (!c) { MODAL = null; return ''; } const me = myUid(), opts = cmergeOpts(c), o = m.o ? opts.find(x => x.k === m.o) : null;
     const rc = cl => cl.ds ? (cl.ds.roles || []).filter(r => r.clientId === cl.c.id && !r.closed) : S.roles.filter(r => r.clientId === (cl.c || cl).id), ros = rosterAll(), mg = m.mgr ?? clientOwnerId(c);
@@ -11865,7 +11884,7 @@ function modalHTML() {
       return `<h3>Congrats, ${esc(firstName(p.name))} ${stageOf(a).kind === 'placed' ? 'is placed' : 'accepted the offer'} 🎉</h3><p class="small muted" style="margin-top:-6px">${esc(roleName(a))}. Two things: the placement itself, then the invoice. Nimble puts “send the invoice” on the right person's tasks on that date.</p>
       <div class="iv-step"><div class="ib-sh"><span class="u3-n">1</span>The placement</div>
         <div class="fgrid"><label class="field">Start date<input type="date" id="ask_d" value="${a.startDate || ''}"></label><label class="field">Salary in the offer (yearly)<input type="number" id="ask_sal" min="0" step="1000" value="${inv.salary ?? (a.offer && a.offer.base ? (+String(a.offer.base).replace(/[^0-9.]/g, '').replace(/\.(?=\d{3})/g, '') || '') : '')}" placeholder="e.g. 85000"></label></div>
-        <div class="fgrid" style="margin-top:8px;align-items:start"><label class="field">Fee %<input type="number" id="ask_pct" min="0" max="100" step="0.5" value="${inv.pct ?? cl0.feePct ?? ''}" placeholder="e.g. 20"></label><label class="field">Fee (€)<input type="number" id="ask_f" min="0" step="500" value="${a.fee ?? (roleOf(a) || {}).fee ?? ''}"><span class="small muted">Salary × fee %, or type the fixed fee</span></label></div></div>
+        <div class="fgrid" style="margin-top:8px;align-items:start"><label class="field">Fee %<input type="number" id="ask_pct" min="0" max="100" step="0.5" value="${inv.pct ?? cl0.feePct ?? ''}" placeholder="e.g. 20"></label><label class="field">Fee (€)<input type="number" id="ask_f" min="0" step="500" value="${a.fee ?? (roleOf(a) || {}).fee ?? ''}"><span class="small muted">Salary × fee %, or type the fixed fee</span></label></div>${feeSplitHTML(a, a.fee ?? (roleOf(a) || {}).fee ?? 0, true)}</div>
       <div class="iv-step"><div class="ib-sh"><span class="u3-n">2</span>The invoice</div>
         <div class="fgrid"><label class="field">When does it go out?<input type="date" id="ask_inv" value="${inv.date || TODAY}"></label><label class="field">Who sends it?<select class="inp" id="ask_iw">${ros.map(x => `<option value="${esc(x.id)}" ${(inv.by || me) === x.id ? 'selected' : ''}>${esc(x.id === me ? realName() + ' (me)' : x.name)}</option>`).join('')}</select></label></div>
         <label class="field" style="margin-top:8px">Send it to, at ${esc(cl0.name || 'the client')}<select class="inp" id="ask_ics" data-act-change="askics">${cts.map(c => `<option value="${c.id}" ${icur === c.id ? 'selected' : ''}>${esc(c.name)}${c.title ? ' · ' + esc(c.title) : ''}${c.email ? ' · ' + esc(c.email) : ''}</option>`).join('')}<option value="_new" ${icur === '_new' ? 'selected' : ''}>+ Someone else (e.g. finance)…</option></select></label>
@@ -11961,6 +11980,7 @@ function modalHTML() {
   } else if (m.kind === 'rolehand') { inner = roleHandHTML(m);
   } else if (m.kind === 'opento') { inner = openToHTML(m);
   } else if (m.kind === 'shareadd') { inner = shareAddHTML(m);
+  } else if (m.kind === 'feesplit') { const a = appById(m.a); inner = a ? `<h3>Fee split · ${esc(personOf(a).name)}</h3><div class="small muted" style="margin:-4px 0 10px">${esc(roleName(a))}${a.fee ? ' · fee ' + money(a.fee) : ''}</div>${feeSplitHTML(a, a.fee || 0, true)}<div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="feesplitsave" data-a="${a.id}">Save</button></div>` : '';
   } else if (m.kind === 'intro') { wide = 'wide'; inner = introHTML(m);
   } else if (m.kind === 'ccontacts') { wide = 'wide'; inner = ccontactsHTML(m);
   } else if (m.kind === 'editclient') {
@@ -13409,6 +13429,8 @@ const ACT = {
   xrejone: el => xReject(el.dataset.k, el.dataset.a),
   rejone: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); rejectNow(a); addLog(a, 'contact', 'Rejection sent'); commit(); toast(`${personOf(a).name} rejected and kept in the talent pool`, true); },
   unreject: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); a.outcome = 'active'; delete a.toRejectOn; a.since = TODAY; addLog(a, 'system', 'Put back in the pipeline'); syncAutoTasks(a); commit(); toast(`${personOf(a).name} is back in the pipeline`, true); },
+  feesplit: el => { MODAL = { kind: 'feesplit', a: el.dataset.a }; render(); },
+  feesplitsave: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); const n = feeSplitRead(a); MODAL = null; commit(); toast(n ? 'Fee split updated' : 'No change', !!n); },
   introofferyes: el => { const m = introFor(el.dataset.a); const t = el.closest('.intro-offer'); if (t) t.remove(); if (m) { MODAL = m; render(); } },
   introofferno: el => { const t = el.closest('.intro-offer'); if (t) t.remove(); },
   rejectone: el => { const a = appById(el.dataset.a); if (!a) return; const n = personOf(a).name; confirmBox(`Reject ${n}?`, `Their process closes and they stay in the talent pool.`, 'Reject', () => { snapshot(); rejectNow(a); commit(); toast(`${n} rejected and moved to the talent pool`, true); }, true); },
@@ -13801,7 +13823,7 @@ const ACT = {
     { const a0 = appById(el.dataset.a); if (MODAL && MODAL.ivPlan && MODAL.when === 'avail' && a0) { ivAvailSave(a0); return; } }
     const a = appById(el.dataset.a), d = (document.getElementById('ask_d') || {}).value || null, was = a.nextInterview, wasT = a.nextTime || '';
     if (stageOf(a).kind === 'placed' || (MODAL && MODAL.kind2 === 'placed')) { a.startDate = d; const f = document.getElementById('ask_f').value, sal = +(document.getElementById('ask_sal') || {}).value || 0, pct = +(document.getElementById('ask_pct') || {}).value || 0;
-      if (sal && pct) a.fee = Math.round(sal * pct / 100); else if (f !== '') a.fee = +f;
+      if (sal && pct) a.fee = Math.round(sal * pct / 100); else if (f !== '') a.fee = +f; try { feeSplitRead(a); } catch (e) { }
       const idt = (document.getElementById('ask_inv') || {}).value || '', ic = invContactRead(a), iw = (document.getElementById('ask_iw') || {}).value || myUid();
       if (idt) { a.invoice = { date: idt, salary: sal || null, pct: pct || null, contact: ic, by: iw, fee: a.fee ?? null };
         const cl = (clientOf(a) || {}).name || 'the client', txt = `Send the invoice to ${cl} for ${personOf(a).name}${a.fee ? ` (${money(a.fee)})` : ''}${ic ? `, to ${ic}` : ''}`;
