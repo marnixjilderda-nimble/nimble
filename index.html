@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjU51/KzXAi0UMjoohck8HzxjdzKUsw1hTgQX7Sa4FM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WMXZkjJvDNoOw1nP7GvWQ4oJgBCeFgJMDLiHZos1i0s=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -903,7 +903,7 @@ button.tcl-name:hover{text-decoration:underline;text-underline-offset:3px}
 .ttacts:has(details[open]){opacity:1}
 
 /* back button */
-.backbtn{position:sticky;top:0;z-index:20;display:inline-flex;align-items:center;gap:6px;margin:0 0 6px -4px;padding:4px 11px 4px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
+.backbtn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;margin:0 0 6px -4px;padding:4px 11px 4px 8px;border-radius:99px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent);
   background:color-mix(in srgb,var(--panel) 80%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .backbtn span{font-size:14px;line-height:1}
 .backbtn:hover{color:var(--ink);border-color:var(--line)}
@@ -4437,6 +4437,8 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .sh-st{margin:4px 0 2px;font-size:12.5px}.sh-st i{display:inline-block;width:8px;height:8px;border-radius:99px;margin-right:6px;background:#5E9C9E}.sh-st.bad i{background:#B4862F}.sh-st.bad b{color:light-dark(#8A6420,#D8B470)}.sh-st.bad .small{color:var(--muted);margin-top:2px;max-width:720px}
 .tn-mv{font-size:10.5px;font-weight:650;color:light-dark(#7A6235,#D8C39A);background:color-mix(in srgb,#AE9466 18%,transparent);border-radius:99px;padding:0 6px;margin-left:4px}
 .tab-paused{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(10,14,24,.45);backdrop-filter:blur(3px);cursor:pointer}.tab-paused .glass{padding:18px 22px;border-radius:14px;max-width:360px;text-align:center}.tab-paused b{display:block;margin-bottom:4px}
+/* while a dropdown is open inside a form block, its neighbours stay on top instead of sliding down */
+.gs-b:has(.ctrydd.flow) > .field,.fgrid:has(.ctrydd.flow) > .field{align-self:start}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4459,7 +4461,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:9063772c80*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:9be5a2a088*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -11754,7 +11756,7 @@ function modalHTML() {
       <div class="wide acsugg" id="acsugg"></div>
       <div class="wide small" id="existnote" style="color:var(--cl)">${existing ? `${esc(existing.name)} already exists. This adds a new process to the same person.` : (ph => ph ? `Heads-up: ${esc(ph.n)} is already known to ${esc(ph.owner)} (${esc(ph.st)}). Check with ${esc(firstName(ph.owner))} first.` : '')(d.name && poolHit(d.name))}</div>
       <label class="field">Current title<input data-mbind="title" value="${esc(d.title)}"></label><label class="field">Employer<input data-mbind="employer" value="${esc(d.employer)}"></label>
-      <label class="field ${m.needLoc ? 'need' : ''}">Location${m.needLoc ? ' <span class="small" style="color:#B4862F">needed</span>' : ''}<input data-mbind="location" id="ac_loc" value="${esc(d.location)}" placeholder="City, country"></label><label class="field">Email<input data-mbind="email" value="${esc(d.email)}"></label>`, { wide: 1 })}
+      ${(() => { const L = locSplit(d.location), need = m.needLoc ? ' <span class="small" style="color:#B4862F">needed</span>' : ''; return `<label class="field ${m.needLoc && !L.country ? 'need' : ''}">Country${m.needLoc && !L.country ? need : ''}<input data-mbind="locCountry" id="ac_ctry" data-ctry autocomplete="off" value="${esc(L.country)}" placeholder="Start typing, e.g. Netherlands"></label><label class="field ${m.needLoc && !L.city ? 'need' : ''}">City${m.needLoc && !L.city ? need : ''}<input data-mbind="locCity" id="ac_city" list="ac_citylist" value="${esc(L.city)}" placeholder="Pick or type a city"><datalist id="ac_citylist">${citiesFor(L.country).map(x => `<option value="${esc(x)}">`).join('')}</datalist></label>`; })()}<label class="field">Email<input data-mbind="email" value="${esc(d.email)}"></label>`, { wide: 1 })}
       </div>
       <div class="acts" style="margin-top:14px"><button class="btn" data-act="modalclose">Cancel</button><button class="btn primary" data-act="savecand">Add candidate</button></div>`;
   } else if (m.kind === 'task') {
@@ -12773,7 +12775,14 @@ function updateExisting() {
   const ex = n.value.trim() && S.people.find(p => p.name.toLowerCase() === n.value.trim().toLowerCase());
   const ph = !ex && poolHit(n.value); el.textContent = ex ? `${ex.name} already exists. This adds a new process to the same person.` : ph ? `Heads-up: ${ph.n} is already known to ${ph.owner} (${ph.st}). Check with ${firstName(ph.owner)} first.` : '';
 }
-function readMbind() { if (!MODAL || !MODAL.d) return; document.querySelectorAll('[data-mbind]').forEach(el => MODAL.d[el.dataset.mbind] = el.value); }
+const CITY_MAJOR = {'Netherlands':'Amsterdam,Rotterdam,The Hague,Utrecht,Eindhoven,Groningen,Tilburg,Almere,Breda,Nijmegen,Arnhem,Haarlem,Amersfoort,Apeldoorn,Den Bosch,Zwolle,Leiden,Maastricht,Delft,Hilversum,Schiphol,Amstelveen,Hoofddorp,Enschede,Leeuwarden','Spain':'Madrid,Barcelona,Valencia,Seville,Malaga,Bilbao,Zaragoza,Palma,Alicante,Murcia,Las Palmas,Valladolid,Vigo,A Coruña,Granada,San Sebastián,Santander,Marbella,Pamplona,Tarragona','United Kingdom':'London,Manchester,Birmingham,Leeds,Glasgow,Edinburgh,Bristol,Liverpool,Sheffield,Newcastle,Nottingham,Leicester,Coventry,Warwick,Cambridge,Oxford,Reading,Milton Keynes,Cardiff,Belfast,Southampton,Brighton,Aberdeen','United States':'New York,Boston,Miami,Chicago,Los Angeles,San Francisco,Washington,Dallas,Houston,Austin,Atlanta,Seattle,Denver,Philadelphia,Phoenix,San Diego,Charlotte,Minneapolis,Detroit,Nashville,Tampa,Orlando,Fort Lauderdale,Jersey City,Stamford,Salt Lake City,Raleigh,Pittsburgh,Portland,Las Vegas','Germany':'Berlin,Munich,Frankfurt,Hamburg,Cologne,Düsseldorf,Stuttgart,Leipzig,Dortmund,Essen,Bremen,Dresden,Hanover,Nuremberg,Bonn,Mannheim,Karlsruhe','France':'Paris,Lyon,Marseille,Toulouse,Nice,Nantes,Strasbourg,Montpellier,Bordeaux,Lille,Rennes,Grenoble,Sophia Antipolis','Belgium':'Brussels,Antwerp,Ghent,Bruges,Leuven,Liège,Mechelen,Hasselt,Namur,Charleroi','Luxembourg':'Luxembourg,Esch-sur-Alzette,Differdange,Strassen,Bertrange','Ireland':'Dublin,Cork,Galway,Limerick,Waterford,Kilkenny','Switzerland':'Zurich,Geneva,Basel,Lausanne,Bern,Lugano,Zug,Lucerne','Portugal':'Lisbon,Porto,Braga,Coimbra,Faro,Aveiro','Italy':'Milan,Rome,Turin,Naples,Bologna,Florence,Genoa,Venice,Verona','Austria':'Vienna,Graz,Linz,Salzburg,Innsbruck','Denmark':'Copenhagen,Aarhus,Odense,Aalborg','Sweden':'Stockholm,Gothenburg,Malmö,Uppsala','Norway':'Oslo,Bergen,Stavanger,Trondheim','Finland':'Helsinki,Espoo,Tampere,Turku','Poland':'Warsaw,Kraków,Wrocław,Gdańsk,Poznań,Łódź,Katowice','Czech Republic':'Prague,Brno,Ostrava','United Arab Emirates':'Dubai,Abu Dhabi,Sharjah','Mexico':'Mexico City,Monterrey,Guadalajara,Querétaro,Puebla,Tijuana','Colombia':'Bogotá,Medellín,Cali,Barranquilla,Cartagena','Argentina':'Buenos Aires,Córdoba,Rosario,Mendoza','Brazil':'São Paulo,Rio de Janeiro,Brasília,Belo Horizonte,Curitiba,Porto Alegre','Chile':'Santiago,Valparaíso,Concepción','Peru':'Lima,Arequipa,Trujillo','Venezuela':'Caracas,Maracaibo,Valencia','Canada':'Toronto,Montreal,Vancouver,Calgary,Ottawa,Edmonton','Panama':'Panama City','Costa Rica':'San José','Singapore':'Singapore','Hong Kong':'Hong Kong','India':'Mumbai,Bangalore,Delhi,Hyderabad,Chennai,Pune,Gurgaon','Australia':'Sydney,Melbourne,Brisbane,Perth,Adelaide','South Africa':'Johannesburg,Cape Town,Durban,Pretoria'};
+/* cities for a country: the big ones, plus every city the team already has for that country (anything typed is fine too) */
+function citiesFor(ctry) { const c = ctryCanon(ctry || ''); if (!c) return []; const out = new Set((CITY_MAJOR[c] || '').split(',').filter(Boolean)), lc = ctryLow(c);
+  for (const p of S.people || []) { const parts = String(p.location || '').split(',').map(x => x.trim()).filter(Boolean); if (parts.length > 1 && ctryLow(ctryCanon(parts[parts.length - 1])) === lc) out.add(parts[0]); }
+  return [...out].sort((a, b) => a.localeCompare(b)); }
+/* "City, Country" → both parts; a single word is a country if Nimble knows it, otherwise a city */
+function locSplit(loc) { const parts = String(loc || '').split(',').map(x => x.trim()).filter(Boolean); if (!parts.length) return { city: '', country: '' }; if (parts.length === 1) { const c = ctryCanon(parts[0]); return WORLD.includes(c) ? { city: '', country: c } : { city: parts[0], country: '' }; } const last = parts[parts.length - 1], c = ctryCanon(last); return { city: parts.slice(0, -1).join(', '), country: c || last }; }
+function readMbind() { if (!MODAL || !MODAL.d) return; document.querySelectorAll('[data-mbind]').forEach(el => MODAL.d[el.dataset.mbind] = el.value); if (document.getElementById('ac_ctry')) { const d = MODAL.d; d.location = [String(d.locCity || '').trim(), ctryCanon(d.locCountry || '') || String(d.locCountry || '').trim()].filter(Boolean).join(', '); delete d.locCity; delete d.locCountry; } }
 
 const ACT = {
   copytxt: el => { const v = el.dataset.v || ''; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Copied: ' + v), () => toast('Could not copy')); },
@@ -13907,8 +13916,9 @@ const ACT = {
     readMbind(); const d = MODAL.d, name = (d.name || '').trim();
     if (!name || !d.roleId) { toast('Add a name and pick a role'); return; }
     { const known = ((d.personId && MP.get(d.personId)) || S.people.find(x => x.name.toLowerCase() === name.toLowerCase()) || {}).location, loc = (d.location || '').trim();
-      if (!loc && !known) { MODAL.needLoc = 1; render(); setTimeout(() => { const i = document.getElementById('ac_loc'); i && i.focus(); }, 30); toast('Where is ' + firstName(name) + ' based? Add the city and country'); return; }
-      if (loc && !/,/.test(loc) && !known) { MODAL.needLoc = 1; render(); setTimeout(() => { const i = document.getElementById('ac_loc'); i && i.focus(); }, 30); toast('Add the country too: city, country (e.g. Amsterdam, Netherlands)'); return; } }
+      const LS = locSplit(loc), focusOn = id => setTimeout(() => { const i = document.getElementById(id); i && i.focus(); }, 30);
+      if (!known && !LS.country) { MODAL.needLoc = 1; render(); focusOn('ac_ctry'); toast(loc ? 'Add the country too' : 'Where is ' + firstName(name) + ' based? Pick the country, then the city'); return; }
+      if (!known && !LS.city) { MODAL.needLoc = 1; render(); focusOn('ac_city'); toast('Add the city too'); return; } }
     if (d.stage && (stagesFor(d.roleId).find(x => x.id === d.stage) || {}).kind === 'cv' && !MODAL.cvFile && !(((d.personId && MP.get(d.personId)) || {}).cv)) { toast('CV received needs the CV: add it first'); return; }
     snapshot();
     let p = (d.personId && MP.get(d.personId)) || S.people.find(x => x.name.toLowerCase() === name.toLowerCase());
@@ -17343,6 +17353,10 @@ function dlAdopt(t) { if (t && t.tagName === 'INPUT' && t.hasAttribute('list') &
 document.addEventListener('focusin', e => { const t = e.target; if (!dlAdopt(t)) { if (DLDD.inp && t !== DLDD.inp) dlClose(); return; } DLDD.inp = t; DLDD.i = 0; setTimeout(() => { if (document.activeElement === t) dlDraw(); }, 0); });
 document.addEventListener('mousedown', e => { const t = e.target; if (dlAdopt(t)) { DLDD.inp = t; setTimeout(() => { if (document.activeElement === t) dlDraw(); }, 0); } else if (DLDD.el && !DLDD.el.contains(t)) dlClose(); }, true);
 document.addEventListener('input', e => { if (e.target === DLDD.inp) { DLDD.i = 0; dlDraw(); } });
+/* add candidate: the city list follows the country you pick */
+const acCityList = () => { const c = document.getElementById('ac_ctry'), dl = document.getElementById('ac_citylist'); if (c && dl) dl.innerHTML = citiesFor(c.value).map(x => `<option value="${esc(x)}">`).join(''); };
+document.addEventListener('input', e => { if (e.target && e.target.id === 'ac_ctry') acCityList(); });
+document.addEventListener('change', e => { if (e.target && e.target.id === 'ac_ctry') acCityList(); });
 document.addEventListener('focusout', e => { if (e.target === DLDD.inp) setTimeout(() => { if (document.activeElement !== DLDD.inp) dlClose(); }, 120); });
 document.addEventListener('keydown', e => { if (!DLDD.el || e.target !== DLDD.inp || !DLDD.el.parentElement) return; const n = DLDD.list.length;
   if (e.key === 'ArrowDown') { e.preventDefault(); DLDD.i = (DLDD.i + 1) % n; dlDraw(); }
