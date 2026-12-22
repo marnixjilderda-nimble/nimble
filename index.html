@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eny9Yyta8UuPrJK9ptoOT274oBlsUOoFBUYklFYAHe8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kWEvkdBPt/vroPm9PqJZbNFh2MKrVLcMkkGJFGhZQjM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4439,6 +4439,10 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .tab-paused{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(10,14,24,.45);backdrop-filter:blur(3px);cursor:pointer}.tab-paused .glass{padding:18px 22px;border-radius:14px;max-width:360px;text-align:center}.tab-paused b{display:block;margin-bottom:4px}
 /* while a dropdown is open inside a form block, its neighbours stay on top instead of sliding down */
 .gs-b:has(.ctrydd.flow) > .field,.fgrid:has(.ctrydd.flow) > .field{align-self:start}
+/* pipeline view: the back button sits in the free space above the tree, outside the layout, so it never covers the panels; the page itself doesn't scroll */
+.main:has(> .pipe) > .backbtn{position:absolute;top:calc(var(--bbt,22px) - 4px);left:20px;margin:0}
+.main:has(> .pipe){padding-bottom:12px}
+.main:has(> .pipe):has(> .backbtn) > .pipe{margin-top:32px!important;--tb:32px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4461,7 +4465,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:35fe978371*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6fb8008a59*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
