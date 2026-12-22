@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6f/0Ac62g1Aa4vi4bte9RdRsDiZFdbHXJe8xSDYInaE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aDmoVh28Wi/p3L4h5tZloLDBs0uO5LAph3Ymbc9Te7s=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4469,6 +4469,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .fs-box{margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid color-mix(in srgb,#AE9466 30%,transparent);background:color-mix(in srgb,#AE9466 7%,transparent);display:grid;gap:6px}
 .fs-h{font-weight:600;font-size:13px}.fs-row{display:grid;grid-template-columns:minmax(150px,1fr) minmax(140px,1.2fr) auto;gap:10px;align-items:center;font-size:13px}.fs-row select{max-width:220px}.fs-ch{color:#AE9466}
 .org-list{display:grid;gap:6px}.org-row{display:grid!important;grid-template-columns:minmax(220px,1.4fr) minmax(170px,1fr) 300px;gap:12px;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid var(--line)}.org-row>span{text-align:left}.org-row>label{display:grid!important;grid-template-columns:80px 1fr;align-items:center;gap:8px;margin:0;justify-self:stretch}.org-row select{width:100%!important;min-width:0}
+.org-sub{display:grid;gap:6px;margin:6px 0 0 22px;padding-left:12px;border-left:2px solid color-mix(in srgb,#6F88C6 40%,transparent)}.org-node{display:grid;gap:0}.org-row{grid-template-columns:calc(300px - var(--d,0)*36px) 1fr 300px!important}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4491,7 +4492,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:0057d5286d*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:055462ac50*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -8952,7 +8953,8 @@ async function syncTeam(readAll) { try { if (S && !VIEWAS && fixHandedRoles()) s
     await w('pipetree-projects.json', { kind: 'pipetree-projects', updatedAt: new Date().toISOString(), projects: S.projects });
     if (role === 'lead') { tidyConflictCopies(dir).then(() => tidyBackups(dir)).catch(() => { }); rebuildMembers();
       /* one time, as agreed on 22 Dec: Joe is the manager of Diego, Maria, Camila and Fiorella (changeable in Team setup › Who reports to whom) */
-      if (!S.settings.orgInit && TEAM.members.some(m => m.userId === 'u_ypt6fzaxvn')) { S.settings.orgInit = TODAY; const o = { ...(S.settings.org || {}) }; for (const u of ['u_07nx40tr9v', 'u_lximdedrca', 'u_atcjgdiqgs', 'u_wnw8bodrhu']) if (!o[u]) o[u] = 'u_ypt6fzaxvn'; S.settings.org = o; save(); } try { mgrAck(); } catch (e) { } try { readdressOut(); } catch (e) { } await leadPublish(dir); }
+      if (!S.settings.orgInit && TEAM.members.some(m => m.userId === 'u_ypt6fzaxvn')) { S.settings.orgInit = TODAY; const o = { ...(S.settings.org || {}) }; for (const u of ['u_07nx40tr9v', 'u_lximdedrca', 'u_atcjgdiqgs', 'u_wnw8bodrhu']) if (!o[u]) o[u] = 'u_ypt6fzaxvn'; S.settings.org = o; save(); }
+      if (!S.settings.orgInit2 && TEAM.members.some(m => m.userId === 'u_ypt6fzaxvn')) { S.settings.orgInit2 = TODAY; const o = { ...(S.settings.org || {}) }; if (!o[myUid()]) o[myUid()] = 'u_ypt6fzaxvn'; S.settings.org = o; save(); } try { mgrAck(); } catch (e) { } try { readdressOut(); } catch (e) { } await leadPublish(dir); }
     persistNow();
     TEAM.loadedAt = new Date(); TEAM.err = '';
     rebuildMembers();
@@ -10775,10 +10777,14 @@ function teamHTML() {
 /* Members (invite, re-invite, remove, targets) lives under Team → Settings */
 let TSPARTS = null, TSSEC = 'people';
 /* the admin decides who reports to whom; a manager can have managers under them */
-function orgHTML() { const me = myUid(), o = S.settings.org || {}, ppl = TEAM.members.map(m => ({ id: m.userId, name: m.member })), all = [{ id: me, name: 'No manager (top of the team)' }, ...ppl];
-  const row = p => { const cur = o[p.id] || me, under = reportsUnder(p.id), n = under.size, opts = all.filter(x => x.id !== p.id && !under.has(x.id));
+function orgHTML() { const me = myUid(), o = S.settings.org || {}, ppl = [{ id: me, name: (S.settings.userName || 'Me') + ' (admin)' }, ...TEAM.members.filter(m => m.userId !== me).map(m => ({ id: m.userId, name: m.member }))], all = [{ id: '', name: 'No manager (top of the team)' }, ...ppl];
+  const row = p => { const cur = o[p.id] || '', under = reportsUnder(p.id), n = under.size, opts = all.filter(x => x.id !== p.id && !under.has(x.id));
     return `<div class="org-row"><b>${esc(p.name)}</b><span class="small muted">${n ? `manager · ${n} ${n === 1 ? 'person' : 'people'} under them` : 'team member'}</span><label class="small">Reports to <select class="inp sm" data-act-change="orgset" data-u="${esc(p.id)}">${opts.map(x => `<option value="${esc(x.id)}" ${x.id === cur ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label></div>`; };
-  return ppl.length ? `<div class="org-list">${ppl.map(row).join('')}</div><div class="small muted" style="margin-top:8px">Pick a colleague as someone's manager and that colleague sees and manages them. Managers can have managers under them and see everyone below them. "No manager" means they are at the top of the team.</div>` : '<div class="small muted">Nobody in the team yet.</div>'; }
+  /* shown as a tree: each manager with their people right under them, and a manager under a manager one step further in */
+  const ids = new Set(ppl.map(p => p.id)), top = ppl.filter(p => !o[p.id] || !ids.has(o[p.id])), kids = id => ppl.filter(p => o[p.id] === id);
+  const ord = L => L.sort((x, y) => (kids(y.id).length > 0) - (kids(x.id).length > 0) || x.name.localeCompare(y.name));
+  const tree = (L, d, seen) => ord(L).map(p => seen.has(p.id) ? '' : (seen.add(p.id), `<div class="org-node" style="--d:${d}">${row(p)}${kids(p.id).length ? `<div class="org-sub">${tree(kids(p.id), d + 1, seen)}</div>` : ''}</div>`)).join('');
+  return ppl.length ? `<div class="org-list">${tree(top, 0, new Set())}</div><div class="small muted" style="margin-top:8px">Pick a colleague as someone's manager and that colleague sees and manages them. Managers can have managers under them and see everyone below them. "No manager" means they are at the top of the team.</div>` : '<div class="small muted">Nobody in the team yet.</div>'; }
 function teamSettingsHTML() { TSPARTS = {}; teamSettingsHTML0(); const P = TSPARTS; TSPARTS = null; const lead = (S.settings.teamRole || '') === 'lead';
   const secs = [['people', 'People', 'Who is in the team, targets and their Nimble', 'ppl', '#8170C4', lead], ['org', 'Who reports to whom', 'Managers and their people', 'ppl', '#6F88C6', lead], ['folder', 'Team folder', 'Where the team saves and shares its work', 'stage', '#4F7FC2', true], ['work', 'How we work', 'Shared roles and how revenue is split', 'role', '#3D8AA6', (lead || amMgr()) && (P.openSw || P.split)], ['terms', 'Terms', 'The beta terms everyone accepts', 'check', '#3F8F5E', !!P.terms], ['data', 'Your data', 'Start this Nimble empty', 'warn', '#C0533D', !!P.empty]].filter(x => x[5]);
   if (!secs.some(x => x[0] === TSSEC)) TSSEC = secs[0][0];
@@ -13743,7 +13749,7 @@ const ACT = {
   agcheck: el => { const a = agreeFor(el.dataset.u).find(x => x.id === el.dataset.i); if (!a) return; snapshot(); a.checks = [...new Set([...(a.checks || []), TODAY])]; commit(); },
   agdel: el => { snapshot(); S.agree[el.dataset.u] = agreeFor(el.dataset.u).filter(x => x.id !== el.dataset.i); commit(); },
   settarget: el => { snapshot(); S.settings.targets = S.settings.targets || {}; const v = +el.value; if (v > 0) S.settings.targets[el.dataset.u] = v; else delete S.settings.targets[el.dataset.u]; mgrTeamSet('targets', el.dataset.u); commit(); toast('Target saved'); },
-  orgset: el => { if (!isLead()) return; const u = el.dataset.u, v = el.value, me = myUid(); if (v !== me && reportsUnder(u).has(v)) { toast('That would make a loop'); render(); return; } snapshot(); S.settings.org = { ...(S.settings.org || {}) }; if (!v || v === me) delete S.settings.org[u]; else S.settings.org[u] = v; commit(); toast(v && v !== me ? `${nameOf(u)} now reports to ${nameOf(v)}` : `${nameOf(u)} now has no manager`, true); },
+  orgset: el => { if (!isLead()) return; const u = el.dataset.u, v = el.value; if (v && (v === u || reportsUnder(u).has(v))) { toast('That would make a loop'); render(); return; } snapshot(); S.settings.org = { ...(S.settings.org || {}) }; if (!v) delete S.settings.org[u]; else S.settings.org[u] = v; commit(); toast(v ? `${nameOf(u)} now reports to ${nameOf(v)}` : `${nameOf(u)} now has no manager`, true); },
   splitset: el => { S.settings.split = { ...splitPct(), [el.dataset.k]: Math.max(0, Math.min(100, +el.value || 0)) }; mgrTeamSet('split'); save(); render(); },
   teamrole: el => { TEAMSEL.role = TEAMSEL.role === el.dataset.k ? null : el.dataset.k; render(); },
   newproject: () => { const p = { id: uid('pr'), name: 'New project', goal: '', status: 'active', deadline: null, members: [S.settings.userName || 'Me'], roles: [], tasks: [], notes: [], createdBy: S.settings.userName, created: TODAY }; touchProject(p); S.projects.push(p); PROJ = p.id; VIEW = 'projects'; commit(); setTimeout(() => { const i = document.querySelector('[data-pbind$="|name"]'); if (i) { i.focus(); i.select(); } }); },
