@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WDSqWC4OR8RXwH/hC/19PZN29z0UKzvLGetZBADjxVc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZjU51/KzXAi0UMjoohck8HzxjdzKUsw1hTgQX7Sa4FM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8287,8 +8287,29 @@ const shrinks = (remote, local) => { const r = recCount(remote), l = recCount(lo
 const SAFE_DONE = {};
 async function bkDir(h, sub) { let d = await h.getDirectoryHandle('backups', { create: true }); if (sub) d = await d.getDirectoryHandle(sub, { create: true }); return d; }
 async function putJSON(dir, name, obj) { const fh = await dir.getFileHandle(name, { create: true }), w = await fh.createWritable(); await w.write(typeof obj === 'string' ? obj : JSON.stringify(obj)); await w.close(); }
-async function pruneDaily(dir) { const ns = []; for await (const [n, h] of dir.entries()) if (h.kind === 'file' && /^nimble-.*-\d{4}-\d\d-\d\d\.json$/.test(n)) ns.push(n);
-  const keep = d => d.slice(8, 10) === '01'; ns.sort(); for (const n of ns.slice(0, -45)) { const d = (n.match(/(\d{4}-\d\d-\d\d)\.json$/) || [])[1] || ''; if (!keep(d)) { try { await dir.removeEntry(n); } catch (e) { } } } }
+/* backups in the team folder stay small however much the team grows:
+   - daily backups: whole for 30 days, compressed until day 45, then removed; the one from the 1st of each month is kept for good (compressed)
+   - safety copies and old conflict copies: whole for 30 days, compressed until day 90, then removed
+   A file is only replaced by its compressed version after that version has been read back and matches exactly */
+const gzOk = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+async function fileText(f, n) { if (String(n || f.name || '').endsWith('.gz')) return new Response(f.stream().pipeThrough(new DecompressionStream('gzip'))).text(); return f.text(); }
+async function gzText(t) { return new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).blob(); }
+async function gzReplace(dir, n, h) { const f = await tmo(h.getFile(), 30000), t = await tmo(f.text(), 60000), gz = await gzText(t), nn = n + '.gz';
+  const fh = await dir.getFileHandle(nn, { create: true }), w = await fh.createWritable(); await w.write(gz); await w.close();
+  const back = await fileText(await (await dir.getFileHandle(nn)).getFile(), nn); if (back !== t) { try { await dir.removeEntry(nn); } catch (e) { } return false; } await dir.removeEntry(n); return true; }
+async function tidyBackups(root) { if (!gzOk || S.settings.bkTidyOn === TODAY) return; S.settings.bkTidyOn = TODAY; const st = { gz: 0, rm: 0 }; let bk; try { bk = await root.getDirectoryHandle('backups'); } catch (e) { return st; }
+  const age = d => Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5);
+  const walk = async (dir, kind) => { const L = []; for await (const [n, h] of dir.entries()) L.push([n, h]);
+    /* the newest 10 copies in each folder always stay, so someone away for a long time still has recent ones */
+    const newest = new Set(L.filter(([n, h]) => h.kind === 'file' && /\d{4}-\d\d-\d\d/.test(n)).map(([n]) => n).sort((p, q) => (q.match(/\d{4}-\d\d-\d\d(?:-\d+)?/) || [''])[0].localeCompare((p.match(/\d{4}-\d\d-\d\d(?:-\d+)?/) || [''])[0])).slice(0, 10));
+    for (const [n, h] of L) { if (h.kind === 'directory') { await walk(h, n === 'safety' || n === 'conflict-copies' ? 'safety' : kind); continue; }
+      const m = n.match(/(\d{4}-\d\d-\d\d)(?:-\d+)?\.json(\.gz)?$/) || (kind === 'safety' ? [null, null, n.endsWith('.gz') ? '.gz' : ''] : null); if (!m || !/^(nimble-|pipetree-)/.test(n)) continue;
+      let d = m[1]; if (!d) { try { d = new Date((await h.getFile()).lastModified).toISOString().slice(0, 10); } catch (e) { continue; } }
+      const a = age(d), gz = !!m[2], monthly = kind !== 'safety' && d.slice(8, 10) === '01', keepFor = kind === 'safety' ? 90 : 45;
+      try { if (!monthly && a > keepFor && !newest.has(n)) { await dir.removeEntry(n); st.rm++; } else if (a > 30 && !gz && await gzReplace(dir, n, h)) st.gz++; } catch (e) { } } };
+  try { await walk(bk, 'daily'); } catch (e) { } return st; }
+async function pruneDaily(dir) { const ns = []; for await (const [n, h] of dir.entries()) if (h.kind === 'file' && /^nimble-.*-\d{4}-\d\d-\d\d\.json(\.gz)?$/.test(n)) ns.push(n);
+  const keep = d => d.slice(8, 10) === '01'; ns.sort(); for (const n of ns.slice(0, -45)) { const d = (n.match(/(\d{4}-\d\d-\d\d)\.json(\.gz)?$/) || [])[1] || ''; if (!keep(d)) { try { await dir.removeEntry(n); } catch (e) { } } } }
 let IDCLASH = '';
 async function dailyCopy(h, sub, who, obj) { if (obj && obj.settings && obj.settings.userId && sub && sub !== slug(S.settings.userName || 'lead')) { const rn = (teamRoster().find(x => x.id === obj.settings.userId) || {}).name || obj.settings.userName; if (rn) { sub = slug(rn); who = rn; } } const key = (sub || '') + who + TODAY; if (SAFE_DONE[key] || !recCount(obj)) return; try { const d = await bkDir(h, sub), nm = `nimble-${slug(who)}-${TODAY}.json`; try { const ex = JSON.parse(await (await (await d.getFileHandle(nm)).getFile()).text()); if (shrinks(ex, obj)) { SAFE_DONE[key] = 1; return; } } catch (e) { } await putJSON(d, nm, obj); await pruneDaily(d); SAFE_DONE[key] = 1; } catch (e) { } }
 async function safetyCopy(label) { if (!S) return; const obj = JSON.parse(JSON.stringify(S)), name = `nimble-${label}-${TODAY}-${String(Date.now()).slice(-6)}.json`;
@@ -8300,8 +8321,8 @@ let MOVEIN = null;
 async function moveInScan(h) { const out = [];
   const scan = async (dir, depth, path) => { try { for await (const [n, x] of dir.entries()) {
     if (x.kind === 'directory') { if (depth > 0 && !/^(photos|cvs)$/i.test(n)) await scan(x, depth - 1, path.concat(n)); continue; }
-    if (!/^(pipetree-team-.+|nimble-.+)\.json$/.test(n)) continue;
-    try { const f = await x.getFile(), o = JSON.parse(await f.text()), d = o && o.kind === 'pipetree-team' ? o.data : o; if (!d || !d.settings || !Array.isArray(d.apps)) continue;
+    if (!/^(pipetree-team-.+|nimble-.+)\.json(\.gz)?$/.test(n)) continue;
+    try { const f = await x.getFile(), o = JSON.parse(await fileText(f, n)), d = o && o.kind === 'pipetree-team' ? o.data : o; if (!d || !d.settings || !Array.isArray(d.apps)) continue;
       out.push({ who: d.settings.userName || o.member || '?', uid: d.settings.userId || '', role: d.settings.teamRole || '', at: Date.parse(o.publishedAt || '') || f.lastModified, n: recCount(d), data: d, dir, team: o.kind === 'pipetree-team', path: path.join(' › ') }); } catch (e) { } } } catch (e) { } };
   await scan(h, 3, [h.name]); const best = new Map(); for (const x of out.sort((a, b) => b.at - a.at)) { const k = x.uid || x.who; if (!best.has(k)) best.set(k, x); } return [...best.values()]; }
 function moveInHTML(m) { const L = m.list;
@@ -8311,8 +8332,8 @@ function moveInHTML(m) { const L = m.list;
 async function listBackups() { const out = [], seen = new Set();
   const scan = async (dir, where, depth) => { if (!dir || depth < 0) return; try { for await (const [n, h] of dir.entries()) {
     if (h.kind === 'directory') { if (/^(backups|safety|.+)$/.test(n) && depth > 0) await scan(h, where + ' › ' + n, depth - 1); continue; }
-    if (!/^(nimble-|pipetree-).*\.json$/.test(n) || /^pipetree-(projects|pool|shared|shared-settings|version|invite|from-.*)\.json$/.test(n)) continue;
-    try { const f = await h.getFile(), o = JSON.parse(await f.text()), d = o && o.kind === 'pipetree-team' ? o.data : o; if (!d || !d.settings || !Array.isArray(d.apps)) continue;
+    if (!/^(nimble-|pipetree-).*\.json(\.gz)?$/.test(n) || /^pipetree-(projects|pool|shared|shared-settings|version|invite|from-.*)\.json$/.test(n)) continue;
+    try { const f = await h.getFile(), o = JSON.parse(await fileText(f, n)), d = o && o.kind === 'pipetree-team' ? o.data : o; if (!d || !d.settings || !Array.isArray(d.apps)) continue;
       const who = (d.settings.userName || '?'), k = n + f.size; if (seen.has(k)) continue; seen.add(k); out.push({ name: n, where, who, at: f.lastModified, n: recCount(d), data: d }); } catch (e) { } } } catch (e) { } };
   if (TEAM.state === 'on') await scan(TEAM.handle, TEAM.handle.name, 3); if (BK.state === 'on') await scan(BK.handle, BK.handle.name, 2);
   try { (JSON.parse((await kvGet('safety')) || '[]')).forEach(x => out.push({ name: `Safety copy: ${x.label}`, where: 'this browser', who: x.data.settings.userName || '', at: Date.parse(x.at), n: x.n, data: x.data })); } catch (e) { }
@@ -8888,7 +8909,7 @@ async function syncTeam(readAll) { try { if (S && !VIEWAS && fixHandedRoles()) s
       if (TEAM.hub && TEAM.hubState === 'on' && !sameAsWritten('hub/me', { ...mySnapshot(), via: 'hub' })) { try { const fh = await TEAM.hub.getFileHandle(`pipetree-team-${slug(S.settings.userName)}-${S.settings.userId.slice(-4)}.json`, { create: true }), wr = await fh.createWritable(); await wr.write(JSON.stringify({ ...mySnapshot(), via: 'hub' })); await wr.close(); TEAM.hubAt = new Date(); } catch (e) { TEAM.hubErr = e.message || 'failed'; if (e.name === 'NotAllowedError') TEAM.hubState = 'needs-permission'; } } await dailyCopy(dir, '', S.settings.userName || 'me', mySnapshot().data); }
     else { if (recCount(S) > 0) await w(`pipetree-team-${slug(S.settings.userName || 'lead')}-${S.settings.userId.slice(-4)}.json`, mySnapshot()); await dailyCopy(dir, slug(S.settings.userName || 'lead'), S.settings.userName || 'lead', JSON.parse(JSON.stringify(S))); for (const f of folder) if (f.data) await dailyCopy(dir, slug(f.member || f.folder || 'member'), f.member || 'member', f.data); }
     await w('pipetree-projects.json', { kind: 'pipetree-projects', updatedAt: new Date().toISOString(), projects: S.projects });
-    if (role === 'lead') { tidyConflictCopies(dir).catch(() => { }); rebuildMembers(); try { mgrAck(); } catch (e) { } try { readdressOut(); } catch (e) { } await leadPublish(dir); }
+    if (role === 'lead') { tidyConflictCopies(dir).then(() => tidyBackups(dir)).catch(() => { }); rebuildMembers(); try { mgrAck(); } catch (e) { } try { readdressOut(); } catch (e) { } await leadPublish(dir); }
     persistNow();
     TEAM.loadedAt = new Date(); TEAM.err = '';
     rebuildMembers();
