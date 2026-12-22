@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BlYGyF+NQQbfwj5O1wRYz8oDGIBrTj9cnASzssIv0mQ=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ezIF2ZCO6N/mV5t5wgOYraK0rt5Oyr1sAdJ+dytoszE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -8059,6 +8059,10 @@ function planMissHTML(m) { const L = m.missing || []; if (!L.length) return ''; 
 /* the candidate's location decides their time zone: ask for it when it isn't known */
 function planLocRow(m, a, F) { const p = personOf(a); if (p.location && !m.clocAsk) return ''; m.clocAsk = true; return F(`${esc(firstName(p.name))}'s location`, `<input class="inp ${(m.cloc || '').trim() ? '' : 'ivp-need'}" id="ask_cloc" value="${esc(m.cloc || '')}" placeholder="City, country: needed for the time zone" data-act-change="cloc">`); }
 /* the When line of a message: in the recipients' own time only */
+/* when you change the date, time or length after editing the invite text, the lines with the time are updated inside your own text */
+function planKeep(fn) { const m = MODAL, a = m && appById(m.a); if (!m || !a || !m.bodyEdited || !m.body) { fn(); return; }
+  const gen = () => { try { return isIvPlan(a, m) ? ivBody(m, a, ivPeople(m, a)) : scBody(m, a); } catch (e) { return ''; } }, b0 = gen().split('\n'); fn(); const b1 = gen().split('\n');
+  let body = m.body; b0.forEach((l, i) => { if (l.trim() && b1[i] != null && l !== b1[i] && body.includes(l)) body = body.split(l).join(b1[i]); }); m.body = body; }
 function planWhen(m, a, dur, L) { const d0 = m.d || a.nextInterview, t = m.t ?? a.nextTime; if (!t) return ''; const d = isISO(d0) ? d0 : TODAY, noDay = !isISO(d0), cur = m.tz || LOCAL_TZ, ms = zToUtc(d, t, cur), en = ms + dur * 60000, everyone = planPeople(m, a);
   const ppl = everyone.filter(x => x.k === 'cand' && x.tz), multi = new Set(everyone.map(x => x.tz).concat(cur)).size > 1;
   const groups = new Map(); for (const x of ppl) { if (!groups.has(x.tz)) groups.set(x.tz, []); groups.get(x.tz).push(x.n); } if (!groups.size) groups.set(cur, []);
@@ -13758,7 +13762,7 @@ const ACT = {
   ivct: el => { MODAL.ct = el.value; },
   ivwadd: el => { const m = MODAL, v = el.value; if (!v) return; ivRowsRead(m); const blank = m.with.find(w => !w.k && !w.name); const row = { k: v, name: '', title: '', email: '' }; if (blank) Object.assign(blank, row); else m.with.push(row); render(); if (v === '_new') setTimeout(() => { const i = document.getElementById('ask_wn_' + m.with.indexOf(blank || row)); i && i.focus(); }, 30); },
   chasepick: el => { const a = appById(MODAL.a); if (!a) return; snapshot(); a.chaseDays = +el.dataset.v; { const k = a.stage + '@' + a.nextInterview; if (a.chaseDays < 0) S.tasks = S.tasks.filter(t => !(t.appId === a.id && t.auto === k && !t.done)); else for (const t of S.tasks) if (t.appId === a.id && t.auto === k && !t.done) t.due = addWorkdays(a.nextInterview, a.chaseDays); } syncAutoTasks(a); MODAL = null; commit(); toast(a.chaseDays < 0 ? 'No feedback reminder' : `Feedback chase: ${fmtDate(addWorkdays(a.nextInterview, a.chaseDays))}`, true); },
-  scdur: el => { MODAL.dur = +el.dataset.v; render(); },
+  scdur: el => { planKeep(() => { MODAL.dur = +el.dataset.v; }); render(); },
   schow: el => { MODAL.how = el.dataset.v; render(); },
   hiddenfix: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); const st = stageOf(a); a.stage = st.id; a.dates = a.dates || {}; a.dates[st.id] = a.dates[st.id] || TODAY; addLog(a, 'system', `Put back in ${st.label}: their stage no longer existed`); commit(); showExisting(a); },
   foreigndel: el => { const r = MR.get(el.dataset.r); if (!r) return; const n = S.apps.filter(a => a.roleId === r.id).length; if (el.dataset.sure !== '1') { el.dataset.sure = '1'; el.textContent = `Click again: remove it and ${n} process${n === 1 ? '' : 'es'}`; setTimeout(() => { if (el.isConnected) { el.dataset.sure = ''; el.textContent = 'Remove from my Nimble'; } }, 5000); return; } snapshot(); safetyCopy('foreign-role'); const aids = new Set(S.apps.filter(a => a.roleId === r.id).map(a => a.id)); S.apps = S.apps.filter(a => !aids.has(a.id)); S.tasks = S.tasks.filter(t => !aids.has(t.appId) && t.roleId !== r.id); S.roles = S.roles.filter(x => x.id !== r.id); reindex(); commit(); toast(`${r.title} removed from your Nimble`, true); },
@@ -13776,10 +13780,10 @@ const ACT = {
   tzcand: el => { const m = MODAL, z = tzFind(el.value); ivRowsRead(m); m.candEdit = false; if (z) { m.ztz = m.ztz || {}; m.ztz.cand = z; } else if (el.value.trim()) toast('No time zone found for that, try a city name'); render(); },
   ivtz: el => { const z = tzFind(el.value); if (z) MODAL.tz = z; else if (el.value.trim()) toast('No time zone found for that, try a city name'); render(); },
   ivav: el => { MODAL.av = el.dataset.v; render(); },
-  ivday: el => { const m = MODAL; ivRowsRead(m); m.d = el.dataset.v; render(); },
-  ivdate: el => { const m = MODAL; if (!m) return; ivRowsRead(m); m.d = el.value; render(); },
-  ivtime: el => { const m = MODAL; if (!m) return; m.t = el.value; render(); },
-  ivdur: el => { const m = MODAL; ivRowsRead(m); m.dur = +el.dataset.v; render(); },
+  ivday: el => { const m = MODAL; ivRowsRead(m); planKeep(() => { m.d = el.dataset.v; }); render(); },
+  ivdate: el => { const m = MODAL; if (!m) return; ivRowsRead(m); planKeep(() => { m.d = el.value; }); render(); },
+  ivtime: el => { const m = MODAL; if (!m) return; planKeep(() => { m.t = el.value; }); render(); },
+  ivdur: el => { const m = MODAL; ivRowsRead(m); planKeep(() => { m.dur = +el.dataset.v; }); render(); },
   ivhow: el => { const m = MODAL; ivRowsRead(m); m.how = el.dataset.v; render(); },
   ivloc: el => { MODAL.loc = el.value; },
   ivto: el => { const m = MODAL; ivRowsRead(m); m.fwdOn = !!el.value; render(); },
