@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8DF6UXux4ZSfhCwYbHcKVGD9SVhR50vl+G70NnhqSUI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lkQxF0qtFpePW2rVAsKWtk1UmTNQHyxfA5+shn1cqOA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4449,14 +4449,11 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 /* the back button: top left of the page, always in the same spot; on Pipelines it has its own space above the tree */
 .backbtn.off{opacity:.45;cursor:default}
 .backbtn{position:relative!important;top:auto!important;margin:0!important}
-/* a frosted strip across the top of the page: it stays while you scroll and what scrolls by goes softly underneath it, never next to a floating button */
-.backbar{position:sticky;top:var(--tb,0px);z-index:30;margin:-22px -24px 10px;padding:12px 24px 10px;-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1);
-  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 10px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 10px),transparent)}
+/* the back button is part of the page: it sits at the top left and scrolls along with everything else, nothing floats over the page */
+.backbar{position:relative;z-index:5;margin:0 0 8px}
 .main:has(> .pipe) > .backbar{position:absolute;top:0;left:0;right:0;margin:0;padding:16px 20px 0;-webkit-backdrop-filter:none;backdrop-filter:none;-webkit-mask-image:none;mask-image:none;pointer-events:none}
 .main:has(> .pipe) > .backbar .backbtn{pointer-events:auto}
 .main:has(> .pipe) > .pipe{margin-top:32px!important;--bbx:32px}
-.main:has(> .backbar):not(:has(> .pipe)){--bbh:46px}
-@media (max-width:900px){.backbar{margin:-18px -14px 8px;padding:10px 14px 8px}}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4479,7 +4476,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:a346f21ad6*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:6d68a9a288*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
