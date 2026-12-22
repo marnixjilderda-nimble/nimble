@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RVO3gSE8TZL5v3bsl8nKmMqLktjlcKuBQ6HkTFlheJM=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tmHrnwJ1qTOWnvGoTzMetwJCU099Qwb/cMp0YLGASoA=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4465,6 +4465,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 .rejstrip .rj-one{color:#C0533D}.rejstrip .rj-one:hover{background:color-mix(in srgb,#C0533D 14%,transparent)}
 /* Target: the badge's outer ring in red, like a target */
 .opp-si:has(.si-t){box-shadow:inset 0 0 0 1.6px #E39A8A!important}
+.toast.intro-offer{margin-top:8px;display:flex;align-items:center;gap:10px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4487,7 +4488,7 @@ main .tcl .tro-h{margin:0 0 6px!important;padding:0 0 0 2px!important}
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:a586d2dc57*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:566f79742f*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5004,7 +5005,7 @@ function teamDiff() {
   S.notices = (S.notices || []).filter(n => n.at.slice(0, 10) >= addDays(TODAY, -45)); APPSIG = now; RSIG = rs; LOGSIG = lnow; TSIG = tnow; }
 function addNoticeTask(n, text, due) { const t = { id: uid('t'), src: n.id, appId: null, text: text || n.task.text, due: due || n.task.due || TODAY, done: false, created: TODAY, ext: { home: n.home, appId: n.appId, roleId: n.roleId, cand: n.cand, role: n.role, client: n.client }, fromId: n.byId, fromName: n.by };
   const local = n.home === myUid() && S.apps.find(a => a.id === n.appId); if (local) { t.appId = local.id; delete t.ext; } S.tasks.push(t); return t; }
-function commit() { if (VIEWAS) { try { mgrTrack(); } catch (e) { console.error(e); } } else if (S && S.roles) { try { for (const r of S.roles) teamReconcile(r); helperGoneCheck(); } catch (e) { console.error(e); } } try { teamDiff(); } catch (e) { console.error(e); } if (S && S.apps) sweepTasks(); if (S && S.people) syncTags(); if (S && S.deals) syncDealTasks(); if (S) syncRejectTask(); if (S) noWeekendTasks(); save(); if (AUTOMSG) setTimeout(() => { if (AUTOMSG) toast(''); }, 0); if (ASK && !MODAL) { MODAL = ASK.kind2 === 'cvask' ? { kind: 'cvask', a: ASK.a } : ASK.kind2 === 'intro' ? introFor(ASK.a) : { ...ASK, kind: 'ask' }; } ASK = null; if (STAGEUPD && !MODAL) { const a = appById(STAGEUPD); if (a && a.outcome === 'active') { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; MODAL = { kind: 'donenext', a: a.id, t: stageOf(a).label, stage: true }; } STAGEUPD = null; } if (BDFIRST) { const d = dealById(BDFIRST), t = d && (S.bdTasks || []).filter(x => x.dealId === d.id && x.auto && !x.done && x.created === TODAY && String(x.auto).startsWith(d.stage)).pop(); if (t) FIRSTQ.push(t.id); BDFIRST = null; } if (FIRSTQ.length && !MODAL) { MODAL = { kind: 'firsttask', ids: FIRSTQ.slice(0, 8) }; FIRSTQ = []; } render(); }
+function commit() { if (VIEWAS) { try { mgrTrack(); } catch (e) { console.error(e); } } else if (S && S.roles) { try { for (const r of S.roles) teamReconcile(r); helperGoneCheck(); } catch (e) { console.error(e); } } try { teamDiff(); } catch (e) { console.error(e); } if (S && S.apps) sweepTasks(); if (S && S.people) syncTags(); if (S && S.deals) syncDealTasks(); if (S) syncRejectTask(); if (S) noWeekendTasks(); save(); if (AUTOMSG) setTimeout(() => { if (AUTOMSG) toast(''); }, 0); if (ASK && !MODAL) { if (ASK.kind2 === 'intro') introOffer(ASK.a); else MODAL = ASK.kind2 === 'cvask' ? { kind: 'cvask', a: ASK.a } : { ...ASK, kind: 'ask' }; } ASK = null; if (STAGEUPD && !MODAL) { const a = appById(STAGEUPD); if (a && a.outcome === 'active') { delete FLOWU['rm' + a.id]; delete FLOWN['rm' + a.id]; MODAL = { kind: 'donenext', a: a.id, t: stageOf(a).label, stage: true }; } STAGEUPD = null; } if (BDFIRST) { const d = dealById(BDFIRST), t = d && (S.bdTasks || []).filter(x => x.dealId === d.id && x.auto && !x.done && x.created === TODAY && String(x.auto).startsWith(d.stage)).pop(); if (t) FIRSTQ.push(t.id); BDFIRST = null; } if (FIRSTQ.length && !MODAL) { MODAL = { kind: 'firsttask', ids: FIRSTQ.slice(0, 8) }; FIRSTQ = []; } render(); }
 
 /* lookups */
 let MP, MR, MC, SC;
@@ -12648,6 +12649,9 @@ let toastTimer;
 function liveToast(list) { const box = document.getElementById('toastbox'); if (!box) return; const f = list[0];
   box.innerHTML = `<div class="toast live" role="status"><div><b>${esc(firstName(f.by || 'Team'))}</b> · ${esc(f.text)}${list.length > 1 ? `<div class="toast-sub">+${list.length - 1} more update${list.length > 2 ? 's' : ''}${[...new Set(list.map(x => x.role).filter(Boolean))].length ? ' on ' + esc([...new Set(list.map(x => x.role).filter(Boolean))].slice(0, 2).join(', ')) : ''}</div>` : ''}</div><button data-act="view" data-v="today">See</button></div>`;
   clearTimeout(toastTimer); toastTimer = setTimeout(() => box.innerHTML = '', 6000); }
+/* moved to the client review stage: the introduction email is offered, not forced */
+function introOffer(aid) { setTimeout(() => { const a = appById(aid), box = document.getElementById('toastbox'); if (!a || !box) return; const el = document.createElement('div'); el.className = 'toast intro-offer'; el.setAttribute('role', 'status');
+  el.innerHTML = `<div>Write the introduction email for ${esc(firstName(personOf(a).name))}?</div><button data-act="introofferyes" data-a="${a.id}">Write it</button><button data-act="introofferno">No</button>`; box.appendChild(el); setTimeout(() => el.remove(), 12000); }, 40); }
 function toast(text, withUndo) {
   let extra = AUTOMSG ? AUTOMSG.split(/\. (?=[A-Z])/).map(x => x.replace(/^Task( added)?: /, '')) : []; AUTOMSG = '';
   if (extra.length > 3) { const n = extra.length - 2; extra = [...extra.slice(0, 2), `Heads-up: ${n} more follow-up tasks planned, see Tasks`]; }
@@ -13405,6 +13409,8 @@ const ACT = {
   xrejone: el => xReject(el.dataset.k, el.dataset.a),
   rejone: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); rejectNow(a); addLog(a, 'contact', 'Rejection sent'); commit(); toast(`${personOf(a).name} rejected and kept in the talent pool`, true); },
   unreject: el => { const a = appById(el.dataset.a); if (!a) return; snapshot(); a.outcome = 'active'; delete a.toRejectOn; a.since = TODAY; addLog(a, 'system', 'Put back in the pipeline'); syncAutoTasks(a); commit(); toast(`${personOf(a).name} is back in the pipeline`, true); },
+  introofferyes: el => { const m = introFor(el.dataset.a); const t = el.closest('.intro-offer'); if (t) t.remove(); if (m) { MODAL = m; render(); } },
+  introofferno: el => { const t = el.closest('.intro-offer'); if (t) t.remove(); },
   rejectone: el => { const a = appById(el.dataset.a); if (!a) return; const n = personOf(a).name; confirmBox(`Reject ${n}?`, `Their process closes and they stay in the talent pool.`, 'Reject', () => { snapshot(); rejectNow(a); commit(); toast(`${n} rejected and moved to the talent pool`, true); }, true); },
   rejectall: el => { const role = el.dataset.r ? MR.get(el.dataset.r) : null, list = !el.dataset.r && el.closest('.rjbox') ? allToReject() : toRejectList(role); if (!list.length) return; confirmBox(`Reject ${list.length} candidate${list.length > 1 ? 's' : ''}?`, `${list.map(a => personOf(a).name).join(', ')}. Their processes close and they stay in the talent pool.`, 'Reject all', () => { snapshot(); list.forEach(rejectNow); commit(); toast(`${list.length} rejected and moved to the talent pool`, true); }, true); },
   reopenapp: el => { const a = appById(el.dataset.a); snapshot(); a.outcome = 'active'; a.since = TODAY; a.recontactOn = null; addLog(a, 'system', 'Reopened'); syncAutoTasks(a); commit(); toast('Reopened', true); },
