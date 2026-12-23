@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K2K2f6GYDvjkQKZXAO69y1+1ewvQ5FnFIOMBpNT1BrU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sPZJazu7+sUwEu4wotFLkh0sKvEwbw+EI3Rw+vYeubY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15092,7 +15092,7 @@ function btByCountry(ts) { const ctOf = t => { const d = dealById(t.dealId) || {
   return [...g.entries()].sort((x, y) => rank(x[0]) - rank(y[0]) || x[0].localeCompare(y[0])).map(([c, l]) => { const late = l.filter(t => t.due && t.due < TODAY).length, n = new Set(l.map(t => t.dealId)).size;
     return `<div class="bt-ct"><span class="bt-ctn">${c ? flagHTML(c) : ''}${esc(c || 'No country')}</span><span class="muted small">${n} ${n === 1 ? 'opportunity' : 'opportunities'} · ${l.length} task${l.length === 1 ? '' : 's'}${late ? ` · <b style="color:var(--hot)">${late} late</b>` : ''}</span></div><div class="btgrid">${btOppCards(l)}</div>`; }).join(''); }
 let BTCT = '', BTSTG = -1;
-function bdTasksHTML() {
+function bdTasksHTML() { if (hSyncAll()) setTimeout(save, 0);
   const all = (S.bdTasks || []).filter(t => !t.done && (dealById(t.dealId) || {}).outcome === 'open');
   const ctOf = t => { const d = dealById(t.dealId) || {}; return ctryCanon(d.market || (accById(d.accountId) || {}).market || '') || ''; }, stOf = t => btStage(dealById(t.dealId) || {});
   const P = { '': t => t.due && t.due <= TODAY, week: t => t.due && t.due <= addDays(TODAY, 7), all: () => true }, per = P[BTF] || P[''];
@@ -15622,15 +15622,21 @@ function hStage(d) { if (d.outcome === 'won') return 5; const ps = (d.ppl || [])
 const hName = d => { const a = accById(d.accountId) || {}; return `${a.name || '?'} - ${ctryCanon(d.market || a.market || '') || 'Country?'}`; };
 /* a person's next step on a hunt IS their BD task: edit, move or tick it anywhere and it is the same everywhere */
 const hOpenTasks = (d, co) => (S.bdTasks || []).filter(t => t && !t.done && t.dealId === d.id && t.coId === co).sort((x, y) => String(x.due || '9').localeCompare(String(y.due || '9')));
-function hTaskSync(d) { let ch = 0; S.bdTasks = S.bdTasks || [];
+/* a task without a person (from before people were tracked per task) belongs to the person it shows as. If that person already has a newer step, the old task is done: replaced, never deleted */
+function hTaskOwnerFix(d) { let ch = 0; const ids = (d.ppl || []).map(p => p.co); if (!ids.length) return 0;
+  for (const t of S.bdTasks || []) { if (!t || t.done || t.dealId !== d.id || (t.coId && ids.includes(t.coId))) continue; if (t.coId && !ids.includes(t.coId)) continue;
+    const mc = dealMainCo(d), co = mc && ids.includes(mc.id) ? mc.id : ids[0]; const p = (d.ppl || []).find(x => x.co === co), cur = p && p.tk && (S.bdTasks || []).find(x => x.id === p.tk && !x.done && x.id !== t.id);
+    if (cur && String(cur.created || '') >= String(t.created || '')) { t.coId = co; t.done = true; t.doneOn = TODAY; t.replaced = cur.id; } else t.coId = co; ch++; }
+  return ch; }
+function hTaskSync(d) { let ch = hTaskOwnerFix(d); S.bdTasks = S.bdTasks || [];
   for (const p of d.ppl || []) { if (!p || !p.co) continue; const open = hOpenTasks(d, p.co);
     if (open.length) { const t = open[0], due = hISO(t.due) || TODAY; if (p.next !== t.text || p.due !== due || p.tk !== t.id) { p.next = t.text; p.due = due; p.tk = t.id; ch++; } }
     else if (p.tk) { p.tk = ''; p.next = ''; p.due = null; ch++; }
     else if (p.next && p.due && !p.stop && p.when === 'now' && d.outcome === 'open') { const t = { id: uid('bt'), dealId: d.id, coId: p.co, text: p.next, due: hISO(p.due) || TODAY, done: false, created: TODAY, hunt: 1 }; S.bdTasks.push(t); p.tk = t.id; ch++; } }
   return ch; }
 function hSetNext(d, p, next, due) { S.bdTasks = S.bdTasks || []; const open = hOpenTasks(d, p.co);
-  if (next) { if (open.length) { open[0].text = next; open[0].due = hISO(due) || TODAY; p.tk = open[0].id; } else { const t = { id: uid('bt'), dealId: d.id, coId: p.co, text: next, due: hISO(due) || TODAY, done: false, created: TODAY, hunt: 1 }; S.bdTasks.push(t); p.tk = t.id; } p.next = next; p.due = hISO(due) || TODAY; }
-  else { if (open.length) { open[0].done = true; open[0].doneOn = TODAY; } p.tk = ''; p.next = ''; p.due = null; } }
+  if (next) { if (open.length) { open[0].text = next; open[0].due = hISO(due) || TODAY; p.tk = open[0].id; for (const t of open.slice(1)) if (t.hunt) { t.done = true; t.doneOn = TODAY; t.replaced = open[0].id; } } else { const t = { id: uid('bt'), dealId: d.id, coId: p.co, text: next, due: hISO(due) || TODAY, done: false, created: TODAY, hunt: 1 }; S.bdTasks.push(t); p.tk = t.id; } p.next = next; p.due = hISO(due) || TODAY; }
+  else { for (const t of open) if (t === open[0] || t.hunt) { t.done = true; t.doneOn = TODAY; } p.tk = ''; p.next = ''; p.due = null; } }
 function hSyncAll() { let n = 0; for (const d of S.deals || []) if (d && d.hunt && d.outcome === 'open') { const c = hTaskSync(d); if (c) { n += c; hSync(d, true); } } return n; }
 /* keep the old opportunity fields in step, so reports, activity and campaigns keep working */
 function hSync(d, noTasks) { if (!noTasks) hTaskSync(d); const ps = (d.ppl || []).filter(p => hActive(p) && !p.paused && p.due && p.next).sort((x, y) => String(x.due).localeCompare(String(y.due)))[0];
@@ -15665,7 +15671,9 @@ const H_NEXT = { 'Request sent': [['Check if accepted', 14], ['Approach another 
 const H_FROM = [[/check if accepted/i, ['Accepted', 'Not accepted']], [/withdraw/i, ['Request withdrawn']], [/first message|message the person/i, ['Message sent']], [/check for a reply/i, ['No reply']],
   [/follow|reminder/i, ['Followed up', 'No reply']], [/email instead|email via apollo|right email|first email/i, ['Email sent', 'Email bounced']], [/connection request|try linkedin/i, ['Request sent']]];
 function hLogical(ps) { const out = new Set(); for (const p of ps) { const n = p.next || '', m = H_FROM.find(([re]) => re.test(n));
-    if (m) m[1].forEach(x => out.add(x)); else if (!p.s) { out.add('Request sent'); out.add('Email sent'); } else if (p.ch === 'em') { out.add('Followed up'); out.add('No reply'); out.add('Email bounced'); } else if (p.s === 1) { out.add('Accepted'); out.add('Not accepted'); } else if (p.s === 2) out.add('Message sent'); else { out.add('Followed up'); out.add('No reply'); } }
+    if (m) m[1].forEach(x => out.add(x)); else if (!p.s) { out.add('Request sent'); out.add('Email sent'); } else if (p.ch === 'em') { out.add('Followed up'); out.add('No reply'); out.add('Email bounced'); } else if (p.s === 1) { out.add('Accepted'); out.add('Not accepted'); } else if (p.s === 2) out.add('Message sent'); else { out.add('Followed up'); out.add('No reply'); }
+    /* a LinkedIn request still open: withdrawing it is always one of the standard options */
+    if (p.ch !== 'em' && p.s === 1 && !p.ost) { out.add('Accepted'); out.add('Request withdrawn'); } }
   return out; }
 function hNextFor(hap, ps) { let L = (H_NEXT[hap] || []).slice(); const em = ps.some(p => { const c = coById((dealById(HUNT) || {}).accountId, p.co) || {}; return !!c.email; });
   if (hap === 'Request withdrawn' && em) L = [['Email instead', 0], ['New connection request', 91], ['Approach another stakeholder', 0]];
