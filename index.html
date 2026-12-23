@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sPZJazu7+sUwEu4wotFLkh0sKvEwbw+EI3Rw+vYeubY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-71SpnFNzYQMEQlOlo10S6hVVNbgYwbECOUQUyYqXaoc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4525,6 +4525,13 @@ button.cp-tile{cursor:pointer}.cp-tile.is-cl{background:linear-gradient(140deg,#
 .jw-fold{margin-top:4px}.jw-foldb{all:unset;cursor:pointer;display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600;padding:7px 2px}.jw-foldb span:first-child{width:10px;color:var(--muted)}.jw-foldb .muted{font-weight:400}
 .hn-ang.jw-off{opacity:.62}.jw-offc{display:inline-block;font-size:10.5px;font-weight:650;color:#A9773A;background:color-mix(in srgb,#AE9466 16%,transparent);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:1px}
 .pn-card{margin-bottom:14px}.pn-wrap{margin-top:14px}.pn-wrap .pn-card{margin-bottom:0}.pn-chip{color:#3F7F81!important;background:color-mix(in srgb,#5E9C9E 14%,transparent)!important}
+
+.bda-scroll{overflow-x:auto}.bda-t th{white-space:nowrap;font-size:11.5px}.bda-t td{white-space:nowrap}
+.bda-k>summary{cursor:pointer;list-style:none}.bda-k>summary::-webkit-details-marker{display:none}.bda-k{margin-bottom:6px}
+.bda-hot{color:#C0533D;font-weight:650}.bda-warm{color:#A9773A;font-weight:650}
+.bda-tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}@media(max-width:900px){.bda-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.bda-done{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;align-items:start}.bda-done .bda-k[open]{grid-column:1/-1}.bda-done .bda-k{margin:0;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 6%,transparent)}
+.bda-sub{font-size:12px;font-weight:650;color:var(--muted);margin:10px 0 2px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4547,7 +4554,7 @@ button.cp-tile{cursor:pointer}.cp-tile.is-cl{background:linear-gradient(140deg,#
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:d3f6c6feba*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:ef19fa0e9e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -14553,35 +14560,73 @@ function bdActivityDetail(k) { const [from, to] = actRange(k), inR = d => isISO(
   x.planned = (S.bdTasks || []).filter(t => !t.auto && inR(t.created)).length; x.updTotal = ACT_KINDS.reduce((s, [kk]) => s + x.n[kk], 0) + x.n.other;
   x.byMk = Object.entries(byMk).filter(([, v]) => v.acc + v.co + v.upd + v.done + v.planned + v.opp).sort((p, q) => q[1].upd - p[1].upd);
   x.byAcc = Object.values(byAcc).filter(r => r.upd + r.co + r.done + r.planned).map(r => ({ ...r, worked: r.worked.size })).sort((p, q) => q.upd - p.upd || q.done - p.done); return x; }
+/* ===== BD activity: the Team page's layout, with BD output. Every number comes from what was logged: contact updates, tasks, companies and contacts ===== */
+const BDK = [['wd', /withdrawn/i], ['notacc', /not accepted/i], ['meetH', /meeting held|met (with|them)/i], ['meetB', /meeting (booked|planned|scheduled)/i], ['acc', /accepted/i], ['req', /connection request|request sent|connect(ed)? on linkedin/i], ['bounce', /bounced/i],
+  ['fu', /followed up|follow[- ]?up (sent|email|done)/i], ['msg', /linkedin message|message sent|messaged|inmail/i], ['mail', /e-?mail/i], ['call', /\bcall|voicemail|phoned|spoke/i], ['reply', /interested|replied|send profiles|speak to someone else|recruitment:|not now|psl|agencies/i], ['nores', /no response|no reply/i]];
+const bdKind = t => (BDK.find(([, re]) => re.test(t || '')) || ['other'])[0];
+/* [key, label, colour, kind of metric] */
+const BDM = [['req', 'Requests sent', '#6F88C6'], ['acc', 'Accepted', '#6F88C6'], ['msg', 'Messages sent', '#8F84B8'], ['fu', 'Follow-ups', '#8F84B8'], ['mail', 'Emails sent', '#8F84B8'], ['call', 'Calls', '#8F84B8'], ['reply', 'Replies', '#5E9C9E'], ['meetB', 'Meetings booked', '#5E9C9E'], ['meetH', 'Meetings held', '#5E9C9E'],
+  ['accAdd', 'Companies added', '#7D8798'], ['accEd', 'Companies edited', '#7D8798'], ['coAdd', 'Contacts added', '#7D8798'], ['coEd', 'Contacts edited', '#7D8798'], ['opp', 'Opportunities added', '#7D8798'], ['done', 'Tasks done', '#AE9466'], ['planned', 'Tasks planned', '#AE9466']];
+const BDM_TILES = ['req', 'acc', 'msg', 'fu', 'mail', 'call', 'meetB', 'done'];
+function bdEdMark(k, id) { if (!S || !id) return; const E = S.bdEd = S.bdEd || {}, d = E[TODAY] = E[TODAY] || { a: [], c: [] }; if (!d[k].includes(id)) d[k].push(id); const old = addDays(TODAY, -120); for (const x of Object.keys(E)) if (x < old) delete E[x]; }
+function bdEvents(sc, from) { const out = [];
+  for (const m of numSets(sc)) withData(m.ds, () => { const base = { uid: m.userId, who: m.member, me: !!m.me }, push = (k, d, x) => { if (isISO(d) && d >= from) out.push({ ...base, m: k, d, ...x }); };
+    const meets = new Set();
+    for (const a of S.accounts || []) { const ct = ctryCanon(a.market || '') || a.market || 'No country', A = { acc: a.name, accId: a.id, ct };
+      if (isBD(a)) push('accAdd', a.created, A);
+      for (const c of a.contacts || []) { push('coAdd', c.created, { ...A, co: c.name, coK: a.id + ':' + c.id });
+        for (const l of c.log || []) { if (l.type !== 'contact') continue; const k = bdKind(l.text); if (k === 'meetB') { const key = a.id + l.date; if (meets.has(key)) continue; meets.add(key); } push(k, l.date, { ...A, co: c.name, coK: a.id + ':' + c.id, t: l.text }); } } }
+    for (const d of S.deals || []) { const a = accById(d.accountId) || {}, A = { acc: a.name || hName(d), accId: a.id, ct: ctryCanon(d.market || a.market || '') || 'No country', dealId: d.id }; push('opp', d.created, A);
+      for (const l of d.log || []) if (l.type === 'system' && /^Meeting planned for/.test(l.text || '')) { const key = (a.id || d.id) + l.date; if (!meets.has(key)) { meets.add(key); push('meetB', l.date, { ...A, t: l.text }); } } }
+    for (const t of S.bdTasks || []) { const d = dealById(t.dealId), a = d && accById(d.accountId); if (!a) continue; const c = t.coId && coById(a.id, t.coId), A = { acc: a.name, accId: a.id, ct: ctryCanon(d.market || a.market || '') || 'No country', co: c ? c.name : '', t: t.text };
+      if (t.done && !t.replaced) push('done', t.doneOn, A); if (!t.auto) push('planned', t.created, A); }
+    for (const [d, v] of Object.entries(S.bdEd || {})) { for (const id of v.a || []) { const a = accById(id); push('accEd', d, { acc: a ? a.name : '?', accId: id, ct: a ? ctryCanon(a.market || '') || 'No country' : '' }); } for (const k of v.c || []) { const [aid, cid] = k.split(':'), a = accById(aid), c = a && coById(aid, cid); push('coEd', d, { acc: a ? a.name : '?', accId: aid, co: c ? c.name : '?', ct: a ? ctryCanon(a.market || '') || 'No country' : '' }); } } });
+  return out; }
 function bdActivityPageHTML() {
-  const team = (TEAM.members || []).map(m => { let y = null; try { y = withData(m.ds, () => bdActivityDetail(BDAP.k)); } catch (e) {} return y ? { name: m.member, y } : null; }).filter(Boolean);
-  const me = { name: (S.settings.userName || 'You') + ' (you)', y: bdActivityDetail(BDAP.k) }, people = [me, ...team];
-  const sel = BDAP.who === 'me' ? [me] : BDAP.who === 'all' ? people : people.filter(p => p.name === BDAP.who);
-  const sum = f => sel.reduce((t, p) => t + f(p.y), 0), x = me.y;
-  const seg = (v, l) => `<button class="${BDAP.k === v ? 'on' : ''}" data-act="bdapk" data-v="${v}">${l}</button>`;
-  const tile = (v, l) => `<div class="at at-s ${v ? '' : 'at-0'}"><b>${v}</b><span>${l}</span></div>`;
-  const kinds = ACT_KINDS.map(([k, l]) => [l, sum(y => y.n[k])]).filter(([, n]) => n), kmax = Math.max(1, ...kinds.map(k => k[1]));
-  const mkRows = {}; for (const p of sel) for (const [m, v] of p.y.byMk) { const r = mkRows[m] = mkRows[m] || { acc: 0, co: 0, upd: 0, done: 0, planned: 0, opp: 0 }; for (const kk in v) r[kk] += v[kk]; }
-  const accRows = sel.length === 1 ? sel[0].y.byAcc : [];
-  return `<div class="thead"><div class="thead-l"><h1>Activity</h1><div class="sub">What got done in BD: ${fmtDate(x.from)}${x.to !== x.from ? ' to ' + fmtDate(x.to) : ''}${sel.length > 1 ? ' · ' + sel.length + ' people' : ''}</div></div></div>
-    <div class="tbar"><div class="segc">${seg('today', 'Today')}${seg('week', 'This week')}${seg('lweek', 'Last week')}${seg('month', 'This month')}${seg('d30', 'Last 30 days')}${seg('quarter', 'This quarter')}</div>
-      ${team.length ? `<div class="segc"><button class="${BDAP.who === 'me' ? 'on' : ''}" data-act="bdapwho" data-v="me">Me</button>${team.map(p => `<button class="${BDAP.who === p.name ? 'on' : ''}" data-act="bdapwho" data-v="${esc(p.name)}">${esc(firstName(p.name))}</button>`).join('')}<button class="${BDAP.who === 'all' ? 'on' : ''}" data-act="bdapwho" data-v="all">Everyone</button></div>` : ''}</div>
-    <div class="glass actbox"><div class="atgrid">${tile(sum(y => y.updTotal), 'Updates logged')}${tile(sum(y => y.touched), 'Contacts worked')}${tile(sum(y => y.accAdded), 'Companies added')}${tile(sum(y => y.coAdded), 'Contacts added')}${tile(sum(y => y.oppAdded), 'Opportunities added')}${tile(sum(y => y.tasksDone), 'Tasks done')}${tile(sum(y => y.planned), 'Tasks planned')}${tile(sum(y => y.meetBooked), 'Meetings booked')}${tile(sum(y => y.moved), 'Stage moves')}</div>
-      ${kinds.length ? `<div class="ap-kinds">${kinds.map(([l, n]) => `<div class="ap-k"><span>${esc(l)}</span><i style="width:${Math.max(4, n / kmax * 100)}%"></i><b>${n}</b></div>`).join('')}</div>` : '<div class="small muted" style="margin-top:8px">No updates logged in this period yet.</div>'}</div>
-    ${people.length > 1 ? `<section class="section"><div class="section-head"><h2>Per person</h2><span class="note">Are we doing the right things? Outreach, follow-up and meetings side by side</span></div><table class="tbl glass ovtbl"><thead><tr><th>Person</th><th class="num">Updates</th><th class="num">Requests</th><th class="num">Accepted</th><th class="num">Messages</th><th class="num">Calls</th><th class="num">Meetings</th><th class="num">Companies added</th><th class="num">Contacts added</th><th class="num">Tasks done</th><th class="num">Tasks planned</th></tr></thead><tbody>
-      ${people.map(({ name, y }) => `<tr class="clickrow" data-act="bdapwho" data-v="${esc(name === me.name ? 'me' : name)}"><td><b>${esc(name)}</b></td><td class="num">${y.updTotal}</td><td class="num">${y.n.req}</td><td class="num">${y.n.acc}</td><td class="num">${y.n.msg + y.n.inmail + y.n.mail}</td><td class="num">${y.n.call}</td><td class="num">${y.n.meet}</td><td class="num">${y.accAdded}</td><td class="num">${y.coAdded}</td><td class="num">${y.tasksDone}</td><td class="num">${y.planned}</td></tr>`).join('')}</tbody></table></section>` : ''}
-    <section class="section"><div class="section-head"><h2>Per country</h2></div>${Object.keys(mkRows).length ? `<table class="tbl glass ovtbl"><thead><tr><th>Country</th><th class="num">Updates</th><th class="num">Companies added</th><th class="num">Contacts added</th><th class="num">Opportunities added</th><th class="num">Tasks done</th><th class="num">Tasks planned</th></tr></thead><tbody>
-      ${Object.entries(mkRows).sort((p, q) => q[1].upd - p[1].upd).map(([m, v]) => `<tr><td><b>${esc(m)}</b></td><td class="num">${v.upd}</td><td class="num">${v.acc}</td><td class="num">${v.co}</td><td class="num">${v.opp}</td><td class="num">${v.done}</td><td class="num">${v.planned}</td></tr>`).join('')}</tbody></table>` : '<div class="glass empty">Nothing in this period.</div>'}</section>
-    ${sel.length === 1 ? `<section class="section"><div class="section-head"><h2>Per company</h2><span class="note">Where the work went</span></div>${accRows.length ? `<table class="tbl glass ovtbl"><thead><tr><th>Company</th><th>Country</th><th class="num">Updates</th><th class="num">Contacts worked</th><th class="num">Contacts added</th><th class="num">Tasks done</th><th class="num">Tasks planned</th><th>Last activity</th></tr></thead><tbody>
-      ${accRows.slice(0, 40).map(r => `<tr class="clickrow" ${BDAP.who === 'me' ? `data-act="bdacc" data-id="${r.a.id}"` : ''}><td><b>${esc(r.a.name)}</b></td><td>${esc(r.a.market || '')}</td><td class="num">${r.upd}</td><td class="num">${r.worked}</td><td class="num">${r.co}</td><td class="num">${r.done}</td><td class="num">${r.planned}</td><td>${r.last ? fmtDate(r.last) : '–'}</td></tr>`).join('')}</tbody></table>` : '<div class="glass empty">Nothing in this period.</div>'}</section>` : ''}`; }
-/* BD in 4 phases (agreed 23 Nov): Outreach -> In conversation -> Meetings -> Closing, per week, month or quarter,
-   with the previous period beside it and a goal on clients won per quarter. No-responses are left out. */
-let BDPER = 'week';
-const BD_PHASES = [
-  ['Outreach', [['appr', 'People approached'], ['fup', 'Follow-ups']]],
-  ['In conversation', [['acc', 'Accepted'], ['rep', 'Replied or spoke'], ['want', 'Wants to meet'], ['ref', 'Referred on']]],
-  ['Meetings', [['mbk', 'Booked'], ['mhd', 'Held']]],
-  ['Closing', [['tcs', 'T&Cs sent'], ['neg', 'Negotiation'], ['won', 'Clients won'], ['role', 'Roles won']]]];
+  if (!amMgr() || (NUMSC !== 'me' && NUMSC !== 'team' && !TEAM.members.some(m => m.userId === NUMSC && canSeePerson(m.userId)))) NUMSC = 'me';
+  const team = NUMSC === 'team', cur = addDays(weekStart(TODAY), -7 * NUMWEEK), lw = addDays(cur, -7), end = addDays(cur, 6);
+  const weeks = Array.from({ length: 13 }, (_, i) => addDays(cur, -7 * (12 - i))), ev = bdEvents(NUMSC, weeks[0]).filter(e => e.d <= end);
+  const by = {}; BDM.forEach(([m]) => by[m] = weeks.map(() => 0)); for (const e of ev) { const i = weeks.indexOf(weekStart(e.d)); if (i >= 0 && by[e.m]) by[e.m][i]++; }
+  const L = k => (BDM.find(x => x[0] === k) || [])[1] || k, C = k => (BDM.find(x => x[0] === k) || [])[2] || '#7D8798';
+  const tiles = BDM_TILES.map(m => { const v = by[m][12], prev = by[m][11], avg = by[m].slice(0, 12).reduce((a, x) => a + x, 0) / 12, d = v - prev, da = v - avg;
+    return `<div class="ntile n2 glass" style="--c:${C(m)}"><div class="nl2">${L(m)}</div><div class="n2-v"><b class="num">${v}</b><span class="n2-d ${d > 0 ? 'up' : d < 0 ? 'down' : ''}">${d > 0 ? '▲ ' + d : d < 0 ? '▼ ' + -d : '='}</span></div>
+      <div class="n2-c"><span>Last week <b>${prev}</b></span><span>12-wk avg <b>${avg.toFixed(1)}</b>${Math.abs(da) >= 0.5 ? ` <i class="${da > 0 ? 'up' : 'down'}">${da > 0 ? 'above' : 'below'}</i>` : ''}</span></div>${barsSVG2(by[m].slice(1), weeks.slice(1), C(m), L(m))}</div>`; }).join('');
+  const wev = ev.filter(e => weekStart(e.d) === cur), lev = ev.filter(e => weekStart(e.d) === lw), thisW = NUMWEEK ? 'that week' : 'this week';
+  /* what got done: per kind, who and where */
+  const doneKinds = ['req', 'acc', 'msg', 'fu', 'mail', 'call', 'reply', 'meetB', 'meetH', 'done', 'accAdd', 'coAdd', 'accEd', 'coEd', 'opp'];
+  const who = doneKinds.map(m => { const list = wev.filter(e => e.m === m); if (!list.length) return ''; const sh = list.slice(0, 8);
+    return `<details class="whoblk bda-k" ${BDA_OPEN.has(m) ? 'open' : ''} data-k="${m}"><summary class="wb-h" style="--c:${C(m)}"><i></i>${L(m)} <span class="muted">${list.length}</span></summary><div class="wm-l">${list.slice(0, 40).map(e => `<div class="wm-r">${e.coK && e.me ? `<button class="wm-n" data-act="bdco" data-k="${e.coK}">${esc(e.co || e.acc)}</button>` : `<span class="wm-n">${esc(e.co || e.acc || '')}</span>`}<span class="wm-c"><b>${esc(e.acc || '')}</b>${e.t && m !== 'req' && m !== 'acc' ? ` · ${esc(e.t)}` : ''}</span>${team ? `<span class="wm-w">${esc(firstName(e.who))}</span>` : `<span class="wm-w">${esc(fmtDate(e.d))}</span>`}</div>`).join('')}${list.length > 40 ? `<div class="small muted">+${list.length - 40} more</div>` : ''}</div></details>`; }).join('');
+  /* outreach step by step */
+  const since = weeks[1], inF = e => NUMFP === 'w' ? weekStart(e.d) === cur : NUMFP === 'lw' ? weekStart(e.d) === lw : e.d >= since && e.d <= end;
+  const fun = ['req', 'acc', 'msg', 'reply', 'meetB'], fv = fun.map(m => ev.filter(e => e.m === m && inF(e)).length), fmax = Math.max(1, ...fv);
+  const funnel = fun.map((m, i) => `<div class="frow"><span class="fl">${L(m)}</span><span class="fb"><i style="width:${fv[i] / fmax * 100}%;background:${C(m)}"></i></span><span class="num fv">${fv[i]}</span><span class="small muted fp">${i ? (fv[i - 1] ? Math.round(fv[i] / fv[i - 1] * 100) + '%' : '') : ''}</span></div>`).join('');
+  /* per person */
+  const cols = BDM.map(x => x[0]), P = [...new Map(numSets(team ? 'team' : NUMSC).map(m => [m.userId, m.member])).entries()];
+  const short = { req: 'Requests', acc: 'Accepted', msg: 'Messages', fu: 'Follow-ups', mail: 'Emails', call: 'Calls', reply: 'Replies', meetB: 'Meetings booked', meetH: 'Meetings held', accAdd: 'Companies added', accEd: 'Companies edited', coAdd: 'Contacts added', coEd: 'Contacts edited', opp: 'Opps added', done: 'Tasks done', planned: 'Tasks planned' };
+  const ptab = (ks, h) => `<div class="bda-sub">${h}</div><div class="bda-scroll"><table class="tbl nwk bda-t"><thead><tr><th>Who</th>${ks.map(k => `<th class="num">${short[k]}</th>`).join('')}</tr></thead><tbody>${P.map(([id, n]) => `<tr><td><b>${esc(n)}</b></td>${ks.map(m => { const t = wev.filter(e => e.uid === id && e.m === m).length, l2 = lev.filter(e => e.uid === id && e.m === m).length; return `<td class="num ${t ? '' : 'muted'}">${t || '·'}<small class="n-lw">${l2 !== t ? (t > l2 ? '▲' : '▼') : ''}</small></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const people = `<section class="glass n-card">${nh('ppl', '#8170C4', team ? `Per person ${thisW}` : `Your output ${thisW}`, 'Arrows compare with the week before')}${ptab(['req', 'acc', 'msg', 'fu', 'mail', 'call', 'reply', 'meetB', 'meetH'], 'Outreach and meetings')}${ptab(['accAdd', 'accEd', 'coAdd', 'coEd', 'opp', 'done', 'planned'], 'Database and tasks')}</section>`;
+  /* where the work went */
+  const OUT = ['req', 'msg', 'fu', 'mail', 'call'], grp = key => { const g = new Map(); for (const e of wev) { const k = e[key] || 'No country'; if (!k) continue; const r = g.get(k) || { k, out: 0, reply: 0, meet: 0, done: 0, added: 0 }; if (OUT.includes(e.m)) r.out++; if (e.m === 'reply' || e.m === 'acc') r.reply++; if (e.m === 'meetB' || e.m === 'meetH') r.meet++; if (e.m === 'done') r.done++; if (e.m === 'accAdd' || e.m === 'coAdd') r.added++; g.set(k, r); } return [...g.values()].sort((a, b) => (b.out + b.reply + b.meet) - (a.out + a.reply + a.meet) || b.done - a.done); };
+  const gT = (rows, h) => rows.length ? `<table class="tbl nwk"><thead><tr><th>${h}</th><th class="num">Outreach</th><th class="num">Accepted or replied</th><th class="num">Meetings</th><th class="num">Tasks done</th><th class="num">Added</th></tr></thead><tbody>${rows.slice(0, 15).map(r => `<tr><td><b>${esc(r.k)}</b></td>${['out', 'reply', 'meet', 'done', 'added'].map(f => `<td class="num ${r[f] ? '' : 'muted'}">${r[f] || '·'}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length > 15 ? `<div class="small muted" style="margin-top:6px">+${rows.length - 15} more</div>` : ''}` : `<div class="n-empty">Nothing logged ${thisW} yet.</div>`;
+  /* where to step in: late tasks and opportunities without a next step, per person, now */
+  const step = numSets(team ? 'team' : NUMSC).map(m => withData(m.ds, () => { const late = (S.bdTasks || []).filter(t => !t.done && t.due && t.due < TODAY && (dealById(t.dealId) || {}).outcome === 'open').length, open = (S.deals || []).filter(d => isHunt(d) && d.outcome === 'open'), none = open.filter(d => !(S.bdTasks || []).some(t => !t.done && t.dealId === d.id)).length; return { n: m.member, late, none, open: open.length }; })).filter(Boolean);
+  const stepH = step.some(x => x.late || x.none) ? `<table class="tbl nwk"><thead><tr><th>Who</th><th class="num">Late tasks</th><th class="num">Opportunities without a next step</th><th class="num">Open opportunities</th></tr></thead><tbody>${step.map(x => `<tr><td><b>${esc(x.n)}</b></td><td class="num ${x.late ? 'bda-hot' : 'muted'}">${x.late || '·'}</td><td class="num ${x.none ? 'bda-warm' : 'muted'}">${x.none || '·'}</td><td class="num">${x.open}</td></tr>`).join('')}</tbody></table>` : '<div class="n-empty">All clear.</div>';
+  const switcher = amMgr() ? (() => { const me = myUid(), vis = TEAM.members.filter(m => m.ds && m.userId !== me && canSeePerson(m.userId)), o = orgMap(), ids = new Set(vis.map(m => m.userId)), one = NUMSC !== 'me' && NUMSC !== 'team';
+    const groups = new Map(); for (const m of vis) { const g = ids.has(o[m.userId]) || o[m.userId] === me ? o[m.userId] : ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(m); }
+    const label = g => g === '' ? 'Team' : g === me ? 'My team' : `${firstName(nameOf(g))}'s team`;
+    const opts = [...groups.entries()].sort((x, y) => (x[0] === '' ? -1 : 0) - (y[0] === '' ? -1 : 0)).map(([g, Lm]) => `<optgroup label="${esc(label(g))}">${Lm.sort((x, y) => x.member.localeCompare(y.member)).map(m => `<option value="${esc(m.userId)}" ${NUMSC === m.userId ? 'selected' : ''}>${esc(m.member)}</option>`).join('')}</optgroup>`).join('');
+    return `<div class="numsw"><div class="segc"><button class="${NUMSC === 'me' ? 'on' : ''}" data-act="numsc" data-v="me">Personal</button><button class="${team ? 'on' : ''}" data-act="numsc" data-v="team">Whole team</button></div>${vis.length ? `<label class="numpick ${one ? 'on' : ''}"><select data-act-change="numscsel" aria-label="One team member"><option value="" ${one ? '' : 'selected'} disabled>Team member…</option>${opts}</select></label>` : ''}</div>`; })() : '';
+  return `<div class="opp-top mp-top pg-num"><div class="ot-r1"><span class="pg-ic"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13V8M8 13V3M13 13V6"/></svg></span><div class="pg-tt"><h1>Activity</h1><div class="pg-sub">${team ? 'Whole team' : NUMSC === 'me' ? 'Your BD output' : esc((TEAM.members.find(m => m.userId === NUMSC) || {}).member || '')} · week of ${fmtDate(cur)} to ${fmtDate(end)}${NUMWEEK === 0 ? ' · this week' : ''}</div></div>
+      ${switcher}<span style="margin-left:auto;display:flex;gap:8px"><button class="btn" data-act="numweek" data-d="1">‹ Previous week</button><button class="btn" data-act="numweek" data-d="-1" ${NUMWEEK ? '' : 'disabled'}>Next week ›</button></span></div></div>
+    <section class="glass n-card n-wide" style="--c:#6F88C6">${nh('act', '#6F88C6', `${NUMWEEK ? 'That week' : 'This week'} vs last week`, 'Bars: last 12 weeks, darkest is this week')}<div class="ntiles n2g bda-tiles">${tiles}</div></section>
+    <div class="n-two"><section class="glass n-card">${nh('ppl', '#3D8AA6', `What got done ${thisW}`, 'Click a line to see who and where')}${who ? `<div class="bda-done">${who}</div>` : `<div class="n-empty">Nothing logged ${thisW} yet.</div>`}</section>
+      <section class="glass n-card">${nh('chart', '#3D8AA6', 'Outreach step by step', '% = share of the step before', `<div class="segc"><button class="${NUMFP === 'w' ? 'on' : ''}" data-act="numfp" data-v="w">${NUMWEEK ? 'That week' : 'This week'}</button><button class="${NUMFP === 'lw' ? 'on' : ''}" data-act="numfp" data-v="lw">Last week</button><button class="${NUMFP === '12' ? 'on' : ''}" data-act="numfp" data-v="12">12 weeks</button></div>`)}<div class="funnel">${funnel}</div></section></div>
+    <div class="n-wide">${people}</div>
+    <div class="n-two"><section class="glass n-card">${nh('stage', '#5E9C9E', `Per country ${thisW}`, 'Where the work went')}${gT(grp('ct'), 'Country')}</section><section class="glass n-card">${nh('stage', '#5E9C9E', `Per company ${thisW}`, 'Most worked first')}${gT(grp('acc'), 'Company')}</section></div>
+    <section class="glass n-card n-wide">${nh('warn', '#C0533D', 'Where to step in', 'Right now: late tasks and opportunities with no next step')}${stepH}</section>`;
+}
+let BDA_OPEN = new Set();
+document.addEventListener('toggle', e => { const d = e.target; if (!d.classList || !d.classList.contains('bda-k')) return; d.open ? BDA_OPEN.add(d.dataset.k) : BDA_OPEN.delete(d.dataset.k); }, true);
 function bdPhaseEvents(ds) { return withData(ds, () => { const ev = [], push = (m, d) => { if (isISO(d)) ev.push({ m, d }); };
   for (const a of S.accounts || []) for (const c of a.contacts || []) { const L = (c.log || []).slice().sort((x, y) => (x.date || '').localeCompare(y.date || '')); let first = true;
     for (const l of L) { const t = l.text || ''; if (BD_OUT.test(t)) { push(first ? 'appr' : 'fup', l.date); first = false; } else if (/^Connection request accepted/i.test(t)) push('acc', l.date); else if (/^(They replied|Spoke)/i.test(t)) push('rep', l.date); else if (/^Interested, wants to meet/i.test(t)) push('want', l.date); else if (/^Referred me/i.test(t)) push('ref', l.date); else if (/^Meeting booked/i.test(t)) push('mbk', l.date); else if (/^Meeting held/i.test(t)) push('mhd', l.date); } }
@@ -17089,9 +17134,9 @@ const BD_ACT = {
 };
 /* BD data binding: acc|id|field, deal|id|field, contact|accId:contactId|field */
 function bdBind(kind, id, field, v) {
-  if (kind === 'acc') { const a = accById(id); if (!a) return true; a[field] = v; if (field === 'name' && a.clientId && MC.get(a.clientId)) MC.get(a.clientId).name = v; if (field === 'grade' && a.clientId && MC.get(a.clientId)) MC.get(a.clientId).priority = v; if (field === 'status' && v === 'client' && !a.clientId) makeClient(a); return true; }
+  if (kind === 'acc') { const a = accById(id); if (!a) return true; if (a[field] !== v) bdEdMark('a', id); a[field] = v; if (field === 'name' && a.clientId && MC.get(a.clientId)) MC.get(a.clientId).name = v; if (field === 'grade' && a.clientId && MC.get(a.clientId)) MC.get(a.clientId).priority = v; if (field === 'status' && v === 'client' && !a.clientId) makeClient(a); return true; }
   if (kind === 'deal') { const d = dealById(id); if (!d) return true; if ((field === 'meetOn' || field === 'meetTime') && d[field] !== v) bdLog(d, 'system', field === 'meetOn' ? (v ? (d.meetOn ? `Meeting moved from ${fmtDate(d.meetOn)} to ${fmtDate(v)}` : `Meeting planned for ${fmtDate(v)}`) : 'Meeting date removed') : `Meeting time set to ${v || 'none'}`); d[field] = field === 'prob' && (v === '' || v === null || isNaN(v)) ? null : v; return true; }
-  if (kind === 'contact') { const [aid, cid] = id.split(':'), a = accById(aid), c = a && (a.contacts || []).find(x => x.id === cid); if (c) c[field] = v; return true; }
+  if (kind === 'contact') { const [aid, cid] = id.split(':'), a = accById(aid), c = a && (a.contacts || []).find(x => x.id === cid); if (c) { if (c[field] !== v) bdEdMark('c', id); c[field] = v; } return true; }
   return false;
 }
 /* the zone list folds away when you click next to it, or press Esc */
