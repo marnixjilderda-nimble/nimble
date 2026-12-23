@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aDmoVh28Wi/p3L4h5tZloLDBs0uO5LAph3Ymbc9Te7s=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-r1X7wJWGUBx3GjOaEn9IMGLj2tvM/mjOIoCY7AngBKE=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -10779,7 +10779,7 @@ let TSPARTS = null, TSSEC = 'people';
 /* the admin decides who reports to whom; a manager can have managers under them */
 function orgHTML() { const me = myUid(), o = S.settings.org || {}, ppl = [{ id: me, name: (S.settings.userName || 'Me') + ' (admin)' }, ...TEAM.members.filter(m => m.userId !== me).map(m => ({ id: m.userId, name: m.member }))], all = [{ id: '', name: 'No manager (top of the team)' }, ...ppl];
   const row = p => { const cur = o[p.id] || '', under = reportsUnder(p.id), n = under.size, opts = all.filter(x => x.id !== p.id && !under.has(x.id));
-    return `<div class="org-row"><b>${esc(p.name)}</b><span class="small muted">${n ? `manager · ${n} ${n === 1 ? 'person' : 'people'} under them` : 'team member'}</span><label class="small">Reports to <select class="inp sm" data-act-change="orgset" data-u="${esc(p.id)}">${opts.map(x => `<option value="${esc(x.id)}" ${x.id === cur ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label></div>`; };
+    return `<div class="org-row"><b>${esc(p.name)}</b><span class="small muted">${[p.id === me ? 'Admin' : '', n ? `Manager · ${n} ${n === 1 ? 'person' : 'people'} under them` : (p.id === me ? '' : 'Team member')].filter(Boolean).join(' · ')}</span><label class="small">Reports to <select class="inp sm" data-act-change="orgset" data-u="${esc(p.id)}">${opts.map(x => `<option value="${esc(x.id)}" ${x.id === cur ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select></label></div>`; };
   /* shown as a tree: each manager with their people right under them, and a manager under a manager one step further in */
   const ids = new Set(ppl.map(p => p.id)), top = ppl.filter(p => !o[p.id] || !ids.has(o[p.id])), kids = id => ppl.filter(p => o[p.id] === id);
   const ord = L => L.sort((x, y) => (kids(y.id).length > 0) - (kids(x.id).length > 0) || x.name.localeCompare(y.name));
