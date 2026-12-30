@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iqt9/o4TnwO+PPRmqTMZI/XBIkozPRTl5XQZXPI28Sc=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0CDRGKWrzcvnSe4T82bbABij6no4RVh2z6RzPW7M5hU=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4598,6 +4598,7 @@ html body.sp-bd main section.tdcx.tdcx>.tbar{background:color-mix(in srgb,#3D8AA
 
 /* BD Today: the plan card as tall as the column next to it */
 @media (min-width:1101px){.sp-bd main .td-main>section.tdc{contain:size;max-height:none!important;height:auto!important;align-self:stretch}}
+.fin-tg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent);align-self:end}.fin-tg i{width:15px;height:15px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 30%,transparent)}.fin-tg.on{color:#7A5F20;background:color-mix(in srgb,#AE9466 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#AE9466 50%,transparent)}.fin-tg.on i{background:#AE9466;box-shadow:none}.fin-tg[disabled]{cursor:default;opacity:.85}.fin-tg:focus-visible{outline:2px solid #6F88C6}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4620,7 +4621,7 @@ html body.sp-bd main section.tdcx.tdcx>.tbar{background:color-mix(in srgb,#3D8AA
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:1e1d68649e*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:44892f0545*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5180,7 +5181,8 @@ const weighted = a => feeOf(a) * appProb(a);
 /* ---------- odds: how likely an offer or final interview lands (set by the recruiter, required) ---------- */
 const ODDS_STEPS = [0, 25, 50, 75, 100];
 function isFinalIv(a) { const l = stagesFor(a.roleId).filter(x => x.kind === 'interview'); return !!l.length && l[l.length - 1].id === a.stage; }
-function moneyStage(a) { const k = stageOf(a).kind; return k === 'offer' ? 'offer' : k === 'interview' && isFinalIv(a) ? 'final' : ''; }
+const finMarked = a => !!a && !!a.finalIv && a.finalIv === a.stage;
+function moneyStage(a) { const k = stageOf(a).kind; return k === 'offer' ? 'offer' : (k === 'interview' && isFinalIv(a)) || (finMarked(a) && k !== 'placed') ? 'final' : ''; }
 function finalDone(a) { return isISO(a.nextInterview) && a.nextInterview < TODAY; }
 function oddsDefault(a) { return moneyStage(a) === 'final' ? (finalDone(a) ? 50 : 25) : null; }
 function oddsSet(a) { return !!(a.odds && a.odds.stage === a.stage && !(a.since && a.odds.on && a.odds.on < a.since)); }
@@ -6585,7 +6587,7 @@ function dayPlan(tm) {
   const planned = a => isISO(a.nextInterview) && a.nextInterview >= TODAY, debrief = new Set((tm.debrief || []).map(a => a.id));
   for (const a of live) { const k = stageOf(a).kind; if (a.onHold) continue;
     if (k === 'offer') out.push({ cl: (clientOf(a) || {}).name || '', rank: (100 - (oddsOf(a) ?? 50)) / 1000, tag: 'Offer', t: (oddsOf(a) ?? '?') + '%', nm: who(a), s: ctx(a), cls: 'of', html: `Get the offer for ${who(a)} over the line`, sub: ctx(a) + (oddsSet(a) && a.odds.from != null ? ` · ${a.odds.p > a.odds.from ? '↑' : a.odds.p < a.odds.from ? '↓' : '='} from ${a.odds.from}%` : '') + (oddsSet(a) && a.odds.plan ? ` · Plan: ${esc(a.odds.plan)}` : oddsSet(a) && a.odds.why ? ` · “${esc(a.odds.why)}”` : ''), acts: `<button class="btn sm quiet" data-act="oddsopen" data-a="${a.id}" title="Update the odds and why">${oddsOf(a) ?? '?'}% ✎</button><button class="btn sm" data-act="msg" data-a="${a.id}" data-t="offer">Check in</button><button class="btn sm quiet" data-act="open" data-p="${a.personId}" data-a="${a.id}">Open</button>` });
-    else if (k === 'interview') { const v = ivs(a), fin = v.n === v.last && v.last > 0, rank = 1 + (v.last - v.n) * .1;
+    else if (k === 'interview' || finMarked(a)) { const v = ivs(a), fin = (v.n === v.last && v.last > 0) || finMarked(a), rank = 1 + (v.last - v.n) * .1;
       if (debrief.has(a.id)) out.push({ cl: (clientOf(a) || {}).name || '', rank: rank + .05, tag: fin ? 'Final interview' : v.label, t: 'Feedback', nm: who(a), s: `${ctx(a)} · ${esc(ivShort(v.label, fin).toLowerCase())} was ${esc(rel(a.nextInterview))}`, cls: 'iv', html: `Get the feedback on ${who(a)}'s ${esc(v.label.toLowerCase())}`, sub: `${ctx(a)} · was ${esc(rel(a.nextInterview))}`, acts: `<button class="btn sm" data-act="msg" data-a="${a.id}" data-t="clientChase">Ask client</button><button class="btn sm quiet" data-act="msg" data-a="${a.id}" data-t="debrief">Debrief</button>` });
       else if (!planned(a)) out.push({ cl: (clientOf(a) || {}).name || '', rank, tag: fin ? 'Final interview' : v.label, t: ivShort(v.label, fin), nm: who(a), s: ctx(a), cls: 'iv', html: `Plan the ${esc(v.label.toLowerCase())} for ${who(a)}`, sub: `${ctx(a)} · not scheduled yet`, acts: `<button class="btn sm" data-act="msg" data-a="${a.id}" data-t="ivPlan">Ask for slots</button><button class="btn sm primary" data-act="askdate" data-a="${a.id}">It's planned</button>` }); } }
   const byC = (kind, f) => { const m = new Map(); live.filter(a => !a.onHold && stageOf(a).kind === kind && (!f || f(a))).forEach(a => { const c = clientOf(a); if (!c) return; if (!m.has(c.id)) m.set(c.id, { c, apps: [] }); m.get(c.id).apps.push(a); }); return [...m.values()]; };
@@ -9536,7 +9538,7 @@ const placedOn = a => { const st = stagesFor(a.roleId).find(x => x.kind === 'pla
 /* every placement and live process in the team, with who earns which part */
 function revenueRows(sets) { const out = [];
   for (const m of sets) withData(myEditsOn(m).ds, () => { for (const a of S.apps) { const r = roleOf(a); if (!r) continue; const c = MC.get(r.clientId) || {}, k = stageOf(a).kind, placed = a.outcome === 'placed' || k === 'placed';
-    if (!placed && !(isLive(a) && ['review', 'interview', 'offer'].includes(k))) continue; const fee = feeOf(a); const l = stagesFor(r.id).filter(x => x.kind === 'interview'), fin = k === 'interview' && l.length && l[l.length - 1].id === a.stage;
+    if (!placed && !(isLive(a) && (['review', 'interview', 'offer'].includes(k) || finMarked(a)))) continue; const fee = feeOf(a); const l = stagesFor(r.id).filter(x => x.kind === 'interview'), fin = (k === 'interview' && l.length && l[l.length - 1].id === a.stage) || finMarked(a);
     const ms = placed ? '' : moneyStage(a), od = ms ? oddsOf(a) : null;
     out.push({ placed, date: placed ? placedOn(a) : '', fee, k, fin, prob: placed ? 1 : appProb(a), ms, odds: od, why: ms && oddsSet(a) ? a.odds.why || '' : '', from: ms && oddsSet(a) ? a.odds.from : null, plan: ms && oddsSet(a) ? a.odds.plan || '' : '', status: ms === 'offer' && oddsSet(a) ? a.odds.status : '', missing: !!ms && !oddsSet(a), low: ms === 'offer' && od != null && od <= 50, fdone: ms === 'final' && finalDone(a), quiet: ms === 'final' && finalDone(a) && a.nextInterview <= addDays(TODAY, -7), appId: a.id, uid: m.userId, me: !!m.me, personId: a.personId, roleId: r.id, clientId: r.clientId, roleKey: (m.userId || 'me') + ':' + r.id, openings: openAll(r) ? 99 : Math.max(1, openLeftOf(r)), openAll: openAll(r), stage: stageOf(a).label, cand: personOf(a).name, client: c.name || '', role: r.title, sales: (a.split || {}).sales || clientOwnerId(c), am: (a.split || {}).am || roleMgrId(r), owner: (a.split || {}).owner || candOwnerId(a), ni: a.nextInterview || '', ...moneyWhen(a, ms) }); } });
   return out; }
@@ -11689,7 +11691,7 @@ function drawerHTML() {
     const plk = [...new Set(['Call', 'Phone screen', 'Interview prep', 'Debrief', ...list.filter(s => s.i >= cur.i && s.kind !== 'placed').map(s => s.label)])];
     const pset = isISO(a.nextInterview);
     const ev = live ? `<div class="dmove ${pset ? 'set' : ''}">
-      <label class="dm-f"><span>Stage</span><select class="inp sm dm-st" data-bind="app|${a.id}|stage|text">${list.map(s => `<option value="${s.id}" ${a.stage === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>
+      <label class="dm-f"><span>Stage</span><select class="inp sm dm-st" data-bind="app|${a.id}|stage|text">${list.map(s => `<option value="${s.id}" ${a.stage === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}</select></label>${['interview', 'review'].includes(cur.kind) || /interview|assessment|gesprek/i.test(cur.label || '') ? `<button class="fin-tg ${finMarked(a) || (cur.kind === 'interview' && isFinalIv(a)) ? 'on' : ''}" data-act="finaliv" data-a="${a.id}" ${cur.kind === 'interview' && isFinalIv(a) && !finMarked(a) ? 'disabled title="This is already the last interview stage of the role"' : 'title="Mark this round as the last interview: it counts in Closest to money and the odds straight away, planned or not"'}><i>${finMarked(a) || (cur.kind === 'interview' && isFinalIv(a)) ? '✓' : ''}</i>This is the final interview</button>` : ''}
       <div class="dm-f dm-p"><span>Planned</span><input class="inp sm dm-what" list="plk_${a.id}" value="${esc(a.nextLabel || '')}" placeholder="What, e.g. Call" data-bind="app|${a.id}|nextLabel|text" aria-label="What is planned"><datalist id="plk_${a.id}">${plk.map(x => `<option value="${esc(x)}">`).join('')}</datalist><input type="date" class="inp sm dt-date" value="${a.nextInterview || ''}" data-bind="app|${a.id}|nextInterview|date" aria-label="Date"><input type="time" step="900" class="inp sm dt-time" value="${a.nextTime || ''}" data-bind="app|${a.id}|nextTime|text" aria-label="Time">${pset ? `<button class="btn quiet sm" data-act="ics" data-a="${a.id}" title="Add to your calendar">Calendar</button><button class="ib" data-act="planclear" data-a="${a.id}" title="Remove the planned moment" aria-label="Remove">×</button>` : ''}</div>
       ${pset ? `<div class="dm-when"><b>${esc(a.nextLabel || cur.label)}</b> ${esc(whenLabel(a) || fmtDate(a.nextInterview))}</div>` : ''}</div>` : '';
     return `<div class="dproc s-${ballOf(a)}">
@@ -12369,7 +12371,7 @@ function ctxItems(type, id) {
   if (type === 'rolemore') { const r = MR.get(id); if (!r) return ''; return `<div class="ph">${esc(r.title)}</div>` + B(ICO_AI + ' Ask AI', 'aiopen', `data-k="role" data-id="${r.id}"`) + B('Numbers', 'rolenum', `data-r="${r.id}"`) + B('Find matches', 'matches', `data-r="${r.id}"`) + B(r.pub ? '● On careers page (take off)' : 'Show on careers page', 'rolepub', `data-r="${r.id}"`) + '<hr>' + B('Edit role', 'editrole', `data-r="${r.id}"`) + B('Stages', 'stages', `data-r="${r.id}"`) + B('Team access and goal…', 'rsopen', `data-r="${r.id}"`); }
   if (type === 'card') {
     const a = S.apps.find(x => x.id === id); if (!a) return ''; const p = personOf(a), live = isLive(a), prev = a.outcome === 'active' && a.prevStage && a.prevStage !== a.stage && stagesFor(a.roleId).find(x => x.id === a.prevStage);
-    return `<div class="ph">${esc(p.name)}</div>` + B('Write with AI…', 'aiopen', `data-k="app" data-id="${a.id}"`) + B('Message', 'msg', `data-a="${a.id}"`) + (live ? B('Move or add to another role…', 'approle', `data-a="${a.id}"`) : '')
+    return `<div class="ph">${esc(p.name)}</div>` + B('Write with AI…', 'aiopen', `data-k="app" data-id="${a.id}"`) + B('Message', 'msg', `data-a="${a.id}"`) + (live ? B('Move or add to another role…', 'approle', `data-a="${a.id}"`) : '') + (live && stageOf(a).kind !== 'offer' && stageOf(a).kind !== 'placed' && !(stageOf(a).kind === 'interview' && isFinalIv(a)) && (stageOf(a).kind === 'interview' || stageOf(a).kind === 'review' || /interview|assessment|gesprek/i.test(stageOf(a).label || '')) ? B(finMarked(a) ? 'Not the final interview after all' : 'This is the final interview', 'finaliv', `data-a="${a.id}"`) : '')
       + (a.outcome === 'active' ? `<hr>` + (a.onHold ? B(`Change hold${isISO(a.holdUntil) ? ` <span class="small muted">(until ${esc(fmtDate(a.holdUntil))})</span>` : ''}…`, 'holdopen', `data-a="${a.id}"`) + B('Take off hold', 'holdoff', `data-a="${a.id}"`) : B('Put on hold…', 'holdopen', `data-a="${a.id}"`)) : '')
       + (prev ? B(`Undo last move <span class="small muted">(back to ${esc(prev.label)})</span>`, 'undomove', `data-a="${a.id}"`) : '')
       + (a.outcome === 'active' || a.outcome === 'toreject' ? `<hr>` + (a.outcome === 'active' ? B('Reject (to To be rejected)', 'torej', `data-a="${a.id}"`) : '') + B('Close process…', 'close', `data-a="${a.id}"`) + B(`Take out of ${esc(roleOf(a) ? roleOf(a).title : 'this role')}`, 'takeout', `data-a="${a.id}"`) : '')
@@ -16377,6 +16379,8 @@ function bdScoreHTML() { const ws = weekStart(TODAY), w = bdWeek(ws), lw = bdWee
     <div class="sb-f"><span class="sb-s"><b>${st.n}</b> workday${st.n === 1 ? '' : 's'} in a row${st.today ? '' : isWorkday(TODAY) ? ' · log one BD action today to keep it' : ''}</span><button class="btn sm" data-act="copyco" data-v="${esc(txt)}">Copy${fri ? ' summary' : ''}</button></div></section>`; }
 const SEQ_ACT = {
   seqadd: el => { snapshot(); if (seqAdd(el.dataset.k)) commit(); else render(); },
+  finaliv: el => { const a = appById(el.dataset.a); if (!a) return; CTX = null; snapshot(); const on = !finMarked(a); a.finalIv = on ? a.stage : ''; addLog(a, 'system', on ? `Marked as the final interview (${stageOf(a).label})` : 'No longer marked as the final interview'); commit();
+    if (on && !oddsSet(a)) { MODAL = { kind: 'odds', a: a.id }; render(); } else toast(on ? `${firstName((personOf(a) || {}).name || '')} is in their final interview: counted in Closest to money` : 'Back to a normal interview round', true); },
   bdsstart: () => { BDSES = { end: Date.now() + 30 * 60000 }; S.bdSessions = [...(S.bdSessions || []).filter(s => s.d >= addDays(TODAY, -400)), { d: TODAY, at: new Date().toISOString() }]; save(); render(); },
   bdsstop: () => { BDSES = null; render(); },
   bdqreply: el => { MODAL = { kind: 'bdreply', k: el.dataset.k }; render(); },
