@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dH0eVieETcQbkVQyEGZ/3AzY6gfyXPIW3YECweWBPuw=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aCmJRBqptVN4Oco7P7/teI1pOUsqUd1WOEbmJw5fXdI=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14782,7 +14782,7 @@ function bdrBuild() { const { sets, ok } = bdrScope(), sc = BDR.who, [from, to] 
   const won = (a, b) => mySets.reduce((t, m) => t + (withData(m.ds, () => (S.deals || []).filter(d => d.outcome === 'won' && isISO(d.closedOn) && d.closedOn >= a && d.closedOn <= b).length) || 0), 0);
   const who = sc === 'team' ? 'Whole team' : sc === 'me' ? (S.settings.userName || 'You') : ((sets.find(m => m.userId === sc) || {}).member || '');
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '–', secs = [], kp = (keys) => keys.map(k => [k === 'won' ? 'Clients won' : (BDM.find(x => x[0] === k) || [])[1], k === 'won' ? won(from, to) : n(cur, k), k === 'won' ? won(pf, pt) : n(prv, k)]);
-  const IN = kp(['req', 'msg', 'fu', 'mail', 'call', 'coAdd', 'accAdd', 'done']), OUT = kp(['acc', 'reply', 'meetB', 'meetH', 'opp', 'won']);
+  const IN = kp(['accAdd', 'coAdd', 'req', 'msg', 'fu', 'mail', 'call', 'done']), OUT = kp(['acc', 'reply', 'meetB', 'meetH', 'opp', 'won']);
   secs.push({ h: 'What we put in', html: `<div class="rp-kpis">${IN.map(([l, a, b]) => rpKpi(l, a, b)).join('')}</div>`, lines: IN.map(([l, a, b]) => `- ${l}: ${a} (before: ${b})`) });
   secs.push({ h: 'What came out', html: `<div class="rp-kpis">${OUT.map(([l, a, b]) => rpKpi(l, a, b)).join('')}</div>`, lines: OUT.map(([l, a, b]) => `- ${l}: ${a} (before: ${b})`) });
   const req = n(cur, 'req'), acc = n(cur, 'acc'), out = n(cur, 'msg') + n(cur, 'fu') + n(cur, 'mail'), rep = n(cur, 'reply'), mb = n(cur, 'meetB');
