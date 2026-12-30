@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AOsg39e4QjBIv1uC7nSAA/S2bpsCgsNls+VfGdZRBm4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SADlEMUfUvRi7bFuBylCqgDaT4S3UtcK+z5K5wK5zv8=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4599,6 +4599,7 @@ html body.sp-bd main section.tdcx.tdcx>.tbar{background:color-mix(in srgb,#3D8AA
 /* BD Today: the plan card as tall as the column next to it */
 @media (min-width:1101px){.sp-bd main .td-main>section.tdc{contain:size;max-height:none!important;height:auto!important;align-self:stretch}}
 .fin-tg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent);align-self:end}.fin-tg i{width:15px;height:15px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 30%,transparent)}.fin-tg.on{color:#7A5F20;background:color-mix(in srgb,#AE9466 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#AE9466 50%,transparent)}.fin-tg.on i{background:#AE9466;box-shadow:none}.fin-tg[disabled]{cursor:default;opacity:.85}.fin-tg:focus-visible{outline:2px solid #6F88C6}
+.odds-fs .fs-box{margin:4px 0 12px}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4621,7 +4622,7 @@ html body.sp-bd main section.tdcx.tdcx>.tbar{background:color-mix(in srgb,#3D8AA
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:44892f0545*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:2ca4d1beda*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
@@ -5191,7 +5192,7 @@ const ODDS_DO = ['Call to find what is missing', 'Align comp with the client', '
 function oddsOf(a) { const ms = moneyStage(a), o = oddsSet(a) ? a.odds : null; if (!ms) return null; if (o && o.p != null) return o.p; return ms === 'final' ? oddsDefault(a) : null; }
 function appProb(a) { if (moneyStage(a)) { const p = oddsOf(a); return (p == null ? 50 : p) / 100; } return stageOf(a).prob || 0; }
 function oddsDue() { if (!S || !S.apps || VIEWAS) return []; return S.apps.filter(a => isLive(a) && roleOf(a) && moneyStage(a) && !oddsSet(a)); }
-function oddsKeep() { const t = document.getElementById('odds_plan'), k = document.getElementById('odds_task'), f = document.getElementById('odds_fee'), w = document.getElementById('odds_why'); if (f) MODAL.fee = f.value; if (w) MODAL.why = w.value; if (t) MODAL.plan = t.value; if (k) MODAL.task = k.checked; }
+function oddsKeep() { const t = document.getElementById('odds_plan'), k = document.getElementById('odds_task'), f = document.getElementById('odds_fee'), w = document.getElementById('odds_why'); if (f) MODAL.fee = f.value; if (w) MODAL.why = w.value; if (t) MODAL.plan = t.value; if (k) MODAL.task = k.checked; for (const part of ['sales', 'am', 'owner']) { const e = document.getElementById('fs_' + part); if (e) (MODAL.fs = MODAL.fs || {})[part] = e.value; } }
 function oddsModalHTML(m) { const a = appById(m.a); if (!a) return ''; const ms = moneyStage(a), p = personOf(a), o = oddsSet(a) ? a.odds : {}, def = oddsDefault(a);
   if (m.p === undefined) { m.p = o.p != null ? o.p : def; m.st = o.status || 'pending'; if (m.plan === undefined && o.plan) m.plan = o.plan; }
   const prev = m.need && a.prevStage && a.prevStage !== a.stage ? stagesFor(a.roleId).find(x => x.id === a.prevStage) : null;
@@ -5203,6 +5204,7 @@ function oddsModalHTML(m) { const a = appById(m.a); if (!a) return ''; const ms 
     ${ms === 'offer' ? `<div class="field odds-f">Where is it<div class="odds-row">${[['pending', 'Pending candidate decision'], ['verbal', 'Verbally accepted'], ['accepted', 'Offer accepted 🎉']].map(([k, l]) => `<button class="btn sm ob ${m.st === k ? 'on' : ''}" data-act="oddsst" data-v="${k}">${l}</button>`).join('')}</div></div>` : ''}
     <div class="field odds-f">Chance it lands<div class="odds-row">${ODDS_STEPS.map(v => `<button class="btn sm ob ${m.p === v ? 'on' : ''}" data-act="oddsp" data-v="${v}">${v}%</button>`).join('')}${pv && m.p != null && m.p !== pv.p ? `<span class="odds-dl ${up ? 'up' : 'dn'}">${up ? '▲' : '▼'} from ${pv.p}%</span>` : ''}</div></div>
     <label class="field odds-f">Fee if it lands <span class="muted small">(${a.fee != null && a.fee !== '' ? 'set for this process' : feeOf(a) ? 'now from the ' + (roleOf(a) && roleOf(a).fee != null && roleOf(a).fee !== '' ? 'role' : 'client') : 'not set yet'}. Used for Closest to money, your pipeline and revenue)</span><input id="odds_fee" class="inp" type="number" min="0" step="500" value="${esc(String(m.fee ?? (a.fee ?? '')))}" placeholder="${feeOf(a) ? money(feeOf(a)) : 'e.g. 25000'}"></label>
+    <div class="odds-f odds-fs">${feeSplitHTML(a, (m.fee != null && m.fee !== '' ? m.fee : null) ?? a.fee ?? feeOf(a), true, m.fs)}</div>
     <label class="field odds-f">Why these odds${pv && !o.why && pv.why ? ' <span class="muted small">(what you wrote last time; change it if your read changed)</span>' : ms === 'final' ? ' <span class="muted small">(needed when you change the default)</span>' : ''}<textarea id="odds_why" class="inp" rows="3" placeholder="${ms === 'offer' ? 'e.g. Offer above what he asked, super excited, no other offers' : 'e.g. Hiring manager already said he is the one'}">${esc(m.why ?? o.why ?? (pv && pv.why) ?? '')}</textarea></label>
     <div class="acts" style="margin-top:14px">${prev ? `<button class="btn quiet" data-act="oddsback" style="margin-right:auto">Move back to ${esc(prev.label)}</button>` : ''}${m.need ? '' : '<button class="btn" data-act="modalclose">Cancel</button>'}<button class="btn primary" data-act="oddssave">Save</button></div>`; }
 /* every candidate is its own line with its own odds: two candidates for one seat don't add up. Totals count one fee per open seat (the best odds first). */
@@ -9174,7 +9176,7 @@ function setSplit(a, part, uid) { const d = splitDefault(a), cur = splitWho(a)[p
   a.split = { ...(a.split || {}) }; if (uid === d[part]) delete a.split[part]; else a.split[part] = uid; if (!Object.keys(a.split).length) delete a.split;
   const txt = `${nameOf(me)} gave the ${SPLIT_L[part]} share (${sp[part]}%) ${uid === d[part] ? 'back ' : ''}to ${nameOf(uid)}`; addLog(a, 'system', txt);
   try { if (uid !== me) pushNotice(uid, a, txt + ` for ${personOf(a).name}`); if (cur !== me && cur !== uid) pushNotice(cur, a, txt + ` for ${personOf(a).name}`); } catch (e) { } return true; }
-function feeSplitHTML(a, fee, edit) { const sp = splitPct(), w = splitWho(a), ros = rosterAll(), f = +fee || 0, eur = pct => f ? ' · ' + money(Math.round(f * pct / 100)) : '';
+function feeSplitHTML(a, fee, edit, pick) { const sp = splitPct(), w = { ...splitWho(a), ...(pick || {}) }, ros = rosterAll(), f = +fee || 0, eur = pct => f ? ' · ' + money(Math.round(f * pct / 100)) : '';
   const row = (part, label) => { const pct = part === 'owner' ? sp.cand : sp[part], who = w[part], can = edit && canSplit(a, part);
     const sel = can ? `<select class="inp sm" id="fs_${part}" aria-label="Who gets the ${esc(label)} share">${[[who, nameOf(who)], ...ros.filter(x => x.id !== who).map(x => [x.id, x.name])].map(([v, n]) => `<option value="${esc(v)}" ${v === who ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : `<b>${esc(nameOf(who))}</b>`;
     return `<div class="fs-row"><span class="fs-l">${esc(label)} <span class="muted">${pct}%${eur(pct)}</span></span>${sel}${a.split && a.split[part] ? `<span class="fs-ch small">instead of ${esc(nameOf(splitDefault(a)[part]))}</span>` : '<span></span>'}</div>`; };
@@ -13541,7 +13543,7 @@ const ACT = {
     if (MODAL.p == null) { toast('Pick the chance it lands'); return; } if (!acc && !why && (ms === 'offer' || MODAL.p !== def)) { MODAL.why = ''; toast('Add one line on why'); return; }
     { const fe = document.getElementById('odds_fee'), fv = fe ? fe.value.trim() : ''; if (fv !== '' && +fv >= 0 && +fv !== +(a.fee ?? NaN)) { a.fee = +fv; addLog(a, 'system', `Fee set to ${money(+fv)}`); } }
     oddsKeep(); const pv = oddsPrev(a), plan = (MODAL.plan || '').trim(), dn = pv && !acc && MODAL.p <= pv.p;
-    snapshot(); if (a.odds && !oddsSet(a)) { (a.oddsHist = a.oddsHist || []).push(a.odds); }
+    snapshot(); feeSplitRead(a); if (a.odds && !oddsSet(a)) { (a.oddsHist = a.oddsHist || []).push(a.odds); }
     a.odds = { stage: a.stage, p: ms === 'final' && MODAL.p === def && !why && !pv ? null : MODAL.p, why, status: ms === 'offer' ? MODAL.st || 'pending' : '', on: TODAY, by: S.settings.userName || '', from: pv ? pv.p : null, plan };
     if (plan && dn && MODAL.task === true) S.tasks.push({ id: uid('t'), appId: a.id, text: plan, due: addDays(TODAY, 1), done: false, created: TODAY });
     addLog(a, 'system', acc ? 'Offer accepted' : `Odds ${pv ? pv.p + '% → ' : ''}${MODAL.p}%${ms === 'offer' ? ' · ' + (a.odds.status === 'verbal' ? 'verbally accepted' : 'pending candidate decision') : ''}${why ? ': ' + why : ''}${plan ? '. Plan: ' + plan : ''}`);
