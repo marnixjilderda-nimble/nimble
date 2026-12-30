@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S05doiDKeaVxglwXDiDeolU/dTDXzfJRZwG6LYiaA/Q=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IgSWuL+5MgQvivxBGMaJfXVZnTdb+UaWgg8LVdZ1Nvo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -4601,6 +4601,8 @@ html body.sp-bd main section.tdcx.tdcx>.tbar{background:color-mix(in srgb,#3D8AA
 .fin-tg{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent);align-self:end}.fin-tg i{width:15px;height:15px;border-radius:4px;display:grid;place-items:center;font-style:normal;font-size:10px;color:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 30%,transparent)}.fin-tg.on{color:#7A5F20;background:color-mix(in srgb,#AE9466 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#AE9466 50%,transparent)}.fin-tg.on i{background:#AE9466;box-shadow:none}.fin-tg[disabled]{cursor:default;opacity:.85}.fin-tg:focus-visible{outline:2px solid #6F88C6}
 .odds-fs .fs-box{margin:4px 0 12px}
 .num-right{display:flex;flex-direction:column;gap:14px;min-width:0}.num-right>.n-two,.num-right>.n-wide,.num-right>section{margin:0}
+html body .mp-frame:has(>.ts-nav){grid-template-columns:262px minmax(0,1fr)!important}.tk-nav b{white-space:normal!important;line-height:1.25;display:block!important}.tk-nav>span:nth-child(2){min-width:0}.tk-nav .pl-n.z{display:none!important}.tk-nav .pl-cnt{display:flex!important;gap:4px}
+.tt.tg{align-items:start!important}.tt.tg .tcheck{align-self:start!important;margin-top:1px!important}.tt.tg .tt-line{align-items:start!important}.tt.tg .ttacts{align-self:start!important}.tt.tg .tt-line>*{align-self:start}
 </style>
 <div id="wall"></div>
 <div id="app"></div>
@@ -4623,7 +4625,7 @@ html body.sp-bd main section.tdcx.tdcx>.tbar{background:color-mix(in srgb,#3D8AA
 <script>
 'use strict';
 /* ================= basics ================= */
-/*css:6bfe60b8d3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
+/*css:82be9613c3*/ const APP_V = (() => { try { const t = (document.currentScript || {}).textContent || ''; let h = 7; for (let i = 0; i < t.length; i += 3) h = (h * 31 + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + t.length.toString(36); } catch (e) { return ''; } })();
 const HOSTED = window.PT_HOSTED === true;   /* true in the claude.ai page build */
 const WEB = !HOSTED && (location.protocol === 'https:' || window.PT_WEBTEST === true);   /* the installable app on its own web address */
 const WEB_BASE = WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : '';
