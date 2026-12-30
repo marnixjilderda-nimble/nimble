@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IgSWuL+5MgQvivxBGMaJfXVZnTdb+UaWgg8LVdZ1Nvo=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-YA8AxJsmm4hOQQhcGcwpWxQvw9UZ+MLUIIcBgO4bAqY=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -15467,7 +15467,7 @@ function campSweep() { let n = 0; for (const cp of camps()) { if (cp.status !== 
     if (!x) { m.st = 'stopped'; m.why = 'Contact removed'; n++; continue; } const r = campReacted(m, x.c, cp); if (r) { campToPipe(cp, m, x, r); n++; continue; } if (m.at >= cp.steps.length) { m.st = 'done'; m.end = TODAY; n++; } } } return n; }
 function campAdvance(cp, m, x, note) { const st = cp.steps[m.at], ek0 = seqKind(cp, m, x), ek = !ek0 || ek0 === 'wait' ? st.kind : ek0, txt = CAMP_LOG[ek]; x.c.log = x.c.log || [];
   if (txt) x.c.log.unshift({ id: uid('l'), date: TODAY, type: 'contact', text: txt }); x.c.log.unshift({ id: uid('l'), date: TODAY, type: 'system', text: `Campaign ${cp.name}: step ${m.at + 1}, ${seqTitle(st, ek)}${note ? ' (' + note + ')' : ''}` });
-  (m.hist = m.hist || []).push({ s: m.at, d: TODAY, k: ek }); m.at++; m.noEmail = false; if (m.at >= cp.steps.length) { if (cp.park60) { m.st = 'parked'; m.recon = addWorkdays(addDays(TODAY, 60), 0); m.why = 'No reply after the sequence'; } else m.st = 'done'; m.end = TODAY; } else if (cp.tpl) m.due = addWorkdays(m.due, 0); else m.due = addDays(TODAY, campWait(cp.steps[m.at])); }
+  (m.hist = m.hist || []).push({ s: m.at, d: TODAY, k: ek }); m.at++; m.noEmail = false; try { hFromCamp(x, ek); } catch (e) { } if (m.at >= cp.steps.length) { if (cp.park60) { m.st = 'parked'; m.recon = addWorkdays(addDays(TODAY, 60), 0); m.why = 'No reply after the sequence'; } else m.st = 'done'; m.end = TODAY; } else if (cp.tpl) m.due = addWorkdays(m.due, 0); else m.due = addDays(TODAY, campWait(cp.steps[m.at])); }
 /* email steps go through Apollo, grouped per sequence */
 async function campSendEmails(items) { if (!apoKey()) return { ok: 0, fail: items.length, why: 'nokey' }; let ok = 0, fail = 0; const by = {};
   for (const it of items) { const { cp, m, x, st } = it, lg = m.lang || coLangOf(x.a, x.c), sid = (st.seq || {})[lg]; if (!sid || !cp.box) { fail++; continue; }
@@ -15843,7 +15843,7 @@ function hTaskOwnerFix(d) { let ch = 0; const ids = (d.ppl || []).map(p => p.co)
     const mc = dealMainCo(d), co = mc && ids.includes(mc.id) ? mc.id : ids[0]; const p = (d.ppl || []).find(x => x.co === co), cur = p && p.tk && (S.bdTasks || []).find(x => x.id === p.tk && !x.done && x.id !== t.id);
     if (cur || (p && p.next && !p.tk)) { t.coId = co; t.done = true; t.doneOn = TODAY; t.replaced = cur ? cur.id : 'next'; } else t.coId = co; ch++; }
   return ch; }
-function hTaskSync(d) { let ch = hTaskOwnerFix(d); S.bdTasks = S.bdTasks || [];
+function hTaskSync(d) { let ch = hTaskOwnerFix(d) + hCatchUp(d); S.bdTasks = S.bdTasks || [];
   for (const p of d.ppl || []) { if (!p || !p.co) continue; const open = hOpenTasks(d, p.co);
     if (open.length) { const t = open[0], due = hISO(t.due) || TODAY; if (p.next !== t.text || p.due !== due || p.tk !== t.id) { p.next = t.text; p.due = due; p.tk = t.id; ch++; } }
     else if (p.tk) { p.tk = ''; p.next = ''; p.due = null; ch++; }
@@ -15878,8 +15878,8 @@ const H_HAP = [
   ['Outreach', [['Request sent', ''], ['Accepted', 'li'], ['Not accepted', 'li'], ['Request withdrawn', 'li'], ['Message sent', ''], ['Email sent', ''], ['Followed up', ''], ['No reply', ''], ['Email bounced', 'em']]],
   ['Their answer', [["Let's talk", ''], ['Send profiles', ''], ['Speak to someone else', ''], ['Recruitment: with intro', ''], ['Recruitment: no intro', ''], ['Not now', ''], ['PSL / agencies', ''], ['Not interested', '']]],
   ['Meeting and terms', [['Meeting booked', ''], ['Meeting held', ''], ['No-show', ''], ['T&Cs sent', ''], ['Signed', '']]]];
-const H_NEXT = { 'Request sent': [['Check if accepted', 14], ['Approach another stakeholder', 0]], 'Accepted': [['Send first message', 0]], 'Message sent': [['Follow up', 7]], 'Email sent': [['Send follow-up email', 7]], 'Followed up': [['Follow up again', 7]], 'Not accepted': [['Withdraw the request', 0], ['Email instead', 0], ['Approach another stakeholder', 0]], 'Request not accepted': [['Withdraw the request', 0], ['Email instead', 0], ['Approach another stakeholder', 0]],
-  'Request withdrawn': [['New connection request', 91], ['Email instead', 0], ['Approach another stakeholder', 0]], 'No reply': [['Approach another stakeholder', 0], ['Email instead', 0], ['Try again', 91]], 'Email bounced': [['Try LinkedIn', 0], ['Find the right email', 0]],
+const H_NEXT = { 'Request sent': [['Check if accepted', 7], ['Approach another stakeholder', 0]], 'Accepted': [['Send first message', 0]], 'Message sent': [['Follow up', 7]], 'Email sent': [['Send follow-up email', 7]], 'Followed up': [['Follow up again', 7]], 'Not accepted': [['Withdraw the request', 0], ['Email instead', 0], ['Approach another stakeholder', 0]], 'Request not accepted': [['Withdraw the request', 0], ['Email instead', 0], ['Approach another stakeholder', 0]],
+  'Request withdrawn': [['Approach another stakeholder', 0], ['New connection request', 91], ['Email instead', 0]], 'No reply': [['Approach another stakeholder', 0], ['Email instead', 0], ['Try again', 91]], 'Email bounced': [['Try LinkedIn', 0], ['Find the right email', 0]],
   "Let's talk": [['Book the meeting', 0]], 'Send profiles': [['Send profiles', 0]], 'Speak to someone else': [['Message the person they named', 0]], 'Recruitment: with intro': [['Talk with recruitment', 0]], 'Recruitment: no intro': [['Parked 3 months', null]], 'Not now': [['Check in', 91]], 'PSL / agencies': [['Send T&Cs', 0], ['Ask how to get on the PSL', 0]], 'Not interested': [['Start the next person', 0], ['No next step', null]],
   'Meeting booked': [['Prepare the meeting', 1]], 'Meeting held': [['Send recap and T&Cs', 1], ['Send profiles', 2]], 'No-show': [['Rebook the meeting', 0]], 'T&Cs sent': [['Follow up on the T&Cs', 3]], 'Signed': [['Create client and roles', 0]] };
 /* outreach: What happened follows from the task you are doing, so only the logical options show */
@@ -15890,7 +15890,7 @@ function hLogical(ps) { const out = new Set(); for (const p of ps) { const n = p
     /* a LinkedIn request still open: withdrawing it is always one of the standard options */
     if (p.ch !== 'em' && p.s === 1 && !p.ost) { out.add('Accepted'); out.add('Request withdrawn'); } }
   return out; }
-function hNextFor(hap, ps) { let L = (H_NEXT[hap] || []).slice(); const em = ps.some(p => { const c = coById((dealById(HUNT) || {}).accountId, p.co) || {}; return !!c.email; });
+function hNextFor(hap, ps, dd) { let L = (H_NEXT[hap] || []).slice(); const em = ps.some(p => { const c = coById((dd || dealById(HUNT) || {}).accountId, p.co) || {}; return !!workEmail(c); });
   if (hap === 'Request withdrawn' && em) L = [['Email instead', 0], ['New connection request', 91], ['Approach another stakeholder', 0]];
   if (hap === 'Followed up' && ps.some(p => (p.fu || 0) >= 1)) L = [['Check for a reply', 7], ['Approach another stakeholder', 0]];
   if (hap === 'No reply' && ps.every(p => p.ch === 'em')) L = [['Try LinkedIn', 0], ['Approach another stakeholder', 0], ['Try again', 91]];
@@ -15922,7 +15922,7 @@ const hDraftKind = next => /connection request|try linkedin/i.test(next) ? 'req'
 const hLangGuess = (d, c) => { const ct = ctryCanon(d.market || ''); return c && c.lang ? c.lang : ct === 'Netherlands' || ct === 'Belgium' ? 'nl' : ct === 'Spain' ? 'es' : 'en'; };
 /* ---------- decide and to do ---------- */
 function hQuiet(d, p) { if (!hActive(p) || p.paused || p.leftNow || p.s >= 4) return ''; const days = p.since ? daysBetween(p.since, TODAY) : 0;
-  if (p.ch === 'li' && p.s === 1 && !p.ost && days >= 14) return 'Request not accepted in 2 weeks: withdraw it';
+  if (p.ch === 'li' && p.s === 1 && !p.ost && days >= 7 && !/withdraw/i.test(p.next || '')) return 'Request not accepted in a week: withdraw it';
   if (p.s >= 1 && (p.fu || 0) >= 2 && days >= 7) return 'No reply after 2 follow-ups';
   return ''; }
 function hDecisions() { const out = []; for (const d of S.deals.filter(x => isHunt(x) && x.outcome === 'open')) { const ps = hPeople(d);
@@ -16429,11 +16429,11 @@ const SEQ_ACT = {
     if ((m.out === 'later' || m.out === 'meet') && !isISO(date)) { toast(m.out === 'later' ? 'A later needs a date' : 'Add the meeting date'); document.getElementById('bdr_date')?.focus(); return; }
     snapshot(); for (const k of m.ks || [m.k]) bdReplyApply(k, m.out, why, date, note); MODAL = null; if (typeof HUPD === 'object' && HUPD) { try { HUPD.hap = ''; } catch (e) { } } commit(); const x = coByKey(m.k); toast(`${x ? firstName(x.c.name) + ': ' : ''}${(BD_REPLIES.find(o => o[0] === m.out) || [])[1]}${m.out === 'yes' ? '. Book the meeting within 24 hours' : ''}`, true); },
   bdqdone: el => { const v = el.dataset; snapshot();
-    if (v.src === 't') { const t = (S.bdTasks || []).find(x => x.id === v.t); if (t) { t.done = true; t.doneOn = TODAY; } }
+    if (v.src === 't') { const t = (S.bdTasks || []).find(x => x.id === v.t); if (t && !hTaskDone(t)) { t.done = true; t.doneOn = TODAY; } }
     else if (v.src === 'c') { const cp = campById(v.id), m = cp && (cp.members || []).find(x => x.k === v.k), x = m && coByKey(m.k); if (x) campAdvance(cp, m, x); }
     else if (v.src === 'r') { const cp = campById(v.id), m = cp && (cp.members || []).find(x => x.k === v.k), x = m && coByKey(m.k); if (x) { m.st = 'done'; m.reconDone = TODAY; x.c.log = x.c.log || []; x.c.log.unshift({ id: uid('l'), date: TODAY, type: 'contact', text: 'Re-contacted' }); } }
     else if (v.src === 'h') { const d = dealById(v.d), p = d && (d.ppl || []).find(x => x.co === v.c); if (p) { const nx = String(p.next || ''), hap = /connect|request/i.test(nx) ? 'Request sent' : /e-?mail/i.test(nx) ? (/follow/i.test(nx) ? 'Followed up' : 'Email sent') : /follow|check in|try again/i.test(nx) ? 'Followed up' : /message/i.test(nx) ? 'Message sent' : '';
-      if (hap) { const n0 = (H_NEXT[hap] || [])[0] || ['', null]; const keep = HSEL; HSEL = new Set([p.co]); try { hApply(d, hap, n0[0], n0[1] == null ? null : addWorkdays(TODAY, n0[1] || 0)); } finally { HSEL = keep; } } else hSetNext(d, p, '', null); } }
+      const h2 = hHapOf(nx, p) || hap; if (h2) hAutoStep(d, p, h2); else if (/check if accepted|check for a reply/i.test(nx)) { HUNT = d.id; HSEL = new Set([p.co]); VIEW = 'hunts'; commit(); toast(`What happened with ${firstName(((coById(d.accountId, p.co)) || {}).name || '')}? Pick it under What happened`); return; } else hSetNext(d, p, '', null); } }
     commit(); },
   bdqsnooze: el => { const v = el.dataset, nd = addWorkdays(TODAY, 1); snapshot();
     if (v.src === 't') { const t = (S.bdTasks || []).find(x => x.id === v.t); if (t) t.due = nd; }
@@ -16528,7 +16528,53 @@ const JW_ACT = {
   jwfold: el => { const id = el.dataset.d; JW_FOLD.has(id) ? JW_FOLD.delete(id) : JW_FOLD.add(id); render(); },
 };
 /* ---------- save an update for the ticked people ---------- */
-function hApply(d, hap, nx, due) { const ps = (d.ppl || []).filter(p => HSEL.has(p.co)), a = accById(d.accountId); if (!ps.length || !hap) return;
+/* ===== One BD flow per person (agreed with Marnix 30 Dec): whatever you log, wherever you log it
+   (opportunity card, contact card, BD Today Done, ticking a task, a sequence step), the person's status moves
+   and the logical next task is set: request sent → check in a week → not accepted: withdraw → email if there is one,
+   otherwise the next stakeholder and a new request in 3 months; accepted → first message today → follow up in a week,
+   twice → decide. ===== */
+const H_FLOW_LVL = { 'Request sent': 1, 'Email sent': 1, 'Accepted': 2, 'Message sent': 3 };
+/* what a logged line or a ticked task means for the flow ('' = nothing to move) */
+function hHapOf(text, p) { const t = String(text || '').toLowerCase(); if (!t) return '';
+  if (/withdraw|deleted? (the |by us)?.*request|request deleted/.test(t)) return 'Request withdrawn';
+  if (/not accepted/.test(t)) return /check/.test(t) ? '' : 'Not accepted';
+  if (/check if accepted|check for a reply|check in\b/.test(t)) return '';
+  if (/accepted/.test(t)) return 'Accepted';
+  if (/connection request|request sent|send (a )?request|try linkedin|connect on linkedin/.test(t)) return 'Request sent';
+  if (/follow/.test(t)) return 'Followed up';
+  if (/e-?mail|email sequence/.test(t)) return p && p.ch === 'em' && (p.s || 0) >= 1 ? 'Followed up' : 'Email sent';
+  if (/first message|linkedin message|message sent|send (a |the )?message|message the person/.test(t)) return p && (p.s || 0) >= 3 ? 'Followed up' : 'Message sent';
+  return ''; }
+/* apply one step to one person with the standard next task and timing */
+/* ticking a person's task on an opportunity: the task is done and the flow sets the next one */
+function hTaskDone(t) { const d = t && dealById(t.dealId), p = d && isHunt(d) && t.coId && hP(d, t.coId); if (!p) return false; const hap = hHapOf(t.text, p); if (!hap) return false;
+  t.done = true; t.doneOn = TODAY; if (p.tk === t.id) p.tk = ''; hAutoStep(d, p, hap); hSync(d, true); return true; }
+function hFromCamp(x, kind) { if (!x || !x.a || !x.c) return; for (const d of S.deals || []) { if (!isHunt(d) || d.accountId !== x.a.id || d.outcome !== 'open') continue; const p = hP(d, x.c.id); if (!p || p.stop) continue;
+    const hap = kind === 'li_connect' ? 'Request sent' : kind === 'li_msg' ? ((p.s || 0) >= 3 ? 'Followed up' : (p.s || 0) >= 2 ? 'Message sent' : '') : kind === 'email' ? (p.ch === 'em' && (p.s || 0) >= 1 ? 'Followed up' : 'Email sent') : '';
+    if (!hap) continue; const keep = SEQ_FOLLOW_OFF; SEQ_FOLLOW_OFF = true; try { hAutoStep(d, p, hap, true); } finally { SEQ_FOLLOW_OFF = keep; } hSync(d, true); } }
+let SEQ_FOLLOW_OFF = false;
+function hAutoStep(d, p, hap, quiet) { if (!d || !p || !hap) return false; const L = hNextFor(hap, [p], d), n0 = L[0] || ['', null], keep = HSEL, hu = HUPD;
+  const due = n0[1] == null ? null : addWorkdays(addDays(TODAY, n0[1] || 0), 0); HSEL = new Set([p.co]); HUPD = { ...(HUPD || {}), ang: undefined };
+  try { hApply(d, hap, n0[0], due, quiet); } finally { HSEL = keep; HUPD = hu; }
+  /* withdrawn and no email: next stakeholder now, and a new request for this person in 3 months */
+  if (hap === 'Request withdrawn' && n0[0] === 'Approach another stakeholder') { const r = addWorkdays(addDays(TODAY, 91), 0); p.stop = 0; p.when = 'now'; p.parked = r; p.ost = 'Withdrawn, retry later'; hSetNext(d, p, 'New connection request', r); }
+  hSeqFollow(d, p, hap); return true; }
+/* the sequence follows the person: a step done here moves the sequence on, so it never asks for the same thing twice */
+function hSeqFollow(d, p, hap) { if (SEQ_FOLLOW_OFF) return; const cp = camps().find(c => c.tpl === SEQ_TPL), a = accById(d.accountId); if (!cp || !a) return; const m = (cp.members || []).find(x => x.k === a.id + ':' + p.co && (!x.st || x.st === 'active')); if (!m) return;
+  const kind = { 'Request sent': 'li_connect', 'Message sent': 'li_msg', 'Followed up': p.ch === 'em' ? 'email' : 'li_msg', 'Email sent': 'email' }[hap]; if (!kind) return; const st = cp.steps[m.at]; if (!st || st.kind !== kind) return;
+  (m.hist = m.hist || []).push({ s: m.at, d: TODAY, k: kind, via: 'opportunity' }); m.at++; if (m.at >= cp.steps.length) { m.st = cp.park60 ? 'parked' : 'done'; m.end = TODAY; if (cp.park60) { m.recon = addWorkdays(addDays(TODAY, 60), 0); m.why = 'No reply after the sequence'; } } else m.due = addWorkdays(addDays(TODAY, cp.steps[m.at].n || 0), 0); }
+/* catch up: anything logged on the contact elsewhere that is further than the person's status moves the status and the task.
+   Only ever forward, never back; nothing is removed */
+function hCatchUp(d) { let ch = 0; if (!d || d.outcome !== 'open') return 0;
+  for (const p of d.ppl || []) { if (!p || !p.co || p.stop) continue; const c = coById(d.accountId, p.co); if (!c) continue; const since = (p.s || 0) ? (p.since || '') : addDays(TODAY, -60);
+    const L = (c.log || []).filter(l => l && l.type === 'contact' && (l.date || '') >= since).slice().reverse();
+    for (const l of L) { const hap = hHapOf(l.text, p), lv = H_FLOW_LVL[hap]; if (!lv) continue; if (hap === 'Email sent' && p.ch === 'li' && p.s >= 1) continue;
+      if (lv > (p.s || 0)) { hAutoStep(d, p, hap, true); p.since = l.date || TODAY; ch++; } } }
+  /* request still open after a week: the check becomes the withdraw task */
+  for (const p of d.ppl || []) { if (!p || p.stop || p.ch === 'em' || (p.s || 0) !== 1 || p.ost) continue; if (!p.since || daysBetween(p.since, TODAY) < 7) continue;
+    if (/check if accepted/i.test(p.next || '') || !p.next) { hSetNext(d, p, 'Withdraw the request (not accepted in a week)', TODAY); ch++; } }
+  return ch; }
+function hApply(d, hap, nx, due, quiet) { const ps = (d.ppl || []).filter(p => HSEL.has(p.co)), a = accById(d.accountId); if (!ps.length || !hap) return;
   const set = { 'Request sent': [1, 'li'], 'Accepted': [2, 'li'], 'Message sent': [3, 'li'], 'Email sent': [1, 'em'] }[hap];
   for (const p of ps) { const c = coById(d.accountId, p.co); p.since = TODAY; p.decided = '';
     if (set) { p.s = Math.max(p.s, set[0]); p.ch = set[1]; p.fu = 0; }
@@ -16546,7 +16592,7 @@ function hApply(d, hap, nx, due) { const ps = (d.ppl || []).filter(p => HSEL.has
     if (nx === 'Approach another stakeholder') { p.stop = 1; p.ost = p.ost || 'Next stakeholder'; }
     if ((nx === 'Try again' || nx === 'New connection request') && due) p.parked = due;
     p.paused = 0; p.leftNow = nx === 'Leave for now' ? TODAY : ''; hSetNext(d, p, nx && !/^No next step$|^Parked|^Leave for now$|^Approach another stakeholder$/.test(nx) ? nx : '', nx === 'Leave for now' ? null : due);
-    if (c) { const ag = (set || hap === 'Followed up') && (d.angles || []).find(x => x.id === p.ang); bdLog(c, 'contact', (hap === "Let's talk" ? 'Interested, wants to meet' : hap === 'Not interested' ? 'Not interested' : hap) + (ag ? ` · angle: ${ag.t}` : '')); } }
+    if (c && !quiet) { const ag = (set || hap === 'Followed up') && (d.angles || []).find(x => x.id === p.ang); bdLog(c, 'contact', (hap === "Let's talk" ? 'Interested, wants to meet' : hap === 'Not interested' ? 'Not interested' : hap) + (ag ? ` · angle: ${ag.t}` : '')); } }
   bdLog(d, 'contact', `${hap}: ${ps.map(p => ((coById(d.accountId, p.co) || {}).name || '?') + ((x => x ? ` (angle: ${x.t})` : '')(['Message sent', 'Email sent', 'Request sent', 'Followed up'].includes(hap) && (d.angles || []).find(x => x.id === p.ang)))).join(', ')}`);
   if (hap === "Let's talk") for (const p of d.ppl) if (!HSEL.has(p.co) && hActive(p) && p.s < 4) { p.paused = 1; for (const t of hOpenTasks(d, p.co)) { t.done = true; t.doneOn = TODAY; t.paused = 1; } p.tk = ''; }
   if (nx === 'Approach another stakeholder' && !hNextPerson(d)) { HADD = { rows: [] }; toast('Add the next stakeholder on this opportunity'); }
@@ -17303,6 +17349,8 @@ const BD_ACT = {
     snapshot(); if (!d) d = autoDeal(ca, cc); const autos = S.bdTasks.filter(t => t.dealId === d.id && t.auto && !t.done); if (autos.length) { d.autoSkip = [...new Set([...(d.autoSkip || []), ...autos.map(t => String(t.auto).split('#')[0])])]; S.bdTasks = S.bdTasks.filter(t => !autos.includes(t)); }
     S.bdTasks.push({ id: uid('bt'), dealId: d.id, ...(cc ? { coId: cc.id } : {}), text, due, done: false, created: TODAY }); bdLog(d, 'system', `Task set: ${text}${cc ? ' (' + firstName(cc.name || '') + ')' : ''}${due ? ' (' + fmtDate(due) + ')' : ''}`); MODAL = null; commit(); toast(`Task added${due ? ' for ' + fmtDate(due) : ''}`, true); },
   bdtaskdone: el => { const t = S.bdTasks.find(x => x.id === el.dataset.t); if (!t || t.done) return; const d = dealById(t.dealId);
+    if (d && isHunt(d) && t.coId && hP(d, t.coId)) { if (/check if accepted|check for a reply/i.test(t.text || '')) { HUNT = d.id; HSEL = new Set([t.coId]); VIEW = 'hunts'; render(); toast('What happened? Pick it under What happened, the next task follows'); return; }
+      snapshot(); if (hTaskDone(t)) { commit(); const p = hP(d, t.coId); toast(`Done. Next for ${firstName((coById(d.accountId, t.coId) || {}).name || '')}: ${p && p.next ? p.next + (p.due ? ' (' + (dueWord(p.due) || fmtDate(p.due)) + ')' : '') : 'nothing planned'}`, true); return; } }
     if (/approach a different stakeholder/i.test(t.text || '') && d && t.coId) { const oc = coById(d.accountId, t.coId); snapshot(); t.done = true; t.doneOn = TODAY; BDD = { deal: d.id }; MODAL = { kind: 'bdcoadd', d: d.id, acc: '', from: t.coId }; bdCoAddInit(MODAL); commit(); toast(`Who do you approach instead of ${firstName((oc || {}).name || '')}?`, true); return; }
     const oth = (/other (stakeholder|contact)|different stakeholder|delete (the )?connection request/i.test(t.text || '')) && /not accepted/i.test(t.text || ''), oc = oth && t.coId && d && coById(d.accountId, t.coId);
     if (oc) { snapshot(); t.done = true; t.doneOn = TODAY; const fn = firstName(oc.name || ''), txt = 'Connection request deleted by us (not accepted)';
