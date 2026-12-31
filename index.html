@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tvRt8PgraXbVF+Ny6SewCQzpGTIfauXTw5NArqiCZ3g=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai https://api.unsplash.com; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eN6mnQL6FNVsCg9pm/HNGZPK5g9NmXg1AK0LeHsOHp4=' blob:; worker-src 'self' blob:; manifest-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://login.microsoftonline.com https://graph.microsoft.com https://api.anthropic.com https://api.apollo.io https://r.jina.ai https://api.unsplash.com; media-src 'none'; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#E9EEF3">
 <link rel="manifest" href="manifest.webmanifest">
@@ -5709,7 +5709,7 @@ const WORLD_STYLE = /golden|sunset|sunrise|dusk|dawn|night|blue hour|aerial|dron
   WORLD_PPL = /\b(people|person|man|men|woman|women|girl|boy|crowd|tourists?|selfie|couple|child|children|kids?|portrait)\b/i;
 function worldNext(col) { const cs = WORLD_COL[col] || '', old = addDays(TODAY, -60), C = [];
   WPLACES.forEach((w, i) => { if (!cs.includes(w[0])) return; const e = WORLD_PH[i]; if (!e || (e.id && wBad(e.id)) || (e.none && (e.on || '') < old)) C.push(i); });
-  if (!C.length) return -1; const top = C.filter(i => WPLACES[i][3]), from = top.length ? top : C; return from[Math.floor(Math.random() * from.length)]; }
+  if (!C.length) return -1; return C[Math.floor(Math.random() * C.length)]; }   /* random across all places: every time somewhere else in the world */
 async function worldResolve(i) { const k = wKey(), w = WPLACES[i]; if (!k || !w || WORLD_BUSY) return false; WORLD_BUSY = true;
   try { const e0 = WORLD_PH[i] || {}, skip = new Set([...(e0.skip || []), ...(e0.id && wBad(e0.id) ? [e0.id] : [])]);
     const r = await fetch('https://api.unsplash.com/search/photos?' + new URLSearchParams({ query: `${w[1]} ${w[2]}`, orientation: 'landscape', per_page: '30', content_filter: 'high' }), { headers: { Authorization: 'Client-ID ' + k, 'Accept-Version': 'v1' } });
